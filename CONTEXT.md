@@ -2,8 +2,10 @@
 
 File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, dipakai supaya kerja di device manapun (dan sesi Claude manapun) selalu punya konteks yang sama. Folder ini adalah git repo lokal.
 
+**Remote GitHub**: https://github.com/faidzagustiawan-netizen/anjay.git (branch `main`, sudah tersambung & ter-push per 2026-08-11).
+
 **Kebiasaan wajib setiap mulai/selesai kerja di folder ini:**
-1. Sebelum mulai: `git status` dan `git pull` (kalau remote sudah di-setup) — pastikan tidak ada perubahan dari device lain yang belum ditarik.
+1. Sebelum mulai: `git status` dan `git pull` — pastikan tidak ada perubahan dari device lain yang belum ditarik.
 2. Setelah selesai: `git add -A && git commit -m "..."` lalu `git push` — supaya device lain bisa `git pull` dan dapat versi terbaru.
 3. Kalau ada konflik/keraguan file mana yang terbaru, cek riwayat commit (`git log --oneline`) sebagai acuan, bukan tanggal modifikasi file.
 
