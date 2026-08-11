@@ -1,0 +1,14 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Word/Office lock & temp files
+~$*.docx
+~$*.doc
+~$*.pptx
+~$*.xlsx
+*.tmp
+
+# LibreOffice lock files
+.~lock.*#
