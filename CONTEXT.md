@@ -11,7 +11,11 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 
 ---
 
-## Status per 2026-08-11: tahap Praproposal (SA2-01A), belum diajukan resmi.
+## Status per 2026-08-24: Praproposal SUDAH DIAJUKAN ke Kaprodi, belum ada bimbingan lanjutan setelah konsultasi 11 Agustus. Draf Proposal Bab 1-3 sudah dibuat (mendahului ACC praproposal, jadi masih berisiko rework).
+
+### Riwayat status
+- 2026-08-11: draf Praproposal v3 final (judul & metode revisi dosen), belum diajukan.
+- 2026-08-24: praproposal sudah diajukan; mulai menyusun draf Proposal Bab 1-3.
 
 ## Keputusan final (sudah dikonfirmasi user)
 
@@ -27,14 +31,24 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 - **Black Box Testing tetap disertakan**, tapi diposisikan sebagai verifikasi fungsional ringan di **Bab Implementasi** (bukan sebagai metode evaluasi utama) — ini untuk memenuhi syarat tertulis panduan Filkom, Lampiran B.1.1.1 (Bidang PSI: Implementatif-Pengembangan), kriteria "Penerapan Metode" poin 6, **hlm. 132**: *"Pengujian blackbox: sesuai dengan kebutuhan fungsi yang didefinisikan."* Kata "blackbox" disebut eksplisit sebagai indikator kecukupan resmi, jadi tidak bisa dihilangkan total tanpa berisiko dianggap tidak memenuhi syarat kecukupan bidang PSI.
 - **BELUM dikonfirmasi ke dosen** apakah penempatan blackbox sebagai verifikasi fungsional ringan (bukan metode evaluasi utama) ini sudah sesuai dengan maksud beliau. Sebaiknya disinggung di bimbingan berikutnya.
 
+**Catatan metodologis penting (ditemukan 2026-08-24 dari pembacaan ulang Sibthorp et al., 2007)**: artikel itu menyatakan desain retrospective pretest LEBIH SESUAI untuk mengukur persepsi diri (sikap, niat perilaku) daripada mengukur pengetahuan, keterampilan, atau perilaku aktual; juga rentan pada keterbatasan daya ingat (lebih parah kalau pertanyaan bersifat umum) dan pada kecenderungan responden menyenangkan peneliti. Ini titik yang bisa dipertanyakan penguji. Mitigasi yang sudah ditulis di draf Proposal Bab 3.10.3: pertanyaan diarahkan ke aktivitas kerja konkret (bukan penilaian umum), peneliti menegaskan jawaban kritis dibutuhkan, triangulasi dengan data yang tercatat di sistem dan dengan responden lain di perusahaan yang sama, serta batasan dinyatakan eksplisit bahwa yang diukur adalah persepsi pengguna.
+
 **Sampel evaluasi**: 6 pengguna panel admin PodoRukunTrack (3 admin/Tim Lapangan + 3 customer service, masing-masing 1 dari 3 perusahaan terdaftar), teknik sampling jenuh (seluruh populasi).
 
 ## Belum diisi / pending
-- Nama Mahasiswa & NIM masih placeholder di form Praproposal.
+- Nama Mahasiswa & NIM masih placeholder, baik di form Praproposal maupun di sampul draf Proposal.
 - Konfirmasi ke dosen soal penempatan blackbox (lihat di atas).
+- Sitasi yang belum punya sumber terverifikasi di draf Proposal (ditandai `[CATATAN DRAF: ...]` merah di dalam dokumen): premis KPR di Bab 1.1, teori Sistem Informasi (2.2.1), definisi masa retensi (2.2.3), metodologi kualitatif (2.2.10), sampling jenuh (2.2.11), teknologi (2.2.12).
+- Gambar 2.1 (siklus Prototyping) dan Gambar 3.1 (diagram alir tahapan penelitian) belum dibuat/disisipkan.
+- Panduan wawancara semi-terstruktur (lampiran proposal) belum disusun.
+- Pendekatan pemodelan (UML berorientasi objek vs DFD terstruktur) belum diputuskan bersama dosen — menentukan isi 2.2.6, 3.8, dan seluruh Bab 5.
+- Nama 3 perusahaan pengguna sistem + surat izin penelitian dari pengelola PodoRukunTrack.
+- Penambahan 2-4 penelitian terdahulu di Bab 2.1.
 
 ## Lokasi file
 - **Draf Praproposal PALING BARU (per 2026-08-11)**: `Pra-proposal/Praproposal Skripsi - PodoRukunTrack (v3, judul & metode revisi dosen).docx` — sudah pakai judul final, metode retrospective pretest-posttest + blackbox di bab implementasi, rumusan masalah & daftar pustaka terupdate. File-file lain di folder `Pra-proposal/` (revisi, final, final v2) adalah draf lama, disimpan sebagai riwayat saja, bukan dihapus (keterbatasan platform: file di folder ini tidak bisa dihapus/rename tanpa izin eksplisit) — jangan pakai draf lama sebagai acuan.
+- **Draf Proposal (per 2026-08-24)**: `Proposal/Proposal Skripsi - PodoRukunTrack (draf Bab 1-3).docx` (+ versi PDF). Struktur: Bab 1 Pendahuluan (1.1-1.6), Bab 2 Landasan Kepustakaan (2.1 Penelitian terdahulu + Tabel 2.1 perbandingan, 2.2 Landasan teori 2.2.1-2.2.12), Bab 3 Metodologi (3.1-3.14 termasuk 3.14 Jadwal Penelitian + Tabel 3.1), Daftar Referensi. Format sudah sesuai panduan Filkom (Calibri 12, spasi 1, margin 4/3/3/3, penomoran halaman romawi+arab, sitasi Harvard-Anglia). Item yang perlu dilengkapi ditandai `[CATATAN DRAF: ...]` merah.
+- **Agenda bimbingan berikutnya**: `Proposal/Catatan Draf Proposal - agenda bimbingan.md` — 5 hal yang perlu ditanyakan ke dosen + daftar item yang perlu dilengkapi sendiri.
 - Referensi lengkap (PDF) ada di `Referensi/Daftar Pustaka/Pra proposal/`.
 - Panduan resmi Filkom ada di `Panduan/`.
 
