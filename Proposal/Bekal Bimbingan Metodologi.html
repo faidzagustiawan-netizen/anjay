@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bekal Bimbingan Metodologi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  --ground:#F2F4F3;
+  --surface:#FFFFFF;
+  --surface-2:#E8EDEB;
+  --ink:#141C1A;
+  --muted:#576663;
+  --accent:#0B6E63;
+  --accent-soft:#DDEBE8;
+  --flag:#9F5024;
+  --flag-soft:#F5E7DE;
+  --line:#D3DBD8;
+  --line-strong:#B6C2BE;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1513;
+    --surface:#161E1C;
+    --surface-2:#1D2725;
+    --ink:#E4EBE8;
+    --muted:#93A49F;
+    --accent:#57C6B4;
+    --accent-soft:#14302C;
+    --flag:#E09A6C;
+    --flag-soft:#33231A;
+    --line:#26332F;
+    --line-strong:#3A4A45;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1513;
+  --surface:#161E1C;
+  --surface-2:#1D2725;
+  --ink:#E4EBE8;
+  --muted:#93A49F;
+  --accent:#57C6B4;
+  --accent-soft:#14302C;
+  --flag:#E09A6C;
+  --flag-soft:#33231A;
+  --line:#26332F;
+  --line-strong:#3A4A45;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+.measure{max-width:68ch}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+nav .inner{max-width:1080px;margin:0 auto;padding:10px 24px;display:flex;gap:4px;overflow-x:auto;align-items:center}
+nav a{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:4px;white-space:nowrap;
+}
+nav a:hover{color:var(--accent);background:var(--accent-soft)}
+nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- header ---------- */
+header{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin:0 0 18px;
+}
+h1{
+  font-family:"Newsreader",Georgia,serif;
+  font-weight:500;font-size:clamp(2.4rem,5.4vw,3.7rem);line-height:1.06;
+  letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance;
+}
+.standfirst{font-size:1.16rem;color:var(--muted);margin:0;max-width:60ch}
+.stamp{
+  margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 20px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--muted);
+}
+.stamp b{color:var(--ink);font-weight:500}
+
+/* ---------- sections ---------- */
+section{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.sec-label{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;
+}
+h2{
+  font-family:"Newsreader",Georgia,serif;font-weight:500;
+  font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.14;letter-spacing:-.015em;
+  margin:0 0 20px;text-wrap:balance;
+}
+h3{
+  font-family:"Newsreader",Georgia,serif;font-weight:600;
+  font-size:1.35rem;line-height:1.25;margin:40px 0 12px;text-wrap:balance;
+}
+h4{font-size:.95rem;font-weight:700;margin:22px 0 8px;letter-spacing:.01em}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:8px}
+strong{font-weight:700}
+em{font-style:italic}
+
+/* ---------- source chip ---------- */
+.src{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.72em;letter-spacing:.01em;
+  color:var(--accent);background:var(--accent-soft);
+  padding:2px 7px;border-radius:3px;white-space:nowrap;
+}
+blockquote{
+  margin:20px 0;padding:2px 0 2px 20px;border-left:2px solid var(--accent);
+  font-family:"Newsreader",Georgia,serif;font-size:1.08rem;font-style:italic;color:var(--ink);
+}
+blockquote .attr{
+  display:block;margin-top:10px;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;font-style:normal;color:var(--muted);letter-spacing:.02em;
+}
+
+/* ---------- callout ---------- */
+.callout{
+  background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--flag);
+  border-radius:0 6px 6px 0;padding:22px 24px;margin:24px 0;
+}
+.callout.accent{border-left-color:var(--accent)}
+.callout .kicker{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--flag);margin:0 0 10px;
+}
+.callout.accent .kicker{color:var(--accent)}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+
+/* ---------- figure ---------- */
+figure{margin:32px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px 22px 18px}
+.fig-scroll{overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;min-width:640px;color:var(--ink)}
+figcaption{
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:.88rem;color:var(--muted);
+}
+
+/* ---------- compare table ---------- */
+.tbl-scroll{overflow-x:auto;margin:24px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:500;
+  border-bottom:1px solid var(--line-strong);
+}
+tbody tr:last-child td{border-bottom:none}
+td.pick{color:var(--accent);font-weight:600}
+
+/* ---------- drill ---------- */
+.drill{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+details.q{
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;
+}
+details.q[open]{border-color:var(--line-strong)}
+details.q summary{
+  cursor:pointer;list-style:none;padding:18px 22px;display:flex;gap:16px;align-items:flex-start;
+}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.qnum{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--muted);
+  padding-top:3px;flex-shrink:0;font-variant-numeric:tabular-nums;
+}
+.qtext{
+  font-family:"Newsreader",Georgia,serif;font-size:1.14rem;line-height:1.4;flex:1;max-width:72ch;
+}
+.reveal{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--accent);flex-shrink:0;padding-top:5px;
+}
+details.q[open] .reveal::after{content:" ↑"}
+details.q:not([open]) .reveal::after{content:" ↓"}
+.ans{padding:0 22px 22px 22px;border-top:1px solid var(--line);margin-top:2px;padding-top:18px}
+.ans>ul,.ans>ol,.ans>p{max-width:74ch}
+.ans .avoid{max-width:74ch}
+.avoid{
+  margin-top:16px;padding:12px 16px;background:var(--flag-soft);border-radius:4px;font-size:.9rem;
+}
+.avoid b{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--flag);display:block;margin-bottom:5px;
+}
+.grp{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:36px 0 4px;
+}
+.grp:first-of-type{margin-top:8px}
+
+/* ---------- risk list ---------- */
+.risks{display:flex;flex-direction:column;gap:0;margin-top:28px}
+.risk{padding:22px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:18px}
+.risk:last-child{border-bottom:1px solid var(--line)}
+.risk .n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:var(--flag);
+  font-variant-numeric:tabular-nums;padding-top:2px;
+}
+.risk h4{margin:0 0 8px}
+.risk p:last-child{margin-bottom:0}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding:0;margin:24px 0 0}
+.check li{
+  display:grid;grid-template-columns:24px 1fr;gap:14px;
+  padding:16px 0;border-bottom:1px solid var(--line);margin:0;
+}
+.check li::before{
+  content:"";width:16px;height:16px;margin-top:5px;
+  border:1.5px solid var(--line-strong);border-radius:3px;
+}
+.check li:last-child{border-bottom:none}
+
+footer{padding:48px 0 0;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);margin-top:56px}
+footer p{margin-bottom:10px}
+
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 18px 72px}
+  nav .inner{padding:10px 18px}
+  header{padding:44px 0 32px}
+  details.q summary{padding:16px 16px;gap:12px}
+  .ans{padding:18px 16px 20px}
+  .reveal{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="inner">
+    <a href="#koreksi">Koreksi</a>
+    <a href="#peta">Peta metode</a>
+    <a href="#tipe">Tipe penelitian</a>
+    <a href="#prototyping">Prototyping</a>
+    <a href="#retro">Retrospective</a>
+    <a href="#kualitatif">Kualitatif</a>
+    <a href="#drill">Simulasi</a>
+    <a href="#rawan">Titik rawan</a>
+    <a href="#bawa">Dibawa</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Skripsi PodoRukunTrack · Persiapan bimbingan</p>
+  <h1>Bekal Bimbingan Metodologi</h1>
+  <p class="standfirst">Empat modul konsep dan 17 simulasi pertanyaan dosen, disusun dari sumber yang sudah diperiksa langsung halaman per halaman. Termasuk satu koreksi terhadap cara draf proposalmu membela desain evaluasinya.</p>
+  <div class="stamp">
+    <span>Disusun <b>24 Agustus 2026</b></span>
+    <span>Status <b>Praproposal diajukan, belum bimbingan</b></span>
+    <span>Sumber diverifikasi <b>Pressman 2010 · Sibthorp dkk. 2007 · Panduan Filkom v3.0</b></span>
+  </div>
+</header>
+
+<!-- ============ KOREKSI ============ -->
+<section id="koreksi">
+  <p class="sec-label">Mulai dari sini</p>
+  <h2>Satu argumen di draf yang bisa dibalikkan penguji</h2>
+
+  <div class="measure">
+    <p>Waktu menyusun draf proposal, alasan utama memakai <em>retrospective pretest-posttest</em> ditulis sebagai upaya mengurangi <em>response-shift bias</em>. Setelah membaca ulang artikel Sibthorp dkk. sampai bagian pembahasannya, argumen itu ternyata tidak sepenuhnya berlaku untuk apa yang kamu ukur.</p>
+
+    <blockquote>
+      “…response-shift bias will not be a problem when measuring variables that are not commonly operationalized as self-perceptions and where the metric can reside outside of the participant, such as knowledge, skill, or behavior.”
+      <span class="attr">Sibthorp, Paisley, Gookin dan Ward (2007), hlm. 311</span>
+    </blockquote>
+
+    <p>Rumusan Masalah 3 mengukur <strong>perubahan proses kerja</strong> — siapa mengerjakan apa, lewat kanal apa, berapa langkah. Sebagian besar itu <em>perilaku</em>, bukan persepsi diri. Artinya kalau kamu membela desain retrospective hanya dengan argumen response-shift, penguji yang membuka halaman 311 bisa memakai sumbermu sendiri untuk membantahmu.</p>
+
+    <div class="callout">
+      <p class="kicker">Yang perlu diperbaiki</p>
+      <p>Tukar urutan alasannya. Alasan <strong>utama</strong> bukan response-shift, melainkan <strong>keterbatasan waktu</strong>: sistem sudah efektif dipakai sejak Agustus 2026, jadi kondisi awal tidak mungkin lagi diukur secara prospektif. Retrospective pretest adalah cara yang diakui untuk situasi itu. Pengurangan response-shift adalah <strong>manfaat tambahan</strong>, dan hanya berlaku pada bagian yang memang persepsi — misalnya persepsi beban kerja atau keyakinan atas keakuratan informasi.</p>
+    </div>
+
+    <p>Untuk bagian yang berupa perilaku, risiko sebenarnya bukan response-shift melainkan <strong>keterbatasan daya ingat</strong>. Itu risiko yang berbeda, dan mitigasinya juga berbeda: pertanyaan diarahkan ke aktivitas konkret, lalu jawaban ditriangulasi dengan data yang tercatat di sistem. Kalau kamu bisa menjelaskan perbedaan dua risiko ini di depan dosen, kamu terdengar seperti orang yang membaca sumbernya — bukan mengutipnya.</p>
+
+    <p>Sibthorp dkk. juga menyebut dua keuntungan praktis yang bisa kamu pakai sebagai alasan pendukung: administrasi cukup sekali jalan tanpa perlu mencocokkan dua gelombang jawaban, dan desain retrospective tidak ikut menjadi bagian dari intervensi seperti pretest yang bisa membentuk ekspektasi peserta lebih dahulu <span class="src">Sibthorp dkk. (2007) hlm. 311</span>.</p>
+  </div>
+</section>
+
+<!-- ============ PETA ============ -->
+<section id="peta">
+  <p class="sec-label">Kerangka besar</p>
+  <h2>Dua lapis pengujian, dua pertanyaan berbeda</h2>
+
+  <div class="measure">
+    <p>Kebingungan paling sering muncul karena blackbox dan evaluasi dampak dianggap dua kandidat untuk pekerjaan yang sama, lalu salah satunya harus menang. Padahal keduanya menjawab pertanyaan yang berbeda dan bermuara ke tempat yang berbeda. Pressman meminjam rumusan klasik Boehm untuk membedakannya <span class="src">Pressman (2010) hlm. 450–451</span>:</p>
+
+    <blockquote>
+      Verification: “Are we building the product right?”<br>
+      Validation: “Are we building the right product?”
+      <span class="attr">Boehm (1981), dikutip dalam Pressman (2010), hlm. 451</span>
+    </blockquote>
+
+    <p><em>Black box testing</em> adalah verifikasi — ia hanya membuktikan bahwa fungsi berjalan sesuai spesifikasi. <em>Retrospective pretest-posttest</em> adalah validasi — ia menanyakan apakah yang dibangun memang menjawab kebutuhan nyata. Menolak yang satu karena sudah punya yang lain sama saja dengan menolak mengukur suhu karena sudah menimbang berat.</p>
+  </div>
+
+  <figure>
+    <div class="fig-scroll">
+      <svg viewBox="0 0 940 400" role="img" aria-label="Diagram: fitur admin PodoRukunTrack diuji lewat dua jalur berbeda. Jalur atas, black box testing sebagai verifikasi, memenuhi indikator wajib panduan PSI halaman 132. Jalur bawah, retrospective pretest-posttest sebagai validasi, menjawab Rumusan Masalah 3.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+          </marker>
+          <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+
+        <!-- Box A -->
+        <rect x="16" y="150" width="190" height="100" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text x="111" y="188" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" fill="currentColor">Fitur admin</text>
+        <text x="111" y="209" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" fill="currentColor">PodoRukunTrack</text>
+        <text x="111" y="231" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity=".62">hasil siklus Prototyping</text>
+
+        <!-- connectors from A -->
+        <polyline points="206,180 246,180 246,90 330,90" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#ar)"/>
+        <text x="330" y="80" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity=".62">diuji thd. spesifikasi</text>
+
+        <polyline points="206,220 246,220 246,310 330,310" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ar-a)"/>
+        <text x="330" y="330" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--accent)">dinilai 6 pengguna asli</text>
+
+        <!-- Box 1 verifikasi -->
+        <rect x="336" y="46" width="250" height="88" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text x="352" y="72" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity=".62">VERIFIKASI</text>
+        <text x="352" y="95" font-family="Newsreader, Georgia, serif" font-size="16" fill="currentColor">Black box testing</text>
+        <text x="352" y="118" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="currentColor" opacity=".75">“Dibangun dengan benar?”</text>
+
+        <!-- Box 2 validasi -->
+        <rect x="336" y="266" width="250" height="88" rx="5" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+        <text x="352" y="292" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--accent)">VALIDASI</text>
+        <text x="352" y="315" font-family="Newsreader, Georgia, serif" font-size="16" fill="currentColor">Retrospective pretest-posttest</text>
+        <text x="352" y="338" font-family="Source Sans 3, sans-serif" font-size="12.5" fill="currentColor" opacity=".75">“Yang dibangun memang tepat?”</text>
+
+        <!-- arrows to outcomes -->
+        <line x1="586" y1="90" x2="660" y2="90" stroke="currentColor" stroke-width="1.3" marker-end="url(#ar)"/>
+        <text x="623" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity=".62">memenuhi</text>
+
+        <line x1="586" y1="310" x2="660" y2="310" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ar-a)"/>
+        <text x="623" y="300" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--accent)">menjawab</text>
+
+        <!-- Box 3 -->
+        <rect x="666" y="46" width="258" height="88" rx="5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="682" y="80" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="currentColor">Indikator wajib bidang PSI</text>
+        <text x="682" y="101" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="currentColor">Implementatif-Pengembangan</text>
+        <text x="682" y="122" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity=".62">Panduan Filkom v3.0 hlm. 132</text>
+
+        <!-- Box 4 -->
+        <rect x="666" y="266" width="258" height="88" rx="5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <text x="682" y="300" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="currentColor">Rumusan Masalah 3</text>
+        <text x="682" y="321" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="currentColor">dampak pada proses kerja</text>
+        <text x="682" y="342" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" opacity=".62">Tim Lapangan &amp; Customer Service</text>
+      </svg>
+    </div>
+    <figcaption>Blackbox dan retrospective pretest-posttest bukan pesaing: yang satu memenuhi syarat kecukupan tertulis, yang lain menjawab rumusan masalah. Rumusan Masalah 1 dan 2 tidak lewat jalur pengujian sama sekali — keduanya dijawab oleh dokumentasi kebutuhan dan rancangan yang dihasilkan siklus Prototyping.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ MODUL 1 TIPE ============ -->
+<section id="tipe">
+  <p class="sec-label">Modul 1</p>
+  <h2>Kenapa Pengembangan, bukan Pengembangan Lanjut</h2>
+
+  <div class="measure">
+    <p>Ini pertanyaan yang hampir pasti muncul, karena kedengarannya janggal: sistemnya sudah jalan, kok tipenya Pengembangan? Jawabannya ada di teks kriterianya sendiri, dan aku sudah membandingkan keduanya langsung dari panduan.</p>
+  </div>
+
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%">Kriteria</th>
+          <th style="width:39%">B.1.1.1 Pengembangan <span style="font-weight:400;text-transform:none;letter-spacing:0">(hlm. 132)</span></th>
+          <th style="width:39%">B.1.1.4 Pengembangan Lanjut <span style="font-weight:400;text-transform:none;letter-spacing:0">(hlm. 135–136)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Keunikan, poin 1</td>
+          <td class="pick">“Adanya masalah dalam proses bisnis … yang dapat diselesaikan dengan sistem informasi berbasis perangkat lunak.”</td>
+          <td>“Adanya masalah dalam proses bisnis <strong>yang telah menggunakan sistem informasi</strong> berbasis perangkat lunak yang dapat diperbaiki/ditingkatkan kualitasnya.”</td>
+        </tr>
+        <tr>
+          <td>Analisis pembanding</td>
+          <td class="pick">Tidak disyaratkan.</td>
+          <td>Poin 9: wajib ada “analisis perbandingan dari hasil pengembangan lanjut … dengan proses bisnis dan/atau sistem informasi saat ini.”</td>
+        </tr>
+        <tr>
+          <td>Kompleksitas</td>
+          <td class="pick">Minimal <strong>2 kebutuhan fungsional utama</strong>.</td>
+          <td>Minimal <strong>2 masalah utama</strong> pada proses bisnis yang sudah menerapkan sistem informasi.</td>
+        </tr>
+        <tr>
+          <td>Pengujian</td>
+          <td class="pick">Poin 6: “Pengujian blackbox: sesuai dengan kebutuhan fungsi yang didefinisikan.”</td>
+          <td>Poin 8 menambahkan “uji terima” di samping pengujian sistem.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="measure">
+    <p>Kunci pembedanya ada di anak kalimat <strong>“yang telah menggunakan sistem informasi”</strong>. Sebelum PodoRukunTrack, proses kerja Tim Lapangan dan Customer Service berjalan manual lewat aplikasi pesan instan, tanpa SOP baku. Itu bukan sistem informasi berbasis perangkat lunak. Jadi masalah yang kamu angkat bukan “sistem informasi yang perlu ditingkatkan”, melainkan “proses bisnis manual yang diselesaikan dengan sistem informasi” — persis rumusan B.1.1.1.</p>
+
+    <p>Konsekuensi lain yang menguntungkan: karena bukan Pengembangan Lanjut, kamu <em>tidak</em> wajib menyajikan analisis perbandingan sebagai syarat kecukupan. Evaluasi dampak yang kamu lakukan menjadi nilai tambah, bukan kewajiban yang bisa dinilai kurang.</p>
+
+    <div class="callout accent">
+      <p class="kicker">Konfirmasi ini ke dosen</p>
+      <p>Penafsiran “existing” di kriteria sebagai <em>kondisi proses bisnis sebelum solusi diteliti</em> — bukan <em>status sistem saat naskah ditulis</em> — adalah tafsir yang paling masuk akal, tapi tetap tafsir. Tanyakan langsung supaya tidak jadi perdebatan di sidang.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODUL 2 PROTOTYPING ============ -->
+<section id="prototyping">
+  <p class="sec-label">Modul 2</p>
+  <h2>Prototyping: lima tahap dan dua risikonya</h2>
+
+  <div class="measure">
+    <p>Pressman menempatkan Prototyping sebagai model proses <em>evolusioner</em> — model yang iteratif, yang memungkinkan pengembang menghasilkan versi perangkat lunak yang semakin lengkap dari waktu ke waktu <span class="src">Pressman (2010) hlm. 43</span>. Alasan pemilihannya juga tertulis eksplisit, dan kebetulan cocok dengan kondisi awal PodoRukunTrack:</p>
+
+    <blockquote>
+      “Often, a customer defines a set of general objectives for software, but does not identify detailed requirements for functions and features… In these, and many other situations, a prototyping paradigm may offer the best approach.”
+      <span class="attr">Pressman (2010), hlm. 43</span>
+    </blockquote>
+
+    <h3>Lima tahap</h3>
+    <ol>
+      <li><strong>Komunikasi</strong> — menetapkan tujuan keseluruhan, mengidentifikasi kebutuhan yang sudah diketahui, menandai area yang masih perlu didefinisikan.</li>
+      <li><strong>Perencanaan cepat</strong> — iterasi prototipe direncanakan secara ringkas.</li>
+      <li><strong>Pemodelan / perancangan cepat</strong> — difokuskan pada aspek yang akan terlihat pengguna akhir: tata letak antarmuka, format keluaran.</li>
+      <li><strong>Konstruksi prototipe</strong> — rancangan cepat itu diwujudkan.</li>
+      <li><strong>Penyerahan dan umpan balik</strong> — prototipe dievaluasi pemangku kepentingan; umpan baliknya menyempurnakan kebutuhan untuk iterasi berikutnya.</li>
+    </ol>
+    <p><span class="src">Pressman (2010) hlm. 43–44, Figure 2.6</span></p>
+
+    <h3>Dua risiko yang disebut Pressman</h3>
+    <p>Hafalkan yang ini — pertanyaan “apa kelemahan metodemu” hampir selalu muncul, dan menjawabnya dari sumber jauh lebih kuat daripada mengarang.</p>
+    <ol>
+      <li>Pemangku kepentingan melihat sesuatu yang tampak seperti versi kerja, tanpa sadar prototipe itu dirakit seadanya tanpa memperhitungkan kualitas menyeluruh dan kemudahan pemeliharaan jangka panjang. Ketika diberi tahu produk harus dibangun ulang, mereka menuntut “beberapa perbaikan kecil” saja.</li>
+      <li>Pengembang mengambil kompromi implementasi demi prototipe cepat jalan — bahasa atau sistem operasi yang kebetulan dikuasai, algoritme tidak efisien sekadar untuk mendemokan kemampuan. Lama-lama pilihan yang kurang ideal itu menjadi bagian permanen sistem.</li>
+    </ol>
+    <p><span class="src">Pressman (2010) hlm. 44</span></p>
+
+    <div class="callout accent">
+      <p class="kicker">Cara memakainya</p>
+      <p>Jangan menyebut kedua risiko itu sebagai teori saja. Periksa apakah keduanya benar-benar terjadi di PodoRukunTrack — kemungkinan besar iya, minimal yang kedua. Kalau kamu bisa menunjukkan satu contoh nyata dari riwayat commit dan membahasnya jujur di bab pembahasan, itu justru menaikkan kredibilitas penelitianmu.</p>
+    </div>
+
+    <h3>Membuktikan iterasinya nyata</h3>
+    <p>Ini bagian yang paling rawan dituduh karangan, karena pengembangan sudah selesai sebelum penelitian dimulai. Bukti yang kamu punya: 207 commit di sisi peladen dan 216 di sisi klien, rentang 17 Mei sampai 4 Agustus 2026 — dengan 32 commit pada modul retensi, 23 pada modul progres, 52 pada komponen antarmuka progres, dan 13 pada komponen antarmuka retensi.</p>
+    <p>Angka mentah itu belum menjadi bukti iterasi. Yang menjadikannya bukti adalah <strong>pemetaan</strong>: kelompokkan commit menjadi beberapa iterasi berdasarkan perubahan kebutuhan yang terlihat, lalu untuk setiap iterasi tunjukkan pemicunya — umpan balik siapa, tentang apa. Sumber pemicu bisa dari wawancara, atau dari arsip percakapan dengan pengguna kalau masih tersimpan.</p>
+  </div>
+</section>
+
+<!-- ============ MODUL 3 RETRO ============ -->
+<section id="retro">
+  <p class="sec-label">Modul 3</p>
+  <h2>Retrospective pretest-posttest, dari akarnya</h2>
+
+  <div class="measure">
+    <h3>Masalah yang ingin dipecahkan</h3>
+    <p>Desain <em>pretest-posttest</em> biasa bertumpu pada satu asumsi: skala pengukuran yang dipakai responden tetap sama sebelum dan sesudah intervensi. Untuk ukuran objektif seperti tes kognitif, asumsi itu aman karena skalanya berada di luar diri peserta. Untuk laporan diri, skalanya berada <em>di dalam</em> peserta — dan bisa ikut berubah karena intervensinya <span class="src">Sibthorp dkk. (2007) hlm. 296</span>.</p>
+    <p>Contoh klasik dari artikelnya: sebelum program, peserta melingkari angka tengah pada skala tujuh poin untuk pernyataan “saya kompeten dalam keterampilan navigasi alam bebas”, yang berarti “sekitar rata-rata”. Programnya lalu membuka mata peserta bahwa keterampilan navigasi “rata-rata” ternyata jauh lebih tinggi dari yang ia bayangkan. Perbandingan angka sebelum dan sesudah jadi kacau, bukan karena pesertanya tidak berkembang, tapi karena penggarisnya berubah. Inilah <strong>response-shift bias</strong>, yang ditelusuri ke rangkaian penelitian Howard dan rekan-rekannya.</p>
+
+    <h3>Solusinya</h3>
+    <p>Di akhir program, responden diminta merefleksikan kembali ke masa sebelumnya dan menyatakan persepsinya <em>saat ini</em> terhadap tingkat atribut yang ia miliki <em>waktu itu</em>. Karena penilaian “dulu” dan “sekarang” diisi pada sesi yang sama dan dengan penggaris yang sama, bias akibat pergeseran skala hilang dari data <span class="src">Sibthorp dkk. (2007) hlm. 297</span>. Istilah lain untuk ini: <em>then-test</em>.</p>
+
+    <h3>Kenapa dipakai di penelitianmu — urutan yang benar</h3>
+    <ol>
+      <li><strong>Alasan utama: baseline sudah lewat.</strong> Penggunaan PodoRukunTrack efektif baru dimulai Agustus 2026, migrasi data lama dimulai Juli 2026. Pengukuran kondisi awal secara prospektif sudah tidak mungkin dilakukan. Desain retrospective adalah jawaban yang diakui untuk situasi ini.</li>
+      <li><strong>Alasan pendukung: praktis.</strong> Cukup satu sesi, tidak perlu mencocokkan dua gelombang jawaban; dan tidak seperti pretest, desain ini tidak ikut membentuk ekspektasi peserta terhadap programnya <span class="src">Sibthorp dkk. (2007) hlm. 311</span>.</li>
+      <li><strong>Manfaat tambahan yang terbatas: response-shift.</strong> Berlaku pada aspek yang memang persepsi diri — misalnya persepsi beban kerja atau keyakinan atas keakuratan informasi. <strong>Tidak</strong> berlaku pada aspek perilaku murni.</li>
+    </ol>
+
+    <h3>Keterbatasan yang harus kamu sebut duluan</h3>
+    <p>Menyebut kelemahan sebelum ditanya membuatmu terdengar menguasai, bukan lemah. Semua ini ada di artikelnya:</p>
+    <ul>
+      <li><strong>Kejujuran responden.</strong> Kedekatan waktu antara penilaian “dulu” dan “sekarang” membuat desain ini justru rentan pada pelaporan yang dibuat-buat — peserta bisa menaikkan atau menurunkan salah satunya dengan mudah <span class="src">hlm. 299</span>.</li>
+      <li><strong>Daya ingat.</strong> Masalahnya lebih besar kalau pertanyaannya bersifat umum; ingatan spesifik lebih mudah dan akurat dipanggil kembali <span class="src">hlm. 300</span>.</li>
+      <li><strong>Satisficing dan social desirability.</strong> Kecenderungan menjawab dengan usaha kognitif seminimal mungkin, atau menjawab sesuai yang dianggap diharapkan <span class="src">hlm. 312</span>.</li>
+      <li><strong>Cakupan.</strong> Desain ini menawarkan pendekatan untuk mengukur persepsi diri seperti sikap dan niat perilaku — bukan untuk mengukur pengetahuan, keterampilan, atau perilaku aktual <span class="src">hlm. 300</span>.</li>
+    </ul>
+
+    <div class="callout">
+      <p class="kicker">Empat mitigasi yang sudah ada di Bab 3.10.3 draf</p>
+      <ol style="margin-bottom:0">
+        <li>Pertanyaan diarahkan ke aktivitas kerja konkret yang mudah diingat, bukan penilaian umum atas kualitas sistem.</li>
+        <li>Di awal sesi ditegaskan bahwa jawaban kritis justru dibutuhkan dan tidak ada jawaban benar atau salah.</li>
+        <li>Pernyataan responden ditriangulasi dengan data yang tercatat di sistem dan dengan responden lain di perusahaan yang sama.</li>
+        <li>Batasan dinyatakan eksplisit: yang diukur adalah perubahan proses kerja <em>sebagaimana dipersepsikan dan dilaporkan</em> pengguna.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODUL 4 KUALITATIF ============ -->
+<section id="kualitatif">
+  <p class="sec-label">Modul 4</p>
+  <h2>Kualitatif: sampel kecil, wawancara, keabsahan</h2>
+
+  <div class="measure">
+    <h3>Enam responden, dan kenapa itu bukan kelemahan</h3>
+    <p>Populasi pengguna panel admin PodoRukunTrack memang berjumlah enam: tiga Tim Lapangan dan tiga Customer Service, masing-masing satu dari tiga perusahaan terdaftar. Karena seluruh populasi diambil, yang kamu lakukan sebenarnya bukan menyampel — kamu memakai populasi penuh. Tidak ada bagian populasi yang terlewat, jadi tidak ada <em>sampling error</em> untuk dipersoalkan.</p>
+    <p>Yang perlu kamu jaga adalah klaimnya: penelitian ini <strong>tidak mengklaim generalisasi statistik</strong> ke populasi pengguna sistem informasi properti mana pun. Klaimnya terbatas pada konteks studi kasus. Itu wajar dan sah dalam penelitian kualitatif, dan justru sejalan dengan arahan dosen yang meminta metode dengan sampel sedikit.</p>
+
+    <h3>Kenapa wawancara, bukan kuesioner</h3>
+    <p>Pressman menyatakan bahwa evaluasi bisa berada pada rentang formalitas yang luas — dari “test drive” informal sampai kajian formal yang memakai metode statistik atas kuesioner <span class="src">Pressman (2010) hlm. 342</span>. Ia juga menegaskan bahwa prototipe dievaluasi <em>oleh pengguna</em> <span class="src">hlm. 342</span>, dan dalam konteks pengujian ketergunaan aplikasi web: “the tests themselves are conducted by end users” <span class="src">hlm. 541</span>. Dua kalimat terakhir itu yang menjawab kritik dosen soal “subyektif peneliti” — penilai bukan kamu, tapi mereka.</p>
+
+    <h3>Analisis data</h3>
+    <p>Draf memakai alur reduksi data → penyajian data → penarikan kesimpulan, dengan pemberian kode pada pernyataan responden, penyajian dalam tabel perbandingan “dulu” dan “sekarang” per aspek, disertai kutipan verbatim. Alurnya benar dan lazim, tapi <strong>sumbernya belum ada di draf</strong>. Ini salah satu yang harus kamu lengkapi sebelum seminar.</p>
+
+    <div class="callout">
+      <p class="kicker">Belum punya sumber — jangan dikarang</p>
+      <p>Tiga hal ini dipakai di draf tanpa rujukan yang sudah diverifikasi: tahapan analisis data kualitatif, definisi wawancara semi-terstruktur, dan definisi sampling jenuh. Cari bukunya, baca halaman yang relevan, baru tulis nomor halamannya. Menuliskan sitasi dari ingatan atau dari ringkasan internet adalah cara tercepat kehilangan kepercayaan penguji — dan mereka biasanya mengecek yang paling gampang dicek.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DRILL ============ -->
+<section id="drill">
+  <p class="sec-label">Simulasi</p>
+  <h2>Tujuh belas pertanyaan yang mungkin datang</h2>
+  <div class="measure">
+    <p>Coba jawab dulu dalam hati sebelum membuka kerangkanya. Kerangka jawaban sengaja ditulis sebagai poin, bukan paragraf hafalan — supaya kamu menjawab dengan kalimatmu sendiri.</p>
+  </div>
+
+  <p class="grp">A · Tipe penelitian dan posisi blackbox</p>
+  <div class="drill">
+
+    <details class="q"><summary><span class="qnum">01</span><span class="qtext">Sistemnya sudah ada dan sudah dipakai orang. Kenapa tipe penelitianmu Pengembangan, bukan Pengembangan Lanjut?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Kriteria Pengembangan Lanjut mensyaratkan masalah pada proses bisnis <em>yang telah menggunakan sistem informasi</em> (B.1.1.4, hlm. 135).</li>
+        <li>Sebelum PodoRukunTrack, prosesnya manual lewat aplikasi pesan instan tanpa SOP baku — bukan sistem informasi berbasis perangkat lunak.</li>
+        <li>Jadi yang saya angkat adalah proses bisnis manual yang diselesaikan dengan sistem informasi, yaitu rumusan kriteria Pengembangan (B.1.1.1, hlm. 132).</li>
+        <li>Konsekuensinya, syarat kompleksitas yang berlaku adalah minimal 2 kebutuhan fungsional utama — terpenuhi oleh modul progres konstruksi dan modul keluhan retensi.</li>
+      </ul>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">02</span><span class="qtext">Kalau pengembangannya sudah selesai sebelum kamu meneliti, sebenarnya apa yang kamu teliti?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Jawab terbuka lebih dulu: benar, pengembangan berlangsung Mei sampai Agustus 2026 dan selesai sebelum penelitian disusun.</li>
+        <li>Yang direkonstruksi adalah dokumentasi rekayasa persyaratan, perancangan, dan implementasi — disusun ulang secara sistematis dari bukti, bukan dikarang.</li>
+        <li>Yang benar-benar dikerjakan selama penelitian: verifikasi fungsional dan evaluasi dampak bersama enam pengguna asli. Dua kegiatan ini baru, bukan penulisan ulang kode lama.</li>
+        <li>Kontribusinya: proses yang selama ini berjalan tanpa dokumentasi kini punya dokumentasi yang bisa dipertanggungjawabkan dan dipakai untuk pemeliharaan serta pengembangan lanjutan.</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan mengaburkan urutan waktu atau memberi kesan sistem dibangun selama penelitian. Kalau ketahuan, seluruh naskah kehilangan kredibilitas — padahal fakta sebenarnya tidak melanggar apa pun.</div>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">03</span><span class="qtext">Saya sudah bilang jangan pakai blackbox. Kenapa masih ada di proposalmu?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Mulai dengan menerima, bukan membantah: arahan Bapak/Ibu sudah saya ikuti — blackbox tidak lagi menjadi metode evaluasi utama.</li>
+        <li>Tunjukkan halamannya: Panduan Filkom v3.0, Lampiran B.1.1.1, kriteria Penerapan Metode poin 6, halaman 132 — “Pengujian blackbox: sesuai dengan kebutuhan fungsi yang didefinisikan.” Ini indikator kecukupan tertulis untuk bidang PSI, bukan pilihan bebas.</li>
+        <li>Karena itu blackbox saya turunkan menjadi verifikasi fungsional ringan di bab implementasi, bukan headline metode.</li>
+        <li>Tutup dengan pertanyaan, bukan pernyataan: “Apakah penempatan seperti ini sudah sesuai dengan maksud Bapak/Ibu?”</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan terdengar sedang mengoreksi dosen dengan mengutip panduan. Bawa panduannya sebagai bahan konsultasi, bukan sebagai bukti bahwa kamu benar.</div>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">04</span><span class="qtext">Apa bedanya blackbox dengan evaluasi dampakmu? Bukannya sama-sama pengujian?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Pakai kerangka verifikasi dan validasi: Boehm merumuskannya sebagai “Are we building the product right?” versus “Are we building the right product?” (dikutip dalam Pressman, 2010, hlm. 451).</li>
+        <li>Blackbox = verifikasi. Menjawab apakah fungsi berjalan sesuai spesifikasi. Kriteria lulusnya objektif: sesuai atau tidak sesuai.</li>
+        <li>Retrospective pretest-posttest = validasi. Menjawab apakah yang dibangun memang menjawab kebutuhan kerja nyata.</li>
+        <li>Keduanya menjawab pertanyaan berbeda dan bermuara ke tempat berbeda: yang satu memenuhi syarat kecukupan, yang lain menjawab Rumusan Masalah 3.</li>
+      </ul>
+    </div></details>
+  </div>
+
+  <p class="grp">B · Metode Prototyping</p>
+  <div class="drill">
+
+    <details class="q"><summary><span class="qnum">05</span><span class="qtext">Kenapa Prototyping? Kenapa bukan Waterfall, RAD, atau Scrum?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Alasan dari sumber: Prototyping tepat ketika pelanggan menetapkan tujuan umum tapi belum bisa merinci kebutuhan fungsi dan fiturnya (Pressman, 2010, hlm. 43). Itu persis kondisi awal PodoRukunTrack.</li>
+        <li>Alasan dari fakta lapangan: kebutuhan benar-benar berubah berkali-kali seiring pemakaian harian oleh Tim Lapangan dan Customer Service. Waterfall mengasumsikan kebutuhan lengkap di depan — asumsi itu tidak pernah terpenuhi di sini.</li>
+        <li>Kenapa bukan Scrum: Scrum adalah kerangka manajemen tim dengan peran, artefak, dan seremoni yang tidak dijalankan pada pengembangan ini. Mengklaim Scrum berarti mengklaim sesuatu yang tidak terjadi.</li>
+        <li>Kenapa bukan RAD: RAD menekankan pembagian ke tim paralel dengan tenggat sangat pendek. Struktur itu juga tidak ada di sini.</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan menjawab “karena Prototyping cocok untuk sistem yang kebutuhannya berubah-ubah” saja. Itu benar tapi terlalu umum, dan biasanya langsung disusul “kalau begitu kenapa tidak Agile?”</div>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">06</span><span class="qtext">Berapa iterasi prototipe yang terjadi? Bagaimana kamu menentukan batas antariterasi?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Panduan sendiri menyatakan jumlah iterasi disesuaikan dengan kasus (B.1.1.1 poin 9, hlm. 132) — jadi tidak ada angka wajib.</li>
+        <li>Siapkan angka konkret sebelum bimbingan. Tentukan batas iterasi dari <em>perubahan kebutuhan</em>, bukan dari jumlah commit: satu iterasi berakhir ketika ada umpan balik pengguna yang mengubah lingkup fitur.</li>
+        <li>Sajikan sebagai tabel: nomor iterasi, rentang tanggal, pemicu umpan balik, perubahan yang dihasilkan, bukti commit.</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan menjawab “sekitar tiga sampai empat kali”. Ketidakpastian di pertanyaan sesederhana ini memancing pertanyaan lanjutan yang lebih tajam.</div>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">07</span><span class="qtext">Bagaimana kamu membuktikan iterasi itu benar-benar terjadi, bukan dikarang setelahnya?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Riwayat commit bertanggal dan tidak bisa disusun mundur tanpa jejak: 207 commit peladen dan 216 commit klien, 17 Mei sampai 4 Agustus 2026.</li>
+        <li>Sebaran per modul menunjukkan pengerjaan berulang, bukan sekali jadi: retensi 32 commit, progres 23 commit, komponen antarmuka progres 52 commit, komponen antarmuka retensi 13 commit.</li>
+        <li>Setiap iterasi dipetakan ke pemicunya lewat wawancara dengan pengguna yang meminta perubahan tersebut, dan arsip percakapan bila masih tersimpan.</li>
+        <li>Tawarkan pemeriksaan: riwayatnya bisa ditelusuri langsung kalau penguji ingin memverifikasi.</li>
+      </ul>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">08</span><span class="qtext">Apa kelemahan metode Prototyping? Apakah kelemahan itu terjadi di penelitianmu?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Dua risiko yang disebut Pressman (2010, hlm. 44): pemangku kepentingan mengira prototipe sudah setara produk jadi; dan kompromi implementasi yang diambil demi kecepatan akhirnya menetap dalam sistem.</li>
+        <li>Jangan berhenti di teori. Periksa mana yang benar-benar terjadi di PodoRukunTrack dan siapkan satu contoh konkret dengan bukti commit.</li>
+        <li>Sampaikan juga penawarnya menurut Pressman: kesepakatan sejak awal bahwa prototipe dibangun sebagai alat mendefinisikan kebutuhan.</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan menjawab “kelemahannya boros waktu dan biaya”. Itu jawaban buku ringkasan, bukan dari Pressman, dan tidak nyambung dengan kasusmu.</div>
+    </div></details>
+  </div>
+
+  <p class="grp">C · Retrospective pretest-posttest</p>
+  <div class="drill">
+
+    <details class="q"><summary><span class="qnum">09</span><span class="qtext">Apa itu retrospective pretest-posttest, dan apa bedanya dengan pretest-posttest biasa?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Pretest-posttest biasa: responden mengisi instrumen dua kali, sebelum dan sesudah intervensi, pada dua waktu berbeda.</li>
+        <li>Retrospective pretest: di akhir intervensi responden menilai kondisi “sekarang” <em>dan</em> merefleksikan kembali kondisi “dulu”, keduanya dalam satu sesi yang sama (Sibthorp dkk., 2007, hlm. 297).</li>
+        <li>Keuntungannya: penilaian “dulu” dan “sekarang” memakai penggaris yang sama, karena diisi oleh orang yang sama pada saat yang sama.</li>
+        <li>Nama lain di literatur: <em>then-test</em>.</li>
+      </ul>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">10</span><span class="qtext">Kenapa tidak mengukur kondisi awal dulu sebelum sistem dipakai? Itu kan lebih kuat.</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Setuju bahwa secara metodologis pengukuran prospektif lebih kuat — jangan berpura-pura sebaliknya.</li>
+        <li>Alasan faktualnya: penggunaan sistem efektif dimulai Agustus 2026 dan migrasi data lama dimulai Juli 2026. Kesempatan mengambil baseline sudah lewat sebelum penelitian ini dimulai.</li>
+        <li>Desain retrospective adalah pendekatan yang diakui untuk situasi tersebut, bukan jalan pintas.</li>
+        <li>Ada keuntungan tambahan: pretest bisa membentuk ekspektasi peserta terhadap program dan ikut menjadi bagian intervensi — masalah yang disebut <em>pretest by treatment interaction</em> dan dianggap ancaman validitas eksternal (Sibthorp dkk., 2007, hlm. 311).</li>
+      </ul>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">11</span><span class="qtext">Apa itu response-shift bias, dan apakah benar relevan dengan yang kamu ukur?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <p style="margin-bottom:12px"><strong>Ini pertanyaan paling berbahaya di daftar ini.</strong> Jawaban naif akan berbalik menyerangmu.</p>
+      <ul>
+        <li>Definisikan dulu: pada ukuran laporan diri, skala penilaian berada di dalam diri responden dan bisa ikut berubah akibat intervensi, sehingga perbandingan sebelum dan sesudah menjadi bermasalah (Sibthorp dkk., 2007, hlm. 296).</li>
+        <li>Lalu akui batasnya secara aktif: artikel yang sama menyatakan response-shift bias tidak menjadi masalah ketika yang diukur bukan persepsi diri dan metriknya berada di luar responden — seperti pengetahuan, keterampilan, atau perilaku (hlm. 311).</li>
+        <li>Karena itu, response-shift bukan alasan utama saya. Alasan utamanya keterbatasan waktu: baseline sudah tidak bisa diambil secara prospektif.</li>
+        <li>Response-shift tetap relevan pada bagian yang memang persepsi — persepsi beban kerja, keyakinan atas keakuratan informasi. Untuk bagian perilaku, risiko yang saya kelola adalah keterbatasan daya ingat, dengan mitigasi pertanyaan konkret dan triangulasi data sistem.</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan menjawab “saya pakai retrospective supaya tidak ada response-shift bias” lalu berhenti. Penguji yang membuka halaman 311 akan bertanya kenapa kamu memakai obat untuk penyakit yang tidak kamu derita.</div>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">12</span><span class="qtext">Bagaimana kalau respondenmu lupa, atau salah mengingat kondisi dulu?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Akui sebagai keterbatasan nyata — artikelnya sendiri menyebutnya (Sibthorp dkk., 2007, hlm. 300).</li>
+        <li>Kutip juga temuan yang membantu: masalah ingatan lebih besar ketika pertanyaan bersifat umum; ingatan spesifik lebih mudah dan akurat dipanggil kembali.</li>
+        <li>Karena itu pertanyaan wawancara diarahkan pada aktivitas konkret — “ketika pelanggan menanyakan progres, apa yang Bapak/Ibu lakukan waktu itu?” — bukan “seberapa puas Bapak/Ibu dulu?”</li>
+        <li>Rentang waktunya juga pendek: kondisi “dulu” baru berakhir beberapa bulan lalu, bukan bertahun-tahun.</li>
+        <li>Ditambah triangulasi dengan data yang tercatat di sistem dan dengan rekan kerja di perusahaan yang sama.</li>
+      </ul>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">13</span><span class="qtext">Ini penelitian kuantitatif atau kualitatif? Kok pakai istilah pretest-posttest tapi tidak ada angkanya?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Pendekatannya kualitatif. Yang dipinjam dari desain pretest-posttest adalah <em>kerangka pembandingnya</em> — kondisi sebelum dan sesudah dinilai dalam satu sesi — bukan pengolahan statistiknya.</li>
+        <li>Instrumennya wawancara semi-terstruktur terbuka, bukan kuesioner berskala. Ini mengikuti arahan dosen yang meminta metode kualitatif dengan sampel sedikit.</li>
+        <li>Pressman menegaskan evaluasi bisa berada pada rentang formalitas yang luas, dari uji coba informal sampai kajian formal berbasis statistik (2010, hlm. 342) — jadi memilih ujung yang kualitatif bukan penyimpangan.</li>
+        <li>Konsekuensinya jujur: hasilnya berupa pola dan penjelasan, bukan angka signifikansi. Klaimnya juga dibatasi pada konteks studi kasus.</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan sekali-kali menyebut hasilnya “signifikan” atau “meningkat sekian persen”. Desain dan datamu tidak mendukung klaim seperti itu.</div>
+    </div></details>
+  </div>
+
+  <p class="grp">D · Sampel, objektivitas, dan analisis</p>
+  <div class="drill">
+
+    <details class="q"><summary><span class="qnum">14</span><span class="qtext">Enam responden itu terlalu sedikit. Bagaimana kamu menggeneralisasi hasilnya?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Enam adalah seluruh populasi, bukan sebagian: tiga Tim Lapangan dan tiga Customer Service dari tiga perusahaan terdaftar. Tidak ada anggota populasi yang terlewat.</li>
+        <li>Karena itu tidak ada <em>sampling error</em> yang perlu dipersoalkan — yang ada hanyalah batas cakupan populasinya sendiri.</li>
+        <li>Penelitian ini tidak mengklaim generalisasi statistik. Klaimnya terbatas pada konteks studi kasus PodoRukunTrack.</li>
+        <li>Dalam penelitian kualitatif, kecukupan dinilai dari kelengkapan informasi, bukan dari jumlah responden.</li>
+      </ul>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">15</span><span class="qtext">Kamu yang membangun sistemnya, kamu juga yang menelitinya. Bagaimana menjaga objektivitas?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <p style="margin-bottom:12px">Kemungkinan besar inilah yang sebenarnya dimaksud dosen dengan “masih subyektif peneliti”. Siapkan jawabannya matang-matang.</p>
+      <ul>
+        <li>Akui posisi itu terbuka di bab metodologi — jangan disembunyikan, karena justru keterbukaannya yang menjadi kekuatan.</li>
+        <li>Justru karena itu penilaian dampak tidak saya lakukan sendiri: yang menilai adalah enam pengguna asli. Pressman menegaskan prototipe dievaluasi oleh pengguna (2010, hlm. 342) dan pengujian ketergunaan dilaksanakan oleh pengguna akhir (hlm. 541).</li>
+        <li>Pertanyaan wawancara disusun tidak mengarahkan, dan di awal sesi ditegaskan bahwa jawaban kritis dibutuhkan.</li>
+        <li>Kutipan verbatim disajikan apa adanya, termasuk yang tidak menguntungkan sistem — dan kendala yang masih dirasakan pengguna ditanyakan secara khusus sebagai salah satu aspek.</li>
+        <li>Triangulasi dengan data yang tercatat di sistem menjadi pemeriksa silang atas pernyataan yang terlalu positif.</li>
+      </ul>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">16</span><span class="qtext">Bagaimana kamu menganalisis data wawancara? Jangan cuma dinarasikan.</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Transkripsi lebih dulu, lalu pemberian kode pada pernyataan responden.</li>
+        <li>Reduksi data: kode dikelompokkan berdasarkan aspek yang sudah ditetapkan di Bab 3 — cara pelanggan memperoleh informasi, langkah kerja pelaporan progres, alur penanganan keluhan, penelusuran riwayat, koordinasi antarperan, dan kendala yang tersisa.</li>
+        <li>Penyajian data: tabel perbandingan kondisi “dulu” dan “sekarang” untuk setiap aspek, disertai kutipan verbatim yang mewakili.</li>
+        <li>Penarikan kesimpulan: membandingkan pola antarresponden dan antarperan, lalu memeriksa kesesuaiannya terhadap data yang tercatat di sistem.</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan menyebut nama tokoh metodologi kalau kamu belum membaca bukunya. Kalau ditanya halaman berapa dan kamu tidak tahu, kerugiannya lebih besar daripada menjawab tanpa menyebut nama.</div>
+    </div></details>
+
+    <details class="q"><summary><span class="qnum">17</span><span class="qtext">Bagaimana kamu menjamin keabsahan data kualitatifmu?</span><span class="reveal">Buka</span></summary>
+    <div class="ans">
+      <ul>
+        <li>Triangulasi sumber: setiap perusahaan diwakili dua peran yang berbeda tetapi saling berkoordinasi, sehingga cerita keduanya bisa saling diperiksa.</li>
+        <li>Triangulasi metode: pernyataan wawancara diperiksa terhadap data yang tercatat di sistem, seperti jumlah keluhan yang tercatat dan rentang waktu penanganannya.</li>
+        <li>Rencanakan <em>member checking</em>: hasil rangkuman wawancara dikembalikan kepada responden untuk dikonfirmasi. Kalau belum ada di draf, tambahkan.</li>
+        <li>Jejak audit: transkrip, kode, dan tabel penyajian dilampirkan sehingga alur dari data mentah ke kesimpulan bisa ditelusuri.</li>
+      </ul>
+      <div class="avoid"><b>Hindari</b>Jangan memakai istilah “valid dan reliabel” untuk data kualitatif tanpa penjelasan. Kedua istilah itu berasal dari tradisi kuantitatif dan biasanya memancing pertanyaan lanjutan.</div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ RAWAN ============ -->
+<section id="rawan">
+  <p class="sec-label">Jujur pada diri sendiri</p>
+  <h2>Enam titik rawan di draf saat ini</h2>
+  <div class="measure">
+    <p>Ini bukan daftar untuk membuatmu cemas. Ini daftar yang membuatmu tidak kaget — dan setiap satunya punya jalan keluar.</p>
+  </div>
+
+  <div class="risks">
+    <div class="risk"><div class="n">01</div><div>
+      <h4>Argumen response-shift belum tepat sasaran</h4>
+      <p>Sudah dibahas di bagian pembuka. <strong>Jalan keluar:</strong> tukar urutan alasan di Bab 3.10.2 — keterbatasan waktu jadi alasan utama, response-shift jadi manfaat tambahan yang dibatasi pada aspek persepsi.</p>
+    </div></div>
+
+    <div class="risk"><div class="n">02</div><div>
+      <h4>Sitasi Pressman 11.6 konteksnya perancangan antarmuka</h4>
+      <p>Bagian “Design Evaluation” di halaman 342–344 berada dalam bab User Interface Design, jadi yang dibahas adalah evaluasi rancangan antarmuka — bukan evaluasi dampak sistem secara umum. Untuk membenarkan siklus prototipe dievaluasi pengguna, kutipan ini sah. Untuk membenarkan metode evaluasi dampak, cakupannya terlalu sempit. <strong>Jalan keluar:</strong> pakai untuk klaim yang tepat saja, dan sandarkan metode evaluasi dampak pada Sibthorp dkk. serta sumber metodologi kualitatif.</p>
+    </div></div>
+
+    <div class="risk"><div class="n">03</div><div>
+      <h4>“Open-ended” di Pressman hlm. 343–344 adalah tipe pertanyaan kuesioner</h4>
+      <p>Di halaman itu, <em>open-ended</em> disebut sebagai salah satu dari enam bentuk pertanyaan dalam kuesioner, bukan sebagai pembenaran teknik wawancara. <strong>Jalan keluar:</strong> jangan pakai kutipan ini sebagai dasar memilih wawancara. Dasar untuk wawancara semi-terstruktur harus datang dari sumber metodologi penelitian kualitatif.</p>
+    </div></div>
+
+    <div class="risk"><div class="n">04</div><div>
+      <h4>Peneliti sekaligus pengembang sistem</h4>
+      <p>Ini kemungkinan besar akar dari komentar dosen soal “subyektif peneliti”, dan tidak akan hilang hanya dengan mengganti metode. <strong>Jalan keluar:</strong> nyatakan posisi peneliti secara terbuka di Bab 3, lalu tunjukkan mekanisme yang memisahkan penilai dari yang dinilai — sebagaimana pertanyaan 15.</p>
+    </div></div>
+
+    <div class="risk"><div class="n">05</div><div>
+      <h4>Enam sumber teori belum punya rujukan</h4>
+      <p>Premis pembelian bertahap di latar belakang, teori sistem informasi, definisi masa retensi, analisis data kualitatif, wawancara semi-terstruktur, dan sampling jenuh. <strong>Jalan keluar:</strong> selesaikan sebelum seminar proposal, dan baca halamannya sendiri sebelum menulis nomor halaman.</p>
+    </div></div>
+
+    <div class="risk"><div class="n">06</div><div>
+      <h4>Pendekatan pemodelan belum diputuskan</h4>
+      <p>Kriteria B.1.1.1 poin 4 pada bagian Keunikan mensyaratkan pemilihan metode pengembangan: berorientasi objek atau terstruktur. Ini bukan pilihan yang bisa ditunda — ia menentukan isi Bab 2, Bab 3, dan seluruh Bab 5. <strong>Jalan keluar:</strong> putuskan di bimbingan berikutnya. Karena sistemmu dibangun dengan React dan Fastify serta punya peran pengguna yang jelas, pendekatan berorientasi objek dengan UML biasanya lebih mudah dipertanggungjawabkan.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ BAWA ============ -->
+<section id="bawa">
+  <p class="sec-label">Sebelum berangkat</p>
+  <h2>Yang dibawa ke bimbingan</h2>
+  <div class="measure">
+    <p>Bawa panduan Filkom yang sudah ditandai halaman 132, dan siapkan lima hal ini untuk ditanyakan. Urutannya sengaja: yang paling menentukan arah pekerjaan diletakkan di depan.</p>
+  </div>
+  <ul class="check">
+    <li><span><strong>Penempatan blackbox.</strong> Tunjukkan halaman 132 dan tanyakan apakah menurunkannya menjadi verifikasi fungsional sudah sesuai maksud beliau.</span></li>
+    <li><span><strong>Pendekatan pemodelan.</strong> Berorientasi objek dengan UML, atau terstruktur dengan DFD. Ini menentukan isi tiga bab.</span></li>
+    <li><span><strong>Sifat rekonstruktif penelitian.</strong> Sampaikan terbuka bahwa pengembangan selesai sebelum penelitian dimulai, dan tanyakan bentuk bukti apa yang beliau anggap memadai.</span></li>
+    <li><span><strong>Batas desain retrospective.</strong> Sampaikan temuan halaman 311 dan mitigasi yang kamu siapkan, lalu tanyakan apakah sudah cukup.</span></li>
+    <li><span><strong>Panduan wawancara.</strong> Kalau sempat disusun sebelum bimbingan, bawa drafnya untuk ditinjau — jauh lebih efisien daripada meminta persetujuan konsep saja.</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p><strong>Sumber yang dipakai di halaman ini sudah diperiksa langsung dari berkasnya</strong>, bukan dari ingatan: Pressman (2010) halaman 43–45, 342–344, 450–451, 495–497, dan 540–541; Sibthorp, Paisley, Gookin dan Ward (2007) halaman 296–300 dan 311–312; Panduan Skripsi Filkom UB v3.0 Lampiran B halaman 132 sampai 136.</p>
+  <p>Hal-hal yang belum terverifikasi ditandai apa adanya sebagai belum bersumber, bukan diisi dengan tebakan. Kalau kamu menemukan sumber untuk salah satunya, baca halamannya sendiri sebelum mencantumkan nomor halaman.</p>
+</footer>
+
+</div>
+
+</body>
+</html>
