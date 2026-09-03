@@ -57,6 +57,20 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
    - Catatan analisis: kekhawatiran ini memetakan tepat ke SATU sel di Tabel 3.2 draf v3 — baris kesesuaian fungsional, kolom "Penghasil angka" masih berisi "Peneliti". Dua baris lain sudah berisi "Perkakas" dan "Catatan sistem".
 3. Butir lain pada daftar permintaan keputusan (lingkup, judul, sifat rekonstruktif, UML vs DFD, pembagian lingkup dengan Dama, penamaan Bab 4-7) **belum tercatat hasilnya** — perlu dikonfirmasi ulang ke dosen pada bimbingan berikutnya.
 
+## Keputusan 3 September 2026 (dikonfirmasi user, sudah masuk v4)
+
+1. **Surat izin**: izin sudah diberikan LISAN, surat menyusul. Panduan Filkom TIDAK mewajibkan surat izin sebagai lampiran proposal (sudah diperiksa), jadi boleh setelah seminar. Tenggat: sebelum sesi konfirmasi. Bab 3.15 dan 3.6.4 sudah ditulis sesuai urutan sebenarnya (lisan dulu, tertulis menyusul).
+2. **Pemodelan**: UML, berorientasi objek. Sitasi memakai Pressman (2010) Appendix 1 hlm. 841-862 — sumber sudah ada di `Referensi/`.
+3. **Nama Bab 4-7**: kebebasan penuh dari dosen. Nama yang ada dipertahankan.
+4. **Expert judgement TIDAK dipakai.** PR-1 diganti penelaahan instrumen uji oleh dosen pembimbing (dicatat di lembar bimbingan), PR-4 dihapus.
+5. **Nama perusahaan disamarkan** jadi Perusahaan A, B, C.
+6. **Ambang kegagalan notifikasi dilepas** (tidak bisa diminta ke perusahaan). Dilaporkan deskriptif tanpa vonis. Keandalan tetap punya lulus/gagal lewat uji injeksi kegagalan UK-01..UK-06.
+7. **Uji terima berbasis skenario DIHAPUS.** Diverifikasi ke Panduan: B.1.1.1 (Pengembangan, hlm. 132) Penerapan Metode poin 8 berbunyi "Hasil pengujian sistem harus sesuai dengan kebutuhan sistem yang terkait dengan proses bisnis" — TIDAK menyebut uji terima. Yang menyebut "pengujian sistem dan uji terima" adalah B.1.1.4 (Pengembangan Lanjut, hlm. 135), bukan bidang ini. Jadi aman.
+   - Gantinya: **kolom pernyataan penanganan pada lembar konfirmasi** (kode KP-...). Untuk tiap masalah M-n, perwakilan perusahaan menyatakan sudah tertangani atau belum, plus kolom catatan cara kerja alternatif. Satu sesi, satu tanda tangan, dua keluaran.
+   - 2.2.10 diubah dari "Uji terima berbasis skenario" jadi "Verifikasi, validasi, dan matriks penelusuran" (Pressman hlm. 450-451, mengutip Boehm).
+
+**PERINGATAN**: setelah tujuh keputusan di atas, satu-satunya pihak luar yang menyentuh penelitian ini adalah perusahaan, pada SATU sesi konfirmasi. Sesi itu tidak boleh gagal — kalau lembar konfirmasi tidak jadi ditandatangani, tidak ada apa pun yang tersisa di luar peneliti sendiri dan keberatan dosen soal rangkap peran kembali utuh. Dua penyangga gratis yang harus dimaksimalkan: otomasi black box (PR-2) dan penelaahan instrumen uji oleh pembimbing (PR-1).
+
 ## Belum diisi / pending
 
 **Dari bimbingan 1 September (prioritas):**
