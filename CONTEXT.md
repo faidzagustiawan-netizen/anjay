@@ -86,7 +86,15 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 - **ISO/IEC 25010:2023 diperiksa silang** ke beberapa ringkasan publik: 9 karakteristik, Usability jadi Interaction Capability, Portability lebur ke Flexibility, Safety baru, quality in use pindah ke ISO/IEC 25019:2023. Susunan di Tabel 3.1 TERBUKTI BENAR. Tapi sumbernya bukan ilmiah, jadi catatan draf tetap ada sampai dokumen standar atau jurnal 2024+ didapat.
 - Kandidat penelitian terdahulu tambahan dicatat di catatan draf Bab 2.1: Rofiah & Lutfi (2024) di JAMASTIKA, dan artikel monitoring pembangunan di Jutisi. Belum diverifikasi isinya.
 
-**Statistik naskah**: 314 paragraf, 20 tabel, 2 gambar, 23 catatan draf.
+**Spesifikasi terkumpul 3 September 2026 (diambil langsung dari mesin)**:
+- Perangkat keras: Lenovo LOQ 15APH8 (tipe 82XT), AMD Ryzen 5 7640HS 6 inti/12 utas 4,30 GHz, RAM 16 GB, Windows 11 Home Single Language 64-bit versi 10.0.26200.
+- Perkakas: Node.js 25.5.0, npm 11.16.0, PostgreSQL 18.4, Git 2.52.0, Python 3.14.4. Flutter/Dart TIDAK terpasang di mesin ini (versi diambil dari `pubspec.yaml`: Dart SDK ^3.7.2).
+- **Repositori sistem ada di `D:\Podorukuntrack`** — `backend` (proptrack-api) dan `frontend` (proptrack-frontend), keduanya repo git dengan commit terakhir 2026-08-09. Aplikasi Flutter di `Podorukun-Track` (remote nabil142/Podorukun-Track). Ada juga folder lama `Backend-Fastify` yang bukan repo git — jangan dipakai.
+- Versi terpasang (dari package-lock): Fastify 5.8.5, Drizzle ORM 0.45.2, postgres 3.4.9, Zod 4.4.3, BullMQ 5.79.0, sharp 0.35.1, drizzle-kit 0.31.10, React 19.2.6, Vite 8.0.16, Tailwind 3.4.19, TanStack Query 5.101.0, Axios 1.16.0, **Vitest 3.2.6 (sudah ada di backend & frontend)**, ESLint 10.3.0 (frontend saja).
+- **Temuan penting**: BullMQ sudah dipakai untuk pekerjaan latar termasuk pengiriman notifikasi. Artinya UK-01 dan UK-05 (antrean & pengulangan pengiriman) menguji mekanisme yang memang ada, bukan fitur yang tidak pernah dirancang.
+- **Yang perlu dipasang**: ESLint di sisi backend, supaya kompleksitas siklomatik fungsi peladen bisa dihitung.
+
+**Statistik naskah**: 322 paragraf, 20 tabel, 2 gambar, 23 catatan draf.
 
 ## Belum diisi / pending
 
