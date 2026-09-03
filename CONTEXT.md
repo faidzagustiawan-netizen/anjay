@@ -24,7 +24,12 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 
 ## Keputusan final (sudah dikonfirmasi user)
 
-**Judul (per 2026-09-03)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi Pembangunan Properti PT PodoRukun" — nama perusahaan pengelola sistem dimasukkan ke judul agar sejajar dengan judul Nabil ("...pada Sistem Informasi PT PodoRukun..."). Frasa arahan dosen ("sistem informasi pembangunan properti") dipertahankan.
+**Judul FINAL (per 2026-09-03)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi Pembangunan Properti (Studi Kasus: PT PodoRukun)".
+- Judul utama **15 kata**, sesuai anjuran Panduan Filkom (10-15 kata). Nama perusahaan ditaruh di **sub judul**, memakai ketentuan Panduan yang menyatakan informasi lokasi atau sasaran penelitian boleh ditambahkan dan bila judul jadi terlalu panjang sebuah sub judul dapat dipakai.
+- Menaruh "PT PodoRukun" langsung di judul utama akan membuatnya 17 kata, jadi tidak dipakai. Alternatif kalau dosen menghendaki tanpa sub judul: buang frasa "Pembangunan Properti" sehingga jadi "...pada Sistem Informasi PT PodoRukun" (15 kata, paling mirip judul Nabil), tapi ini mengorbankan frasa arahan dosen.
+- Pembanding: judul Nabil tepat 15 kata.
+
+**Nama sistem diseragamkan jadi "PodoRukun Track" (dua kata)**, mengikuti penulisan Nabil. Seluruh naskah v4 sudah diganti. Nama berkas dan folder tidak ikut diganti supaya riwayat git tidak berantakan.
 
 **Judul lama (v3, 2026-08-30)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi Pembangunan Properti (Studi Kasus: PodoRukunTrack)" — dipersempit ke satu modul setelah audit data. Judul lama (memuat "dan Layanan Pelanggan") sudah tidak dipakai.
 
@@ -126,7 +131,7 @@ Berkas: `Referensi/Skripsi pt podorukun/Proposal Skripsi - Nabil Athaya.pdf`. **
 1. Nabil punya UAT kuesioner Skala Likert, minimal 30 responden pelanggan, purposive sampling, mengukur functional suitability + usability. Kita tidak punya UAT. Alasan: responden Nabil pihak luar dan berjumlah puluhan; pengguna panel admin sedikit, akun bersama tanpa identitas, dan mengenal peneliti sebagai pengembang.
 2. Nabil menganalisis perubahan proses bisnis dengan BPI, Value-Added Analysis, dan teknik ESIA, membandingkan lima indikator termasuk persentase perubahan jumlah aktivitas — dan menyebutnya proyeksi, bukan pengukuran empiris. **Proses yang dimodelkan sama dengan yang kita modelkan.** Pembeda kita sudah dinyatakan di batasan nomor 4.
 3. Nabil memakai Pressman & Maxim (2020) edisi 9; kita edisi 7 (2010). Pertahankan edisi 7 karena seluruh nomor halaman sudah diverifikasi ke PDF yang ada. Siapkan alasannya.
-4. Nabil menulis nama sistem "PodoRukun Track" (dua kata), kita "PodoRukunTrack" (satu kata). Selaraskan dengan Nabil kalau perlu konsistensi antartim.
+4. Penulisan nama sistem SUDAH diseragamkan jadi "PodoRukun Track" mengikuti Nabil (3 September 2026).
 
 **Sumber Nabil yang layak dipakai (verifikasi dulu)**: Nidhra & Dondeti (2012) tinjauan black box dan white box; Chinosi & Trombetta (2012) BPMN; Laudon & Laudon (2020) edisi 16 untuk 2.2.1.
 
