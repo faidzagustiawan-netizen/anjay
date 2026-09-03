@@ -24,10 +24,11 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 
 ## Keputusan final (sudah dikonfirmasi user)
 
-**Judul FINAL (per 2026-09-03)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi Pembangunan Properti (Studi Kasus: PT PodoRukun)".
-- Judul utama **15 kata**, sesuai anjuran Panduan Filkom (10-15 kata). Nama perusahaan ditaruh di **sub judul**, memakai ketentuan Panduan yang menyatakan informasi lokasi atau sasaran penelitian boleh ditambahkan dan bila judul jadi terlalu panjang sebuah sub judul dapat dipakai.
-- Menaruh "PT PodoRukun" langsung di judul utama akan membuatnya 17 kata, jadi tidak dipakai. Alternatif kalau dosen menghendaki tanpa sub judul: buang frasa "Pembangunan Properti" sehingga jadi "...pada Sistem Informasi PT PodoRukun" (15 kata, paling mirip judul Nabil), tapi ini mengorbankan frasa arahan dosen.
-- Pembanding: judul Nabil tepat 15 kata.
+**Judul FINAL (per 2026-09-03)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi PT PodoRukun".
+- **15 kata**, sesuai anjuran Panduan Filkom (10-15 kata). PT PodoRukun ada di judul utama, tanpa sub judul dan tanpa frasa "Studi Kasus" — sesuai permintaan user.
+- Frasa "Pembangunan Properti" dibuang untuk menjaga jumlah kata. Kalau frasa itu dipertahankan, judul jadi 17 kata dan melampaui anjuran.
+- Bentuknya kini sejajar dengan judul Nabil yang juga berbunyi "...pada Sistem Informasi PT PodoRukun..." dan juga tepat 15 kata.
+- Kalau dosen menanyakan hilangnya frasa "pembangunan properti" yang beliau ucapkan: domain properti sudah tersirat dari "Pelacakan Progres Konstruksi" dan dari nama perusahaan, dan bentuk ini menyamakan judul dengan rekan satu tim yang sudah lolos sempro.
 
 **Nama sistem diseragamkan jadi "PodoRukun Track" (dua kata)**, mengikuti penulisan Nabil. Seluruh naskah v4 sudah diganti. Nama berkas dan folder tidak ikut diganti supaya riwayat git tidak berantakan.
 
