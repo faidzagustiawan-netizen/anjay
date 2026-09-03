@@ -24,7 +24,9 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 
 ## Keputusan final (sudah dikonfirmasi user)
 
-**Judul (per v3, 2026-08-30)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi Pembangunan Properti (Studi Kasus: PodoRukunTrack)" — dipersempit ke satu modul setelah audit data. Judul lama (memuat "dan Layanan Pelanggan") sudah tidak dipakai.
+**Judul (per 2026-09-03)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi Pembangunan Properti PT PodoRukun" — nama perusahaan pengelola sistem dimasukkan ke judul agar sejajar dengan judul Nabil ("...pada Sistem Informasi PT PodoRukun..."). Frasa arahan dosen ("sistem informasi pembangunan properti") dipertahankan.
+
+**Judul lama (v3, 2026-08-30)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi Pembangunan Properti (Studi Kasus: PodoRukunTrack)" — dipersempit ke satu modul setelah audit data. Judul lama (memuat "dan Layanan Pelanggan") sudah tidak dipakai.
 
 **Tipe penelitian**: Implementatif-Pengembangan, bidang PSI (Pengembangan Sistem Informasi), Prodi Sistem Informasi.
 
@@ -109,6 +111,26 @@ Modul yang diteliti (progres konstruksi dan pendukungnya):
 Catatan: angka di atas adalah pengukuran pendahuluan untuk memastikan perkakasnya berjalan. Pengukuran resmi dilakukan pada tahap pengujian sesuai jadwal, dan berkas keluaran mentahnya dilampirkan.
 
 **Statistik naskah**: 322 paragraf, 20 tabel, 2 gambar, 23 catatan draf.
+
+## Pembandingan dengan proposal Nabil Athaya (3 September 2026)
+
+Berkas: `Referensi/Skripsi pt podorukun/Proposal Skripsi - Nabil Athaya.pdf`. **Sudah lolos sempro**, pembimbing 1 sama. Judulnya: "Pengembangan Modul Layanan Pelanggan Berbasis Aplikasi Mobile pada Sistem Informasi PT PodoRukun Menggunakan Metode Prototype".
+
+**Temuan paling berguna**: batasan masalah Nabil nomor 3 sudah menyatakan bahwa "pengembangan backend, basis data, dan dashboard admin menjadi cakupan penelitian tugas akhir rekan satu tim". Pembagian lingkup kalian SUDAH tercatat di proposal yang lolos sempro. Batasan nomor 1 dan 4 pada naskah v4 kini mencerminkannya.
+
+**Cacat yang ditemukan pada naskah sendiri dan sudah diperbaiki**: seluruh daftar referensi memakai gaya Cite Them Right Harvard (tahun dalam kurung, judul Title Case, "edn"), padahal Panduan Filkom v3.0 hlm. 54 dan 59 mensyaratkan pola `Nama, Inisial., Tahun. Judul huruf kecil. Kota: Penerbit.` Nabil formatnya sudah benar. Sudah diformat ulang seluruhnya. Sitasi "Fedianto et al." juga salah — Panduan mewajibkan tiga penulis ditulis lengkap, "et al." hanya untuk empat penulis atau lebih.
+
+**Perujukan sekunder DIIZINKAN Panduan** (bagian 27, hlm. sekitar 4833 pada teks ekstraksi). Bentuk bakunya `(Hardiman, 1999 disitasi dalam Alfian, 2004, p.25)` — istilahnya **"disitasi dalam"**, bukan "dikutip dalam". Daftar referensi hanya memuat yang dibaca. Preseden: Nabil menyitasi ISO/IEC 25010 (delapan karakteristik, edisi 2011) lewat jurnal Ratnaduhita, Sudianto & Kusumawati (2023) dan lolos. Jadi jalur sitasi ISO lewat jurnal sudah diterima pembimbing yang sama.
+
+**Perbedaan yang perlu disiapkan jawabannya:**
+1. Nabil punya UAT kuesioner Skala Likert, minimal 30 responden pelanggan, purposive sampling, mengukur functional suitability + usability. Kita tidak punya UAT. Alasan: responden Nabil pihak luar dan berjumlah puluhan; pengguna panel admin sedikit, akun bersama tanpa identitas, dan mengenal peneliti sebagai pengembang.
+2. Nabil menganalisis perubahan proses bisnis dengan BPI, Value-Added Analysis, dan teknik ESIA, membandingkan lima indikator termasuk persentase perubahan jumlah aktivitas — dan menyebutnya proyeksi, bukan pengukuran empiris. **Proses yang dimodelkan sama dengan yang kita modelkan.** Pembeda kita sudah dinyatakan di batasan nomor 4.
+3. Nabil memakai Pressman & Maxim (2020) edisi 9; kita edisi 7 (2010). Pertahankan edisi 7 karena seluruh nomor halaman sudah diverifikasi ke PDF yang ada. Siapkan alasannya.
+4. Nabil menulis nama sistem "PodoRukun Track" (dua kata), kita "PodoRukunTrack" (satu kata). Selaraskan dengan Nabil kalau perlu konsistensi antartim.
+
+**Sumber Nabil yang layak dipakai (verifikasi dulu)**: Nidhra & Dondeti (2012) tinjauan black box dan white box; Chinosi & Trombetta (2012) BPMN; Laudon & Laudon (2020) edisi 16 untuk 2.2.1.
+
+**Profil PT PodoRukun** kini ada di subbab 2.2.2 naskah v4. Data dari proposal Nabil (berdiri 29 Januari 2015, PT, Kota Malang, Jalan Akordion Perumahan Permata Tunggulwulung Kavling 08, Lowokwaru) **sengaja TIDAK disalin** — harus diverifikasi langsung ke perusahaan.
 
 ## Belum diisi / pending
 
