@@ -92,7 +92,21 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 - **Repositori sistem ada di `D:\Podorukuntrack`** — `backend` (proptrack-api) dan `frontend` (proptrack-frontend), keduanya repo git dengan commit terakhir 2026-08-09. Aplikasi Flutter di `Podorukun-Track` (remote nabil142/Podorukun-Track). Ada juga folder lama `Backend-Fastify` yang bukan repo git — jangan dipakai.
 - Versi terpasang (dari package-lock): Fastify 5.8.5, Drizzle ORM 0.45.2, postgres 3.4.9, Zod 4.4.3, BullMQ 5.79.0, sharp 0.35.1, drizzle-kit 0.31.10, React 19.2.6, Vite 8.0.16, Tailwind 3.4.19, TanStack Query 5.101.0, Axios 1.16.0, **Vitest 3.2.6 (sudah ada di backend & frontend)**, ESLint 10.3.0 (frontend saja).
 - **Temuan penting**: BullMQ sudah dipakai untuk pekerjaan latar termasuk pengiriman notifikasi. Artinya UK-01 dan UK-05 (antrean & pengulangan pengiriman) menguji mekanisme yang memang ada, bukan fitur yang tidak pernah dirancang.
-- **Yang perlu dipasang**: ESLint di sisi backend, supaya kompleksitas siklomatik fungsi peladen bisa dihitung.
+- **ESLint SUDAH dipasang di backend (3 September 2026)**: `eslint@10.9.1`, `@eslint/js`, `globals`, plus berkas `eslint.config.js` (flat config, ESM) dengan aturan `complexity: ["warn", 10]`. Berkas itu BELUM di-commit di repo backend.
+  - Laporan fungsi yang melampaui ambang: `npx eslint src`
+  - Nilai V(G) tiap fungsi: `npx eslint src --rule '{"complexity":["warn",1]}'`
+
+**Pengukuran pendahuluan kompleksitas siklomatik (3 September 2026, bukan hasil penelitian)**
+
+Seluruh `src` backend: **33 fungsi melampaui ambang 10.** Yang tertinggi: `shared/utils/scopes.js` V(G)=25, `modules/users/user.service.js` V(G)=24, `modules/whatsapp/whatsapp.service.js` V(G)=17, `shared/utils/errorHandler.js` V(G)=17, `shared/utils/audit.js` V(G)=16.
+
+Modul yang diteliti (progres konstruksi dan pendukungnya):
+- `modules/progress` — 25 fungsi, V(G) 2 sampai 12. Melampaui ambang: `progress.repository.js:24` V(G)=12. Tepat di ambang: `progress.service.js:51` V(G)=10.
+- `modules/timelines` — 11 fungsi, V(G) 2 sampai 6. Tidak ada yang melampaui ambang.
+- `modules/documentation` — 12 fungsi, V(G) 2 sampai 8. Tidak ada yang melampaui ambang.
+- `modules/whatsapp` — 3 fungsi. **`whatsapp.service.js:26` V(G)=17**, jauh di atas ambang. Ini fungsi pengiriman notifikasi, yaitu tempat kegagalan 45 dari 100 pengiriman berasal. Kompleksitas tinggi pada fungsi yang sama dengan sumber masalah keandalan adalah temuan yang kuat untuk Bab 6 dan Bab 7.
+
+Catatan: angka di atas adalah pengukuran pendahuluan untuk memastikan perkakasnya berjalan. Pengukuran resmi dilakukan pada tahap pengujian sesuai jadwal, dan berkas keluaran mentahnya dilampirkan.
 
 **Statistik naskah**: 322 paragraf, 20 tabel, 2 gambar, 23 catatan draf.
 
