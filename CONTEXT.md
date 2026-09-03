@@ -138,6 +138,20 @@ Berkas: `Referensi/Skripsi pt podorukun/Proposal Skripsi - Nabil Athaya.pdf`. **
 
 **Profil PT PodoRukun** kini ada di subbab 2.2.2 naskah v4. Data dari proposal Nabil (berdiri 29 Januari 2015, PT, Kota Malang, Jalan Akordion Perumahan Permata Tunggulwulung Kavling 08, Lowokwaru) **sengaja TIDAK disalin** — harus diverifikasi langsung ke perusahaan.
 
+## Penyiapan naskah untuk diunggah (3 September 2026)
+
+- **24 catatan draf DICABUT dari naskah**, dipindah ke `Proposal/Ceklis Catatan Draf.md` berbentuk tabel bercentang dan dikelompokkan menurut jenis penyelesaiannya. Naskah beranotasi tetap ada di riwayat git.
+- **Field Daftar Isi dipasang.** Seluruh 61 judul bab dan subbab diberi outline level (0 untuk BAB/DAFTAR/LAMPIRAN, 1 untuk x.y, 2 untuk x.y.z) tanpa mengubah tampilannya, lalu paragraf penampung diganti field TOC. **Buka di Word lalu tekan Ctrl+A kemudian F9** untuk memunculkan isinya.
+- **`Proposal/Gambar/`** memuat dua PNG sumber 300 dpi bernama deskriptif beserta `INDEKS.md`.
+- **`Proposal/Lampiran/`** memuat Lampiran A dan B sebagai berkas .docx terpisah supaya mudah dicetak dan dibawa ke sesi, beserta `INDEKS.md`. Kalau isinya diubah, ubah juga bagian lampiran di naskah.
+
+**Sisa pemblokir sebelum naskah benar-benar diunggah:**
+1. **Lambang Universitas Brawijaya** belum disisipkan di sampul (masih placeholder). Butuh berkas gambarnya.
+2. **Daftar Isi** harus dibangkitkan di Word (Ctrl+A lalu F9).
+3. **Nomor halaman** pada Daftar Tabel, Daftar Gambar, dan Daftar Lampiran masih kosong; isi setelah tata letak final.
+4. **Sitasi ISO/IEC 25010 belum ada sama sekali**, padahal menjadi kerangka seluruh bab pengujian. Ini yang paling menentukan.
+5. **Belum di-ACC pembimbing.** Perubahan besar sejak bimbingan 1 September (uji terima dihapus, ISO 2023, judul berubah, pengendalian rangkap peran, profil PT PodoRukun) belum pernah beliau baca.
+
 ## Belum diisi / pending
 
 **Dari bimbingan 1 September (prioritas):**
