@@ -71,6 +71,23 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 
 **PERINGATAN**: setelah tujuh keputusan di atas, satu-satunya pihak luar yang menyentuh penelitian ini adalah perusahaan, pada SATU sesi konfirmasi. Sesi itu tidak boleh gagal — kalau lembar konfirmasi tidak jadi ditandatangani, tidak ada apa pun yang tersisa di luar peneliti sendiri dan keberatan dosen soal rangkap peran kembali utuh. Dua penyangga gratis yang harus dimaksimalkan: otomasi black box (PR-2) dan penelaahan instrumen uji oleh pembimbing (PR-1).
 
+## Dikerjakan 3 September 2026 (paket kelengkapan)
+
+- **Sampul**: nama & NIM diisi.
+- **Gambar 2.1** (siklus Prototyping) dan **Gambar 3.1** (diagram alir 8 tahap + umpan balik iterasi) dibuat dan disisipkan. Berkas PNG di `Proposal/Gambar/`, skrip pembuatnya matplotlib.
+- **Daftar Tabel (11), Daftar Gambar (2), Daftar Lampiran (2)** ditambahkan setelah Daftar Isi. Nomor halaman belum diisi (menunggu tata letak akhir).
+- **Lampiran A**: lembar konfirmasi proses bisnis & kebutuhan, lengkap dengan kolom "sudah ditangani sistem saat ini" dan kolom catatan cara kerja alternatif (pengganti uji terima).
+- **Lampiran B**: lembar penelaahan instrumen uji untuk PR-1.
+- **Tabel 3.9** ditambah kolom **mekanisme penanganan** (7 kolom).
+- **Sumber baru yang sudah diverifikasi langsung**:
+  - `Watson, A.H. dan McCabe, T.J. (1996)` NIST SP 500-235, bagian 2.5 hlm. 15 — ambang kompleksitas siklomatik 10. **PDF sudah disimpan** di `Referensi/Daftar Pustaka/Proposal/`. Kutipan aslinya: batas 10 usulan McCabe "has significant supporting evidence"; batas sampai 15 hanya untuk proyek dengan keunggulan operasional tertentu.
+  - `Object Management Group (2013)` BPMN v2.0.2, nomor dokumen formal/2013-12-09, juga terbit sebagai ISO/IEC 19510.
+  - UML: `Pressman (2010)` Appendix 1 hlm. 841-862 (sumber sudah ada di folder).
+- **ISO/IEC 25010:2023 diperiksa silang** ke beberapa ringkasan publik: 9 karakteristik, Usability jadi Interaction Capability, Portability lebur ke Flexibility, Safety baru, quality in use pindah ke ISO/IEC 25019:2023. Susunan di Tabel 3.1 TERBUKTI BENAR. Tapi sumbernya bukan ilmiah, jadi catatan draf tetap ada sampai dokumen standar atau jurnal 2024+ didapat.
+- Kandidat penelitian terdahulu tambahan dicatat di catatan draf Bab 2.1: Rofiah & Lutfi (2024) di JAMASTIKA, dan artikel monitoring pembangunan di Jutisi. Belum diverifikasi isinya.
+
+**Statistik naskah**: 314 paragraf, 20 tabel, 2 gambar, 23 catatan draf.
+
 ## Belum diisi / pending
 
 **Dari bimbingan 1 September (prioritas):**
