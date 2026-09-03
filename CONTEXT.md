@@ -11,42 +11,95 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 
 ---
 
-## Status per 2026-08-24: Praproposal SUDAH DIAJUKAN ke Kaprodi, belum ada bimbingan lanjutan setelah konsultasi 11 Agustus. Draf Proposal Bab 1-3 sudah dibuat (mendahului ACC praproposal, jadi masih berisiko rework).
+## Status per 2026-09-01: Bimbingan sudah dilaksanakan. Black box & white box DISETUJUI dosen. Dua PR terbuka: (a) perkuat alasan pemilihan domain, (b) atasi rangkap peran pengembang-penguji-peneliti. Arah penelitian sudah dirombak besar setelah audit data 29 Agustus (lihat Keputusan final).
 
 ### Riwayat status
 - 2026-08-11: draf Praproposal v3 final (judul & metode revisi dosen), belum diajukan.
 - 2026-08-12: identitas mahasiswa diisi di draf praproposal v3; draf praproposal lama & satu PDF referensi dobel dihapus dari folder kerja (dikerjakan di device lain).
 - 2026-08-24: praproposal sudah diajukan; mulai menyusun draf Proposal Bab 1-3.
 - 2026-08-30: skill penyunting Bahasa Indonesia ditambahkan di `.claude/skills/bahasa-indonesia-skripsi/`.
+- 2026-08-29: audit basis data (salinan per 29 Agustus 2026) + audit struktur berkas kerja lama. Hasilnya membatalkan rencana evaluasi dampak (lihat Keputusan final).
+- 2026-08-30/31: draf v2 (fokus modul progres) lalu v3 (tiga karakteristik ISO/IEC 25010) disusun; Bahan Bimbingan, Catatan Audit Data, dan Catatan Celah Praproposal untuk Dama Saputra Ganatha dibuat.
+- 2026-09-01: BIMBINGAN. Hasil dicatat di bagian "Hasil bimbingan 1 September 2026" di bawah.
 
 ## Keputusan final (sudah dikonfirmasi user)
 
-**Judul**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin pada Sistem Informasi Pembangunan Properti dan Layanan Pelanggan (Studi Kasus: PodoRukunTrack)" — hasil elaborasi dari arahan dosen pembimbing ("Prototype untuk pengembangan fitur admin pada sistem informasi pembangunan properti").
+**Judul (per v3, 2026-08-30)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi Pembangunan Properti (Studi Kasus: PodoRukunTrack)" — dipersempit ke satu modul setelah audit data. Judul lama (memuat "dan Layanan Pelanggan") sudah tidak dipakai.
 
 **Tipe penelitian**: Implementatif-Pengembangan, bidang PSI (Pengembangan Sistem Informasi), Prodi Sistem Informasi.
 
 **Metode SDLC**: Prototyping (Pressman, 2010, Ch. 2, hlm. 43-45), direkonstruksi dari riwayat commit backend & frontend PodoRukunTrack (Mei-Agustus 2026).
 
-**Metode evaluasi/pengujian (revisi setelah masukan dosen)**:
-- Dosen pembimbing menolak Black Box Testing + UAT kuesioner sebagai metode utama: "Jangan menggunakan blackbox Krn itu masih subyektif peneliti dan kurang kuat", dan minta metode kualitatif dengan sampel kecil ("kok kayaknya kualitatif Krn bukan kuisioner").
-- Metode evaluasi dampak utama yang dipakai: **Retrospective Pretest-Posttest Design** (konsep dari Howard, G.S., 1980, dikutip via Sibthorp, J., Paisley, K., Gookin, J. dan Ward, P., 2007, 'Addressing Response-Shift Bias: Retrospective Pretests in Recreation Research and Evaluation', *Journal of Leisure Research*, 39(2), pp. 295-315) — cocok karena penggunaan aplikasi efektif baru mulai Agustus 2026, jadi baseline "sebelum" tidak bisa diambil prospektif. Datanya diambil lewat satu sesi wawancara semi-terstruktur/open-ended (Pressman, 2010, hlm. 343-344), dilakukan oleh pengguna asli (Pressman, 2010, hlm. 342, 540-541) — bukan peneliti — membandingkan proses manual berbasis WhatsApp (sebelum Agustus 2026, tanpa SOP baku, reaktif atas permintaan customer) vs proses pakai PodoRukunTrack (sekarang).
-- **Black Box Testing tetap disertakan**, tapi diposisikan sebagai verifikasi fungsional ringan di **Bab Implementasi** (bukan sebagai metode evaluasi utama) — ini untuk memenuhi syarat tertulis panduan Filkom, Lampiran B.1.1.1 (Bidang PSI: Implementatif-Pengembangan), kriteria "Penerapan Metode" poin 6, **hlm. 132**: *"Pengujian blackbox: sesuai dengan kebutuhan fungsi yang didefinisikan."* Kata "blackbox" disebut eksplisit sebagai indikator kecukupan resmi, jadi tidak bisa dihilangkan total tanpa berisiko dianggap tidak memenuhi syarat kecukupan bidang PSI.
-- **BELUM dikonfirmasi ke dosen** apakah penempatan blackbox sebagai verifikasi fungsional ringan (bukan metode evaluasi utama) ini sudah sesuai dengan maksud beliau. Sebaiknya disinggung di bimbingan berikutnya.
+**Lingkup (DIPERSEMPIT 2026-08-30)**: satu modul saja, yaitu pelacakan progres konstruksi pada panel admin. Modul keluhan masa retensi DILEPAS — datanya cuma 24 catatan dan 10 yang tuntas menunjukkan durasi identik (lima bernilai 0 hari, lima bernilai 21,19 hari), pola penyuntingan borongan, tidak layak dianalisis. Syarat B.1.1.1 Kompleksitas Sistem poin 1 tetap terpenuhi karena modul progres punya 3 kebutuhan fungsional utama.
 
-**Catatan metodologis penting (ditemukan 2026-08-24 dari pembacaan ulang Sibthorp et al., 2007)**: artikel itu menyatakan desain retrospective pretest LEBIH SESUAI untuk mengukur persepsi diri (sikap, niat perilaku) daripada mengukur pengetahuan, keterampilan, atau perilaku aktual; juga rentan pada keterbatasan daya ingat (lebih parah kalau pertanyaan bersifat umum) dan pada kecenderungan responden menyenangkan peneliti. Ini titik yang bisa dipertanyakan penguji. Mitigasi yang sudah ditulis di draf Proposal Bab 3.10.3: pertanyaan diarahkan ke aktivitas kerja konkret (bukan penilaian umum), peneliti menegaskan jawaban kritis dibutuhkan, triangulasi dengan data yang tercatat di sistem dan dengan responden lain di perusahaan yang sama, serta batasan dinyatakan eksplisit bahwa yang diukur adalah persepsi pengguna.
+**Metode evaluasi (DIROMBAK TOTAL 2026-08-30 — retrospective pretest-posttest DIBATALKAN)**:
+- Rencana lama (retrospective pretest-posttest ala Sibthorp dkk. 2007 + wawancara 6 responden sampling jenuh) **sudah tidak dipakai sama sekali**. Sibthorp dkk. 2007 dikeluarkan dari daftar referensi.
+- Alasan pembatalan: (a) seluruh catatan basis data baru terbentuk Juli 2026, data sebelumnya hasil pengisian mundur saat migrasi; (b) sistem hanya simpan status terkini, tabel `audit_logs` cuma mencakup payment/assignment/user — modul progres NOL; (c) berkas kerja lama tidak punya kolom capaian pekerjaan maupun waktu pencatatan, sel ditimpa tanpa penanda perubahan; (d) akun panel admin 1 per perusahaan dipakai bersama tanpa pencatatan identitas, jadi populasi responden tidak bisa dienumerasi; (e) beririsan dengan skripsi Dama Saputra Ganatha (bidang TKMSI) yang meneliti perusahaan sama dengan judul analisis perbandingan efisiensi sebelum-sesudah.
+- Dasar normatif melepas evaluasi dampak: analisis perbandingan BUKAN syarat kecukupan tipe Pengembangan. Syarat itu cuma melekat pada Pengembangan Lanjut, B.1.1.4 Penerapan Metode poin 9. Tipe Pengembangan dipilih (bukan Pengembangan Lanjut) karena proses lama bertumpu pada lembar kerja bersama + aplikasi pesan instan, yang bukan sistem informasi berbasis perangkat lunak (B.1.1.4 mensyaratkan sudah pakai SI berbasis perangkat lunak).
 
-**Sampel evaluasi**: 6 pengguna panel admin PodoRukunTrack (3 admin/Tim Lapangan + 3 customer service, masing-masing 1 dari 3 perusahaan terdaftar), teknik sampling jenuh (seluruh populasi).
+**Metode pengujian sekarang — dua sumbu, kerangka ISO/IEC 25010:2023 product quality** (edisi 2023 DIWAJIBKAN dosen pada bimbingan 1 September; model 2023 memuat 9 karakteristik, quality in use pindah ke ISO/IEC 25019:2023):
+- Sumbu **verifikasi kualitas produk** (dilaksanakan peneliti/perkakas), 3 dari 8 karakteristik:
+  1. Kesesuaian fungsional — black box dengan *equivalence partitioning* + *boundary value analysis* (Pressman 2010, hlm. 497-498). Dipilih karena disyaratkan panduan B.1.1.1 Penerapan Metode poin 6.
+  2. Keterpeliharaan — white box *basis path testing* (Pressman 2010, hlm. 485-491) + uji unit terotomatisasi. Dipilih karena satu-satunya teknik white box yang menghasilkan angka terhitung (kompleksitas siklomatik), sekaligus ukuran maintainability ISO.
+  3. Keandalan — analisis catatan pengiriman notifikasi. Audit menemukan 45 dari 100 pengiriman gagal, meningkat pada Agustus 2026.
+  - Enam karakteristik lain tidak diuji dengan alasan eksplisit. Tabel 3.1 draf v3 masih versi 2011 (8 baris) dan HARUS ditulis ulang jadi 9 baris.
+- Sumbu **validasi kebutuhan** (dilaksanakan pengguna): matriks penelusuran (masalah - kebutuhan - rancangan - kasus uji - skenario uji terima, memenuhi B.1.1.1 poin 7 & 8) + uji terima berbasis skenario tanpa skala penilaian dan tanpa indeks kepuasan.
+- Landasan pemisahan verifikasi vs validasi: Pressman (2010) hlm. 450-451, mengutip Boehm. Definisi validasi Pressman menyebut *traceable to customer requirements* — itu yang mengesahkan matriks penelusuran sebagai alat validasi.
+
+**Sampel/responden**: TIDAK ADA responden yang diukur. Pengguna dilibatkan pada dua sesi saja — sesi konfirmasi proses bisnis di awal (keluaran: lembar konfirmasi bertanda tangan) dan uji terima berbasis skenario di akhir. Tanpa kuesioner, tanpa populasi/sampel, tanpa uji hipotesis. Analisis kuantitatif deskriptif.
+
+## Hasil bimbingan 1 September 2026
+
+1. **Dasar pemilihan karakteristik ISO perlu diperkuat**. Yang dimaksud dosen adalah domain kualitas ISO yang dipilih (kesesuaian fungsional, keterpeliharaan, keandalan), bukan domain properti. Pemilihan ketiganya harus punya landasan kuat. Dosen juga **mewajibkan pakai ISO/IEC 25010:2023**, bukan 2011.
+   - Rencana landasan: (a) landasan prosedural — pemilihan sebagian karakteristik adalah langkah yang diperintahkan proses evaluasi seri SQuaRE (ISO/IEC 25040), bukan penyederhanaan; (b) tiga saringan — S1 ada dasar pemilihan (wajib panduan / masalah nyata terbukti / prasyarat tujuan penelitian), S2 ada bukti terukur, S3 pengukuran tidak bergantung penilaian peneliti; (c) turunkan sampai subkarakteristik beserta indikator dan sumber angkanya.
+   - Landasan S1 ketiganya berbeda jenis: functional suitability **diwajibkan** panduan B.1.1.1 poin 6; reliability **dituntut temuan audit** (45 dari 100 notifikasi gagal); maintainability **prasyarat tujuan penelitian** (dokumentasi sebagai dasar pengembangan lanjutan).
+2. **Black box & white box DISETUJUI**. Tapi dosen mengkhawatirkan **rangkap peran**: pengembang, penguji, dan peneliti adalah orang yang sama. Kekhawatirannya tertuju pada saat diuji dosen penguji nanti. Beliau minta ada **pihak ketiga** yang menyatakan kasus uji yang disusun sudah benar dan tidak subyektif peneliti — bisa lewat *expert judgment*, **tapi tidak diwajibkan** oleh pembimbing.
+   - Catatan analisis: kekhawatiran ini memetakan tepat ke SATU sel di Tabel 3.2 draf v3 — baris kesesuaian fungsional, kolom "Penghasil angka" masih berisi "Peneliti". Dua baris lain sudah berisi "Perkakas" dan "Catatan sistem".
+3. Butir lain pada daftar permintaan keputusan (lingkup, judul, sifat rekonstruktif, UML vs DFD, pembagian lingkup dengan Dama, penamaan Bab 4-7) **belum tercatat hasilnya** — perlu dikonfirmasi ulang ke dosen pada bimbingan berikutnya.
 
 ## Belum diisi / pending
-- Nama Mahasiswa & NIM masih placeholder di **sampul draf Proposal** (di praproposal v3 .docx sudah terisi per 2026-08-12).
-- **PDF v3 praproposal sudah basi terhadap .docx-nya**: `Praproposal ... (v3 ...).pdf` masih memuat placeholder Nama/NIM karena di-render sebelum identitas diisi (2026-08-12). Perlu export ulang dari Word. Acuan yang sahih adalah file **.docx**, bukan .pdf.
-- Konfirmasi ke dosen soal penempatan blackbox (lihat di atas).
-- Sitasi yang belum punya sumber terverifikasi di draf Proposal (ditandai `[CATATAN DRAF: ...]` merah di dalam dokumen): premis KPR di Bab 1.1, teori Sistem Informasi (2.2.1), definisi masa retensi (2.2.3), metodologi kualitatif (2.2.10), sampling jenuh (2.2.11), teknologi (2.2.12).
-- Gambar 2.1 (siklus Prototyping) dan Gambar 3.1 (diagram alir tahapan penelitian) belum dibuat/disisipkan.
-- Panduan wawancara semi-terstruktur (lampiran proposal) belum disusun.
-- Pendekatan pemodelan (UML berorientasi objek vs DFD terstruktur) belum diputuskan bersama dosen — menentukan isi 2.2.6, 3.8, dan seluruh Bab 5.
-- Nama 3 perusahaan pengguna sistem + surat izin penelitian dari pengelola PodoRukunTrack.
+
+**Dari bimbingan 1 September (prioritas):**
+- **Dapatkan dokumen ISO/IEC 25010:2023** (+ 25019:2023). Prioritas: bagian Terms and definitions di ISO Online Browsing Platform (gratis). Kalau buntu: sitasi tidak langsung dari jurnal terbitan 2024+ yang membahas edisi 2023, ditulis terbuka dengan bentuk "dikutip dalam", daftar pustaka hanya memuat jurnalnya. Konsultasikan dulu ke pembimbing dan catat persetujuannya.
+- **Buru NIST Special Publication 500-235** (Watson & McCabe, terbuka) untuk ambang kompleksitas siklomatik. ISO tidak memuat ambang apa pun, jadi ini penggantinya.
+- **Ambang tingkat kegagalan notifikasi** harus diminta ke perusahaan pada sesi konfirmasi. Belum ada satu pun dokumen ISO di `Referensi/`. Jalur: perpustakaan universitas, adopsi SNI lewat BSN, ISO Online Browsing Platform (bagian scope & terms sebagian standar gratis), atau beli. JANGAN sitasi sebelum dibaca langsung.
+- (SUDAH DIPERBAIKI di v4) Kesalahan lama: draf mengecualikan *Usability* dengan alasan "termasuk ranah kualitas penggunaan". KELIRU — pada 25010:2011 Usability adalah karakteristik product quality; yang ada di quality in use adalah *satisfaction*. Muncul di tiga tempat: Tabel 3.1, Bahan Bimbingan Bagian 5.1, Bab 1.5 batasan nomor 3. Alasan yang benar: pengukurannya menuntut penilaian pengguna, gugur di saringan objektivitas. Sekalian hapus frasa "manfaat bersih" (*net benefits*) di batasan nomor 3 — itu kosakata DeLone & McLean, bukan ISO.
+- Beri satu kalimat di Bab 2.1 bahwa Ayu dkk. (2024) memakai edisi lama, tetapi ketiga karakteristik yang dibandingkan tidak berubah antaredisi.
+- Premis KPR di Bab 1.1 masih `[CATATAN DRAF]` tanpa sumber (kandidat: Bank Indonesia, Survei Harga Properti Residensial, untuk komposisi pembiayaan).
+- **Pengendalian rangkap peran SUDAH ditulis di v4** (subbab 3.11.9 + Tabel 3.8, empat pengendalian PR-1..PR-4). Yang masih harus dikerjakan di luar naskah: (a) hubungi 2-3 ahli untuk validasi instrumen uji (PR-1) dan siapkan lembar validasinya sebagai lampiran; (b) otomasi pelaksanaan kasus uji black box (PR-2) — kalau batal, kembalikan sel "Penghasil angka" pada baris kesesuaian fungsional di Tabel 3.7 jadi "Peneliti"; (c) konfirmasi ke pembimbing bentuk keterlibatan expert judgement yang beliau kehendaki. Opsi: validasi instrumen uji oleh 2-3 ahli sebelum pengujian, otomasi kasus uji black box supaya status lulus/gagal dihasilkan pelari uji, rekaman pelaksanaan, pelaksana uji pihak ketiga.
+- Konfirmasi ulang butir keputusan yang belum tercatat hasilnya: lingkup, judul, sifat rekonstruktif, **UML vs DFD** (memblokir 2.2.6, 3.8, seluruh Bab 5), pembagian lingkup dengan Dama, penamaan Bab 4-7.
+
+**Sudah dikerjakan di v4 (2026-09-03):**
+- Tabel 3.1 diganti jadi 9 karakteristik edisi 2023 (empat kolom, plus kolom saringan).
+- Alasan pengecualian *Usability* dikoreksi jadi *Interaction capability* dengan alasan objektivitas; frasa "manfaat bersih" dihapus dari Bab 1.5 batasan nomor 3.
+- Bab 2.2.9 ditulis ulang ke edisi 2023 + pernyataan bahwa ISO tidak menetapkan ambang.
+- 3.11.3 lama (analisis catatan) jadi **3.11.6 Pengujian keandalan** dua lapis: uji injeksi kegagalan (Tabel 3.5, UK-01..UK-06) + analisis catatan dengan klasifikasi sebab (Tabel 3.6, K1..K4).
+- Kata "meningkat" pada tren kegagalan dibuang (amatan Agustus cuma 23).
+- Subbab baru: **3.11.1** dasar pemilihan karakteristik (tiga saringan S1/S2/S3 + Tabel 3.2 subkarakteristik/indikator/sumber angka), **3.11.2** dasar pemilihan teknik pengujian (Tabel 3.3, teknik dipakai vs ditolak), **3.11.3** kriteria penilaian hasil (Tabel 3.4, empat mode kriteria).
+- Frasa kembar "berdasarkan catatan berdasarkan catatan sistem" di Bab 1.1 diperbaiki.
+- **3.11.9 Pengendalian rangkap peran peneliti** + Tabel 3.8: pernyataan terbuka kedudukan rangkap, pemetaan bahwa hanya black box yang terpengaruh (dua bentuk pengujian lain angkanya dari perkakas dan catatan sistem), empat pengendalian PR-1 (validasi instrumen oleh ahli sebelum pengujian), PR-2 (otomasi pelaksanaan black box), PR-3 (rekaman pelaksanaan), PR-4 (pelaksana pihak ketiga, opsional), syarat ahli, dan pernyataan batas yang tersisa. Tabel 3.7 baris kesesuaian fungsional: penghasil angka jadi "Pelari uji terotomatisasi". Ancaman validitas nomor 1 diperkuat.
+
+**Naskah:**
+- Subbab **dasar pemilihan teknik pengujian** belum ada di Bab 3. Naskah menyebut EP/BVA dan basis path tapi tidak pernah menjelaskan kenapa teknik itu dan bukan alternatifnya (graph-based, orthogonal array, model-based; condition, data flow, loop testing).
+- **Tabel 3.9 (matriks penelusuran) perlu kolom "mekanisme penanganan"** — supaya terlihat bagaimana tiap kebutuhan meniadakan sebab masalahnya, bukan sekadar menyediakan menu.
+- Kalimat kembar di Bab 1.1: "analisis keandalan berdasarkan catatan berdasarkan catatan sistem".
+- Edisi ISO/IEC 25010 perlu dinyatakan eksplisit. Naskah pakai 2011; edisi 2023 punya 9 karakteristik (Safety ditambahkan, Usability jadi Interaction capability, Portability lebur ke Flexibility, quality in use pindah ke ISO/IEC 25019:2023). Tiga karakteristik yang diuji identik di kedua edisi. **Dokumen standar ISO belum ada di `Referensi/`** — jangan disitasi sebelum dibaca langsung.
+- Nama Mahasiswa & NIM masih placeholder di sampul draf Proposal dan di Bahan Bimbingan.
+- Sitasi belum terverifikasi (ditandai `[CATATAN DRAF: ...]` merah): teori Sistem Informasi (2.2.1), BPMN, UML, uji terima berbasis skenario, teknologi.
+- Gambar 2.1 (siklus Prototyping) dan Gambar 3.1 (diagram alir tahapan penelitian) belum dibuat.
 - Penambahan 2-4 penelitian terdahulu di Bab 2.1.
+- Spesifikasi perangkat keras + versi tiap perangkat lunak/perkakas (3.16) belum diisi.
+
+**Sudah tidak berlaku:** panduan wawancara semi-terstruktur — gugur bersama pembatalan retrospective pretest-posttest.
+
+**Akses & izin:**
+- **Surat izin penelitian** dari pengelola PodoRukunTrack, harus mencakup izin akses salinan basis data (prasyarat 3.6.4 dan 3.15). Belum ada.
+- Nama 3 perusahaan pengguna sistem, atau pernyataan bahwa nama disamarkan.
+- Jumlah orang yang memakai tiap akun bersama (perlu dipastikan saat sesi konfirmasi).
+
+**Kebersihan repo:**
+- `Data project/SQL/database-backups_podorukuntrack_backup_20260829_045224.sql` (2,5 MB) memuat data pelanggan nyata dan **belum di-commit**. Jangan di-commit ke GitHub — perlu masuk `.gitignore`.
+- Enam berkas masih untracked, termasuk seluruh dokumen v3.
 
 ## Identitas mahasiswa (sudah terisi di draf praproposal v3 per 2026-08-12)
 - Nama: Muhammad Faidz Agustiawan — NIM: 235150400111013.
@@ -54,6 +107,11 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 ## Lokasi file
 - **Draf Praproposal PALING BARU**: `Pra-proposal/Praproposal Skripsi - PodoRukunTrack (v3, judul & metode revisi dosen).docx` — judul final, metode retrospective pretest-posttest + blackbox di bab implementasi, rumusan masalah & daftar pustaka terupdate, Nama/NIM sudah terisi. Draf praproposal lama sudah dihapus dari folder kerja (lihat bagian Pembersihan file redundan).
 - **Draf Proposal (per 2026-08-24)**: `Proposal/Proposal Skripsi - PodoRukunTrack (draf Bab 1-3).docx` (+ versi PDF). Struktur: Bab 1 Pendahuluan (1.1-1.6), Bab 2 Landasan Kepustakaan (2.1 Penelitian terdahulu + Tabel 2.1 perbandingan, 2.2 Landasan teori 2.2.1-2.2.12), Bab 3 Metodologi (3.1-3.14 termasuk 3.14 Jadwal Penelitian + Tabel 3.1), Daftar Referensi. Format sudah sesuai panduan Filkom (Calibri 12, spasi 1, margin 4/3/3/3, penomoran halaman romawi+arab, sitasi Harvard-Anglia). Item yang perlu dilengkapi ditandai `[CATATAN DRAF: ...]` merah.
+- **Draf Proposal PALING BARU (per 2026-09-03)**: `Proposal/Proposal Skripsi - PodoRukunTrack (v4, ISO 25010-2023 & keandalan diperkuat).docx` — turunan v3 dengan lima perbaikan hasil bimbingan 1 September (lihat di bawah). Bab 3.11 kini bernomor 3.11.1-3.11.9, tabel Bab 3 jadi 3.1-3.10 (matriks penelusuran = Tabel 3.9, jadwal = Tabel 3.10).
+- Draf sebelumnya: `Proposal/Proposal Skripsi - PodoRukunTrack (v3, tiga karakteristik).docx` — lingkup satu modul, pengujian dua sumbu, tiga karakteristik ISO/IEC 25010. Bab 3 sudah memuat 3.11 (pengujian), 3.12 (matriks penelusuran), 3.14 (ancaman validitas), 3.15 (etika & perlindungan data). Draf `(draf Bab 1-3)` dan `(rev metode gabungan)` sudah BASI — masih memuat retrospective pretest-posttest.
+- **Bahan bimbingan yang dipakai 1 September**: `Proposal/Bahan Bimbingan - PodoRukunTrack (rev, tiga karakteristik).docx` — ringkasan usulan, tabel perubahan, temuan audit, pemetaan ke B.1.1.1, rancangan pengujian, 12 antisipasi pertanyaan, 8 permintaan keputusan. Bagian 10 (Catatan Hasil Bimbingan) masih kosong.
+- **Hasil audit data**: `Proposal/Catatan Audit Data PodoRukunTrack - bahan berbagi.docx` — rekapitulasi per tabel, cakupan `audit_logs`, struktur berkas kerja lama, ketersediaan data per indikator. Sudah dianonimkan, aman dibagikan.
+- **Catatan untuk Dama**: `Proposal/Catatan Celah Praproposal - Dama Saputra Ganatha.docx` — 12 celah (C1-C12) pada praproposalnya + usulan pembagian lingkup.
 - **Agenda bimbingan berikutnya**: `Proposal/Catatan Draf Proposal - agenda bimbingan.md` — 5 hal yang perlu ditanyakan ke dosen + daftar item yang perlu dilengkapi sendiri.
 - **Skill penyunting bahasa**: `.claude/skills/bahasa-indonesia-skripsi/` — pemeriksa Bahasa Indonesia akademik (EYD/KBBI, konsistensi istilah, klaim tanpa bukti). Pindai naskah dengan `python ".claude/skills/bahasa-indonesia-skripsi/scripts/periksa.py" "<file .docx/.md>"`. Daftar kata & istilahnya disunting di `scripts/konfigurasi.json`.
 - Referensi lengkap (PDF) ada di `Referensi/Daftar Pustaka/Pra proposal/`.

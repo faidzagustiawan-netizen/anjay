@@ -12,3 +12,8 @@ desktop.ini
 
 # LibreOffice lock files
 .~lock.*#
+
+# Salinan basis data produksi — memuat identitas pelanggan (nama, nomor telepon, surel).
+# JANGAN pernah di-commit maupun di-push. Simpan lokal saja, sesuai Bab 3.15 (etika & perlindungan data).
+Data project/
+*.sql
