@@ -17,3 +17,7 @@ desktop.ini
 # JANGAN pernah di-commit maupun di-push. Simpan lokal saja, sesuai Bab 3.15 (etika & perlindungan data).
 Data project/
 *.sql
+
+# Python cache
+__pycache__/
+*.pyc
