@@ -93,6 +93,13 @@ dihapus. Kurung siku `[...]` untuk sisipan penulis di dalam kutipan.
 
 ## 5. Cetak miring
 
+**Wajib menurut pedoman kampus, bukan sekadar konvensi.** Panduan Skripsi Filkom
+v3.0, 3.6.2 (hlm. 68): *"Jika terpaksa menggunakan istilah dalam bahasa asing,
+maka penulisannya harus sesuai ejaan aslinya dan dicetak miring (italic),
+kecuali jika istilah tersebut adalah nama."* Diulang di 3.7 Kesalahan-kesalahan
+Umum poin 2 (hlm. 69), dengan pengecualian eksplisit untuk **nama produk**
+(contoh yang dipakai Panduan: Android, Microsoft — tetap tegak).
+
 - Istilah asing yang belum diserap: *black box*, *endpoint*, *framework*.
 - Judul buku/jurnal dalam sitasi dan daftar pustaka, sesuai gaya Harvard-Anglia
   yang dipakai pedoman Filkom.

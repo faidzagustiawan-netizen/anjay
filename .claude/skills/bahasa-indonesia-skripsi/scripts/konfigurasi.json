@@ -79,6 +79,9 @@
     "pebruari": "Februari",
     "nopember": "November",
     "elit": "elite",
+    "nampak": "tampak (Panduan Filkom v3.0, 3.7 poin 3)",
+    "algoritma": "algoritme (Panduan Filkom v3.0, 3.7 poin 6)",
+    "rancang bangun": "pengembangan (Panduan Filkom v3.0, 3.7 poin 6: 'rancang bangun' tidak terdefinisi di KBBI)",
     "rutinitas sehari-hari": "rutinitas (hindari pleonasme)",
     "agar supaya": "agar (atau supaya, pilih satu)",
     "adalah merupakan": "adalah (atau merupakan, pilih satu)",
@@ -219,7 +222,7 @@
       {"nama": "waktu tanggap", "varian": ["waktu tanggap", "waktu respons", "response time", "waktu respon"]},
       {"nama": "peladen", "varian": ["server", "peladen"]},
       {"nama": "REST API", "varian": ["REST API", "RESTful API", "rest api"]},
-      {"nama": "nama sistem", "varian": ["PodoRukunTrack", "Podo Rukun Track", "PodorukunTrack", "podorukuntrack"]},
+      {"nama": "nama sistem", "varian": ["PodoRukun Track", "PodoRukunTrack", "Podo Rukun Track", "PodorukunTrack", "podorukuntrack"]},
       {"nama": "retrospective pretest-posttest", "varian": ["retrospective pretest-posttest", "retrospective pretest posttest", "retrospektif pretest-posttest", "pretest-posttest retrospektif"]},
       {"nama": "wawancara semi-terstruktur", "varian": ["wawancara semi-terstruktur", "wawancara semiterstruktur", "wawancara semi terstruktur"]},
       {"nama": "judul daftar sumber", "varian": ["Daftar Pustaka", "Daftar Referensi", "Daftar Rujukan"]}
