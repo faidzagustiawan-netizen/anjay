@@ -318,6 +318,57 @@ Sudah dibuka dengan python-docx tanpa galat. Pemeriksa bahasa: profilnya sama de
 - Usulan pindah ke McLeod dan Schell menunggu bukunya dibaca langsung dan menunggu persetujuan pembimbing. Katalog perpustakaan sudah mengonfirmasi bukunya ada: Ed. 10, New Jersey: Pearson, 2007, xxix + 447 hlm., ISBN 0132050293.
 - Bahan bimbingannya sudah siap di `Proposal/Bahan Bimbingan - Usulan Ganti Rujukan Gambar Metode.md`.
 
+## JEBAKAN TEKNIS - jangan sunting .docx dengan ElementTree tanpa mendaftarkan namespace
+
+Ditemukan 25 September 2026 setelah Word menolak membuka v11 dengan pesan "The file appears to be corrupted". **v10 juga terkena.** Keduanya sudah diperbaiki.
+
+**Sebabnya.** `xml.etree.ElementTree` menulis ulang seluruh awalan namespace jadi `ns0`, `ns1`, `ns2`, ... Padahal atribut `mc:Ignorable="w14 w15 w16se ..."` pada tag akar `<w:document>` menyebut awalan `w14`, `w15`, dan seterusnya. Setelah ditulis ulang, awalan itu tidak pernah dideklarasikan, sehingga berkasnya tidak sah. python-docx tetap bisa membukanya, jadi **uji dengan python-docx saja TIDAK cukup** - itu yang membuat kerusakan ini lolos sampai ke tangan user.
+
+**Cara memeriksa cepat:**
+
+```
+python -c "import zipfile;raw=zipfile.ZipFile(r'<berkas>.docx').read('word/document.xml').decode();print(raw[:300])"
+```
+
+Kalau tag akarnya berbunyi `xmlns:ns1=`, `xmlns:ns2=`, berkas itu rusak. Yang benar berbunyi `xmlns:wpc=`, `xmlns:cx=`, `xmlns:mc=`, `xmlns:w14=`.
+
+**Cara benar menyunting:** sebelum `ET.fromstring`, daftarkan seluruh awalan dari tag akar asli.
+
+```python
+head = raw[:re.search(r"<w:document[^>]*>", raw, re.S).end()]
+for pre, uri in re.findall(r'xmlns:([A-Za-z0-9_.-]+)\s*=\s*"([^"]+)"', head):
+    ET.register_namespace(pre, uri)
+```
+
+Lalu saat menulis, pasang kembali tag akar aslinya apa adanya, dan tambahkan `assert "ns0:" not in hasil`.
+
+**Cara memperbaiki yang telanjur rusak:** ambil tag akar dari berkas Word yang masih asli (v9), petakan URI ke awalan yang benar, ganti awalan di seluruh badan dokumen, lalu pasang tag akar itu. **Awas**: namespace yang ada di berkas rusak tetapi tidak ada di tag akar asli (pada kasus ini `drawingml/2006/main` dan `drawingml/2006/picture`) harus dipertahankan, kalau tidak muncul galat "Namespace prefix ns5 ... is not defined". Skripnya ada di scratchpad sesi ini sebagai `repair_ns.py`.
+
+**Uji wajib sebelum menyerahkan .docx hasil suntingan**: buka dengan Word lewat COM, bukan cuma python-docx.
+
+```python
+import win32com.client as win32
+w = win32.DispatchEx("Word.Application"); w.Visible = False
+d = w.Documents.Open(path, ReadOnly=True); d.Repaginate()
+print(d.ComputeStatistics(2))  # jumlah halaman
+d.Close(False); w.Quit()
+```
+
+pywin32 dan Microsoft Word tersedia di mesin ini (`C:\Program Files\Microsoft Officeoot\Office16\WINWORD.EXE`).
+
+## Daftar Isi naskah ini BUKAN bidang (field)
+
+Catatan lama di berkas ini menyebut "field Daftar Isi dipasang, tekan Ctrl+A lalu F9". **Itu sudah tidak berlaku sejak v9.** Pemeriksaan v11 menemukan nol `instrText`, nol `fldChar`, nol `fldSimple`. Daftar Isi, Daftar Tabel, Daftar Gambar, dan Daftar Lampiran seluruhnya berupa **paragraf teks statis** bergaya TOC1/TOC2/TOC3 dengan susunan run: teks, tab, nomor halaman.
+
+Akibatnya:
+- **F9 tidak melakukan apa pun.** Jangan menyuruh user menekannya.
+- Setiap subbab baru harus **disisipkan manual** ke Daftar Isi.
+- Setiap penambahan isi membuat seluruh nomor halaman basi dan harus dihitung ulang.
+
+**Cara menghitung ulang nomor halaman** (dipakai 25 September 2026, hasilnya akurat karena Word sendiri yang memaginasi): buka salinan lewat Word COM, `Repaginate()`, lalu untuk tiap paragraf berjudul atau berketerangan ambil `p.Range.Information(1)` yaitu wdActiveEndAdjustedPageNumber, dan `Information(2)` untuk nomor seksi. Seksi yang `Footers(1).PageNumbers.NumberStyle` bernilai 1 atau 2 memakai angka Romawi, jadi hasilnya dikonversi. Skripnya ada di scratchpad sesi ini sebagai `pagenums.py` dan `fix_pages.py`.
+
+Saat mencocokkan entri daftar dengan judul, **jangan** menggabungkan seluruh `w:t` dalam paragraf - run terakhir adalah nomor halamannya, sehingga menghasilkan "DAFTAR TABELiv". Gabungkan seluruh run kecuali yang terakhir.
+
 ## Keputusan final (sudah dikonfirmasi user)
 
 **Judul FINAL (per 2026-09-03)**: "Penerapan Metode Prototype untuk Pengembangan Fitur Admin Pelacakan Progres Konstruksi pada Sistem Informasi PT PodoRukun".
