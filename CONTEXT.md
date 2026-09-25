@@ -11,6 +11,8 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 
 ---
 
+## Status per 2026-09-22: SEMINAR PROPOSAL SUDAH DILAKSANAKAN (14 September 2026) dengan banyak revisi. Dua revisi mayor tercatat: (1) penyebutan ISO/IEC 25010 harus dilepas dari klaim karena tidak seluruh karakteristik diuji, (2) dasar pemilihan metode Prototyping dinilai lemah dan harus disertai perbandingan model SDLC. Rinciannya di bagian "Hasil Seminar Proposal 14 September 2026". Naskah yang diseminarkan: `Proposal/Proposal Skripsi - PodoRukunTrack v9.docx`.
+
 ## Status per 2026-09-01: Bimbingan sudah dilaksanakan. Black box & white box DISETUJUI dosen. Dua PR terbuka: (a) perkuat alasan pemilihan domain, (b) atasi rangkap peran pengembang-penguji-peneliti. Arah penelitian sudah dirombak besar setelah audit data 29 Agustus (lihat Keputusan final).
 
 ### Riwayat status
@@ -21,6 +23,300 @@ File ini adalah sumber kebenaran (source of truth) status pengerjaan skripsi, di
 - 2026-08-29: audit basis data (salinan per 29 Agustus 2026) + audit struktur berkas kerja lama. Hasilnya membatalkan rencana evaluasi dampak (lihat Keputusan final).
 - 2026-08-30/31: draf v2 (fokus modul progres) lalu v3 (tiga karakteristik ISO/IEC 25010) disusun; Bahan Bimbingan, Catatan Audit Data, dan Catatan Celah Praproposal untuk Dama Saputra Ganatha dibuat.
 - 2026-09-01: BIMBINGAN. Hasil dicatat di bagian "Hasil bimbingan 1 September 2026" di bawah.
+- 2026-09-14: SEMINAR PROPOSAL. Naskah v9 diseminarkan (`Proposal/Proposal Skripsi - PodoRukunTrack v9 sempro.pdf`). Hasil dicatat di bagian "Hasil Seminar Proposal 14 September 2026" di bawah.
+
+## Hasil Seminar Proposal 14 September 2026
+
+Dicatat 22 September 2026 dari keterangan user. **Baru dua revisi mayor yang tercatat; daftar revisi minor belum dikumpulkan.** Belum ada berita acara yang dibaca, belum ada tenggat pengumpulan revisi yang tercatat.
+
+### Revisi mayor 1 - penyebutan ISO/IEC 25010 harus dilepas dari klaim
+
+Catatan penguji: jangan menyebut ISO kalau tidak memakai seluruh karakteristiknya. Kalau ingin berstandar ISO, seluruh kriteria harus tercakup. Pada rumusan masalah cukup sebutkan kriteria kualitas apa yang hendak diperiksa, tanpa menyebut ISO.
+
+Catatan analisis (belum dieksekusi, menunggu konsultasi pembimbing):
+- Premis penguji secara teknis tidak tepat. ISO/IEC 25010 tidak mensyaratkan seluruh karakteristik dievaluasi, dan proses evaluasi seri SQuaRE justru memerintahkan penetapan karakteristik yang relevan lebih dahulu. Naskah v9 sudah menyatakan hal itu pada 3.11.1 dan pada alinea setelah Tabel 3.1. **Tetapi berdebat berisiko**, sedangkan patuh nyaris tidak berbiaya.
+- **KONFLIK dengan pembimbing**: pada bimbingan 1 September pembimbing MEWAJIBKAN pemakaian ISO/IEC 25010:2023 dan meminta dasar pemilihan karakteristik diperkuat. Jadi revisi ini TIDAK BOLEH dieksekusi sebelum dikonsultasikan ke pembimbing.
+- Jalan tengah yang diusulkan: ISO dilepas dari seluruh pernyataan yang menanggung klaim (rumusan masalah, tujuan, judul subbab), tetapi dipertahankan sebagai sumber definisi baku tiga atribut yang diuji. Tambahkan satu kalimat pelindung yang menyatakan bahwa penelitian ini tidak melakukan evaluasi kualitas menyeluruh menurut ISO/IEC 25010.
+- Titik sentuh di naskah v9 yang harus diubah kalau jalan tengah dipakai: rumusan masalah butir 3, tujuan butir 3, judul dan isi 2.2.10, Tabel 3.1 (sembilan baris karakteristik beserta alasan pengecualian - inilah yang paling membuat naskah tampak mengklaim cakupan penuh), 3.11.1, batasan masalah nomor 3, Bab 1.1 alinea pengujian, 1.6, dan 3.4.
+
+### Revisi mayor 2 - dasar pemilihan metode Prototyping dinilai lemah
+
+Catatan penguji: alasan yang dipakai (kecepatan iterasi dan kurangnya wawasan klien atas kebutuhannya) juga dipenuhi RAD, jadi tidak membedakan. Selain itu gambar siklus Prototyping memperlihatkan iterasi yang berlangsung terus tanpa titik henti, sehingga ambigu kapan iterasi dinyatakan selesai. Diminta mempelajari model SDLC yang ada dan menyertakan perbandingan atau alasan pemilihan yang memang kuat.
+
+Hasil verifikasi langsung ke PDF Pressman (2010) edisi 7 di `Referensi/Daftar Pustaka/Pra proposal/`:
+- Nomor halaman tercetak = nomor halaman PDF dikurangi 29.
+- Waterfall hlm. 39-40; Incremental hlm. 41-42; Evolutionary Process Models mulai hlm. 42; **Prototyping hlm. 43-44**; Spiral hlm. 45-46; Concurrent hlm. 47. Agile, Extreme Programming, dan Scrum ada di Bab 3 (XP sekitar hlm. 72-78, Scrum sekitar hlm. 80-84).
+- **KOREKSI**: catatan lama di file ini menyebut Prototyping pada hlm. 43-45. Yang benar hlm. 43-44.
+- **RAD TIDAK ADA di Pressman (2010) edisi 7.** Pencarian seluruh 930 halaman tidak menemukan pembahasan Rapid Application Development; satu-satunya kecocokan teks adalah potongan kata "TRADITIONAL". Artinya RAD tidak bisa dibandingkan memakai sumber yang sekarang dipegang - **perlu sumber baru** (Kendall & Kendall, Martin 1991, atau Pressman edisi 6 yang masih memuatnya). Jangan sitasi sebelum dibaca langsung.
+- Syarat penerapan Prototyping menurut Pressman hlm. 43: pelanggan menetapkan sekumpulan tujuan umum tetapi tidak mengidentifikasi kebutuhan rinci fungsi dan fiturnya, atau pengembang belum yakin pada bentuk interaksi manusia-mesin yang paling sesuai.
+- Pressman hlm. 43 juga menyatakan Prototyping dapat dipakai sebagai model proses mandiri maupun sebagai teknik di dalam model proses lain. Nuansa ini perlu dinyatakan supaya tidak dianggap salah kamar.
+- **Jawaban atas keberatan "iterasi tidak ada habisnya" sudah ada di Pressman sendiri**: iterasi berlangsung sampai prototipe memenuhi kebutuhan pemangku kepentingan (hlm. 43-44), dan Pressman menegaskan bahwa aturan permainan harus ditetapkan sejak awal (hlm. 44). Jadi titik henti adalah bagian dari metode, bukan yang hilang darinya. Yang kurang adalah gambar dan naskahnya, bukan metodenya.
+- Prasyarat model lain yang gugur untuk kasus ini: Waterfall menuntut kebutuhan lengkap dan mantap sejak awal; Incremental bertumpu pada penyerahan produk operasional per inkremen dengan kebutuhan inti yang sudah dipahami; Spiral menuntut analisis risiko dan anchor point milestone tiap putaran, yang tidak pernah ada dokumennya pada riwayat pengembangan; Agile dan Scrum menuntut artefak serta ritual yang tidak pernah dijalankan. Merekonstruksi yang tidak pernah dipraktikkan sama dengan mengarang.
+
+Argumen inti yang diusulkan untuk menggantikan alasan lemah tersebut: **kriteria pemilihan bukan preferensi, melainkan kesesuaian dengan bukti**. Modul sudah selesai dibangun Mei sampai Agustus 2026 sebelum penelitian dimulai, sehingga model proses tidak dipilih untuk memandu pekerjaan, melainkan dipilih sebagai kerangka yang paling cocok dengan pola pengembangan yang terbukti pada riwayat commit. Kriteria ini dapat diperiksa ulang dari repositori, dan sekaligus mematikan RAD karena prasyarat RAD (modularisasi untuk beberapa tim paralel dan kotak waktu yang ketat) tidak terpenuhi pada pengembangan yang dikerjakan dua orang secara berurutan.
+
+### Pekerjaan yang harus dilakukan untuk revisi mayor 2
+
+1. Subbab baru berisi perbandingan model proses perangkat lunak beserta tabel: model, prasyarat penerapan menurut sumber, kondisi nyata pengembangan PodoRukun Track, dan putusan dipakai atau ditolak. Baris minimal: Waterfall, Incremental, RAD, Spiral, Agile/Scrum/XP, Prototyping.
+2. **Gambar 2.1 digambar ulang** dengan cabang keluar iterasi beserta syarat keluarnya. Gambar sekarang berupa lingkaran tertutup salinan Figure 2.6 Pressman, dan justru itu yang memicu keberatan penguji.
+3. **Aturan penutupan iterasi** dinyatakan operasional pada 3.6.1, sehingga pengelompokan commit menjadi iterasi dan penutupan tiap iterasi dapat ditelusuri ulang orang lain.
+4. Nomor halaman sitasi Pressman untuk Prototyping diperbaiki menjadi hlm. 43-44.
+
+### Sumber yang harus dicari sebelum revisi mayor 2 bisa ditulis
+
+- Sumber RAD yang dibaca langsung. Pressman edisi 7 tidak memuatnya.
+- Sumber kedua untuk perbandingan model proses, supaya perbandingan tidak bertumpu pada satu pengarang. Kandidat: Sommerville, Software Engineering.
+
+## Dikerjakan 22 September 2026 - naskah v10 dan riset dasar pemilihan metode
+
+Berkas baru: `Proposal/Proposal Skripsi - PodoRukunTrack v10.docx`, turunan v9.
+
+### Judul diubah (revisi minor penguji)
+
+Kata "ADMIN" dihapus. Judul sekarang: **"PENERAPAN METODE PROTOTYPING UNTUK PENGEMBANGAN FITUR PELACAKAN PROGRES KONSTRUKSI PADA SISTEM INFORMASI PT PODORUKUN"** - 14 kata, masih di dalam anjuran Panduan Filkom 10-15 kata.
+
+Frasa "fitur admin" juga dihapus dari rumusan masalah, tujuan, alinea penutup Bab 1.1, dan Bab 2.1, supaya sejajar dengan judul. Frasa "panel admin" **sengaja dipertahankan** pada batasan masalah, 2.2.2, 3.1, dan 3.5, karena di sana fungsinya menyatakan batas lingkup (sisi panel admin, bukan aplikasi bergerak), bukan menamai objek.
+
+### ISO dilepas dari klaim (revisi mayor 1, atas persetujuan user)
+
+Belum dikonsultasikan ke pembimbing. Pembimbing mewajibkan ISO/IEC 25010:2023 pada bimbingan 1 September, jadi perubahan ini masih harus dibicarakan dengan beliau. Yang dikerjakan:
+
+- **Rumusan masalah butir 3** dan **tujuan butir 3** kini menyebut langsung **kesesuaian fungsional, keandalan, dan keterpeliharaan**, tanpa menyebut ISO.
+- **Kalimat pelindung** ditambahkan di 2.2.10: penelitian ini tidak melakukan evaluasi kualitas produk secara menyeluruh menurut standar tersebut dan tidak menyatakan dirinya memenuhi standar tersebut; standar dirujuk terbatas sebagai sumber definisi baku bagi ketiga atribut yang diuji.
+- **2.2.10** berganti judul jadi "Atribut Kualitas Perangkat Lunak yang Diuji". Alinea pembuka ditulis ulang. **Alinea daftar perubahan Foreword edisi 2023 DIHAPUS** (penambahan safety, usability jadi interaction capability, portability jadi flexibility, dan seterusnya) - alinea itulah yang paling menyerupai klaim cakupan penuh.
+- **Daftar sembilan karakteristik dihapus** dari alinea pembuka 2.2.10.
+- **3.11.1** berganti judul jadi "Dasar Pemilihan Atribut Kualitas yang Diuji". Alinea yang berdalih bahwa ISO tidak mensyaratkan seluruh karakteristik dievaluasi **dihapus** - berdalih dengan isi standar justru memperpanjang perdebatan yang tidak perlu. Penggantinya menyatakan bahwa pemilihan adalah penetapan batas penilaian yang dilakukan sebelum rancangan pengujian disusun dan dinyatakan terbuka. **Tiga saringan S1/S2/S3 tetap utuh**, karena itulah substansi yang diminta pembimbing.
+- **Batasan masalah nomor 3** tidak lagi memakai taksonomi ISO (product quality lawan quality in use, interaction capability). Sekarang menyatakan penilaian terbatas pada tiga aspek dan bukan penilaian menyeluruh.
+- **Tabel 3.1** tetap sembilan baris, hanya judul dan kepala kolomnya diganti dari "karakteristik kualitas produk" jadi "atribut kualitas perangkat lunak". **KEPUTUSAN YANG MASIH BISA DIPERSOALKAN**: pembaca yang mengenal ISO tetap akan mengenali kesembilan barisnya. Barisnya dipertahankan karena memperlihatkan bahwa lingkup ditetapkan dengan sengaja, bukan dikurangi diam-diam - dan itu yang diminta pembimbing. Kalau penguji tetap keberatan, baris yang tidak diuji tinggal dipindah jadi prosa.
+- Sitasi ISO yang **tetap ada** dan alasannya: definisi kesesuaian fungsional beserta tiga subkarakteristiknya (2023, pp.1-2), subkarakteristik keandalan dan keterpeliharaan (p.iv dan lewat Gobov dan Zuieva 2025), pernyataan bahwa standar tidak menetapkan ambang (p.vi), penjelasan penelitian Ayu dkk. (2024) yang memang memakai ISO, dan entri daftar referensi. Semuanya definisional atau deskriptif, tidak satu pun berupa klaim pemenuhan standar.
+- Bab 1.1, 1.6, dan 3.4 tidak lagi menyebut "kualitas produk perangkat lunak menurut ISO/IEC 25010".
+
+Naskah v10 sudah dibuka dengan python-docx tanpa galat dan sudah dipindai pemeriksa bahasa; temuan yang tersisa seluruhnya sudah ada sejak v9 (konsistensi huruf besar pada judul tabel, tab Daftar Isi terbaca sebagai spasi ganda, kata "analisa" di dalam judul artikel yang disitasi sehingga harus apa adanya).
+
+### Sumber untuk dasar pemilihan metode - hasil penelusuran 22 September 2026
+
+**Sudah dibaca langsung dan siap disitasi:**
+
+1. **Clarke, P. dan O'Connor, R.V., 2012.** The situational factors that affect the software development process: towards a comprehensive reference framework. *Information and Software Technology*, 54(5), pp.433-447. DOI 10.1016/j.infsof.2011.12.003. PDF terbuka: https://doras.dcu.ie/16823/1/ClarkeAndOConnor-Vol54No5-pp433-447.pdf
+   - Kerangka acuan **8 klasifikasi, 44 faktor, 170 subfaktor**, disusun dengan teknik pengodean Grounded Theory dari 22 sumber, lalu ditelaah dua praktisi berpengalaman lebih dari 15 tahun.
+   - Delapan klasifikasi (terbaca dari Fig. 2, hlm. 441): **Personnel** (Skill, Cohesion, Experience, Culture, Team Size, Turnover, Productivity, Disharmony, Commitment), **Requirements** (Changeability, Standard, Rigidity, Feasibility, Emergent), **Application** (Performance, Predictability, Application Size, Type, Complexity, Connectivity, Component Reuse, **Development Phase**, Deployment Profile, Quality), **Technology** (Knowledge, Emergent), **Organisation** (Mgmt. Commitment, Maturity, Stability, Structure, Facilities, Organisation Size), **Operation** (End-users, Prerequisites), **Management** (Accomplishment, Expertise, Continuity, Quality), **Business** (Ext. Dependencies, Business Drivers, Time to Market, Customer Satisfaction, Payment Terms, Opportunities, Potential Loss, Degree of Risk).
+   - **Inilah yang mengubah pemilihan metode dari selera menjadi penerapan kerangka terbitan.** Faktor yang langsung mengena pada kasus ini: Requirements-Changeability dan Requirements-Emergent (kebutuhan berubah dan muncul selama pengembangan), Personnel-Team Size (dua orang), **Application-Development Phase** (aplikasinya sudah jadi dan beroperasi - fase pengembangan memang terdaftar sebagai faktor situasional yang menentukan proses), Operation-End-users.
+   - Kalau perlu kalimat pendukung: makalah ini memberi contoh bahwa syarat pembayaran yang terikat ketat pada kontrak membuat proses agile kurang cocok, sedangkan kebutuhan yang tidak pasti membuat waterfall ketat kurang cocok (hlm. 439-440 pada berkas PDF-nya) - bukti bahwa pemilihan proses memang ditentukan faktor situasional.
+
+2. **Hindle, A., 2010.** *Evidence-based software process recovery*. Disertasi doktor, University of Waterloo. Handle: http://hdl.handle.net/10012/5608
+   - Memulihkan proses pengembangan lewat pemeriksaan artefak setelah kejadian (post-hoc), bukan pengamatan langsung, dengan sumber berupa sistem kendali versi, pelacak galat, dan arsip surel. Sinyal proses yang diperoleh **dipetakan ke kerangka proses baku (Unified Process)**, lalu disajikan sebagai Recovered Unified Process Views.
+   - **Persis sejajar dengan yang dikerjakan penelitian ini**, yaitu memetakan riwayat commit ke tahapan Prototyping. Disertasi doktor, jadi sumbernya sah. Hindle berada di lingkungan penelitian yang sama dengan Hassan (2008) yang sudah disitasi naskah.
+   - Berkas PDF-nya belum diunduh ke `Referensi/`.
+
+3. **Pressman, R.S., 2010.** Halaman sudah terverifikasi: Waterfall 39-40, Incremental 41-42, Prototyping 43-44, Spiral 45-46, Concurrent 47, XP sekitar 72-78, Scrum sekitar 80-84.
+
+**Belum bisa disitasi, masih perlu dicari:**
+
+4. **Sumber RAD.** Pressman edisi 7 tidak memuat RAD sama sekali. Kandidat, berurut dari yang paling layak:
+   - **Beynon-Davies, P., Carne, C., Mackay, H. dan Tudhope, D., 1999.** Rapid application development (RAD): an empirical review. *European Journal of Information Systems*, 8(3), pp.211-223. DOI 10.1057/palgrave.ejis.3000325. **Tidak terbuka**; perlu akses perpustakaan universitas. Tujuh studi kasus proyek RAD, dinilai terhadap prinsip RAD sebagaimana dirumuskan DSDM.
+   - **Kendall, K.E. dan Kendall, J.E.**, *Systems analysis and design* - memuat empat fase RAD versi Martin (requirements planning, user design, construction, cutover). Buku wajib banyak prodi Sistem Informasi, kemungkinan ada di perpustakaan.
+   - **Martin, J., 1991.** *Rapid application development*. Sumber aslinya.
+   - Cadangan lemah (praterbitan, tanpa telaah sejawat, pakai hanya kalau terpaksa): Shaydulin, R. dan Sybrandt, J., 2017. To agile, or not to agile: a comparison of software development methodologies. arXiv:1704.07469. Bagian 4.5 menyebut RAD berasal dari Martin, berfase empat, mengutamakan prototipe di atas keluaran setengah jadi, dan **bergantung pada peran pengguna yang dibakukan** (visionary, ambassador, advisor) sehingga "RAD results seem to be limited by the quality and commitment of the users a software team has access to".
+
+**Argumen pematah RAD yang paling kuat untuk kasus ini** (bertumpu pada bukti, bukan pada pendapat): perangkat RAD yang menjadi cirinya - tim paralel dengan kotak waktu ketat, lokakarya perancangan bersama, dan peran pengguna yang dibakukan - **tidak pernah ada pada riwayat pengembangan PodoRukun Track**. Pengembangan dikerjakan dua orang secara berurutan, dan akun panel admin dipakai bersama tanpa pencatatan identitas sehingga peran pengguna yang dibakukan bahkan tidak mungkin dibentuk. Merekonstruksi RAD berarti mengarang proses yang tidak pernah dijalankan. Alasan ini sebangun dengan alasan menolak Spiral (tidak ada dokumen analisis risiko maupun anchor point milestone) dan menolak Agile/Scrum (tidak ada artefak maupun ritualnya).
+
+### Belum dikerjakan untuk revisi mayor 2
+
+Subbab perbandingan model proses, gambar 2.1 yang digambar ulang dengan cabang keluar iterasi, dan aturan penutupan iterasi pada 3.6.1 **belum ditulis** - menunggu sumber RAD didapat, dan menunggu keputusan user mengenai kedalaman subbabnya.
+
+## Dikerjakan 25 September 2026 - analisis pemilihan metode dan dua sumber baru
+
+### Dua PDF sudah masuk `Referensi/Daftar Pustaka/Proposal/`
+
+- `Clarke & O'Connor (2012) - Situational Factors Affecting the Software Development Process (IST).pdf` - 24 halaman.
+- `Hindle (2010) - Evidence-based Software Process Recovery (PhD thesis UWaterloo).pdf` - 207 halaman, diunduh dari UWSpace (handle 10012/5608).
+
+Keduanya sudah dibaca langsung, jadi boleh disitasi.
+
+### Berkas baru: `Proposal/Analisis Pemilihan Metode Pengembangan.md`
+
+Dokumen kerja lengkap untuk menjawab revisi mayor 2. Isinya sembilan bagian: keberatan penguji, pembongkaran kelemahan argumen v9, kerangka penilaian tiga lapis, karakterisasi situasi berbukti, penilaian enam model kandidat, bagian khusus RAD, jawaban atas keberatan titik henti iterasi, rumusan alinea siap pindah ke naskah, dan daftar yang masih kurang. Bagian 8 memuat kalimat jadi untuk 2.2.5 dan 3.2.1.
+
+### Kerangka argumen yang dipakai
+
+Kelemahan v9 bukan pada pilihan Prototyping-nya, melainkan pada bentuk argumennya. Pola "metode X cocok untuk kondisi Y" meloloskan lima kandidat sekaligus, tidak menyatakan kriteria lebih dahulu, dan mengandaikan metode dipilih sebelum pengembangan - padahal modulnya sudah selesai dibangun.
+
+Gantinya, penilaian **tiga lapis**: (1) prasyarat penerapan model menurut sumbernya; (2) faktor situasional menurut kerangka Clarke dan O'Connor (2012); (3) **ketersediaan bukti pelaksanaan pada artefak**, dilandasi Hindle (2010). Lapis ketiga yang menentukan, dan hanya ada karena penelitiannya rekonstruktif. Tanpa lapis ketiga, Prototyping dan Scrum sama-sama lolos dan pemilihan kembali jadi selera.
+
+Clarke dan O'Connor (2012) memberi 8 klasifikasi dan 44 faktor. Faktor **Application-Development Phase** mengesahkan posisi rekonstruktif: fase pengembangan aplikasi memang terdaftar sebagai faktor situasional penentu proses.
+
+Hindle (2010) memberi landasan metodologis untuk memulihkan proses dari artefak setelah kejadian, lalu memetakannya ke model proses baku (pada Hindle: Unified Process; pada penelitian ini: Prototyping). Hindle sebangun dengan Hassan (2008) yang sudah disitasi naskah.
+
+### Bukti dari repositori sistem (diambil 25 September 2026 dari `D:\Podorukuntrack`)
+
+- Backend `proptrack-api`: **213 commit**, 17 Mei sampai 9 Agustus 2026. Menyentuh modul progres/lini masa/dokumentasi: **38 commit**.
+- Frontend `proptrack-frontend`: **218 commit**, 10 Mei sampai 9 Agustus 2026. Menyentuh halaman progres/lini masa/dokumentasi: **59 commit**.
+- **Penulis commit pada modul yang diteliti**: backend faidz 37 dan nabil142 1; frontend faidz 54 dan fikrihidayah 5. **Modul ini dikerjakan satu orang.** Inilah pematah RAD yang paling keras, dan bentuknya hitungan, bukan pendapat.
+- **Tidak ada** sprint backlog, dokumen analisis risiko, catatan anchor point milestone, catatan retrospektif, dokumen kebutuhan awal yang lengkap, maupun catatan lokakarya perancangan bersama. Penelusuran berkas tidak menemukan satu pun. Ini yang menggugurkan Spiral, Scrum, XP, dan Waterfall pada lapis ketiga.
+- **Bukti kebutuhan berubah selama pengembangan**: `rubah progress service` dan `rubah progress serviceee` (20 Mei), `rubah desain` (19 Mei), `fix: revert unit status to belum_mulai when progress is zero` (17 Juli), `fix: validasi edit auto-inject ... + migrasi catatan lama sudah dijalankan (65 records)` (31 Juli).
+
+### Aturan penutupan iterasi (usulan, sudah diuji jalan)
+
+Commit modul progres diurutkan menurut waktu; jeda **lebih dari tujuh hari** antara dua hari aktif memisahkan dua iterasi; iterasi ditutup pada commit terakhir sebelum jeda; iterasi terakhir ditutup pada batas lingkup, yaitu 9 Agustus 2026.
+
+Hasil penerapan pada berkas backend saja: **lima klaster** - 17-22 Mei (12 commit), 8 Juni (1), 19-26 Juni (4), 13-21 Juli (17), 2-9 Agustus (4). Jeda pemisahnya 17, 11, 17, dan 12 hari. **Pengelompokannya tidak sensitif terhadap ambang** - ambang 5 maupun 10 hari memberi kelima klaster yang sama, dan sifat ini perlu dilaporkan karena menjawab tuduhan ambang dipilih supaya hasilnya rapi.
+
+**PERINGATAN**: kelima iterasi itu dihitung dari backend saja dan merupakan pembuktian bahwa aturannya berjalan, **bukan hasil penelitian**. Rekonstruksi sebenarnya harus menggabungkan backend dan frontend. Jangan dimasukkan ke naskah proposal sebagai temuan.
+
+### Sisa pekerjaan
+
+1. **Sumber RAD masih belum ada** dan ini pemblokir tunggal. Alinea RAD pada bagian 8.2 dokumen analisis masih bertanda `[SUMBER RAD]`. Urutan kelayakan: Kendall dan Kendall *Systems analysis and design* (empat fase RAD versi Martin, buku wajib banyak prodi Sistem Informasi, besar kemungkinan ada di perpustakaan); Beynon-Davies dkk. (1999) *EJIS* 8(3) hlm. 211-223 (tidak terbuka, perlu akses perpustakaan); Martin (1991).
+2. Subbab baru 2.2.4 Model Proses Perangkat Lunak dan 3.2.1 Dasar Pemilihan Model Proses belum ditulis ke naskah. Penyisipan 2.2.4 menggeser penomoran 2.2.4 sampai 2.2.13 yang sekarang, dan seluruh rujukan silang harus ikut diperiksa.
+3. Gambar 2.1 masih lingkaran tertutup, harus digambar ulang dengan cabang keluar beserta syaratnya. Gambar 3.1 belum diperiksa terhadap syarat keluar yang sama.
+4. Aturan penutupan iterasi belum dimasukkan ke 3.6.1.
+
+**Risiko yang tersisa**: seluruh bangunan argumen bertumpu pada posisi rekonstruktif yang dinyatakan terbuka dan konsisten. Kalau ada satu tempat di naskah yang masih berbunyi seolah-olah metode dipilih untuk memandu pengembangan, lapis ketiga runtuh dan pemilihan kembali jadi selera. Periksa seluruh kalimat tentang pemilihan metode sebelum naskah diserahkan.
+
+## Keputusan gambar 25 September 2026 - Gambar 2.1 diambil dari sumber
+
+User meminta gambar tidak dibuat sendiri, melainkan diambil dari sumber referensi yang sah.
+
+### Temuan penelusuran
+
+**Tidak ada satu pun diagram siklus Prototyping terbitan yang memuat cabang keluar.**
+
+| Sumber | Bentuk | Cabang keluar |
+|---|---|---|
+| Pressman (2010) Figure 2.6, hlm. 43 | siklus tertutup lima tahap | tidak ada |
+| Aprilisa dan Aulia (2024) Gambar 1, hlm. 335 | gambar ulang berbahasa Indonesia dari yang sama, mutu pindaian buruk | tidak ada |
+| Pressman dan Maxim (2020), lewat proposal Nabil | siklus tertutup | tidak ada |
+
+Sumber lain yang diperiksa dan tidak memuat gambar Prototyping: Herdiansah dkk. (2025), skripsi Faris Ihsan Alifian, PPT Anna Sakila. Berkas `Referensi/Skripsi Kating/Proposal Skripsi.pdf` berukuran 0 byte alias kosong.
+
+Keseragaman ini bukan kebetulan: gelung tertutup memang inti modelnya, dan aturan berhentinya memang berada pada prosa Pressman (2010, hlm. 43-44). **Menggambar sendiri cabang keluar lalu memberinya keterangan "Sumber: Pressman" justru cacat yang lebih berat** daripada keberatan yang hendak dijawab, karena menyajikan model yang berbeda dari model pada sumbernya.
+
+### Yang dikerjakan
+
+`Proposal/Gambar/Gambar 2.1 - Siklus paradigma Prototyping (Pressman 2010 hlm 43).png` - diekstraksi sebagai **vektor** dari berkas PDF Pressman pada 600 dpi, berukuran 1784 x 1667 piksel, jadi tajam pada ukuran cetak berapa pun. Bukan tangkapan layar, bukan pindaian.
+
+Cara ekstraksinya, kalau perlu diulang: halaman tercetak 43 = halaman PDF 72 = indeks 71; bidang potong `fitz.Rect(211, 436, 425, 636)`; `page.get_pixmap(dpi=600, clip=...)`.
+
+Label gambarnya masih **berbahasa Inggris** (Communication, Quick plan, Modeling Quick design, Construction of prototype, Deployment Delivery & Feedback) sesuai aslinya. **Belum diputuskan** apakah dibiarkan berbahasa Inggris atau dicarikan gambar berbahasa Indonesia.
+
+Gambar lama buatan matplotlib, `Gambar 2.1 - Siklus paradigma Prototyping.png`, **jangan dipakai lagi**. Masih ada di folder dan sudah ditandai di `INDEKS.md`.
+
+### Penempatan syarat berakhirnya iterasi
+
+Karena gambar teorinya tertutup, syarat berhenti ditempatkan pada tiga tempat:
+
+1. Keterangan di bawah Gambar 2.1, berbunyi `Sumber: Pressman (2010, hlm. 43)` disertai satu kalimat syarat berhenti.
+2. Alinea sesudah gambar pada 2.2.5; rumusannya sudah ada di bagian 8.2 `Proposal/Analisis Pemilihan Metode Pengembangan.md`.
+3. **Gerbang keputusan pada Gambar 3.1** - dan inilah tempat yang sebenarnya. Gambar 3.1 adalah diagram alir tahapan penelitian, yaitu konstruksi peneliti sendiri yang memang tidak dapat diambil dari sumber mana pun karena menggambarkan prosedur penelitian ini. Menggambar sendiri di sini sah sepenuhnya.
+
+Pemisahan ini menjawab keberatan penguji pada tempat yang tepat: yang beliau persoalkan adalah kapan iterasi **pada penelitian ini** selesai, dan itu pertanyaan metodologi, bukan pertanyaan tentang model Pressman.
+
+### Preseden yang menguatkan
+
+Proposal Nabil Athaya (sudah lolos sempro, pembimbing sama) memakai gambar siklus tertutup dengan keterangan "Sumber: diadaptasi dari Pressman dan Maxim (2020)", lalu menyatakan syarat berhentinya pada alinea sesudahnya: perputaran diulang hingga prototipe memenuhi kebutuhan pengguna, sehingga jumlah iterasi ditentukan oleh tercapainya kesesuaian tersebut dan bukan ditetapkan sejak awal. Ada di halaman 21 naskahnya (halaman 26 pada PDF). Cara itu sudah diterima pembimbing yang sama.
+
+### Belum dikerjakan
+
+- Gambar 2.1 belum disisipkan ke naskah - menunggu keputusan bahasa label.
+- Gerbang keputusan pada Gambar 3.1 belum dibuat.
+
+## Penelusuran McLeod dan Schell 25 September 2026
+
+Penguji menegaskan keberatannya tertuju pada **gambar rujukannya**: selama rujukannya memakai gambar siklus Pressman, iterasinya tidak akan pernah berhenti. Jadi menaruh syarat henti di teks saja **tidak cukup**, dan rencana pada bagian 7.2 dokumen analisis sudah direvisi mengikuti ini.
+
+### Temuan yang sudah mantap: lima sumber, semuanya tertutup
+
+| Sumber | Cabang keluar |
+|---|---|
+| Pressman (2010) Figure 2.6, hlm. 43 | tidak ada |
+| Pressman dan Maxim (2020), lewat proposal Nabil | tidak ada |
+| Aprilisa dan Aulia (2024) Gambar 1, Jutin 7(1), hlm. 335 | tidak ada |
+| Jurnal Sistem Informasi Galuh 3(2) Juli 2025, Gambar 1, hlm. 81 | tidak ada |
+| Repositori Universitas Binaniaga, Gambar 3.2, bersumber Pressman (2012, hlm. 51) | tidak ada |
+
+Gelung tertutup memang bentuk baku model ini. Keberatan penguji tepat, dan **tidak dapat diselesaikan dengan mencari gambar Pressman versi lain**.
+
+### Sasaran penggantinya: McLeod dan Schell
+
+- Edisi Inggris: McLeod, R. Jr. dan Schell, G.P., *Management Information Systems*, Pearson/Prentice Hall.
+- Terjemahan: *Sistem Informasi Manajemen*, Jakarta: Salemba Empat. Edisi 8, 9, dan 10 beredar. Edisi 10 terbit 2011, 511 halaman, ISBN 978-979-691-453-1.
+- **Prototipe evolusioner, empat langkah**: mengidentifikasi kebutuhan pengguna; membuat satu prototipe; menentukan apakah prototipe dapat diterima (bila belum, kembali ke langkah kedua); menggunakan prototipe. Gambarnya bernomor **Figur 7.5**, definisinya di sekitar **halaman 201** pada terjemahan 2008.
+- **Prototipe persyaratan, tujuh langkah**, berakhir pada "menggunakan sistem operasional".
+- Kedua gambar memuat belah ketupat keputusan dengan jalur ya dan tidak serta kotak akhir. Persis bentuk yang diminta penguji.
+
+**BELUM DIBACA LANGSUNG.** Keterangan di atas seluruhnya dari sumber sekunder (skripsi dan artikel yang menyitasi buku itu, isinya konsisten satu sama lain). Sesuai aturan yang dipegang sejak awal, **jangan disitasi sebelum bukunya dibaca sendiri**.
+
+**Ketersediaan**: Perpustakaan Universitas Muhammadiyah Malang memegang edisi 8 (nomor panggil 658.403.88 McL s) dan edisi 9. Penelusuran OneSearch dengan saringan Perpustakaan Universitas Brawijaya tidak memberi hasil, tetapi bisa jadi artefak kueri. OPAC UB ada di `digilib.ub.ac.id/opac` dan **tidak bisa dibaca lewat curl** karena berupa aplikasi JavaScript, jadi harus dibuka manual di peramban.
+
+### Mengapa perpindahan ini masuk akal, bukan sekadar menuruti penguji
+
+1. McLeod dan Schell buku Sistem Informasi; Pressman buku rekayasa perangkat lunak. Penelitian ini di Prodi Sistem Informasi, bidang PSI.
+2. Titik henti jadi bagian gambar, bukan tambahan peneliti.
+3. **Langkah terakhir McLeod, "menggunakan prototipe" atau "menggunakan sistem operasional", sudah benar-benar terjadi pada objek penelitian** - sistem dipakai tiga perusahaan, commit terakhir 9 Agustus 2026. Titik hentinya kenyataan yang dapat ditunjuk, bukan andaian. Pada lima tahap Pressman langkah ini tidak punya padanan, dan justru itu yang dipersoalkan penguji.
+
+### Pemetaan antarmodel (biaya perubahannya menulis ulang, bukan meneliti ulang)
+
+| Pressman (sekarang) | McLeod dan Schell (usulan) |
+|---|---|
+| Communication | Mengidentifikasi kebutuhan pengguna |
+| Quick plan + Modeling quick design + Construction of prototype | Membuat satu prototipe |
+| Deployment, delivery and feedback | Menentukan apakah prototipe dapat diterima |
+| *(tidak ada padanannya)* | Menggunakan prototipe / sistem operasional |
+
+Yang harus ditulis ulang: 2.2.4, Gambar 2.1, 3.7-3.10, dan rencana Bab 4-7. **Tidak berubah**: judul, rumusan masalah, tujuan, lingkup, seluruh rancangan pengujian, matriks penelusuran, pengendalian rangkap peran, jadwal.
+
+### Berkas baru
+
+`Proposal/Bahan Bimbingan - Usulan Ganti Rujukan Gambar Metode.md` - bahan satu berkas untuk dibawa ke bimbingan. Memuat catatan penguji, tabel lima sumber, usulan McLeod beserta alasannya, tabel biaya perubahan, pernyataan terbuka bahwa gambarnya belum dilihat langsung, dan empat hal yang dimohonkan dari pembimbing termasuk dua alternatif bila usulan ditolak.
+
+### Langkah berikutnya
+
+1. Dapatkan bukunya (UMM, atau cek OPAC UB manual), baca Figur 7.5, potret atau pindai gambarnya.
+2. Bawa bahan bimbingan ke pembimbing, minta persetujuan.
+3. Baru setelah disetujui, kerjakan penggantian di naskah.
+
+Gambar 2.1 versi Pressman 600 dpi tetap disimpan di `Proposal/Gambar/` sebagai cadangan kalau usulan ditolak.
+
+## Naskah v11 - 25 September 2026 (unggahan revisi)
+
+Tenggat unggah revisi malam itu juga, perpustakaan baru bisa didatangi pekan depan. Keputusan: **McLeod TIDAK dipakai dulu** - menyitasi yang belum dibaca lebih berbahaya daripada menunda. Semua revisi yang sumbernya sudah di tangan dikerjakan, sisanya dinyatakan terbuka sebagai dalam proses.
+
+### Sumber RAD AKHIRNYA DAPAT dan sudah dibaca
+
+`Referensi/Daftar Pustaka/Proposal/Beynon-Davies dkk (1999) - Rapid Application Development RAD An Empirical Review (EJIS).pdf` - 14 halaman, salinan penulis lewat ResearchGate, diunduh dari damiantgordon.com/Methodologies/Papers/. Peer-reviewed, European Journal of Information Systems 8(3), hlm. 211-223.
+
+Isi yang dipakai, seluruhnya dari **hlm. 212** bagian Components:
+- **JAD**: "RAD seems to be characterised by small development teams of typically four to eight persons. Such teams are made up of both developers and users who are empowered to make design decisions." Lokakarya JAD dengan facilitator dan scribe, kebutuhan didokumentasikan dalam 3-5 hari.
+- **Rapidity**: proyek lazimnya 2-6 bulan, tidak lebih dari enam man-year.
+- **Time boxing**: "If projects start to slip, the emphasis in RAD projects is on reducing the requirements to fit the timebox, not in increasing the deadline."
+- **Clean rooms**, dan proyek yang highly interactive serta low complexity.
+- Sembilan prinsip DSDM ada di hlm. 213-214.
+
+Ini yang membuka jalan penolakan RAD berbasis bukti tanpa mengarang.
+
+### Yang masuk v11
+
+Turunan v10. **Tanpa penomoran ulang Bab 2** (pilihan sadar untuk menekan risiko).
+
+1. **Subbab baru 3.2.1 Dasar Pemilihan Model Proses** disisipkan setelah 3.2, memuat empat alinea (kriteria kesesuaian bukti + Hindle 2010; penilaian tiga lapis + Clarke dan O'Connor 2012; ciri situasional kasus ini; pengantar tabel) dan satu alinea penutup khusus RAD.
+2. **Tabel 3.1 baru** "Perbandingan model proses perangkat lunak dan dasar pemilihannya" - enam baris (Waterfall, Incremental, RAD, Spiral, XP dan Scrum, Prototyping), empat kolom (model, prasyarat, keadaan PodoRukun Track, putusan).
+3. **Seluruh tabel Bab 3 dinomori ulang** 3.1-3.10 menjadi 3.2-3.11, termasuk rujukan silang di dalam teks dan Daftar Tabel. 45 penggantian.
+4. **2.2.4** ditambah alinea syarat berakhirnya iterasi (Pressman 2010 hlm. 43-44 dan hlm. 44), plus nuansa model mandiri lawan teknik di dalam model lain (hlm. 43).
+5. **3.6.1** ditambah **aturan penutupan iterasi** yang operasional: jeda lebih dari tujuh hari memisahkan iterasi, iterasi terakhir ditutup pada batas lingkup Agustus 2026, kepekaan terhadap ambang dilaporkan, tahap tanpa jejak dinyatakan tidak ditemukan.
+6. **Tiga referensi ditambahkan** pada urutan abjad yang benar: Beynon-Davies dkk. (1999), Clarke dan O'Connor (2012), Hindle (2010).
+
+Sudah dibuka dengan python-docx tanpa galat. Pemeriksa bahasa: profilnya sama dengan v10 ditambah delapan kalimat panjang dari alinea baru; tidak ada temuan yang menghalangi.
+
+**WAJIB sebelum ekspor PDF**: buka di Word, Ctrl+A lalu F9. Daftar Isi belum memuat 3.2.1. Nomor halaman pada Daftar Tabel juga masih perkiraan (Tabel 3.1 diisi 20) dan perlu diperiksa setelah tata letak final.
+
+### Berkas baru
+
+`Proposal/Lembar Revisi Seminar Proposal.md` - tabel catatan penguji, tindakan, letak di naskah, beserta bagian B yang menyatakan terbuka bahwa perpindahan gambar ke McLeod masih dalam proses dan menunggu pembimbing.
+
+### Yang masih menggantung
+
+- Gambar 2.1 masih siklus tertutup Pressman. Berkas 600 dpi dari sumber sudah siap di `Proposal/Gambar/` tetapi **belum disisipkan ke naskah**.
+- Usulan pindah ke McLeod dan Schell menunggu bukunya dibaca langsung dan menunggu persetujuan pembimbing. Katalog perpustakaan sudah mengonfirmasi bukunya ada: Ed. 10, New Jersey: Pearson, 2007, xxix + 447 hlm., ISBN 0132050293.
+- Bahan bimbingannya sudah siap di `Proposal/Bahan Bimbingan - Usulan Ganti Rujukan Gambar Metode.md`.
 
 ## Keputusan final (sudah dikonfirmasi user)
 
