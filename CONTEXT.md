@@ -432,6 +432,12 @@ Yang dikerjakan:
 2. **v12**: 2.2.5 menyebut model pembanding; 3.7 ditambah alinea model ketiga, alinea pengantar, **Tabel 3.2 baru "Rancangan uji alternatif tanpa perangkat lunak"** (Kode, Permasalahan, Perbaikan tanpa perangkat lunak, Dugaan awal, Yang tersisa), dan alinea sisa masalah. **Tabel 3.2-3.11 lama dinomori ulang jadi 3.3-3.12** (keterangan, lanjutan, Daftar Tabel, rujukan teks). Nomor halaman dihitung ulang; naskah 64 halaman; seluruh keterangan "(lanjutan)" masih di baris pertama halaman.
 3. **Lampiran A.3** (di naskah dan berkas `Proposal/Lampiran/Lampiran A ...docx`) ditambah kolom "Pernah diatasi tanpa sistem? Cara dan hasilnya", kalimat pengantarnya jadi "tiga hal". Tabel A.3 di naskah kini terbelah hlm. 60-61.
 
+### Bahan bimbingan Oktober - 5 Oktober 2026
+
+`Proposal/Bahan Bimbingan - Oktober 2026 (BPMN, McLeod, dan arah penelitian).md`: ringkasan 60 detik + kartu fakta, tabel perubahan sejak sempro, enam permohonan keputusan (K1 tinjauan BPMN, K2 persetujuan McLeod, K3 usulan satu iterasi nyata perbaikan notifikasi, K4 kata "Penerapan" di judul, K5 bukti umpan balik pengguna dari WhatsApp, K6 hal kecil), sepuluh antisipasi pertanyaan, lima kelemahan yang disampaikan sendiri, daftar bawaan, persiapan, posisi jadwal, dan tabel catatan hasil bimbingan (bagian 9, isi setelah bimbingan).
+
+Saat menyusunnya ditemukan dan diperbaiki dua inkonsistensi v12: 2.2.5 masih "Kedua model" (jadi "Ketiga"), dan 3.6.3 belum menyebut kolom baru Lampiran A.3.
+
 Belum dikerjakan: v12 belum diekspor ke PDF; Bahan Bimbingan masih berbentuk usulan dan sebaiknya ditambah catatan bahwa v12 sudah menerapkannya.
 
 ## Keputusan final (sudah dikonfirmasi user)
