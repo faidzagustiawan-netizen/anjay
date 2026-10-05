@@ -398,7 +398,28 @@ User memotret eksemplar Perpustakaan Pusat UB (nomor induk 011205178). Foto hlm.
 
 `Proposal/Bahan Bimbingan - Usulan Ganti Rujukan Gambar Metode.md` sudah diperbarui: bagian 3 memuat langkah terverifikasi beserta halaman, bagian 5 tidak lagi menyatakan gambar belum dilihat.
 
-Langkah berikutnya: bawa bahan bimbingan ke pembimbing; kalau disetujui, tulis ulang 2.2.4, Gambar 2.1 (gambar ulang Figur 7.5), 3.7-3.10, dan tambahkan McLeod sebagai sumber kedua Tabel 3.1. `Lembar Revisi Seminar Proposal.md` bagian B juga perlu diperbarui.
+## Naskah v12 - 5 Oktober 2026: McLeod dan Schell masuk sebagai jangkar metode
+
+`Proposal/Proposal Skripsi - PodoRukunTrack v12.docx`, turunan v11. User memutuskan **ganti penuh** dan **berkas baru** (v11 tetap utuh sebagai cadangan). **BELUM disetujui pembimbing** - dinyatakan terbuka di bagian B `Lembar Revisi Seminar Proposal.md`.
+
+Perubahan:
+1. **1.1** alinea metode: empat langkah prototipe evolusioner (McLeod dan Schell, 2008); kalimat kecocokan situasi tetap bersitasi Pressman (2010).
+2. **2.2.4** ditulis ulang: Pressman hlm. 43 tetap sebagai dasar kapan Prototyping tepat; jenis prototipe evolusioner vs persyaratan (hlm. 201); empat langkah bernomor (lima butir Pressman dihapus, daftar bernomor yang sama dipakai ulang); alinea Gambar 2.1 + perbandingan dengan siklus tertutup Pressman + syarat evolusioner hlm. 202; alinea risiko gabungan McLeod hlm. 203 dan Pressman; alinea model mandiri (Pressman hlm. 43) + rujukan ke 3.3 dan 3.6.1.
+3. **Gambar 2.1** = gambar ulang Figur 7.5 (matplotlib, 300 dpi), keterangan "Langkah pembuatan prototipe evolusioner", sumber "McLeod dan Schell (2008, hlm. 202)". Lebar 9,5 cm.
+4. **3.2** kerangka: "Prototyping dengan jenis prototipe evolusioner (McLeod dan Schell, 2008)".
+5. **Tabel 3.1**: Waterfall + McLeod hlm. 200; RAD + McLeod hlm. 203-208, prasyarat ditambah "sistem berukuran besar"; baris Prototyping bersumber McLeod hlm. 201-202 dan Pressman hlm. 43-44, prasyarat ditambah syarat evolusioner, keadaan menyebut langkah akhir sudah terjadi di tiga perusahaan.
+6. **Alinea RAD 3.2.1** ditambah McLeod hlm. 208 (prototyping sistem kecil, RAD sistem besar).
+7. **3.3** kalimat iterasi + **alinea baru pemetaan**: langkah 1 = 3.8 (masukan 3.7), langkah 2 = 3.9-3.10, langkah 3 = revisi pada riwayat sebagai tanggapan masukan pengguna + belah ketupat Gambar 3.1, langkah 4 = pemakaian operasional tiga perusahaan.
+8. **Gambar 3.1** dibuat ulang dengan belah ketupat "Prototipe dapat diterima?" (T ke rekayasa persyaratan, Y ke pengujian).
+9. **3.6.1** butir pemetaan iterasi diganti ke empat langkah McLeod + kalimat penutupan iterasi terakhir = langkah 4.
+10. **Daftar referensi**: `McLeod, R. Jr. & Schell, G.P., 2008. Sistem informasi manajemen. Edisi 10. Diterjemahkan dari bahasa Inggris oleh A.A. Yulianto & A.R. Fitriati. Jakarta: Salemba Empat.` Panduan Filkom tidak mengatur format buku terjemahan; bentuk ini pilihan sendiri.
+11. Daftar Gambar diperbarui; **46 nomor halaman** di Daftar Isi/Tabel/Gambar/Lampiran dihitung ulang lewat Word COM (Repaginate). Naskah kini 62 halaman. Word membukanya tanpa galat.
+
+Pemeriksa bahasa: tambahan temuan hanya kalimat panjang dari alinea baru, profil sama dengan v11.
+
+Skrip pembuat gambar dan penyunting v12 ada di scratchpad sesi 5 Oktober (`figs.py`, `v12.py`, `pages.py`) - tidak disimpan di repo.
+
+Belum dikerjakan: v12 belum diekspor ke PDF; Bahan Bimbingan masih berbentuk usulan dan sebaiknya ditambah catatan bahwa v12 sudah menerapkannya.
 
 ## Keputusan final (sudah dikonfirmasi user)
 
