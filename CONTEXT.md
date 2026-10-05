@@ -354,7 +354,8 @@ print(d.ComputeStatistics(2))  # jumlah halaman
 d.Close(False); w.Quit()
 ```
 
-pywin32 dan Microsoft Word tersedia di mesin ini (`C:\Program Files\Microsoft Officeoot\Office16\WINWORD.EXE`).
+pywin32 dan Microsoft Word tersedia di mesin ini (`C:\Program Files\Microsoft Office
+oot\Office16\WINWORD.EXE`).
 
 ## Daftar Isi naskah ini BUKAN bidang (field)
 
@@ -368,6 +369,36 @@ Akibatnya:
 **Cara menghitung ulang nomor halaman** (dipakai 25 September 2026, hasilnya akurat karena Word sendiri yang memaginasi): buka salinan lewat Word COM, `Repaginate()`, lalu untuk tiap paragraf berjudul atau berketerangan ambil `p.Range.Information(1)` yaitu wdActiveEndAdjustedPageNumber, dan `Information(2)` untuk nomor seksi. Seksi yang `Footers(1).PageNumbers.NumberStyle` bernilai 1 atau 2 memakai angka Romawi, jadi hasilnya dikonversi. Skripnya ada di scratchpad sesi ini sebagai `pagenums.py` dan `fix_pages.py`.
 
 Saat mencocokkan entri daftar dengan judul, **jangan** menggabungkan seluruh `w:t` dalam paragraf - run terakhir adalah nomor halamannya, sehingga menghasilkan "DAFTAR TABELiv". Gabungkan seluruh run kecuali yang terakhir.
+
+## Google Books McLeod dan Schell - diperiksa 5 Oktober 2026
+
+Tautan dari user: `https://books.google.co.id/books?id=2aXEg7DtCS0C`. Terkonfirmasi **Sistem Informasi Manajemen (ed.10), Penerbit Salemba, ISBN 9796914530 / 978-979-691-453-1** - persis edisi terjemahan yang dicari. Tampilannya pratinjau terbatas.
+
+- Pencarian di dalam buku menaruh "prototipe evolusioner" dan "Figur 7.5" di **hlm. 200-202**, "dapat diterima" di **hlm. 201-203**, "sistem operasional" di **hlm. 203-205**. Konsisten dengan sumber sekunder (definisi di hlm. 201).
+- **Halaman 200-202 TIDAK termasuk pratinjau** ("halaman yang tidak dapat ditampilkan"). Gambarnya belum terlihat, jadi **masih belum boleh disitasi**.
+- Setelah beberapa permintaan, Google memasang reCAPTCHA. Tidak diterobos.
+- Halaman pratinjau Google Books bisa berbeda antarpengguna dan antarsesi; layak dicoba dari peramban user sendiri.
+
+## McLeod dan Schell SUDAH DIBACA LANGSUNG - 5 Oktober 2026
+
+User memotret eksemplar Perpustakaan Pusat UB (nomor induk 011205178). Foto hlm. 200-209 plus sampul, halaman judul, dan halaman hak cipta ada di `Referensi/Daftar Pustaka/Proposal/McLeod & Schell (2008) - Sistem Informasi Manajemen ed10 - foto/`, sudah dinamai per halaman. **Larangan sitasi sebelum dibaca kini gugur.** Yang tersisa hanya persetujuan pembimbing.
+
+**Bibliografi (halaman hak cipta):** McLeod, R. Jr. dan Schell, G.P., *Sistem Informasi Manajemen*, Edisi 10, penerjemah Ali Akbar Yulianto dan Afia R. Fitriati, Jakarta: Salemba Empat, ISBN 978-979-691-453-1. Hak cipta terjemahan 2008, edisi asli 2007 Pearson. KDT eksemplar ini menulis "Jakarta: Salemba Empat, 2012", 572 hlm. **Tahun yang dipakai: 2008** (tahun hak cipta terjemahan; diputuskan user 5 Oktober 2026). Bentuk daftar referensi: `McLeod, R. Jr. dan Schell, G.P., 2008. Sistem informasi manajemen. Edisi 10. Diterjemahkan oleh A.A. Yulianto dan A.R. Fitriati. Jakarta: Salemba Empat.` Catatan lama "2011, 511 halaman" tidak cocok dengan eksemplar ini.
+
+**Isi yang terverifikasi:**
+- hlm. 200: SDLC tradisional lima tahap (perencanaan, analisis, desain, implementasi, penggunaan), disebut juga pendekatan air terjun; Figur 7.4 pola melingkar.
+- hlm. 201: definisi prototipe; dua jenis, evolusioner (terus disempurnakan sampai memiliki seluruh fungsionalitas, lalu menjadi sistem produksi) dan persyaratan (untuk mendefinisikan persyaratan fungsional, lalu dibangun ulang).
+- hlm. 201-202: **prototipe evolusioner empat langkah, Figur 7.5 hlm. 202**. Langkah 3 "menentukan apakah prototipe dapat diterima": ya ke langkah 4, tidak **mengulang langkah 1, 2, dan 3** (KOREKSI: sumber sekunder menyebut kembali ke langkah 2 saja; panah di gambar memang kembali ke kotak 1). Langkah 4 "menggunakan prototipe", prototipe menjadi sistem produksi.
+- hlm. 202: syarat pendekatan evolusioner - hanya mungkin bila alat *prototyping* memungkinkan prototipe memiliki seluruh unsur penting sistem baru. Terpenuhi karena PodoRukun Track dibangun dengan tumpukan produksi.
+- hlm. 202-204: prototipe persyaratan tujuh langkah, Figur 7.6 hlm. 204, berakhir "menggunakan sistem operasional"; bila tidak diterima, langkah 4-5 diulang.
+- hlm. 203: daya tarik (lima butir) dan potensi kesulitan (empat butir) *prototyping*.
+- hlm. 203-206: RAD menurut James Martin; Figur 7.7 hlm. 205 (perencanaan persyaratan, desain pengguna, konstruksi, serah terima); empat unsur penting: manajemen, orang (tim SWAT), metodologi, alat.
+- hlm. 206-209: pengembangan berfase, Figur 7.8 hlm. 207 dan Figur 7.9 hlm. 209.
+- **hlm. 208: "Jika prototyping paling sesuai digunakan untuk sistem kecil, metodologi RAD paling sesuai untuk sistem besar."** Penguat penolakan RAD dari sumber yang sama dengan gambar metodenya, berpasangan dengan Beynon-Davies dkk. (1999).
+
+`Proposal/Bahan Bimbingan - Usulan Ganti Rujukan Gambar Metode.md` sudah diperbarui: bagian 3 memuat langkah terverifikasi beserta halaman, bagian 5 tidak lagi menyatakan gambar belum dilihat.
+
+Langkah berikutnya: bawa bahan bimbingan ke pembimbing; kalau disetujui, tulis ulang 2.2.4, Gambar 2.1 (gambar ulang Figur 7.5), 3.7-3.10, dan tambahkan McLeod sebagai sumber kedua Tabel 3.1. `Lembar Revisi Seminar Proposal.md` bagian B juga perlu diperbarui.
 
 ## Keputusan final (sudah dikonfirmasi user)
 

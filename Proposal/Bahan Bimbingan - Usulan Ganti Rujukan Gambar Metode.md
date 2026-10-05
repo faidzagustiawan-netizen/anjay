@@ -38,12 +38,20 @@ Menggambar sendiri cabang keluar lalu memberinya keterangan "Sumber: Pressman" b
 
 **McLeod, R. Jr. dan Schell, G.P.** *Management Information Systems*. Terjemahan Indonesia: *Sistem Informasi Manajemen*, Jakarta: Salemba Empat.
 
-Buku ini memuat dua model prototipe yang **keduanya bergambar dengan titik henti yang tegas**:
+Buku ini memuat dua model prototipe yang **keduanya bergambar dengan titik henti yang tegas** (diperiksa langsung pada edisi 10 terjemahan, 5 Oktober 2026):
 
-- **Prototipe evolusioner**, empat langkah: mengidentifikasi kebutuhan pengguna; membuat satu prototipe; **menentukan apakah prototipe dapat diterima** (bila belum, kembali ke langkah kedua); menggunakan prototipe.
-- **Prototipe persyaratan**, tujuh langkah, berakhir pada langkah **menggunakan sistem operasional**.
+- **Prototipe evolusioner** (hlm. 201–202, Figur 7.5 hlm. 202), empat langkah: (1) mengidentifikasi kebutuhan pengguna; (2) membuat sebuah prototipe; (3) **menentukan apakah prototipe dapat diterima** — bila ya, lanjut ke langkah 4; bila tidak, prototipe direvisi dengan mengulang langkah 1, 2, dan 3; (4) menggunakan prototipe, yang menjadi sistem produksi.
+- **Prototipe persyaratan** (hlm. 202, Figur 7.6 hlm. 204), tujuh langkah: tiga langkah pertama sama, lalu (4) membuat kode sistem baru; (5) menguji sistem baru; (6) menentukan apakah sistem baru dapat diterima — bila tidak, langkah 4 dan 5 diulang; (7) membuat sistem baru menjadi sistem produksi (pada gambar: "menggunakan sistem operasional").
 
-Kedua gambar memuat belah ketupat keputusan beserta jalur "ya" dan "tidak", dan berujung pada kotak akhir. Persis bentuk yang diminta penguji.
+Kedua gambar memuat belah ketupat keputusan beserta jalur "Y" dan "T", dan berujung pada kotak akhir. Persis bentuk yang diminta penguji.
+
+Pendekatan evolusioner menurut McLeod dan Schell (hlm. 202) hanya mungkin dilakukan bila alat *prototyping* memungkinkan prototipe memiliki seluruh unsur penting sistem baru. Syarat ini terpenuhi pada PodoRukun Track karena prototipe dibangun langsung dengan tumpukan teknologi produksi (Fastify, PostgreSQL, React), bukan alat peraga.
+
+### Bonus: sumber yang sama juga mematahkan RAD
+
+- RAD dibahas pada hlm. 203–206 (James Martin, Figur 7.7 hlm. 205): empat unsur penting yaitu manajemen, orang (tim SWAT), metodologi, dan alat.
+- **"Jika *prototyping* paling sesuai digunakan untuk sistem kecil, metodologi RAD paling sesuai untuk sistem besar"** (hlm. 208). Modul yang diteliti adalah satu modul yang dikerjakan satu orang, sehingga dari sumber yang sama RAD tergeser tanpa argumen tambahan.
+- Buku ini juga memuat SDLC tradisional/waterfall (hlm. 200, Figur 7.4) dan pengembangan berfase (hlm. 206–209), sehingga dapat menjadi sumber kedua untuk Tabel 3.1 perbandingan model proses.
 
 ### Mengapa perpindahan ini justru masuk akal untuk penelitian ini
 
@@ -83,16 +91,14 @@ Baris terakhir itulah yang selama ini hilang, dan itulah yang dipersoalkan pengu
 
 ## 5. Keterbukaan yang perlu disampaikan
 
-**Gambar McLeod dan Schell belum saya lihat langsung.** Keterangan pada bagian 3 di atas berasal dari sumber sekunder, yaitu beberapa skripsi dan artikel yang menyitasi buku tersebut, yang seluruhnya menyebut susunan langkah dan titik henti yang sama. Buku aslinya sedang dicari.
+**Buku aslinya sudah dibaca langsung** pada 5 Oktober 2026, eksemplar Perpustakaan Pusat Universitas Brawijaya (nomor induk 011205178). Halaman 200–209 dipotret dan disimpan sebagai bukti. Satu koreksi atas sumber sekunder: bila prototipe evolusioner belum dapat diterima, yang diulang adalah langkah 1, 2, dan 3, bukan hanya langkah 2.
 
-Sesuai kebiasaan yang dipegang sejak awal penyusunan proposal ini, **tidak ada sitasi yang dipakai sebelum sumbernya dibaca langsung**. Karena itu usulan ini belum dimasukkan ke naskah, dan baru akan dikerjakan setelah bukunya diperoleh dan gambarnya diperiksa sendiri.
+Usulan ini belum dimasukkan ke naskah dan menunggu persetujuan Bapak/Ibu Pembimbing.
 
-**Keterangan bibliografis yang sudah terkumpul:**
+**Keterangan bibliografis (dari halaman hak cipta):**
 
-- Edisi Inggris: McLeod, R. Jr. dan Schell, G.P., *Management Information Systems*, Pearson/Prentice Hall.
-- Terjemahan: *Sistem Informasi Manajemen*, Jakarta: Salemba Empat. Edisi 8, 9, dan 10 beredar; edisi 10 terbit 2011, 511 halaman, ISBN 978-979-691-453-1.
-- Definisi prototipe evolusioner dan gambar empat langkahnya berada di sekitar **halaman 201** pada terjemahan 2008, dengan nomor gambar **Figur 7.5**.
-- Ketersediaan: Perpustakaan Universitas Muhammadiyah Malang memegang edisi 8 (nomor panggil 658.403.88 McL s) dan edisi 9. Penelusuran katalog daring Universitas Brawijaya belum memberi hasil, dan masih perlu diperiksa langsung di OPAC `digilib.ub.ac.id/opac`.
+- McLeod, R. Jr. dan Schell, G.P. *Sistem Informasi Manajemen*, Edisi 10. Diterjemahkan oleh Ali Akbar Yulianto dan Afia R. Fitriati. Jakarta: Salemba Empat. ISBN 978-979-691-453-1.
+- Hak cipta terjemahan © 2008 Penerbit Salemba Empat; edisi asli © 2007 Pearson Education. Katalog dalam terbitan pada eksemplar ini tertulis "Jakarta: Salemba Empat, 2012", 572 hlm. Yang dipakai di daftar referensi adalah **2008**, tahun hak cipta terjemahan.
 
 ---
 
