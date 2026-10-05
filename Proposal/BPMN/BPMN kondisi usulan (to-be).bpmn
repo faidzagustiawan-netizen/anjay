@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Proses_ToBe" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="17.0.0">
+  <bpmn:collaboration id="Collaboration_Proses_ToBe">
+    <bpmn:participant id="Participant_Proses_ToBe" name="PT PodoRukun" processRef="Proses_ToBe" />
+    <bpmn:participant id="Participant_Pelanggan" name="Pelanggan (pemilik unit)" />
+    <bpmn:messageFlow id="MF_Notif" name="Notifikasi progres" sourceRef="S_Kirim" targetRef="Participant_Pelanggan" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proses_ToBe" name="Pelacakan progres konstruksi - kondisi usulan" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Proses_ToBe">
+      <bpmn:lane id="Lane_TimTeknis" name="Tim Teknis">
+        <bpmn:flowNodeRef>Start_TT</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Periksa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Pilih</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Tahap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Foto</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_Simpan</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sistem" name="Sistem PodoRukun Track">
+        <bpmn:flowNodeRef>S_Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_Simpan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_Pemilik</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_Kirim</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_Catat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_S</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_TT" name="Pekerjaan unit berkembang">
+      <bpmn:outgoing>F_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:manualTask id="T_Periksa" name="Memeriksa pekerjaan di lapangan">
+      <bpmn:incoming>F_0</bpmn:incoming>
+      <bpmn:outgoing>F_1</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="T_Pilih" name="Membuka modul progres dan memilih unit">
+      <bpmn:incoming>F_1</bpmn:incoming>
+      <bpmn:outgoing>F_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_Tahap" name="Memilih tahap pekerjaan dan mengisi capaian">
+      <bpmn:incoming>F_2</bpmn:incoming>
+      <bpmn:incoming>F_Tidak</bpmn:incoming>
+      <bpmn:outgoing>F_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_Foto" name="Mengunggah foto dokumentasi">
+      <bpmn:incoming>F_3</bpmn:incoming>
+      <bpmn:outgoing>F_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_Simpan" name="Menyimpan entri progres">
+      <bpmn:incoming>F_4</bpmn:incoming>
+      <bpmn:outgoing>F_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="S_Valid" name="Memvalidasi isian">
+      <bpmn:incoming>F_5</bpmn:incoming>
+      <bpmn:outgoing>F_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="G_Valid" name="Isian valid?">
+      <bpmn:incoming>F_6</bpmn:incoming>
+      <bpmn:outgoing>F_Ya</bpmn:outgoing>
+      <bpmn:outgoing>F_Tidak</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="S_Simpan" name="Menyimpan entri progres baru beserta foto">
+      <bpmn:incoming>F_Ya</bpmn:incoming>
+      <bpmn:outgoing>F_S0</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_S_Simpan_0"><bpmn:targetRef>Store_DB</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="S_Pemilik" name="Menentukan pemilik unit dan nomor kontaknya">
+      <bpmn:incoming>F_S0</bpmn:incoming>
+      <bpmn:outgoing>F_S1</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="S_Kirim" name="Mengirim notifikasi WhatsApp kepada pemilik unit">
+      <bpmn:incoming>F_S1</bpmn:incoming>
+      <bpmn:outgoing>F_S2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:serviceTask id="S_Catat" name="Mencatat status pengiriman">
+      <bpmn:incoming>F_S2</bpmn:incoming>
+      <bpmn:outgoing>F_S3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_S" name="Informasi progres tersampaikan">
+      <bpmn:incoming>F_S3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_0" sourceRef="Start_TT" targetRef="T_Periksa" />
+    <bpmn:sequenceFlow id="F_1" sourceRef="T_Periksa" targetRef="T_Pilih" />
+    <bpmn:sequenceFlow id="F_2" sourceRef="T_Pilih" targetRef="T_Tahap" />
+    <bpmn:sequenceFlow id="F_3" sourceRef="T_Tahap" targetRef="T_Foto" />
+    <bpmn:sequenceFlow id="F_4" sourceRef="T_Foto" targetRef="T_Simpan" />
+    <bpmn:sequenceFlow id="F_5" sourceRef="T_Simpan" targetRef="S_Valid" />
+    <bpmn:sequenceFlow id="F_6" sourceRef="S_Valid" targetRef="G_Valid" />
+    <bpmn:sequenceFlow id="F_Ya" name="Ya" sourceRef="G_Valid" targetRef="S_Simpan" />
+    <bpmn:sequenceFlow id="F_Tidak" name="Tidak" sourceRef="G_Valid" targetRef="T_Tahap" />
+    <bpmn:sequenceFlow id="F_S0" sourceRef="S_Simpan" targetRef="S_Pemilik" />
+    <bpmn:sequenceFlow id="F_S1" sourceRef="S_Pemilik" targetRef="S_Kirim" />
+    <bpmn:sequenceFlow id="F_S2" sourceRef="S_Kirim" targetRef="S_Catat" />
+    <bpmn:sequenceFlow id="F_S3" sourceRef="S_Catat" targetRef="End_S" />
+    <bpmn:dataStoreReference id="Store_DB" name="Basis data PodoRukun Track" />
+    <bpmn:textAnnotation id="Ann_M4"><bpmn:text>M4 ditangani: tahap pekerjaan dipilih dari daftar terkendali</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_M4" associationDirection="None" sourceRef="T_Tahap" targetRef="Ann_M4" />
+    <bpmn:textAnnotation id="Ann_M3"><bpmn:text>M3 ditangani: foto melekat pada entri progres yang sama</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_M3" associationDirection="None" sourceRef="T_Foto" targetRef="Ann_M3" />
+    <bpmn:textAnnotation id="Ann_M2"><bpmn:text>M2 ditangani: setiap pencatatan menjadi entri baru, bukan penimpaan</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_M2" associationDirection="None" sourceRef="S_Simpan" targetRef="Ann_M2" />
+    <bpmn:textAnnotation id="Ann_M5"><bpmn:text>M5 ditangani: penerima ditentukan dari relasi unit dan pemilik</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_M5" associationDirection="None" sourceRef="S_Pemilik" targetRef="Ann_M5" />
+    <bpmn:textAnnotation id="Ann_M1"><bpmn:text>M1 ditangani: notifikasi otomatis menggantikan pemeriksaan harian</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Ann_M1" associationDirection="None" sourceRef="S_Kirim" targetRef="Ann_M1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Proses_ToBe">
+    <bpmndi:BPMNPlane id="Plane_Proses_ToBe" bpmnElement="Collaboration_Proses_ToBe">
+      <bpmndi:BPMNShape id="Participant_Proses_ToBe_di" bpmnElement="Participant_Proses_ToBe" isHorizontal="true"><dc:Bounds x="130" y="60" width="2123" height="660" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_TimTeknis_di" bpmnElement="Lane_TimTeknis" isHorizontal="true"><dc:Bounds x="160" y="60" width="2093" height="300" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sistem_di" bpmnElement="Lane_Sistem" isHorizontal="true"><dc:Bounds x="160" y="360" width="2093" height="360" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_TT_di" bpmnElement="Start_TT"><dc:Bounds x="232" y="232" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Periksa_di" bpmnElement="T_Periksa"><dc:Bounds x="360" y="210" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Pilih_di" bpmnElement="T_Pilih"><dc:Bounds x="535" y="210" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Tahap_di" bpmnElement="T_Tahap"><dc:Bounds x="710" y="210" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Foto_di" bpmnElement="T_Foto"><dc:Bounds x="885" y="210" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Simpan_di" bpmnElement="T_Simpan"><dc:Bounds x="1060" y="210" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Valid_di" bpmnElement="S_Valid"><dc:Bounds x="1060" y="430" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Valid_di" bpmnElement="G_Valid" isMarkerVisible="true"><dc:Bounds x="1275" y="445" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Simpan_di" bpmnElement="S_Simpan"><dc:Bounds x="1410" y="430" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Pemilik_di" bpmnElement="S_Pemilik"><dc:Bounds x="1585" y="430" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Kirim_di" bpmnElement="S_Kirim"><dc:Bounds x="1760" y="430" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Catat_di" bpmnElement="S_Catat"><dc:Bounds x="1935" y="430" width="130" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_S_di" bpmnElement="End_S"><dc:Bounds x="2157" y="452" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Store_DB_di" bpmnElement="Store_DB"><dc:Bounds x="1535" y="620" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_M4_di" bpmnElement="Ann_M4"><dc:Bounds x="710" y="75" width="165" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_M3_di" bpmnElement="Ann_M3"><dc:Bounds x="925" y="75" width="165" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_M2_di" bpmnElement="Ann_M2"><dc:Bounds x="1335" y="565" width="150" height="85" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_M5_di" bpmnElement="Ann_M5"><dc:Bounds x="1610" y="565" width="150" height="85" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_M1_di" bpmnElement="Ann_M1"><dc:Bounds x="1920" y="565" width="165" height="85" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_Pelanggan_di" bpmnElement="Participant_Pelanggan" isHorizontal="true"><dc:Bounds x="130" y="790" width="2123" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_0_di" bpmnElement="F_0"><di:waypoint x="268" y="250" /><di:waypoint x="360" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_1_di" bpmnElement="F_1"><di:waypoint x="490" y="250" /><di:waypoint x="535" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_2_di" bpmnElement="F_2"><di:waypoint x="665" y="250" /><di:waypoint x="710" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_3_di" bpmnElement="F_3"><di:waypoint x="840" y="250" /><di:waypoint x="885" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_4_di" bpmnElement="F_4"><di:waypoint x="1015" y="250" /><di:waypoint x="1060" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_5_di" bpmnElement="F_5"><di:waypoint x="1125" y="290" /><di:waypoint x="1125" y="430" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_6_di" bpmnElement="F_6"><di:waypoint x="1190" y="470" /><di:waypoint x="1275" y="470" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Ya_di" bpmnElement="F_Ya"><di:waypoint x="1325" y="470" /><di:waypoint x="1410" y="470" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_Tidak_di" bpmnElement="F_Tidak"><di:waypoint x="1300" y="445" /><di:waypoint x="1300" y="325" /><di:waypoint x="775" y="325" /><di:waypoint x="775" y="290" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_S0_di" bpmnElement="F_S0"><di:waypoint x="1540" y="470" /><di:waypoint x="1585" y="470" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_S1_di" bpmnElement="F_S1"><di:waypoint x="1715" y="470" /><di:waypoint x="1760" y="470" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_S2_di" bpmnElement="F_S2"><di:waypoint x="1890" y="470" /><di:waypoint x="1935" y="470" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_S3_di" bpmnElement="F_S3"><di:waypoint x="2065" y="470" /><di:waypoint x="2157" y="470" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_Notif_di" bpmnElement="MF_Notif"><di:waypoint x="1825" y="510" /><di:waypoint x="1825" y="790" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_S_Simpan_0_di" bpmnElement="DOA_S_Simpan_0"><di:waypoint x="1475" y="510" /><di:waypoint x="1560" y="620" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_M4_di" bpmnElement="Assoc_Ann_M4"><di:waypoint x="775" y="210" /><di:waypoint x="775" y="145" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_M3_di" bpmnElement="Assoc_Ann_M3"><di:waypoint x="950" y="210" /><di:waypoint x="950" y="145" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_M2_di" bpmnElement="Assoc_Ann_M2"><di:waypoint x="1475" y="510" /><di:waypoint x="1475" y="565" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_M5_di" bpmnElement="Assoc_Ann_M5"><di:waypoint x="1650" y="510" /><di:waypoint x="1650" y="565" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Ann_M1_di" bpmnElement="Assoc_Ann_M1"><di:waypoint x="1825" y="510" /><di:waypoint x="1930" y="565" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

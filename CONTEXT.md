@@ -419,6 +419,19 @@ Pemeriksa bahasa: tambahan temuan hanya kalimat panjang dari alinea baru, profil
 
 Skrip pembuat gambar dan penyunting v12 ada di scratchpad sesi 5 Oktober (`figs.py`, `v12.py`, `pages.py`) - tidak disimpan di repo.
 
+### BPMN as-is dan to-be - 5 Oktober 2026
+
+Pembimbing mewajibkan BPMN dibuat sebelum bahan bimbingan berikutnya. Berkas di `Proposal/BPMN/` (lihat `README.md` di sana): `.bpmn` (XML BPMN 2.0, sunting di demo.bpmn.io atau Camunda Modeler), `.png` dan `.svg` hasil render bpmn-js. Keputusan user: tool bpmn.io/Camunda; pada to-be **Tim Teknis mengisi progres langsung** di panel admin; **Marketing tidak terlibat lagi**; pada as-is Tim Teknis memeriksa lapangan sendiri (tanpa pool subkontraktor). Anotasi M1-M5 ditempel di kedua model. Belum dicocokkan dengan kode (repo `D:\Podorukuntrack` tidak ada di mesin ini) - lima butir konfirmasi ada di README. Belum disisipkan ke naskah.
+
+### Jawaban "kenapa tidak cukup BPI saja?" - 5 Oktober 2026 (masuk v12, disunting di tempat)
+
+Prinsip: uji terbuka per masalah, akui yang selesai tanpa aplikasi. Dugaan awal: **M4 tuntas, M2 tuntas (bergantung kepatuhan), M1/M3/M5 sebagian.** Yang tersisa dan menuntut perangkat lunak: (a) lembar kerja memuat identitas + kontak seluruh pelanggan, jadi tidak bisa dibagikan ke pelanggan - akses per pemilik butuh autentikasi; (b) penyampaian per kejadian ke penerima berbeda tiap unit + catatan keberhasilan; (c) otomasi lembar kerja via skrip = membangun perangkat lunak juga. **Jangan pakai argumen volume** - audit hanya 100 pengiriman notifikasi.
+
+Yang dikerjakan:
+1. **BPMN ketiga** `Proposal/BPMN/BPMN kondisi usulan tanpa perangkat lunak.bpmn` (+png/svg).
+2. **v12**: 2.2.5 menyebut model pembanding; 3.7 ditambah alinea model ketiga, alinea pengantar, **Tabel 3.2 baru "Rancangan uji alternatif tanpa perangkat lunak"** (Kode, Permasalahan, Perbaikan tanpa perangkat lunak, Dugaan awal, Yang tersisa), dan alinea sisa masalah. **Tabel 3.2-3.11 lama dinomori ulang jadi 3.3-3.12** (keterangan, lanjutan, Daftar Tabel, rujukan teks). Nomor halaman dihitung ulang; naskah 64 halaman; seluruh keterangan "(lanjutan)" masih di baris pertama halaman.
+3. **Lampiran A.3** (di naskah dan berkas `Proposal/Lampiran/Lampiran A ...docx`) ditambah kolom "Pernah diatasi tanpa sistem? Cara dan hasilnya", kalimat pengantarnya jadi "tiga hal". Tabel A.3 di naskah kini terbelah hlm. 60-61.
+
 Belum dikerjakan: v12 belum diekspor ke PDF; Bahan Bimbingan masih berbentuk usulan dan sebaiknya ditambah catatan bahwa v12 sudah menerapkannya.
 
 ## Keputusan final (sudah dikonfirmasi user)
