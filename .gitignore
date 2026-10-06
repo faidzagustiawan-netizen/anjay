@@ -21,3 +21,6 @@ Data project/
 # Python cache
 __pycache__/
 *.pyc
+
+# Folder kerja review sementara
+.review_*/
