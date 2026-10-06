@@ -63,7 +63,8 @@ Tiga model terlampir. Yang ingin ditanyakan:
 
 Sudah diterapkan di v12, belum disetujui. Kalau ditolak, v11 (siklus Pressman) masih utuh.
 
-- **Alasan:** satu-satunya gambar model Prototyping terbitan yang ditemukan punya jalur keluar dan langkah akhir. Lima penggambaran Pressman yang diperiksa semuanya siklus tertutup. McLeod adalah buku Sistem Informasi, sesuai prodi.
+- **Alasan:** McLeod membedakan jenis prototipe (evolusioner dan persyaratan), dan jenis evolusioner sesuai dengan modul yang dibangun langsung dengan teknologi produksi. Gambarnya punya jalur keluar dan langkah akhir, sedangkan lima penggambaran Pressman yang diperiksa semuanya siklus tertutup. McLeod adalah buku Sistem Informasi, sesuai prodi.
+- **Koreksi (v13):** klaim lama bahwa McLeod adalah "satu-satunya gambar yang punya jalur keluar" ternyata salah. Figure 4-3 Motiwalla dan Thompson (2012, hlm. 93), buku dari dosen, juga punya titik keputusan. Motiwalla kini disitasi di 2.2.4 dan 3.2.1 apa adanya, termasuk sisi yang tidak mendukung: prototipe digambarkan sebagai kerangka berdata tiruan tanpa analisis dan perancangan, konteksnya implementasi ERP paket, dan RAD didefinisikan longgar (versi 1 sampai N, hlm. 95) sehingga penolakan RAD bergantung pada pilihan definisi Beynon-Davies dkk. (1999). Pilihan definisi ini dicatat sebagai ancaman validitas di 3.14.
 - **Bukti:** buku dibaca langsung dari Perpustakaan Pusat UB (nomor induk 011205178); foto hlm. 200-209 tersimpan.
 - **Yang ditanyakan:** setuju atau tidak; kalau setuju, apakah lima tahap Pressman tetap disebut sebagai pembanding (sekarang: ya, satu alinea).
 

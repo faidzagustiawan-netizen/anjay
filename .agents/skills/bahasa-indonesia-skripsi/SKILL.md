@@ -35,7 +35,7 @@ bukan membuatnya berbeda.
 
 Aturan Bahasa Indonesia resmi → EYD Edisi V → KBBI → tata bahasa → kaidah
 penulisan akademik → konsistensi dalam dokumen → pedoman kampus (Panduan Skripsi
-Filkom v3.0, ada di `Panduan/`) → preferensi gaya.
+Filkom v3.0, ada di `Skripsi Pengembangan Lanjut v2/Panduan/`) → preferensi gaya.
 
 Bila gaya bertabrakan dengan kaidah, kaidah menang. Bila pedoman kampus
 bertabrakan dengan konvensi umum, **tampilkan kedua versinya** lalu pakai
@@ -154,6 +154,6 @@ Temuan berikut sering keliru dan **harus disaring manual**:
 - Berkas uji: `contoh/uji.md` (sengaja salah — jangan dijadikan contoh benar).
 
 Sumber rujukan luar: EYD Edisi V (`ejaan.kemendikdasmen.go.id/eyd/`), KBBI
-Daring, dan `Panduan/PanduanSkripsiFilkom-v3.0.pdf`. Skill ini tidak memuat
+Daring, dan `Skripsi Pengembangan Lanjut v2/Panduan/PanduanSkripsiFilkom-v3.0.pdf`. Skill ini tidak memuat
 salinan KBBI; bila kebakuan sebuah kata diragukan, katakan perlu dicek di KBBI
 Daring alih-alih menebak.

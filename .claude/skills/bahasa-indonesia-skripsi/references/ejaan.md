@@ -124,7 +124,7 @@ Catatan tambahan: *di mana* sebagai penghubung antarklausa (terjemahan
 
 ## 7. Penulisan judul dan penomoran
 
-Ikuti `Panduan/PanduanSkripsiFilkom-v3.0.pdf`. Yang perlu konsisten:
+Ikuti `Skripsi Pengembangan Lanjut v2/Panduan/PanduanSkripsiFilkom-v3.0.pdf`. Yang perlu konsisten:
 
 - Penomoran subbab: *3.10.2* — tanpa titik di akhir.
 - Rujukan silang: *Tabel 3.1*, *Gambar 2.1*, *Bab 5*, dengan kapital.
