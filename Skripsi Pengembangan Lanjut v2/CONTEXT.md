@@ -1,0 +1,80 @@
+# Konteks Skripsi v2 — Baca Ini Dulu
+
+Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi keputusan. Arsip lengkap v1 ada di `../Skripsi Pengembangan SI v1/CONTEXT.md` (dibaca hanya bila perlu).
+
+## Identitas dan arah
+
+- Muhammad Faidz Agustiawan, NIM 235150400111013. Pembimbing 1: Pak Mahrus. Pembimbing 2: Bu Faiz.
+- Bidang: PSI, **Implementatif-Pengembangan Lanjut** (Panduan Filkom v3.0, B.1.1.4 hlm. 135-136; kriteria umum 2.5.1.2 hlm. 22-23).
+- Objek: PodoRukun Track (panel admin, sistem yang sudah berjalan di tiga perusahaan).
+- Arah disetujui Pak Mahrus 6 Oktober 2026, boleh dikembangkan lagi. Dasar: `Proposal/Bahan Bimbingan - Usulan Pengembangan Lanjut (Pak Mahrus).docx`.
+  - M1 akun admin dipakai bersama, pembagian tugas tidak tercermin; M2 progres terbit ke pembeli tanpa pemeriksaan; M3 hapus permanen dan audit belum mencakup fitur inti.
+  - F1 akun per staf + matriks hak akses; F2 penugasan staf per proyek; F3 alur verifikasi progres; F4 hapus aman; F5 jejak audit seluruh entitas; F6 (opsional) pengingat.
+  - Tiga hal belum pasti (jumlah pemakai akun admin, ada tidaknya pemeriksaan progres, pernah tidaknya data terhapus) dikonfirmasi ke perusahaan.
+
+## Tenggat
+
+- **20 Oktober 2026: P1, Bab 1-4 selesai.** Bab 4 = bab hasil pertama, yaitu analisis (proses bisnis existing, analisis masalah, kebutuhan dan pemodelannya).
+- Jalur kritis: sesi konfirmasi kebutuhan dengan perusahaan harus terjadi sebelum Bab 4 dapat diselesaikan.
+
+## Syarat kecukupan B.1.1.4 (daftar periksa)
+
+Keunikan: (1) masalah pada proses bisnis yang sudah memakai SI berbasis perangkat lunak; (2) masalah spesifik yang diselesaikan teknologi tertentu; (3) pemilihan platform; (4) pemilihan pendekatan berorientasi objek atau terstruktur.
+
+Penerapan metode: (1) model proses bisnis existing; (2) analisis masalah existing; (3) pernyataan dan pemodelan kebutuhan beserta metodenya; (4) model perancangan data dan proses/perilaku; (5) implementasi sesuai rancangan; (6) black box sesuai kebutuhan fungsi; (7) keselarasan analisis-rancangan-implementasi; (8) **pengujian sistem dan uji terima** sesuai kebutuhan; (9) **analisis perbandingan** hasil pengembangan lanjut dengan sistem existing; (10) proses sesuai SDLC yang dipakai.
+
+Kompleksitas: minimal 2 masalah utama; seluruh siklus SDLC; pustaka/perkakas dijelaskan beserta referensinya. Analisis harus menunjukkan **urgensi** perbaikan atas sistem yang sudah ada, dan rancangan harus menjamin **integrasi** dengan sistem lama (2.5.1.2).
+
+Catatan: berbeda dengan v1, uji terima dan analisis perbandingan **wajib** di v2.
+
+## Gaya kerja (disepakati 6-7 Oktober 2026)
+
+- Padat, fokus isi; tidak ada target halaman.
+- Satu gagasan satu tempat; setiap teori Bab 2 harus terpakai di bab lain; tidak ada definisi umum; penelitian terdahulu berbentuk tabel perbandingan + satu paragraf posisi; tabel dan gambar tidak diparafrasekan.
+- Tulang punggung naskah: tabel pemetaan masalah - fitur - tujuan - kriteria uji.
+- Bertahap, tiap tahap disetujui penulis.
+- Referensi minimal 30, terbitan 2016 ke atas (buku teks dan standar dikecualikan), nasional SINTA dan internasional bereputasi. Yang tidak dapat diakses cukup didaftar. Keluaran: tabel Markdown + BibTeX di `Referensi/`.
+
+## Pelajaran dari v1 (yang tetap berlaku)
+
+1. **Jangan menyitasi yang belum dibaca langsung.** Perujukan sekunder diizinkan dengan bentuk "(A, 1999 disitasi dalam B, 2004, p.25)".
+2. **Gaya sitasi Harvard-Anglia adaptasi Filkom** (Panduan 3.6.6, hlm. 54 dan 59): `Nama, Inisial., Tahun. Judul huruf kecil. Kota: Penerbit.` Tiga penulis ditulis lengkap; "et al." hanya untuk empat penulis atau lebih. v1 sempat salah memakai Cite Them Right.
+3. **Jangan mengklaim standar yang tidak dipakai utuh.** Penguji sempro menolak penyebutan ISO/IEC 25010 karena tidak semua karakteristik diuji. Sebut kriteria yang diuji secara langsung.
+4. **Pemilihan SDLC harus berupa perbandingan berbasis kriteria**, bukan "metode X cocok untuk kondisi Y" (alasan seperti itu juga meloloskan RAD). Gambar metode harus punya titik henti iterasi. Kerangka yang terbukti kuat: prasyarat model menurut sumber + faktor situasional Clarke dan O'Connor (2012).
+5. **Rangkap peran pengembang-penguji-peneliti** dikhawatirkan pembimbing. Penyangga: black box terotomasi, uji terima oleh staf perusahaan per peran (kini mungkin karena akun tidak lagi dipakai bersama).
+6. Jangan memakai argumen volume (data notifikasi hanya 100 pengiriman). Kegagalan WhatsApp ternyata hanya pada nomor dummy.
+7. Lingkup rekan: Nabil Athaya (aplikasi mobile layanan pelanggan, sudah sempro, menyatakan backend dan dashboard admin adalah lingkup rekan satu tim); Dama Saputra Ganatha (TKMSI, analisis efisiensi sebelum-sesudah pada perusahaan yang sama). Batas lingkup harus tegas.
+8. Data: salinan basis data 29 Agustus 2026 ada di `../Skripsi Pengembangan SI v1/Data project/` (tidak di-commit, memuat data pelanggan). Nama perusahaan disamarkan menjadi Perusahaan A, B, C.
+9. Profil PT PodoRukun dari proposal Nabil **belum diverifikasi**; jangan disalin tanpa konfirmasi.
+10. Teknis .docx: jangan sunting dengan ElementTree tanpa mendaftarkan namespace; uji buka dengan Word COM, bukan hanya python-docx. Daftar Isi naskah v1 berupa teks statis; untuk v2 pakai field TOC dari Template.
+
+## Fakta sistem yang dapat dipakai ulang
+
+- Stack: Fastify 5, Drizzle ORM, PostgreSQL, BullMQ (antrean notifikasi), React 19 + Vite, Vitest sudah ada di backend dan frontend. Aplikasi pembeli: Flutter (lingkup Nabil). Repo: `D:\Podorukuntrack` (tidak selalu ada di mesin ini).
+- Temuan basis data (29 Agustus 2026): 5 akun admin; progres 382, foto 1.712, pembayaran 1.332 diinput oleh 4 akun admin; `audit_logs` sejak Agustus 2026 hanya mencakup pembayaran, penjualan, pengguna; 43 penghapusan pembayaran permanen; notifikasi terkirim seketika setelah progres disimpan.
+
+## Referensi v1 yang layak dipakai ulang (PDF ada di `../Skripsi Pengembangan SI v1/Referensi/Daftar Pustaka/`)
+
+| Sumber | Untuk | Catatan |
+|---|---|---|
+| OMG (2013) BPMN 2.0.2 | notasi proses bisnis | standar, dikecualikan dari batas tahun |
+| Pressman (2010) edisi 7 | model proses, UML (App. 1 hlm. 841-862), black box (hlm. 497-498), V&V (hlm. 450-451) | buku teks; halaman sudah terverifikasi |
+| McLeod dan Schell (2008) | kandidat SDLC (prototipe evolusioner, RAD, berfase), hlm. 200-209 | foto halaman ada |
+| Clarke dan O'Connor (2012) | kerangka pemilihan SDLC | jurnal >10 tahun; perlu izin pengecualian atau pengganti terbaru |
+| Motiwalla dan Thompson (2012) | sistem enterprise, kemungkinan pengendalian internal | buku; isi belum dibaca untuk v2 |
+| Herdiansah dkk. (2025) | penelitian terdahulu monitoring pembangunan | JIKA 9(4) |
+| Aprilisa dan Aulia (2024) | penelitian terdahulu prototyping | Jutin 7(1) |
+| Ayu dkk. (2024), Fedianto dkk. (2024) | penelitian terdahulu black box | |
+| Beynon-Davies dkk. (1999) | RAD bila dibandingkan | jurnal lama, pakai hanya bila perlu |
+
+Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 500-235 (white box), ISO/IEC 25010 preview, Sibthorp dkk.
+
+## Status tahapan
+
+- [x] Tahap 0: saring arsip v1 (7 Oktober 2026)
+- [x] Tahap 1: peta kebutuhan referensi (K1-K4 disetujui 7 Oktober; peraturan di luar hitungan)
+- [x] Tahap 2: 36 referensi + 5 peraturan, `Referensi/Daftar Referensi v2.md` + `referensi-v2.bib` (7 Oktober). Sisa: cek SINTA dan butir di bagian "Hal yang masih harus dicek"; seluruhnya belum dibaca
+- [ ] Sesi konfirmasi perusahaan (paling lambat 13 Oktober)
+- [ ] Tahap 3: pemilihan SDLC
+- [ ] Tahap 4: kerangka bab
+- [ ] Tahap 5: penulisan Bab 1-4
