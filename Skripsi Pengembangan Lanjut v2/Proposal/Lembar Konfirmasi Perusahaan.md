@@ -57,8 +57,9 @@ Peneliti membawa draf model proses, matriks hak akses, dan sketsa layar. Narasum
 
 | Kode | Permohonan | Bersedia / Tidak | Keterangan |
 |---|---|---|---|
-| F1 | Pada kunjungan kedua (sekitar 13-14 November 2026): demo hasil pengembangan, lalu staf dari tiap peran mencoba sistem (uji terima, sekitar 30-45 menit per orang) | | Peran/staf yang dapat hadir: |
-| F2 | Salinan basis data teranonimkan dipakai di lingkungan uji dan tidak dibagikan ke pihak lain | | |
+| F1 | Kunjungan kedua (sekitar 28 Oktober 2026): pengawas melihat dan menilai tahap pertama (akun per staf dan peran), sekitar 30 menit | | Waktu yang paling memungkinkan: |
+| F2 | Kunjungan ketiga (sekitar 13-14 November 2026): demo hasil pengembangan, lalu staf dari tiap peran mencoba sistem (uji terima, sekitar 30-45 menit per orang) | | Peran/staf yang dapat hadir: |
+| F3 | Salinan basis data teranonimkan dipakai di lingkungan uji dan tidak dibagikan ke pihak lain | | |
 
 ## Persetujuan
 

@@ -14,7 +14,7 @@ Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada 
 
 ## 3.2 Subjek, Lokasi, dan Lingkungan Penelitian
 
-Subjek penelitian adalah tiga perusahaan pengembang perumahan pengguna PodoRukun Track, yang dalam naskah disamarkan menjadi Perusahaan A, B, dan C. Keterlibatan perusahaan diwakili oleh perusahaan utama, karena pengawas di perusahaan tersebut mengawasi ketiga perusahaan dan juga yang memantau catatan audit. Penelitian melibatkan perusahaan utama dalam dua kunjungan. Kunjungan pertama adalah sesi konfirmasi proses bisnis dan kebutuhan sekaligus validasi rancangan awal. Kunjungan kedua adalah demo seluruh inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran.
+Subjek penelitian adalah tiga perusahaan pengembang perumahan pengguna PodoRukun Track, yang dalam naskah disamarkan menjadi Perusahaan A, B, dan C. Keterlibatan perusahaan diwakili oleh perusahaan utama, karena pengawas di perusahaan tersebut mengawasi ketiga perusahaan dan juga yang memantau catatan audit. Penelitian melibatkan perusahaan utama dalam tiga kunjungan. Kunjungan pertama adalah sesi konfirmasi proses bisnis dan kebutuhan sekaligus validasi rancangan awal. Kunjungan kedua adalah evaluasi inkremen pertama oleh pengawas. Kunjungan ketiga adalah demo seluruh inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran.
 
 Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 29 Agustus 2026 yang telah dianonimkan.
 
@@ -23,7 +23,7 @@ Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi,
 Penelitian ini memakai model proses *incremental* (Pressman, 2010, pp.41-42). Model dipilih dengan membandingkan prasyarat setiap model menurut sumbernya dengan keadaan kasus, karena pendekatan pengembangan perlu disesuaikan dengan konteks proyek (Kuhrmann, et al., 2019). Keadaan kasus yang menentukan adalah sebagai berikut:
 
 - S1: kebutuhan sebagian besar sudah jelas dari temuan basis data, tetapi masih dapat berubah setelah sesi konfirmasi atau masukan pembimbing;
-- S2: pengguna hanya dapat ditemui dua kali, yaitu pada awal dan akhir pengembangan;
+- S2: pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen pertama, dan akhir pengembangan;
 - S3: pengembangan dikerjakan satu orang dengan tenggat yang tetap;
 - S4: setiap tambahan harus terintegrasi dengan sistem yang sedang berjalan;
 - S5: fitur memiliki urutan ketergantungan, misalnya alur verifikasi membutuhkan peran yang dibuat lebih dahulu;
@@ -41,13 +41,13 @@ Penelitian ini memakai model proses *incremental* (Pressman, 2010, pp.41-42). Mo
 | *Scrum*/XP | *Product backlog*, *sprint* dalam kotak waktu, pertemuan harian (Pressman, 2010, p.83); pemrograman berpasangan (Pressman, 2010, p.74) | Tanpa tim dan pemilik produk (S3) | Ditolak |
 | ***Incremental*** | Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya (Pressman, 2010, pp.41-42); sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010, p.42) | Sesuai S3 (satu pengembang, tenggat tetap), S4 (integrasi dan regresi per inkremen), S5 (urutan inkremen mengikuti ketergantungan), S1 dan S7 (analisis di awal, perubahan diserap antarinkremen), S6 (jumlah inkremen sesuai kasus) | **Dipilih** |
 
-*Waterfall* adalah pembanding terdekat, karena kebutuhan divalidasi di awal dan pengguna hanya ditemui pada awal dan akhir pengembangan. Alasan utama memilih *incremental* adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) paling cocok untuk model ini. Setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Sebaliknya, pada *waterfall* integrasi dan pengujian seluruh fitur baru terjadi di akhir. Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model *prototyping* lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024).
+*Waterfall* adalah pembanding terdekat, karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih *incremental* adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) paling cocok untuk model ini. Setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Sebaliknya, pada *waterfall* integrasi dan pengujian seluruh fitur baru terjadi di akhir. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya, sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model *prototyping* lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024).
 
-Hasil pengembangan tidak dipakai di produksi, sehingga penyerahan setiap inkremen dimaknai sebagai pemasangan di lingkungan uji yang diikuti evaluasi. Pressman (2010, p.41) menyatakan bahwa produk inti dipakai pelanggan atau dievaluasi secara rinci, dan rencana inkremen berikutnya disusun dari hasil pemakaian atau evaluasi tersebut. Keterlibatan pengguna dipusatkan di awal dan di akhir: pada kunjungan pertama, pengawas memvalidasi model proses *as-is* dan *to-be*, matriks hak akses, serta sketsa layar setiap fitur, sedangkan pada kunjungan kedua staf setiap peran menjalankan uji terima. Setiap inkremen dinyatakan selesai bila tiga syarat terpenuhi:
+Hasil pengembangan tidak dipakai di produksi, sehingga penyerahan setiap inkremen dimaknai sebagai pemasangan di lingkungan uji yang diikuti evaluasi. Pressman (2010, p.41) menyatakan bahwa produk inti dipakai pelanggan atau dievaluasi secara rinci, dan rencana inkremen berikutnya disusun dari hasil pemakaian atau evaluasi tersebut. Pengguna terlibat pada tiga titik: pada kunjungan pertama, pengawas memvalidasi model proses *as-is* dan *to-be*, matriks hak akses, serta sketsa layar setiap fitur; pada kunjungan kedua, pengawas mengevaluasi inkremen pertama sebagai produk inti dan meninjau sketsa alur verifikasi; pada kunjungan ketiga, staf setiap peran menjalankan uji terima. Setiap inkremen dinyatakan selesai bila tiga syarat terpenuhi:
 
 1. seluruh kasus uji *black box* inkremen tersebut lulus dan dijalankan secara otomatis;
 2. seluruh uji regresi atas fitur lama lulus;
-3. hasil inkremen telah ditelaah pembimbing dan masukannya dicatat pada lembar bimbingan sebagai bahan rencana inkremen berikutnya.
+3. hasil inkremen telah dievaluasi dan masukannya dicatat sebagai bahan rencana inkremen berikutnya: inkremen pertama dievaluasi pengawas pada kunjungan kedua, sedangkan setiap inkremen ditelaah pembimbing dan dicatat pada lembar bimbingan.
 
 Alur penelitian ditunjukkan pada Gambar 3.1. Analisis kebutuhan dilakukan sekali untuk seluruh fitur, lalu tiga inkremen dijalankan berurutan sesuai ketergantungan fitur pada Tabel 1.1.
 
@@ -61,10 +61,10 @@ flowchart TD
     C --> D[Inkremen n: rancangan, implementasi, pengujian]
     D --> E{Kasus uji dan regresi lulus?}
     E -- Tidak --> D
-    E -- Ya --> F[Telaah pembimbing dan rencana inkremen berikutnya]
+    E -- Ya --> F[Evaluasi: telaah pembimbing; inkremen 1 juga oleh pengawas pada kunjungan 2]
     F --> G{Inkremen terakhir?}
     G -- Belum --> D
-    G -- Ya --> H[Kunjungan 2: demo dan uji terima per peran]
+    G -- Ya --> H[Kunjungan 3: demo dan uji terima per peran]
     H --> I[Analisis perbandingan sebelum dan sesudah]
     I --> J[Kesimpulan dan saran]
 ```
@@ -76,7 +76,7 @@ Data dikumpulkan dengan empat cara:
 1. Studi data basis data. Salinan basis data per 29 Agustus 2026 ditelusuri untuk mengukur pemakaian akun, cakupan catatan audit, dan penghapusan data. Hasilnya menjadi bukti masalah pada Bab 4.
 2. Studi dokumen dan kode sistem. Kode sumber PodoRukun Track ditelaah untuk mengetahui pengendalian akses dan pencatatan audit yang sudah ada, serta titik integrasi fitur baru.
 3. Sesi konfirmasi dan validasi. Pengawas pada perusahaan utama mengisi lembar konfirmasi (Lampiran A), yang memuat pembagian tugas, pemeriksaan progres, penghapusan data, pernyataan atas masalah, validasi rancangan awal, dan kesediaan terlibat.
-4. Telaah pembimbing per inkremen. Masukan pembimbing atas hasil setiap inkremen dicatat pada lembar bimbingan dan dipakai sebagai bahan rencana inkremen berikutnya.
+4. Evaluasi per inkremen. Masukan pengawas atas inkremen pertama (kunjungan kedua) dan masukan pembimbing atas setiap inkremen dicatat dan dipakai sebagai bahan rencana inkremen berikutnya.
 
 ## 3.5 Analisis Kebutuhan
 
@@ -144,9 +144,10 @@ Penelitian dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di
 | Studi pustaka, studi data, penyusunan Bab 1-3, draf BPMN, matriks hak akses, dan sketsa layar | 6-12 Oktober 2026 |
 | Kunjungan 1: konfirmasi dan validasi rancangan awal | 12-13 Oktober 2026 |
 | Analisis kebutuhan (Bab 4) | 14-20 Oktober 2026 |
-| Inkremen 1: akun per staf dan penugasan | 21-28 Oktober 2026 |
+| Inkremen 1: akun per staf dan penugasan | 21-27 Oktober 2026 |
+| Kunjungan 2: evaluasi inkremen 1 dan tinjauan sketsa alur verifikasi | 28 Oktober 2026 |
 | Inkremen 2: alur verifikasi progres | 29 Oktober - 5 November 2026 |
 | Inkremen 3: jejak audit dan penghapusan yang dapat dipulihkan | 6-12 November 2026 |
-| Kunjungan 2: demo seluruh inkremen dan uji terima | 13-14 November 2026 |
+| Kunjungan 3: demo seluruh inkremen dan uji terima | 13-14 November 2026 |
 | Analisis perbandingan, penulisan Bab 5 dan Bab 6 | 15-20 November 2026 |
 | Penulisan Bab 7 dan perbaikan naskah | setelah 20 November 2026 |

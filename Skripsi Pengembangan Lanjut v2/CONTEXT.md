@@ -76,13 +76,13 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 
 ## Keputusan metode (Tahap 3, 7 Oktober 2026)
 
-- **SDLC: Incremental** (Pressman 2010, hlm. 41-42; diperiksa langsung dari PDF). Analisis kebutuhan seluruh fitur di awal (= Bab 4), lalu rancangan-implementasi-pengujian per inkremen. **Alasan utama sejak 7 Oktober: S3 satu pengembang + tenggat tetap (Pressman hlm. 42, "particularly useful when staffing is unavailable for a complete implementation by the business deadline")**; evaluasi pengguna tidak lagi jadi alasan utama.
+- **SDLC: Incremental** (Pressman 2010, hlm. 41-42; diperiksa langsung dari PDF). Analisis kebutuhan seluruh fitur di awal (= Bab 4), lalu rancangan-implementasi-pengujian per inkremen. **Alasan utama sejak 7 Oktober: S3 satu pengembang + tenggat tetap (Pressman hlm. 42, "particularly useful when staffing is unavailable for a complete implementation by the business deadline")**; alasan kedua: evaluasi produk inti (inkremen 1) oleh pengawas, Pressman hlm. 41.
 - Dasar tanpa produksi: Pressman hlm. 41, "*core product is used by the customer (or undergoes detailed evaluation)*". "Pengiriman" inkremen = pemasangan ke staging + evaluasi; ditulis terbuka di Bab 3.
 - Kondisi penentu: S1 kebutuhan sebagian besar jelas tetapi bisa berubah; S2 pengguna hanya dua sesi resmi; S3 pengembang satu orang; S4 harus terintegrasi dengan sistem yang berjalan; S5 ketergantungan antarfitur; S6 Panduan poin 10 (iterasi sesuai kasus); S7 Bab 4 lebih dulu.
 - Ditolak: Prototyping (kebutuhan relatif jelas, akses pengguna terbatas), RAD (tim dan JAD; McLeod hlm. 208), Scrum/XP (tanpa tim/PO), Spiral (analisis risiko formal). Waterfall paling dekat; kalah pada S1, S5, S6. Tulis perbandingannya jujur.
 - **Inkremen:** 1 = F1 + F2 (M1, fondasi); 2 = F3 (M2); 3 = F5 + F4 (M3). **F6 dikeluarkan**, masuk saran di Bab Penutup.
-- **Syarat selesai inkremen:** seluruh kasus uji black box inkremen lulus (terotomasi) + regresi fitur lama lulus + telaah pembimbing dicatat di lembar bimbingan sebagai rencana inkremen berikutnya. Demo per inkremen DIHAPUS (7 Oktober).
-- **Dua kunjungan** (7 Oktober, menggantikan rencana empat): (1) ±12-13 Okt konfirmasi + validasi BPMN as-is/to-be, matriks hak akses, sketsa layar; (2) ±13-14 Nov demo seluruh inkremen + uji terima per peran. Luring, bukan daring.
+- **Syarat selesai inkremen:** kasus uji black box lulus (terotomasi) + regresi lulus + evaluasi dicatat sebagai rencana inkremen berikutnya (inkremen 1 oleh pengawas di kunjungan 2; semua inkremen ditelaah pembimbing).
+- **Tiga kunjungan** (7 Oktober, final): (1) ±12-13 Okt konfirmasi + validasi BPMN as-is/to-be, matriks hak akses, sketsa layar; (2) ±28 Okt evaluasi inkremen 1 (produk inti) oleh pengawas + tinjauan sketsa F3; (3) ±13-14 Nov demo seluruh inkremen + uji terima per peran. Luring.
 - **Semua kunjungan ke perusahaan utama saja** (7 Oktober): pengawasnya mewakili ketiga perusahaan dan sudah memantau audit. Pengawas = kandidat peran pemeriksa (F3) dan pembaca jejak audit (F5); pastikan di butir B2 dan C4.
 - **Tenggat:** Bab 4 selesai 20 Oktober; **Bab 6 selesai 20 November** (satu inkremen = satu minggu, jadwal di Draf Bab 3 Tabel 3.3).
 - **Alat:** Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5; Java 21 sudah ada).
