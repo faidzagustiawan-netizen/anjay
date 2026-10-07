@@ -1,0 +1,65 @@
+# BAB 1 PENDAHULUAN
+
+<!--
+Draf 2, 7 Oktober 2026 (8 temuan penilaian diterapkan). Ditulis dari "Kerangka Bab 1-4.md".
+Penanda [VERIFIKASI KODE] = klaim yang harus dicek ke repositori sistem.
+Penanda [KONFIRMASI Xn] = angka/keterangan yang menunggu sesi konfirmasi (kode butir lembar konfirmasi). Hapus penanda setelah terkonfirmasi.
+Seluruh sitasi sudah dicocokkan ke PDF-nya (halaman tercetak):
+- Kim, et al. (2020) hlm. 165-166; Joint Task Force (2020) hlm. 22 (AC-2(9)), 36 (AC-5), 67 (AU-3), 132 (IA-2);
+- Moh, et al. (2024) hlm. 220-221; Permen PUPR 11/2019 Pasal 11 ayat (2) huruf e + Lampiran angka 6 huruf b butir 3;
+- UU 8/1999 Pasal 4 huruf c; UU 27/2022 Pasal 31; Majid, Santoso dan Siswanto (2026) hlm. 1142, 1144; Pressman (2010) hlm. 41-42.
+-->
+
+## 1.1 Latar Belakang
+
+Sebuah sistem informasi yang datanya diisi oleh beberapa bidang dan sebagian diterbitkan kepada pihak luar membutuhkan pengendalian internal yang tidak bertumpu pada kepercayaan antarpegawai. Pada sistem akuntansi, pemisahan tugas (*segregation of duties*) tetap menjadi fokus utama pengendalian internal. Masalah pemisahan tugas banyak disebut sebagai penyebab kelemahan pengendalian, sedangkan pemisahan tugas itu sendiri mencegah kecurangan dengan mempersempit peluang kolusi (Kim, et al., 2020). Kerangka pengendalian keamanan sistem informasi juga mensyaratkan setiap pengguna teridentifikasi secara unik, membatasi akun bersama karena akun semacam itu menghilangkan akuntabilitas, serta mewajibkan catatan audit memuat jenis, waktu, hasil, dan identitas pelaku setiap kejadian (Joint Task Force, 2020).
+
+PodoRukun Track adalah sistem informasi berbasis web dan aplikasi bergerak yang dipakai tiga perusahaan pengembang perumahan. Melalui panel admin, tim teknis mencatat progres pembangunan dan foto dokumentasi, bagian keuangan mencatat pembayaran, dan bagian pemasaran mengelola penjualan unit. Progres yang disimpan langsung tampil pada aplikasi pembeli dan memicu notifikasi WhatsApp serta notifikasi aplikasi. Sistem ini sudah memiliki pembatasan akses dan pencatatan audit, tetapi cakupannya terbatas [VERIFIKASI KODE].
+
+Penelusuran salinan basis data per 29 Agustus 2026 menemukan tiga masalah. Pertama (M1), setiap perusahaan hanya memiliki satu akun admin; seluruh 382 catatan progres, 1.712 foto, dan 1.332 pembayaran diisi melalui empat akun admin, padahal satu akun dapat dipakai lebih dari lima orang dari berbagai bidang [KONFIRMASI A1]. Akibatnya, pembagian tugas antarbidang tidak tercermin di sistem dan setiap tindakan tidak dapat ditelusuri ke orangnya. Menurut Moh, et al. (2024), berbagi akun di tempat kerja lazim terjadi pada sistem yang dibangun dengan anggapan satu pengguna satu akun. Pengguna akun bersama juga cenderung mengorbankan keamanan demi kemudahan akses.
+
+Kedua (M2), progres langsung terbit kepada pembeli tanpa pemeriksaan orang kedua [KONFIRMASI B1]. Ketiga (M3), catatan audit yang mulai berjalan pada Agustus 2026 hanya mencakup pembayaran, penjualan, dan pengguna, sehingga perubahan progres dan foto tidak tercatat sama sekali, sedangkan 43 penghapusan pembayaran berlangsung permanen dan tidak dapat dipulihkan. Perusahaan belum melaporkan kehilangan data [KONFIRMASI C1], sehingga M3 diperlakukan sebagai risiko pengendalian, bukan keluhan. Sistem juga menyimpan data pribadi pembeli, sedangkan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi mewajibkan pengendali data merekam seluruh kegiatan pemrosesan data pribadi; catatan audit yang belum menyeluruh membuat kewajiban tersebut sulit dibuktikan. Rincian ketiga temuan disajikan pada Bab 4.
+
+Di antara ketiga masalah tersebut, M2 paling langsung dirasakan pembeli. Peraturan Menteri Pekerjaan Umum dan Perumahan Rakyat (PUPR) Nomor 11/PRT/M/2019 mewajibkan perjanjian pendahuluan jual beli memuat kewajiban pelaku pembangunan untuk menginformasikan kemajuan pembangunan kepada pembeli. Undang-Undang Nomor 8 Tahun 1999 juga menetapkan hak konsumen atas informasi yang benar, jelas, dan jujur. Progres yang keliru, misalnya persentase yang berlebih atau foto dari unit lain, langsung sampai kepada pembeli bersama notifikasinya dan tidak dapat ditarik kembali.
+
+Penelitian terdahulu tentang sistem pemantauan pembangunan perumahan umumnya membangun sistem baru untuk menggantikan pelaporan manual atau melalui aplikasi pesan (Wanita, et al., 2023; Herdiansah, et al., 2025; Suharso dan Rahman, 2026). Penelitian yang paling dekat, Majid, Santoso dan Siswanto (2026), menerapkan kendali akses berbasis peran untuk mandor, staf konstruksi, dan pimpinan, serta verifikasi laporan oleh staf konstruksi sebelum informasi disajikan kepada pimpinan. Verifikasi tersebut ditujukan bagi pengambilan keputusan internal, dan penelitian itu tidak mencakup jejak audit maupun penghapusan yang dapat dipulihkan. Dari penelitian yang ditelaah, belum ada yang menerapkan pemisahan tugas sebelum progres terbit kepada pembeli sekaligus melengkapi jejak audit pada sistem yang sudah berjalan.
+
+Berdasarkan masalah tersebut, penelitian ini melakukan pengembangan lanjut fitur pengendalian akses dan jejak audit pada PodoRukun Track. Pengembangan mencakup akun per staf dengan matriks hak akses, penugasan staf per proyek, alur verifikasi progres yang melarang pengaju menyetujui ajuannya sendiri, penghapusan yang dapat dipulihkan, serta jejak audit untuk seluruh entitas. Pengembangan dilakukan dengan model proses *incremental* (Pressman, 2010) dan dievaluasi di lingkungan uji. Keterkaitan masalah, fitur, inkremen, kriteria uji, dan ukuran perbandingan dirangkum pada Tabel 1.1 dan menjadi acuan bab-bab berikutnya.
+
+**Tabel 1.1 Keterkaitan masalah, fitur, dan ukuran keberhasilan**
+
+| Masalah | Fitur | Inkremen | Kriteria uji | Ukuran perbandingan (sebelum → sesudah) |
+|---|---|---|---|---|
+| M1 Akun admin dipakai bersama; pembagian tugas tidak tercermin | F1 Akun per staf dan matriks hak akses; F2 Penugasan staf per proyek | 1 | Setiap peran hanya menjalankan aksi sesuai matriks; staf hanya mengakses proyek yang ditugaskan | Tindakan tertelusur ke orang: akun bersama → individu |
+| M2 Progres terbit tanpa pemeriksaan orang kedua | F3 Alur verifikasi progres (diajukan, disetujui atau dikembalikan, terbit) | 2 | Hanya transisi status yang sah yang diterima; pengaju tidak dapat menyetujui ajuannya sendiri; notifikasi hanya setelah disetujui | Progres yang diperiksa sebelum terbit: 0% → 100% |
+| M3 Perubahan dan penghapusan tidak tertelusur dan tidak dapat dipulihkan | F5 Jejak audit seluruh entitas; F4 Penghapusan yang dapat dipulihkan dengan persetujuan | 3 | Setiap operasi tercatat lengkap (pelaku, waktu, nilai lama dan baru); data terhapus dapat dipulihkan | Entitas teraudit: 3 → seluruhnya; data terhapus yang dapat dipulihkan: tidak ada → seluruhnya |
+
+## 1.2 Rumusan Masalah
+
+1. Bagaimana hasil analisis proses bisnis dan kebutuhan pengembangan lanjut fitur pengendalian akses dan jejak audit pada Sistem Informasi PT PodoRukun untuk mengatasi masalah pada Tabel 1.1?
+2. Bagaimana rancangan dan implementasi pengembangan lanjut yang memenuhi kebutuhan tersebut dan terintegrasi dengan sistem yang berjalan?
+3. Bagaimana hasil pengujian *black box* dan uji terima pengembangan lanjut tersebut?
+4. Bagaimana perbandingan kemampuan pengendalian sistem sebelum dan sesudah pengembangan lanjut?
+
+## 1.3 Tujuan
+
+1. Menganalisis proses bisnis dan menyusun kebutuhan pengembangan lanjut fitur pengendalian akses dan jejak audit pada Sistem Informasi PT PodoRukun.
+2. Merancang dan mengimplementasikan pengembangan lanjut tersebut secara terintegrasi dengan sistem yang berjalan.
+3. Menguji hasil pengembangan lanjut dengan pengujian *black box* dan uji terima.
+4. Membandingkan kemampuan pengendalian sistem sebelum dan sesudah pengembangan lanjut berdasarkan ukuran pada Tabel 1.1.
+
+## 1.4 Manfaat
+
+1. Bagi perusahaan pengguna, penelitian ini menghasilkan rancangan dan implementasi pengendalian akses dan jejak audit yang sudah teruji dan siap dipertimbangkan untuk diterapkan.
+2. Bagi pembeli, alur verifikasi memastikan informasi progres yang diterima sudah diperiksa orang kedua.
+3. Bagi keilmuan sistem informasi, penelitian ini memberi contoh penerapan pemisahan tugas dan jejak audit melalui pengembangan lanjut pada sistem informasi perusahaan pengembang perumahan.
+
+## 1.5 Batasan Masalah
+
+1. Hasil pengembangan diimplementasikan dan dievaluasi di lingkungan uji menggunakan salinan basis data yang dianonimkan; keputusan penerapan pada sistem produksi berada di luar lingkup penelitian.
+2. Pengembangan mencakup panel admin berbasis web beserta layanan *backend*-nya. Aplikasi bergerak untuk pembeli menjadi lingkup penelitian lain dan hanya terdampak pada waktu pengiriman notifikasi.
+3. Perbandingan mengukur kemampuan pengendalian sistem, bukan efisiensi operasional perusahaan.
+
+## 1.6 Sistematika Pembahasan
+
+Bab 1 Pendahuluan memuat latar belakang, rumusan masalah, tujuan, manfaat, dan batasan masalah. Bab 2 Landasan Kepustakaan memuat kajian penelitian terdahulu dan teori yang dipakai pada analisis, perancangan, dan pengujian. Bab 3 Metodologi Penelitian menjelaskan tipe penelitian, model proses *incremental*, serta cara pengumpulan data, analisis, perancangan, implementasi, pengujian, dan perbandingan. Bab 4 Analisis Kebutuhan menyajikan proses bisnis yang berjalan dan usulannya, analisis masalah, serta kebutuhan dan pemodelannya. Bab 5 Perancangan dan Implementasi menyajikan hasil tiap inkremen. Bab 6 Pengujian dan Analisis Perbandingan menyajikan hasil pengujian *black box*, uji terima, dan perbandingan sebelum dan sesudah pengembangan. Bab 7 Penutup memuat kesimpulan dan saran.

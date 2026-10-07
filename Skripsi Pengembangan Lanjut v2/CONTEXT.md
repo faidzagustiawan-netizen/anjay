@@ -96,3 +96,5 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - [x] Tahap 3: pemilihan SDLC (Incremental, 7 Oktober)
 - [x] Tahap 4: kerangka bab (`Proposal/Kerangka Bab 1-4.md`, 4 rumusan masalah) + lembar konfirmasi md/docx (7 Oktober)
 - [ ] Tahap 5: penulisan Bab 1-4
+  - [x] Bab 1 draf 2 (`Proposal/Draf Bab 1.md`, 7 Oktober): disetujui setelah 8 temuan penilaian diterapkan. Sisa penanda: [KONFIRMASI A1/B1/C1] (sesi perusahaan), [VERIFIKASI KODE] (pengendalian akses dan audit yang sudah ada).
+  - Susunan bab skripsi disetujui: Bab 4 Analisis Kebutuhan; Bab 5 Perancangan dan Implementasi (per inkremen); Bab 6 Pengujian dan Analisis Perbandingan; Bab 7 Penutup.
