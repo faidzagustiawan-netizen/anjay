@@ -11,7 +11,11 @@ Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi kepu
   - M1 akun admin dipakai bersama, pembagian tugas tidak tercermin; M2 progres terbit ke pembeli tanpa pemeriksaan; M3 hapus permanen dan audit belum mencakup fitur inti.
   - F1 akun per staf + matriks hak akses; F2 penugasan staf per proyek; F3 alur verifikasi progres; F4 hapus aman; F5 jejak audit seluruh entitas; F6 (opsional) pengingat.
   - **Hasil pengembangan hanya untuk skripsi, tidak dipakai perusahaan di produksi** (7 Oktober 2026). Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (staging) dengan salinan basis data teranonimkan. Keputusan penerapan ke produksi di luar lingkup.
-  - Tiga hal belum pasti (jumlah pemakai akun admin, ada tidaknya pemeriksaan progres, pernah tidaknya data terhapus) dikonfirmasi ke perusahaan.
+  - Keterangan awal penulis (7 Oktober 2026, belum resmi): satu akun admin bisa dipakai lebih dari 5 orang lintas bidang; tidak ada pemeriksaan progres sebelum terbit; tidak ada laporan data terhapus/salah ubah (M3 ditulis sebagai risiko pengendalian, bukan keluhan); uji terima dan demo per inkremen "perlu diusahakan"; salinan basis data boleh dipakai. Dikonfirmasi resmi lewat `Proposal/Lembar Konfirmasi Perusahaan.md`. Bila F3 tidak dikehendaki perusahaan (B2), F3 dikeluarkan.
+
+## Judul kerja (7 Oktober 2026)
+
+**Pengembangan Lanjut Fitur Pengendalian Akses dan Jejak Audit pada Sistem Informasi PT PodoRukun** (13 kata). Lingkup seluruh sistem, karena pembatasan akses dan jejak audit berlaku di semua modul. F3 verifikasi progres diposisikan sebagai pemisahan tugas dinamis di dalam pengendalian akses. Berbeda dari judul bahan bimbingan; sampaikan ke Pak Mahrus.
 
 ## Tenggat
 
@@ -77,7 +81,8 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - Kondisi penentu: S1 kebutuhan sebagian besar jelas tetapi bisa berubah; S2 pengguna hanya dua sesi resmi; S3 pengembang satu orang; S4 harus terintegrasi dengan sistem yang berjalan; S5 ketergantungan antarfitur; S6 Panduan poin 10 (iterasi sesuai kasus); S7 Bab 4 lebih dulu.
 - Ditolak: Prototyping (kebutuhan relatif jelas, akses pengguna terbatas), RAD (tim dan JAD; McLeod hlm. 208), Scrum/XP (tanpa tim/PO), Spiral (analisis risiko formal). Waterfall paling dekat; kalah pada S1, S5, S6. Tulis perbandingannya jujur.
 - **Inkremen:** 1 = F1 + F2 (M1, fondasi); 2 = F3 (M2); 3 = F5 + F4 (M3). **F6 dikeluarkan**, masuk saran di Bab Penutup.
-- **Syarat selesai inkremen:** seluruh kasus uji black box inkremen lulus (terotomasi) + regresi fitur lama lulus + demo daring 15-30 menit ke satu perwakilan perusahaan (di luar dua sesi resmi); masukan demo menjadi rencana inkremen berikutnya.
+- **Syarat selesai inkremen:** seluruh kasus uji black box inkremen lulus (terotomasi) + regresi fitur lama lulus + demo **luring** 15-30 menit ke satu perwakilan perusahaan; masukan demo menjadi rencana inkremen berikutnya. Daring dan video ditolak: budaya perusahaan lebih sopan dan efektif bila diminta langsung.
+- **Empat kunjungan:** (1) konfirmasi, (2) demo inkremen 1, (3) demo inkremen 2, (4) demo inkremen 3 + uji terima.
 - **Integrasi** dibuktikan pada salinan kode dan basis data sistem berjalan (migrasi data lama + uji regresi).
 - **Analisis perbandingan (poin 9):** kemampuan pengendalian sistem lama vs baru dengan skenario sama (entitas teraudit, aksi tertelusur ke orang, progres terverifikasi sebelum terbit, data terhapus yang dapat dipulihkan) + BPMN as-is vs to-be. Bukan dampak efisiensi (tidak ada data operasional; menghindari irisan dengan Dama).
 - **Uji terima:** staf perusahaan per peran di staging; perusahaan kemungkinan bersedia, dipastikan di sesi konfirmasi.
