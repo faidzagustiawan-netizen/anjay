@@ -1,0 +1,99 @@
+# BAB 2 LANDASAN KEPUSTAKAAN
+
+<!--
+Draf 1, 7 Oktober 2026. Ditulis dari "Kerangka Bab 1-4.md" bagian 3. Hanya teori yang dipakai di Bab 3-4.
+Halaman tercetak setiap sitasi sudah dicek ke PDF:
+- Pressman (2010): 41-42 incremental; 450-451 V&V; 462 regresi; 468 uji terima; 497 finite state modeling; 498 EP dan BVA; 762-763 evolusi dan pemeliharaan.
+- Kim, et al. (2020): 165-166, 167 (catatan kaki 5 SoD statis/dinamis). Joint Task Force (2020): 22 AC-2(9), 36 AC-5 dan AC-6, 67 AU-3, 132 IA-2.
+- Moh, et al. (2024): 219-220. Anas, Elgamal dan Youssef (2024): 773. Yuricha dan Phan (2023): 342. OWASP (2021): 36 (V4), 44-45 (V7).
+- Regueiro, et al. (2021): hlm. 2 artikel 341. Rehman, Shafiq dan Ullah (2022): abstrak dan simpulan artikel 1037. UU 27/2022: Pasal 31, 43, 44.
+- Dumas, et al. (2018): 17 (as-is), 22 (to-be), 159 (penemuan proses), 229 (issue register), 297 (rancangan ulang). OMG (2013): 25-26. OMG (2017): 305 state machine, 639-640 use case dan aktor.
+Penanda [TAMBAH BILA DIDAPAT] = sumber yang direncanakan tetapi PDF-nya belum ada; jangan disitasi sebelum dibaca.
+-->
+
+Bab ini memuat kajian penelitian terdahulu dan teori yang dipakai pada analisis, perancangan, dan pengujian. Setiap subbab 2.2-2.9 hanya memuat konsep yang dirujuk kembali pada Bab 3 dan Bab 4.
+
+## 2.1 Kajian Pustaka
+
+Tabel 2.1 membandingkan sepuluh penelitian terdahulu menurut objek dan empat kemampuan pengendalian yang menjadi fokus penelitian ini. Tanda "-" berarti kemampuan tersebut tidak dibahas dalam artikelnya.
+
+**Tabel 2.1 Perbandingan penelitian terdahulu**
+
+| Penelitian | Objek | Kendali akses berbasis peran | Verifikasi sebelum data dipakai pihak lain | Jejak audit | Sistem yang sudah berjalan |
+|---|---|---|---|---|---|
+| Majid, Santoso dan Siswanto (2026) | Pembangunan perumahan | Ya (mandor, staf konstruksi, pimpinan) | Ya, laporan diverifikasi staf konstruksi sebelum tampil ke pimpinan | - | Tidak, sistem baru |
+| Herdiansah, et al. (2025) | Pembangunan unit rumah | - | - | - | Tidak, sistem baru |
+| Wanita, et al. (2023) | Progres pembangunan perumahan | - | - | - | Tidak, sistem baru |
+| Suharso dan Rahman (2026) | Penjualan dan konstruksi perumahan | - | - | - | Tidak, sistem baru |
+| Rofi'ah dan Lutfi (2024) | Proyek pekerjaan umum | Ya | Ya, oleh petugas dinas | - | Tidak, sistem baru |
+| Asrofi, Kasmawi dan Ristra (2026) | Administrasi masjid | Ya, diuji per peran | - | - | Tidak, sistem baru |
+| Yuricha dan Phan (2023) | Rantai pasok | Ya, izin per modul | - | - | - |
+| Al Imran, et al. (2026) | Penerimaan mahasiswa | - | Ya, verifikasi dokumen dalam alur kerja | - | Tidak, sistem baru |
+| Wantah, et al. (2026) | Pengadaan barang | Ya (staf, penyetuju, admin) | Ya, persetujuan berjenjang | Riwayat pengajuan | Tidak, sistem baru |
+| Dewi dan Asmunin (2026) | Pencatatan transaksi | Ya | - | Ya, log aktivitas | Tidak, sistem baru |
+| **Penelitian ini** | **Sistem informasi pengembang perumahan** | **Ya, akun per staf dan penugasan per proyek** | **Ya, sebelum progres terbit ke pembeli; pengaju tidak dapat menyetujui ajuannya sendiri** | **Ya, seluruh entitas, nilai lama dan baru** | **Ya, pengembangan lanjut** |
+
+Penelitian pada objek perumahan berfokus pada pencatatan dan penyajian progres, sedangkan kendali akses, verifikasi, dan jejak audit muncul terpisah pada penelitian di bidang lain. Dari penelitian yang ditelaah, belum ada yang menggabungkan ketiganya, dan seluruhnya membangun sistem baru. Di tingkat internasional, pemantauan progres konstruksi diarahkan pada otomasi berbasis visi komputer, tetapi praktik di lapangan masih manual dan otomasi tersebut masih bersifat eksperimental serta tetap membutuhkan campur tangan manusia (Rehman, Shafiq dan Ullah, 2022). Karena itu, penelitian ini menempatkan pemeriksaan progres pada manusia melalui alur verifikasi. Penelitian ini mengisi celah tersebut dengan menambahkan ketiga kemampuan itu pada sistem yang sudah dipakai, sehingga integrasi dengan data dan fitur lama ikut menjadi bagian dari masalah yang diselesaikan.
+
+## 2.2 Pengembangan Lanjut Perangkat Lunak
+
+Perangkat lunak yang dipakai dalam lingkungan nyata harus terus diadaptasi, dan fungsinya harus terus bertambah agar pengguna tetap puas (Lehman, 1997 disitasi dalam Pressman, 2010, p.762). Sebagian besar perangkat lunak yang berjalan pernah dipindahkan ke platform baru, disesuaikan dengan perubahan teknologi, dan ditingkatkan untuk memenuhi kebutuhan baru pengguna (Pressman, 2010, p.763). Peningkatan semacam ini adalah pengembangan lanjut. [TAMBAH BILA DIDAPAT: jenis pemeliharaan perfektif menurut ISO/IEC/IEEE 14764:2022 atau SWEBOK v4.0.]
+
+Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi yang sudah berjalan. Uji regresi, yaitu menjalankan ulang sebagian pengujian yang sudah pernah dilakukan, memastikan perubahan tidak menimbulkan efek samping pada fungsi lama (Pressman, 2010, p.462). Prinsip ini dipakai pada 3.7 untuk membuktikan integrasi.
+
+## 2.3 Pemisahan Tugas
+
+Pemisahan tugas membagi kewenangan atas suatu proses kepada lebih dari satu orang, sehingga tidak ada satu orang pun yang dapat menyelesaikan proses yang rawan sendirian. Masalah pemisahan tugas banyak disebut sebagai penyebab kelemahan pengendalian internal, dan pemisahan tugas mencegah kecurangan dengan mempersempit peluang kolusi (Kim, et al., 2020). Kendali keamanan sistem informasi menerjemahkannya menjadi dua langkah: mengidentifikasi tugas yang harus dipisahkan, lalu menetapkan otorisasi akses yang menegakkan pemisahan itu (Joint Task Force, 2020, p.36).
+
+Kim, et al. (2020, p.167) membedakan dua bentuk pemisahan tugas dalam kendali akses berbasis peran:
+
+1. Pemisahan tugas statis membatasi kombinasi peran pada saat peran diberikan kepada seseorang. Bentuk ini diterapkan melalui matriks hak akses (F1).
+2. Pemisahan tugas dinamis membatasi penggunaan hak pada saat transaksi diproses. Bentuk ini diterapkan pada alur verifikasi progres (F3): seorang staf boleh memiliki hak mengajukan dan hak menyetujui, tetapi sistem menolak persetujuan atas ajuannya sendiri.
+
+Pembedaan ini menjadi dasar bahwa alur verifikasi progres termasuk pengendalian akses, sebagaimana tercermin pada judul penelitian.
+
+## 2.4 Identitas Unik dan Kendali Akses Berbasis Peran
+
+Pemisahan tugas hanya dapat ditegakkan bila setiap tindakan dapat dikaitkan dengan satu orang. Karena itu, setiap pengguna harus diidentifikasi secara unik (Joint Task Force, 2020, p.132), sedangkan akun bersama hanya boleh dipakai dengan syarat tertentu karena menghilangkan akuntabilitas (Joint Task Force, 2020, p.22). Dalam praktik, berbagi akun justru lazim terjadi karena banyak sistem dibangun dengan anggapan satu pengguna satu akun, dan pengguna akun bersama cenderung mengorbankan keamanan demi kemudahan akses (Moh, et al., 2024).
+
+Kendali akses berbasis peran (*role-based access control*, RBAC) mengelompokkan pengguna ke dalam peran, lalu setiap peran diberi daftar izin per modul. Dua pengguna dalam bagian yang sama dapat memiliki izin berbeda, misalnya boleh membuat pesanan tetapi tidak boleh menyetujuinya (Yuricha dan Phan, 2023). Pemberian izin mengikuti prinsip hak minimum: pengguna hanya mendapat akses yang diperlukan untuk tugasnya (Joint Task Force, 2020, p.36). Dalam penelitian ini, peran dan izinnya disusun sebagai matriks hak akses pada 4.4.
+
+Kendali akses yang rusak (*broken access control*) menempati urutan pertama kerentanan aplikasi web dalam OWASP Top 10 tahun 2021 (Anas, Elgamal dan Youssef, 2024). Karena itu, OWASP Foundation (2021) mensyaratkan kendali akses ditegakkan di sisi server, mengikuti hak minimum, tetap aman ketika terjadi galat, dan melindungi setiap operasi buat, baca, ubah, dan hapus dari akses ke data milik pihak lain (persyaratan 4.1.1, 4.1.3, 4.1.5, dan 4.2.1). Persyaratan ini menjadi sumber kasus uji F1 dan F2.
+
+## 2.5 Jejak Audit dan Penghapusan yang Dapat Dipulihkan
+
+Jejak audit adalah catatan kronologis tentang siapa melakukan apa, kapan, dan dengan hasil apa. Setiap catatan audit harus memuat jenis kejadian, waktu, tempat, sumber, hasil, dan identitas pihak yang terlibat (Joint Task Force, 2020, p.67). OWASP Foundation (2021) menambahkan bahwa kegagalan kendali akses juga harus dicatat, setiap catatan harus cukup untuk menelusuri urutan kejadian, dan catatan harus terlindung dari akses serta perubahan yang tidak sah (persyaratan 7.1.3, 7.1.4, dan 7.3.3). Perlindungan ini penting karena catatan audit yang disimpan dengan cara biasa rentan dimanipulasi sehingga integritasnya hilang (Regueiro, et al., 2021). Untuk F5, penelitian ini menambahkan nilai lama dan nilai baru pada setiap perubahan, sehingga data yang keliru dapat ditelusuri dan dikembalikan.
+
+Kewajiban yang sama datang dari peraturan. Undang-Undang Nomor 27 Tahun 2022 mewajibkan pengendali data pribadi merekam seluruh kegiatan pemrosesan data pribadi (Pasal 31). Undang-undang yang sama juga mewajibkan data pribadi dihapus bila tidak lagi diperlukan dan dimusnahkan bila masa retensinya habis (Pasal 43 dan 44). Kedua kewajiban ini menjadi batas rancangan F4: data yang dihapus disimpan sementara agar dapat dipulihkan bila penghapusannya keliru, tetapi tidak disimpan tanpa batas waktu.
+
+## 2.6 Model Proses *Incremental*
+
+Model *incremental* dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup pekerjaan tidak memungkinkan proses yang sepenuhnya linear. Setiap inkremen menjalankan urutan komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan, sehingga fungsi bertambah dari satu inkremen ke inkremen berikutnya (Pressman, 2010, pp.41-42). Inkremen pertama biasanya berupa produk inti yang dipakai pelanggan atau dievaluasi secara rinci, dan hasil pemakaian atau evaluasi itu menjadi dasar rencana inkremen berikutnya (Pressman, 2010, pp.41-42). Ketentuan "atau dievaluasi" inilah yang memungkinkan model ini dipakai walaupun hasil penelitian tidak dipasang pada sistem produksi.
+
+Pemilihan model proses tidak dapat dilepaskan dari konteks proyek. Survei terhadap perusahaan perangkat lunak di Eropa menunjukkan bahwa pendekatan pengembangan dipilih dan dipadukan sesuai kebutuhan tiap proyek, bukan mengikuti satu model untuk semua keadaan (Kuhrmann, et al., 2019). Perbandingan model proses untuk kasus ini disajikan pada 3.3.
+
+## 2.7 Analisis dan Pemodelan Proses Bisnis
+
+Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Dumas, et al. (2018) menyebut tahap ini penemuan proses (*process discovery*), yang menghasilkan model proses saat ini (*as-is*) (p.17), melalui wawancara dengan pelaku proses, pengamatan, dan penelaahan dokumen (p.159). Masalah yang ditemukan dicatat dalam *issue register*, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah (p.229). Rancangan ulang proses kemudian menghasilkan model proses usulan (*to-be*) (p.22) secara sistematis, bukan sebagai kegiatan ad hoc (p.297). Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model *as-is* dan *to-be* untuk menunjukkan perbaikan alur kerja.
+
+Model proses digambar dengan *Business Process Model and Notation* (BPMN). Perilaku proses dinyatakan dengan tiga objek alir, yaitu *event*, *activity*, dan *gateway* (Object Management Group, 2013, p.25), sedangkan pembagian tanggung jawab antarpelaku digambarkan dengan *pool* dan *lane* (Object Management Group, 2013, p.26). Pembagian *lane* per bidang memperlihatkan secara langsung tugas mana yang dikerjakan siapa, sehingga masalah pemisahan tugas pada M1 dan M2 dapat ditunjukkan pada model *as-is*.
+
+## 2.8 Pemodelan Berorientasi Objek
+
+Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur; penelitian ini memakai pendekatan berorientasi objek dengan *Unified Modeling Language* (UML). Tiga diagram dipakai pada analisis dan perancangan:
+
+1. Diagram *use case* menyatakan perilaku sistem dari sudut pandang aktor, yaitu peran yang dimainkan pengguna atau sistem lain ketika berinteraksi dengan sistem (Object Management Group, 2017, pp.639-640). Aktor pada penelitian ini adalah peran pada matriks hak akses.
+2. Diagram *state machine* memodelkan perilaku yang digerakkan kejadian dengan formalisme mesin keadaan hingga, termasuk urutan interaksi yang sah (Object Management Group, 2017, p.305). Diagram ini menetapkan status progres pada F3 (diajukan, dikembalikan, disetujui, terbit) beserta transisi yang diizinkan.
+3. Diagram kelas dan diagram sekuens menggambarkan struktur data dan urutan pemanggilan pada rancangan (Pressman, 2010, pp.841-862).
+
+## 2.9 Pengujian *Black Box* dan Uji Terima
+
+Pengujian dibagi menjadi verifikasi, yang memastikan perangkat lunak menjalankan fungsinya dengan benar, dan validasi, yang memastikan perangkat lunak dapat ditelusuri ke kebutuhan pelanggan (Pressman, 2010, pp.450-451). Penelitian ini memakai pengujian *black box* untuk verifikasi dan uji terima untuk validasi, sesuai syarat B.1.1.4 poin 6 dan 8.
+
+Kasus uji *black box* diturunkan dengan tiga teknik:
+
+1. *Equivalence partitioning* membagi masukan ke dalam kelas sah dan tidak sah; misalnya kondisi boolean menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010, p.498). Fedianto, Aditiawan dan Al Haromainy (2024) memakai teknik ini untuk menguji formulir dan menemukan masukan kosong yang tidak ditangani. Pada penelitian ini, teknik yang sama dipakai untuk menguji kombinasi peran dan aksi pada matriks hak akses.
+2. *Boundary value analysis* memilih nilai di tepi kelas karena kesalahan lebih sering terjadi di batas masukan (Pressman, 2010, p.498).
+3. Pemodelan keadaan hingga (*finite state modeling*) menurunkan kasus uji dari keadaan dan transisi perangkat lunak (Pressman, 2010, p.497). Teknik ini dipakai untuk menguji setiap transisi status F3, baik yang sah maupun yang harus ditolak.
+
+Kasus uji dijalankan secara otomatis, seperti yang dilakukan Ayu, et al. (2024) dengan alat pengujian otomatis, dan dijalankan ulang sebagai uji regresi pada setiap inkremen. Uji terima dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010, p.468). Berbeda dengan uji terima berbasis kuesioner seperti pada Putri, Afriansyah dan Prayesy (2025), uji terima penelitian ini berbasis skenario per peran, karena yang diuji adalah apakah setiap peran dapat dan tidak dapat melakukan tindakan tertentu, bukan tingkat kepuasan.

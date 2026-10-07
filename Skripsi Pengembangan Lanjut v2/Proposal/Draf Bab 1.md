@@ -6,8 +6,8 @@ Penanda [VERIFIKASI KODE] = klaim yang harus dicek ke repositori sistem.
 Penanda [KONFIRMASI Xn] = angka/keterangan yang menunggu sesi konfirmasi (kode butir lembar konfirmasi). Hapus penanda setelah terkonfirmasi.
 Seluruh sitasi sudah dicocokkan ke PDF-nya (halaman tercetak):
 - Kim, et al. (2020) hlm. 165-166; Joint Task Force (2020) hlm. 22 (AC-2(9)), 36 (AC-5), 67 (AU-3), 132 (IA-2);
-- Moh, et al. (2024) hlm. 220-221; Permen PUPR 11/2019 Pasal 11 ayat (2) huruf e + Lampiran angka 6 huruf b butir 3;
-- UU 8/1999 Pasal 4 huruf c; UU 27/2022 Pasal 31; Majid, Santoso dan Siswanto (2026) hlm. 1142, 1144; Pressman (2010) hlm. 41-42.
+- Moh, et al. (2024) hlm. 219-220; Permen PUPR 11/2019 Pasal 11 ayat (2) huruf e + Lampiran angka 6 huruf b butir 3;
+- UU 8/1999 Pasal 4 huruf c; UU 27/2022 Pasal 31; Shabrina dan Aminah (2022) hlm. 906-907; Majid, Santoso dan Siswanto (2026) hlm. 1142, 1144; Pressman (2010) hlm. 41-42.
 -->
 
 ## 1.1 Latar Belakang
@@ -20,7 +20,7 @@ Penelusuran salinan basis data per 29 Agustus 2026 menemukan tiga masalah. Perta
 
 Kedua (M2), progres langsung terbit kepada pembeli tanpa pemeriksaan orang kedua [KONFIRMASI B1]. Ketiga (M3), catatan audit yang mulai berjalan pada Agustus 2026 hanya mencakup pembayaran, penjualan, dan pengguna, sehingga perubahan progres dan foto tidak tercatat sama sekali, sedangkan 43 penghapusan pembayaran berlangsung permanen dan tidak dapat dipulihkan. Perusahaan belum melaporkan kehilangan data [KONFIRMASI C1], sehingga M3 diperlakukan sebagai risiko pengendalian, bukan keluhan. Sistem juga menyimpan data pribadi pembeli, sedangkan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi mewajibkan pengendali data merekam seluruh kegiatan pemrosesan data pribadi; catatan audit yang belum menyeluruh membuat kewajiban tersebut sulit dibuktikan. Rincian ketiga temuan disajikan pada Bab 4.
 
-Di antara ketiga masalah tersebut, M2 paling langsung dirasakan pembeli. Peraturan Menteri Pekerjaan Umum dan Perumahan Rakyat (PUPR) Nomor 11/PRT/M/2019 mewajibkan perjanjian pendahuluan jual beli memuat kewajiban pelaku pembangunan untuk menginformasikan kemajuan pembangunan kepada pembeli. Undang-Undang Nomor 8 Tahun 1999 juga menetapkan hak konsumen atas informasi yang benar, jelas, dan jujur. Progres yang keliru, misalnya persentase yang berlebih atau foto dari unit lain, langsung sampai kepada pembeli bersama notifikasinya dan tidak dapat ditarik kembali.
+Di antara ketiga masalah tersebut, M2 paling langsung dirasakan pembeli. Peraturan Menteri Pekerjaan Umum dan Perumahan Rakyat (PUPR) Nomor 11/PRT/M/2019 mewajibkan perjanjian pendahuluan jual beli memuat kewajiban pelaku pembangunan untuk menginformasikan kemajuan pembangunan kepada pembeli. Undang-Undang Nomor 8 Tahun 1999 juga menetapkan hak konsumen atas informasi yang benar, jelas, dan jujur, dan pada sengketa keterlambatan penyerahan rumah hak tersebut termasuk yang belum terpenuhi (Shabrina dan Aminah, 2022). Progres yang keliru, misalnya persentase yang berlebih atau foto dari unit lain, langsung sampai kepada pembeli bersama notifikasinya dan tidak dapat ditarik kembali.
 
 Penelitian terdahulu tentang sistem pemantauan pembangunan perumahan umumnya membangun sistem baru untuk menggantikan pelaporan manual atau melalui aplikasi pesan (Wanita, et al., 2023; Herdiansah, et al., 2025; Suharso dan Rahman, 2026). Penelitian yang paling dekat, Majid, Santoso dan Siswanto (2026), menerapkan kendali akses berbasis peran untuk mandor, staf konstruksi, dan pimpinan, serta verifikasi laporan oleh staf konstruksi sebelum informasi disajikan kepada pimpinan. Verifikasi tersebut ditujukan bagi pengambilan keputusan internal, dan penelitian itu tidak mencakup jejak audit maupun penghapusan yang dapat dipulihkan. Dari penelitian yang ditelaah, belum ada yang menerapkan pemisahan tugas sebelum progres terbit kepada pembeli sekaligus melengkapi jejak audit pada sistem yang sudah berjalan.
 
