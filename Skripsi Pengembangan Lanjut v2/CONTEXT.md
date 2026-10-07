@@ -10,6 +10,7 @@ Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi kepu
 - Arah disetujui Pak Mahrus 6 Oktober 2026, boleh dikembangkan lagi. Dasar: `Proposal/Bahan Bimbingan - Usulan Pengembangan Lanjut (Pak Mahrus).docx`.
   - M1 akun admin dipakai bersama, pembagian tugas tidak tercermin; M2 progres terbit ke pembeli tanpa pemeriksaan; M3 hapus permanen dan audit belum mencakup fitur inti.
   - F1 akun per staf + matriks hak akses; F2 penugasan staf per proyek; F3 alur verifikasi progres; F4 hapus aman; F5 jejak audit seluruh entitas; F6 (opsional) pengingat.
+  - **Hasil pengembangan hanya untuk skripsi, tidak dipakai perusahaan di produksi** (7 Oktober 2026). Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (staging) dengan salinan basis data teranonimkan. Keputusan penerapan ke produksi di luar lingkup.
   - Tiga hal belum pasti (jumlah pemakai akun admin, ada tidaknya pemeriksaan progres, pernah tidaknya data terhapus) dikonfirmasi ke perusahaan.
 
 ## Tenggat
@@ -69,12 +70,24 @@ Catatan: berbeda dengan v1, uji terima dan analisis perbandingan **wajib** di v2
 
 Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 500-235 (white box), ISO/IEC 25010 preview, Sibthorp dkk.
 
+## Keputusan metode (Tahap 3, 7 Oktober 2026)
+
+- **SDLC: Incremental** (Pressman 2010, hlm. 41-42; diperiksa langsung dari PDF). Analisis kebutuhan seluruh fitur di awal (= Bab 4), lalu rancangan-implementasi-pengujian per inkremen.
+- Dasar tanpa produksi: Pressman hlm. 41, "*core product is used by the customer (or undergoes detailed evaluation)*". "Pengiriman" inkremen = pemasangan ke staging + evaluasi; ditulis terbuka di Bab 3.
+- Kondisi penentu: S1 kebutuhan sebagian besar jelas tetapi bisa berubah; S2 pengguna hanya dua sesi resmi; S3 pengembang satu orang; S4 harus terintegrasi dengan sistem yang berjalan; S5 ketergantungan antarfitur; S6 Panduan poin 10 (iterasi sesuai kasus); S7 Bab 4 lebih dulu.
+- Ditolak: Prototyping (kebutuhan relatif jelas, akses pengguna terbatas), RAD (tim dan JAD; McLeod hlm. 208), Scrum/XP (tanpa tim/PO), Spiral (analisis risiko formal). Waterfall paling dekat; kalah pada S1, S5, S6. Tulis perbandingannya jujur.
+- **Inkremen:** 1 = F1 + F2 (M1, fondasi); 2 = F3 (M2); 3 = F5 + F4 (M3). **F6 dikeluarkan**, masuk saran di Bab Penutup.
+- **Syarat selesai inkremen:** seluruh kasus uji black box inkremen lulus (terotomasi) + regresi fitur lama lulus + demo daring 15-30 menit ke satu perwakilan perusahaan (di luar dua sesi resmi); masukan demo menjadi rencana inkremen berikutnya.
+- **Integrasi** dibuktikan pada salinan kode dan basis data sistem berjalan (migrasi data lama + uji regresi).
+- **Analisis perbandingan (poin 9):** kemampuan pengendalian sistem lama vs baru dengan skenario sama (entitas teraudit, aksi tertelusur ke orang, progres terverifikasi sebelum terbit, data terhapus yang dapat dipulihkan) + BPMN as-is vs to-be. Bukan dampak efisiensi (tidak ada data operasional; menghindari irisan dengan Dama).
+- **Uji terima:** staf perusahaan per peran di staging; perusahaan kemungkinan bersedia, dipastikan di sesi konfirmasi.
+
 ## Status tahapan
 
 - [x] Tahap 0: saring arsip v1 (7 Oktober 2026)
 - [x] Tahap 1: peta kebutuhan referensi (K1-K4 disetujui 7 Oktober; peraturan di luar hitungan)
 - [x] Tahap 2: 36 referensi + 5 peraturan, `Referensi/Daftar Referensi v2.md` + `referensi-v2.bib` (7 Oktober). Sisa: cek SINTA dan butir di bagian "Hal yang masih harus dicek"; seluruhnya belum dibaca
 - [ ] Sesi konfirmasi perusahaan (paling lambat 13 Oktober)
-- [ ] Tahap 3: pemilihan SDLC
+- [x] Tahap 3: pemilihan SDLC (Incremental, 7 Oktober)
 - [ ] Tahap 4: kerangka bab
 - [ ] Tahap 5: penulisan Bab 1-4
