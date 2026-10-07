@@ -1,0 +1,152 @@
+# BAB 3 METODOLOGI PENELITIAN
+
+<!--
+Draf 1, 7 Oktober 2026. Ditulis dari "Kerangka Bab 1-4.md" bagian 4 dan CONTEXT.md bagian "Keputusan metode".
+Panduan 3.4.3: bab ini hanya memuat cara meneliti; daftar kebutuhan dan hasil rancangan TIDAK boleh masuk.
+Halaman tercetak yang dicek ke PDF: Pressman (2010) 39-41 Waterfall, 41-42 Incremental (42: berguna saat tenaga tidak cukup sebelum tenggat), 43 Prototyping, 45 Spiral, 74 XP, 83 Scrum, 462 regresi, 468 uji terima.
+McLeod dan Schell (2008) hlm. 203-208: dibaca dari foto halaman pada arsip v1 (5 Oktober 2026), bukan dicek ulang di sesi ini.
+Penanda [USULAN] = keputusan yang masih bisa diubah bersama pembimbing.
+-->
+
+## 3.1 Tipe dan Strategi Penelitian
+
+Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada bidang Pengembangan Sistem Informasi. Strateginya adalah pembuatan artefak teknologi informasi berupa perangkat lunak yang ditambahkan pada sistem yang sudah berjalan, yaitu PodoRukun Track. Pemilihan tipe ini didasarkan pada dua syarat: sistem informasi berbasis perangkat lunak sudah dipakai dalam proses bisnis perusahaan, dan terdapat sedikitnya dua masalah pada proses tersebut yang dapat diperbaiki (Tabel 1.1).
+
+## 3.2 Subjek, Lokasi, dan Lingkungan Penelitian
+
+Subjek penelitian adalah tiga perusahaan pengembang perumahan pengguna PodoRukun Track, yang dalam naskah disamarkan menjadi Perusahaan A, B, dan C. Keterlibatan perusahaan diwakili oleh perusahaan utama, karena pengawas di perusahaan tersebut mengawasi ketiga perusahaan dan juga yang memantau catatan audit. Penelitian melibatkan perusahaan utama dalam dua kunjungan. Kunjungan pertama adalah sesi konfirmasi proses bisnis dan kebutuhan sekaligus validasi rancangan awal. Kunjungan kedua adalah demo seluruh inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran.
+
+Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 29 Agustus 2026 yang telah dianonimkan.
+
+## 3.3 Model Proses dan Alur Penelitian
+
+Penelitian ini memakai model proses *incremental* (Pressman, 2010, pp.41-42). Model dipilih dengan membandingkan prasyarat setiap model menurut sumbernya dengan keadaan kasus, karena pendekatan pengembangan perlu disesuaikan dengan konteks proyek (Kuhrmann, et al., 2019). Keadaan kasus yang menentukan adalah sebagai berikut:
+
+- S1: kebutuhan sebagian besar sudah jelas dari temuan basis data, tetapi masih dapat berubah setelah sesi konfirmasi atau masukan pembimbing;
+- S2: pengguna hanya dapat ditemui dua kali, yaitu pada awal dan akhir pengembangan;
+- S3: pengembangan dikerjakan satu orang dengan tenggat yang tetap;
+- S4: setiap tambahan harus terintegrasi dengan sistem yang sedang berjalan;
+- S5: fitur memiliki urutan ketergantungan, misalnya alur verifikasi membutuhkan peran yang dibuat lebih dahulu;
+- S6: Panduan mensyaratkan proses sesuai model SDLC dengan jumlah iterasi yang disesuaikan dengan kasus;
+- S7: analisis kebutuhan seluruh fitur harus selesai lebih dahulu (Bab 4).
+
+**Tabel 3.1 Perbandingan model proses perangkat lunak**
+
+| Model | Prasyarat menurut sumber | Keadaan kasus | Putusan |
+|---|---|---|---|
+| *Waterfall* | Kebutuhan terdefinisi baik dan cukup stabil; pekerjaan berjalan linear sampai selesai (Pressman, 2010, pp.39-41) | Integrasi dan pengujian menumpuk di akhir, sehingga dengan satu pengembang dan tenggat tetap tidak ada bagian yang tuntas bila waktu habis (S3, S4); perubahan dari pembimbing tidak dapat diserap (S1); tanpa iterasi (S6) | Ditolak |
+| *Prototyping* | Pelanggan hanya menetapkan tujuan umum tanpa kebutuhan rinci, atau pengembang belum yakin pada bentuk interaksi (Pressman, 2010, p.43) | Kebutuhan sudah relatif jelas (S1); pengguna tidak dapat terlibat berulang (S2) | Ditolak |
+| RAD | Empat unsur: dukungan manajemen, tim khusus (tim SWAT), metodologi, dan perangkat; paling sesuai untuk sistem besar (McLeod dan Schell, 2008, pp.203-208) | Satu pengembang tanpa tim khusus (S3); pengguna terbatas (S2) | Ditolak |
+| *Spiral* | Analisis risiko yang menggerakkan setiap putaran, untuk banyak pemangku kepentingan (Pressman, 2010, p.45) | Skala dan risiko tidak menuntut analisis risiko formal per putaran | Ditolak |
+| *Scrum*/XP | *Product backlog*, *sprint* dalam kotak waktu, pertemuan harian (Pressman, 2010, p.83); pemrograman berpasangan (Pressman, 2010, p.74) | Tanpa tim dan pemilik produk (S3) | Ditolak |
+| ***Incremental*** | Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya (Pressman, 2010, pp.41-42); sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010, p.42) | Sesuai S3 (satu pengembang, tenggat tetap), S4 (integrasi dan regresi per inkremen), S5 (urutan inkremen mengikuti ketergantungan), S1 dan S7 (analisis di awal, perubahan diserap antarinkremen), S6 (jumlah inkremen sesuai kasus) | **Dipilih** |
+
+*Waterfall* adalah pembanding terdekat, karena kebutuhan divalidasi di awal dan pengguna hanya ditemui pada awal dan akhir pengembangan. Alasan utama memilih *incremental* adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) paling cocok untuk model ini. Setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Sebaliknya, pada *waterfall* integrasi dan pengujian seluruh fitur baru terjadi di akhir. Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model *prototyping* lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024).
+
+Hasil pengembangan tidak dipakai di produksi, sehingga penyerahan setiap inkremen dimaknai sebagai pemasangan di lingkungan uji yang diikuti evaluasi. Pressman (2010, p.41) menyatakan bahwa produk inti dipakai pelanggan atau dievaluasi secara rinci, dan rencana inkremen berikutnya disusun dari hasil pemakaian atau evaluasi tersebut. Keterlibatan pengguna dipusatkan di awal dan di akhir: pada kunjungan pertama, pengawas memvalidasi model proses *as-is* dan *to-be*, matriks hak akses, serta sketsa layar setiap fitur, sedangkan pada kunjungan kedua staf setiap peran menjalankan uji terima. Setiap inkremen dinyatakan selesai bila tiga syarat terpenuhi:
+
+1. seluruh kasus uji *black box* inkremen tersebut lulus dan dijalankan secara otomatis;
+2. seluruh uji regresi atas fitur lama lulus;
+3. hasil inkremen telah ditelaah pembimbing dan masukannya dicatat pada lembar bimbingan sebagai bahan rencana inkremen berikutnya.
+
+Alur penelitian ditunjukkan pada Gambar 3.1. Analisis kebutuhan dilakukan sekali untuk seluruh fitur, lalu tiga inkremen dijalankan berurutan sesuai ketergantungan fitur pada Tabel 1.1.
+
+**Gambar 3.1 Alur penelitian** [akan digambar ulang sebagai gambar]
+
+```mermaid
+flowchart TD
+    A[Studi pustaka dan studi data basis data] --> B[Draf analisis: BPMN as-is dan to-be, matriks hak akses, sketsa layar]
+    B --> K[Kunjungan 1: konfirmasi dan validasi rancangan awal]
+    K --> C[Analisis kebutuhan seluruh fitur]
+    C --> D[Inkremen n: rancangan, implementasi, pengujian]
+    D --> E{Kasus uji dan regresi lulus?}
+    E -- Tidak --> D
+    E -- Ya --> F[Telaah pembimbing dan rencana inkremen berikutnya]
+    F --> G{Inkremen terakhir?}
+    G -- Belum --> D
+    G -- Ya --> H[Kunjungan 2: demo dan uji terima per peran]
+    H --> I[Analisis perbandingan sebelum dan sesudah]
+    I --> J[Kesimpulan dan saran]
+```
+
+## 3.4 Pengumpulan Data
+
+Data dikumpulkan dengan empat cara:
+
+1. Studi data basis data. Salinan basis data per 29 Agustus 2026 ditelusuri untuk mengukur pemakaian akun, cakupan catatan audit, dan penghapusan data. Hasilnya menjadi bukti masalah pada Bab 4.
+2. Studi dokumen dan kode sistem. Kode sumber PodoRukun Track ditelaah untuk mengetahui pengendalian akses dan pencatatan audit yang sudah ada, serta titik integrasi fitur baru.
+3. Sesi konfirmasi dan validasi. Pengawas pada perusahaan utama mengisi lembar konfirmasi (Lampiran A), yang memuat pembagian tugas, pemeriksaan progres, penghapusan data, pernyataan atas masalah, validasi rancangan awal, dan kesediaan terlibat.
+4. Telaah pembimbing per inkremen. Masukan pembimbing atas hasil setiap inkremen dicatat pada lembar bimbingan dan dipakai sebagai bahan rencana inkremen berikutnya.
+
+## 3.5 Analisis Kebutuhan
+
+Analisis kebutuhan mengikuti tahap penemuan, analisis, dan rancangan ulang proses (Dumas, et al., 2018) dengan langkah sebagai berikut:
+
+1. memodelkan proses bisnis saat ini (*as-is*) dengan BPMN untuk tiga proses kunci: pelaporan progres, pencatatan pembayaran, serta koreksi dan penghapusan data;
+2. menganalisis masalah dan mencatatnya dalam *issue register* beserta bukti dan dampaknya;
+3. memodelkan proses bisnis usulan (*to-be*);
+4. mengidentifikasi aktor dan peran, lalu menyusun matriks hak akses;
+5. menyusun kebutuhan fungsional dan nonfungsional;
+6. memodelkan kebutuhan dengan diagram dan skenario *use case*.
+
+Hasil setiap langkah disajikan pada Bab 4.
+
+## 3.6 Perancangan
+
+Perancangan memakai pendekatan berorientasi objek dengan UML. Pada setiap inkremen dihasilkan diagram kelas, diagram sekuens untuk alur utama, dan rancangan skema data beserta migrasinya. Inkremen 2 juga menghasilkan diagram *state machine* untuk status progres. Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada.
+
+## 3.7 Implementasi dan Integrasi
+
+Implementasi memakai teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Integrasi dengan sistem lama dibuktikan dengan dua cara: migrasi skema dijalankan pada salinan data lama tanpa kehilangan data, dan seluruh uji regresi atas fitur lama tetap lulus setelah setiap inkremen (Pressman, 2010, p.462).
+
+## 3.8 Pengujian
+
+Pengujian terdiri atas dua bagian:
+
+1. Pengujian *black box* sebagai verifikasi. Kasus uji diturunkan dengan *equivalence partitioning*, *boundary value analysis*, dan pemodelan keadaan hingga untuk transisi status (subbab 2.9). Kasus uji dijalankan otomatis dengan Vitest, sehingga status lulus atau gagal dihasilkan oleh pelari uji, bukan oleh penilaian peneliti.
+2. Uji terima sebagai validasi. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menyatakan apakah sistem berperilaku sesuai kebutuhan (Pressman, 2010, p.468).
+
+Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, kasus uji dijalankan otomatis, pelaksanaannya direkam, dan instrumen uji terima ditelaah pembimbing sebelum dipakai.
+
+## 3.9 Analisis Perbandingan
+
+Analisis perbandingan menjawab rumusan masalah keempat. Skenario yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan, lalu hasilnya diukur dengan ukuran pada kolom terakhir Tabel 1.1: keterlacakan tindakan ke orang, persentase progres yang diperiksa sebelum terbit, jumlah entitas yang teraudit, dan data terhapus yang dapat dipulihkan. Model BPMN *as-is* dan *to-be* juga dibandingkan untuk menunjukkan perubahan pembagian tugas. Perbandingan ini mengukur kemampuan pengendalian sistem, bukan efisiensi operasional perusahaan.
+
+## 3.10 Etika dan Perlindungan Data
+
+Penelitian dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di lingkungan uji, dianonimkan sebelum dipakai, tidak dibagikan kepada pihak lain, dan tidak disimpan di repositori publik. Nama perusahaan disamarkan. Perlakuan ini mengikuti kewajiban pemrosesan data pribadi yang akurat, aman, dan dapat dipertanggungjawabkan dalam Undang-Undang Nomor 27 Tahun 2022.
+
+## 3.11 Peralatan Penelitian
+
+<!-- Diambil dari pengukuran 3 September 2026 di mesin yang sama; perbarui versi saat implementasi dimulai. -->
+
+**Tabel 3.2 Peralatan penelitian**
+
+| Jenis | Spesifikasi |
+|---|---|
+| Perangkat keras | Lenovo LOQ 15APH8, AMD Ryzen 5 7640HS, RAM 16 GB |
+| Sistem operasi | Windows 11 Home 64-bit |
+| *Backend* | Node.js 25.5.0, Fastify 5.8.5, Drizzle ORM 0.45.2, BullMQ 5.79.0 |
+| Basis data | PostgreSQL 18.4 |
+| Panel admin | React 19.2.6, Vite 8.0.16 |
+| Pengujian | Vitest 3.2.6 |
+| Pemodelan | Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5) |
+| Pengelolaan kode | Git 2.52.0 |
+
+## 3.12 Jadwal Penelitian
+
+<!-- Tenggat dari penulis (7 Oktober 2026): Bab 4 selesai 20 Oktober, Bab 6 selesai 20 November. Satu inkremen = satu minggu. -->
+
+**Tabel 3.3 Jadwal penelitian**
+
+| Kegiatan | Waktu |
+|---|---|
+| Studi pustaka, studi data, penyusunan Bab 1-3, draf BPMN, matriks hak akses, dan sketsa layar | 6-12 Oktober 2026 |
+| Kunjungan 1: konfirmasi dan validasi rancangan awal | 12-13 Oktober 2026 |
+| Analisis kebutuhan (Bab 4) | 14-20 Oktober 2026 |
+| Inkremen 1: akun per staf dan penugasan | 21-28 Oktober 2026 |
+| Inkremen 2: alur verifikasi progres | 29 Oktober - 5 November 2026 |
+| Inkremen 3: jejak audit dan penghapusan yang dapat dipulihkan | 6-12 November 2026 |
+| Kunjungan 2: demo seluruh inkremen dan uji terima | 13-14 November 2026 |
+| Analisis perbandingan, penulisan Bab 5 dan Bab 6 | 15-20 November 2026 |
+| Penulisan Bab 7 dan perbaikan naskah | setelah 20 November 2026 |

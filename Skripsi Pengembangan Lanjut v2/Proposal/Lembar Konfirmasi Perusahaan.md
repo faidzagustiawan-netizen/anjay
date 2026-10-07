@@ -4,7 +4,7 @@ Draf 7 Oktober 2026. Dipakai pada sesi konfirmasi (paling lambat 13 Oktober 2026
 
 **Penelitian:** Pengembangan lanjut PodoRukun Track (skripsi, Universitas Brawijaya)
 **Peneliti:** Muhammad Faidz Agustiawan (235150400111013)
-**Perusahaan:** ........................ (disamarkan dalam naskah menjadi Perusahaan A/B/C)
+**Perusahaan:** ........................ (perusahaan utama, mewakili Perusahaan A, B, dan C)
 **Narasumber / jabatan:** ........................ **Tanggal:** ........................
 
 Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan diuji di lingkungan uji. Sistem yang sedang dipakai perusahaan tidak diubah.
@@ -13,7 +13,7 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 
 | Kode | Pertanyaan | Jawaban |
 |---|---|---|
-| A1 | Berapa orang yang memakai akun admin di perusahaan ini, dan dari bidang apa saja? | |
+| A1 | Di masing-masing perusahaan (A, B, C), berapa orang yang memakai akun admin, dan dari bidang apa saja? | |
 | A2 | Siapa (bidang/jabatan) yang biasanya mengisi: (a) progres, (b) foto dokumentasi, (c) pembayaran, (d) data penjualan dan unit? | |
 | A3 | Bila terjadi salah isi, bagaimana mengetahui siapa yang mengisinya? | |
 
@@ -32,6 +32,7 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 | C1 | Pernahkah data (pembayaran, progres, foto) terhapus atau berubah tanpa diketahui siapa pelakunya? | |
 | C2 | Siapa yang seharusnya berwenang menghapus data, dan perlukah persetujuan orang lain? | |
 | C3 | Perlukah data yang terhapus dapat dipulihkan? Berapa lama sebaiknya disimpan sebelum dihapus permanen? | |
+| C4 | Siapa saja yang perlu dapat melihat catatan audit (riwayat perubahan dan penghapusan)? | |
 
 ## D. Pernyataan atas masalah
 
@@ -41,13 +42,23 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 | D2 | M2: Informasi progres sampai ke pembeli tanpa pemeriksaan orang kedua | | |
 | D3 | M3: Perubahan dan penghapusan data tidak tertelusur ke orang dan tidak dapat dipulihkan | | |
 
-## E. Kesediaan terlibat
+## E. Validasi rancangan awal
 
-| Kode | Permohonan | Bersedia / Tidak | Bentuk yang dipilih |
+Peneliti membawa draf model proses, matriks hak akses, dan sketsa layar. Narasumber menyatakan kesesuaiannya.
+
+| Kode | Rancangan yang divalidasi | Sesuai / Perlu diubah | Catatan perubahan |
 |---|---|---|---|
-| E1 | Satu perwakilan melihat demo singkat secara langsung di kantor setelah tahap 1 dan tahap 2 (masing-masing 15-30 menit) dan memberi masukan | | Waktu yang paling memungkinkan: |
-| E2 | Pada kunjungan terakhir: demo tahap 3, lalu staf dari tiap peran mencoba sistem hasil pengembangan (uji terima, sekitar 30-45 menit per orang) | | Peran/staf yang dapat hadir: |
-| E3 | Salinan basis data teranonimkan dipakai di lingkungan uji dan tidak dibagikan ke pihak lain | | |
+| E1 | Model proses saat ini (BPMN *as-is*): pelaporan progres, pencatatan pembayaran, koreksi dan penghapusan data | | |
+| E2 | Model proses usulan (BPMN *to-be*) | | |
+| E3 | Matriks hak akses: peran dan tindakan yang boleh dilakukan | | |
+| E4 | Sketsa layar setiap fitur | | |
+
+## F. Kesediaan terlibat
+
+| Kode | Permohonan | Bersedia / Tidak | Keterangan |
+|---|---|---|---|
+| F1 | Pada kunjungan kedua (sekitar 13-14 November 2026): demo hasil pengembangan, lalu staf dari tiap peran mencoba sistem (uji terima, sekitar 30-45 menit per orang) | | Peran/staf yang dapat hadir: |
+| F2 | Salinan basis data teranonimkan dipakai di lingkungan uji dan tidak dibagikan ke pihak lain | | |
 
 ## Persetujuan
 

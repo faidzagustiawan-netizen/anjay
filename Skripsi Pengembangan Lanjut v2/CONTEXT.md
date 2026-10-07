@@ -76,13 +76,16 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 
 ## Keputusan metode (Tahap 3, 7 Oktober 2026)
 
-- **SDLC: Incremental** (Pressman 2010, hlm. 41-42; diperiksa langsung dari PDF). Analisis kebutuhan seluruh fitur di awal (= Bab 4), lalu rancangan-implementasi-pengujian per inkremen.
+- **SDLC: Incremental** (Pressman 2010, hlm. 41-42; diperiksa langsung dari PDF). Analisis kebutuhan seluruh fitur di awal (= Bab 4), lalu rancangan-implementasi-pengujian per inkremen. **Alasan utama sejak 7 Oktober: S3 satu pengembang + tenggat tetap (Pressman hlm. 42, "particularly useful when staffing is unavailable for a complete implementation by the business deadline")**; evaluasi pengguna tidak lagi jadi alasan utama.
 - Dasar tanpa produksi: Pressman hlm. 41, "*core product is used by the customer (or undergoes detailed evaluation)*". "Pengiriman" inkremen = pemasangan ke staging + evaluasi; ditulis terbuka di Bab 3.
 - Kondisi penentu: S1 kebutuhan sebagian besar jelas tetapi bisa berubah; S2 pengguna hanya dua sesi resmi; S3 pengembang satu orang; S4 harus terintegrasi dengan sistem yang berjalan; S5 ketergantungan antarfitur; S6 Panduan poin 10 (iterasi sesuai kasus); S7 Bab 4 lebih dulu.
 - Ditolak: Prototyping (kebutuhan relatif jelas, akses pengguna terbatas), RAD (tim dan JAD; McLeod hlm. 208), Scrum/XP (tanpa tim/PO), Spiral (analisis risiko formal). Waterfall paling dekat; kalah pada S1, S5, S6. Tulis perbandingannya jujur.
 - **Inkremen:** 1 = F1 + F2 (M1, fondasi); 2 = F3 (M2); 3 = F5 + F4 (M3). **F6 dikeluarkan**, masuk saran di Bab Penutup.
-- **Syarat selesai inkremen:** seluruh kasus uji black box inkremen lulus (terotomasi) + regresi fitur lama lulus + demo **luring** 15-30 menit ke satu perwakilan perusahaan; masukan demo menjadi rencana inkremen berikutnya. Daring dan video ditolak: budaya perusahaan lebih sopan dan efektif bila diminta langsung.
-- **Empat kunjungan:** (1) konfirmasi, (2) demo inkremen 1, (3) demo inkremen 2, (4) demo inkremen 3 + uji terima.
+- **Syarat selesai inkremen:** seluruh kasus uji black box inkremen lulus (terotomasi) + regresi fitur lama lulus + telaah pembimbing dicatat di lembar bimbingan sebagai rencana inkremen berikutnya. Demo per inkremen DIHAPUS (7 Oktober).
+- **Dua kunjungan** (7 Oktober, menggantikan rencana empat): (1) ±12-13 Okt konfirmasi + validasi BPMN as-is/to-be, matriks hak akses, sketsa layar; (2) ±13-14 Nov demo seluruh inkremen + uji terima per peran. Luring, bukan daring.
+- **Semua kunjungan ke perusahaan utama saja** (7 Oktober): pengawasnya mewakili ketiga perusahaan dan sudah memantau audit. Pengawas = kandidat peran pemeriksa (F3) dan pembaca jejak audit (F5); pastikan di butir B2 dan C4.
+- **Tenggat:** Bab 4 selesai 20 Oktober; **Bab 6 selesai 20 November** (satu inkremen = satu minggu, jadwal di Draf Bab 3 Tabel 3.3).
+- **Alat:** Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5; Java 21 sudah ada).
 - **Integrasi** dibuktikan pada salinan kode dan basis data sistem berjalan (migrasi data lama + uji regresi).
 - **Analisis perbandingan (poin 9):** kemampuan pengendalian sistem lama vs baru dengan skenario sama (entitas teraudit, aksi tertelusur ke orang, progres terverifikasi sebelum terbit, data terhapus yang dapat dipulihkan) + BPMN as-is vs to-be. Bukan dampak efisiensi (tidak ada data operasional; menghindari irisan dengan Dama).
 - **Uji terima:** staf perusahaan per peran di staging; perusahaan kemungkinan bersedia, dipastikan di sesi konfirmasi.
@@ -97,4 +100,7 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - [x] Tahap 4: kerangka bab (`Proposal/Kerangka Bab 1-4.md`, 4 rumusan masalah) + lembar konfirmasi md/docx (7 Oktober)
 - [ ] Tahap 5: penulisan Bab 1-4
   - [x] Bab 1 draf 2 (`Proposal/Draf Bab 1.md`, 7 Oktober): disetujui setelah 8 temuan penilaian diterapkan. Sisa penanda: [KONFIRMASI A1/B1/C1] (sesi perusahaan), [VERIFIKASI KODE] (pengendalian akses dan audit yang sudah ada).
+  - [x] Bab 2 draf 1 (`Proposal/Draf Bab 2.md`, 7 Oktober). 2.2 masih bertanda [TAMBAH BILA DIDAPAT] untuk ISO 14764/SWEBOK.
+  - Daftar referensi hanya memuat yang disitasi (Panduan). Tersitasi di Bab 1-2: 27. Bab 3 menambah McLeod dan Aprilisa (29); butuh minimal 1 lagi (SWEBOK, Kim 2025, COSO, atau Wong) agar 30.
+  - Pelajaran: halaman tercetak PDF tidak selalu = nomor halaman PDF dikurangi tetap (Dumas offset 21-28, Moh ada sampul). Selalu cek angka tercetak di halaman itu sendiri.
   - Susunan bab skripsi disetujui: Bab 4 Analisis Kebutuhan; Bab 5 Perancangan dan Implementasi (per inkremen); Bab 6 Pengujian dan Analisis Perbandingan; Bab 7 Penutup.
