@@ -14,7 +14,7 @@ Pasangan file BibTeX: `referensi-v2.bib` (kunci sama dengan kolom Kunci).
 | **Total dalam hitungan** | **36** |
 | Peraturan (di luar hitungan) | 5 |
 
-PDF tersedia: 27 di `PDF/` (ditambah foto McLeod di arsip v1), peraturan 5 di `PDF/Peraturan/`. Belum didapat: swebok2024 (terbuka, perlu registrasi) dan 7 berbayar atau lewat perpustakaan (kim2025, kim2020, coso2013, iso14764, sommerville2016, dumas2018, wong2020).
+PDF tersedia: 29 di `PDF/` (ditambah foto McLeod di arsip v1), peraturan 5 di `PDF/Peraturan/`. Belum didapat: swebok2024 (terbuka, perlu registrasi) dan 5 berbayar atau lewat perpustakaan (kim2025, coso2013, iso14764, sommerville2016, wong2020).
 
 Keterangan akses: **PDF** = ada di `PDF/`; **Terbuka** = gratis di tautan, unduh manual; **Perpus** = berbayar atau lewat perpustakaan UB.
 
@@ -48,7 +48,7 @@ Pertanyaan: mengapa M1-M3 adalah masalah (urgensi), dan apa dasar rancangan F1-F
 | No | Kunci | Referensi | Indeks | Dipakai untuk | Akses | Dibaca |
 |---|---|---|---|---|---|---|
 | 17 | kim2025 | Kim, R., Hedley, T., Gangolly, J. dan Ravi, S.S., 2025. Segregation of duties in accounting systems: a framework. International Journal of Accounting Information Systems, 56, 100725. | Scopus Q1 (Elsevier) | **Inti M1 dan M2**: pemisahan tugas statis dan dinamis, penugasan tugas ke peran | Perpus | |
-| 18 | kim2020 | Kim, R., Gangolly, J., Ravi, S.S. dan Rosenkrantz, D.J., 2020. Formal analysis of segregation of duties (SoD) in accounting: a computational approach. Abacus, 56(2), pp.165-212. | Scopus (Wiley) | Aturan SoD yang dapat diverifikasi (dasar aturan "pengaju tidak boleh menyetujui ajuannya sendiri" di F3) | Perpus | |
+| 18 | kim2020 | Kim, R., Gangolly, J., Ravi, S.S. dan Rosenkrantz, D.J., 2020. Formal analysis of segregation of duties (SoD) in accounting: a computational approach. Abacus, 56(2), pp.165-212. | Scopus (Wiley) | Aturan SoD yang dapat diverifikasi (dasar aturan "pengaju tidak boleh menyetujui ajuannya sendiri" di F3) | PDF | |
 | 19 | moh2024 | Moh, P., Yang, A., Malkin, N. dan Mazurek, M.L., 2024. Understanding how people share passwords. Dalam: Twentieth Symposium on Usable Privacy and Security (SOUPS 2024). Philadelphia, 11-13 Agustus 2024. Berkeley: USENIX Association. pp.219-237. | Prosiding USENIX | **Inti M1**: praktik dan risiko akun bersama | PDF | |
 | 20 | anas2024 | Anas, A., Elgamal, S. dan Youssef, B., 2024. Survey on detecting and preventing web application broken access control attacks. International Journal of Electrical and Computer Engineering (IJECE), 14(1), pp.772-781. | Scopus | Akses yang tidak terkendali sebagai kerentanan utama aplikasi web | PDF | |
 | 21 | coso2013 | Committee of Sponsoring Organizations of the Treadway Commission, 2013. Internal control - integrated framework. Durham: AICPA. | Kerangka acuan | Prinsip 10: pemisahan tugas yang tidak sejalan sebagai aktivitas pengendalian | Perpus (ringkasan eksekutif gratis di coso.org) | |
@@ -67,7 +67,7 @@ Pertanyaan: dengan cara apa pengembangan lanjut ini dikerjakan dan diuji?
 | 27 | pressman2010 | Pressman, R.S., 2010. Software engineering: a practitioner's approach. 7th ed. New York: McGraw-Hill. | Buku | Model proses, UML (Appendix 1), black box (hlm. 497-498), V&V (hlm. 450-451) | PDF (dari v1) | Ya (v1) |
 | 28 | sommerville2016 | Sommerville, I., 2016. Software engineering. 10th ed. Boston: Pearson. | Buku | Evolusi perangkat lunak, model proses; sumber kedua untuk perbandingan SDLC | Perpus | |
 | 29 | mcleod2008 | McLeod, R. Jr. dan Schell, G.P., 2007. Sistem informasi manajemen. Edisi 10. Diterjemahkan dari bahasa Inggris oleh A.A. Yulianto dan A.R. Fitriati. 2008. Jakarta: Salemba Empat. | Buku | Kandidat SDLC (prototipe evolusioner, RAD, berfase), hlm. 200-209 | Foto di arsip v1 | Ya (v1) |
-| 30 | dumas2018 | Dumas, M., La Rosa, M., Mendling, J. dan Reijers, H.A., 2018. Fundamentals of business process management. 2nd ed. Berlin: Springer. | Buku | **Inti Bab 4**: penemuan proses, analisis kualitatif, perancangan ulang proses (as-is ke to-be), dasar analisis perbandingan | Perpus (SpringerLink via UB) | |
+| 30 | dumas2018 | Dumas, M., La Rosa, M., Mendling, J. dan Reijers, H.A., 2018. Fundamentals of business process management. 2nd ed. Berlin: Springer. | Buku | **Inti Bab 4**: penemuan proses, analisis kualitatif, perancangan ulang proses (as-is ke to-be), dasar analisis perbandingan | PDF | |
 | 31 | omg2013 | Object Management Group, 2013. Business process model and notation (BPMN) version 2.0.2. Needham: OMG. | Standar | Notasi BPMN | PDF | Ya (v1) |
 | 32 | omg2017 | Object Management Group, 2017. OMG unified modeling language (OMG UML) version 2.5.1. Needham: OMG. | Standar | Notasi use case, kelas, sekuens, activity (state machine untuk alur status F3) | PDF | |
 
