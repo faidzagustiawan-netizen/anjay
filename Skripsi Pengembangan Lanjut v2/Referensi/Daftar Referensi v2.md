@@ -8,17 +8,17 @@ Pasangan file BibTeX: `referensi-v2.bib` (kunci sama dengan kolom Kunci).
 
 | | Jumlah |
 |---|---|
-| Artikel jurnal dan prosiding | 25 (nasional 17, internasional 8) |
+| Artikel jurnal dan prosiding | 30 (nasional 19, internasional 11) |
 | Buku teks | 4 |
 | Standar dan kerangka acuan | 7 |
-| **Total dalam hitungan** | **36** |
+| **Total dalam hitungan** | **41** |
 | Peraturan (di luar hitungan) | 5 |
 
 PDF tersedia: 29 di `PDF/` (ditambah foto McLeod di arsip v1), peraturan 5 di `PDF/Peraturan/`. Belum didapat: swebok2024 (terbuka, perlu registrasi) dan 5 berbayar atau lewat perpustakaan (kim2025, coso2013, iso14764, sommerville2016, wong2020).
 
 Keterangan akses: **PDF** = ada di `PDF/`; **Terbuka** = gratis di tautan, unduh manual; **Perpus** = berbayar atau lewat perpustakaan UB.
 
-## K1. Penelitian terdahulu (16)
+## K1. Penelitian terdahulu (18)
 
 Pertanyaan: apa yang sudah dibuat penelitian lain, dan celah apa yang tersisa?
 
@@ -40,8 +40,10 @@ Pertanyaan: apa yang sudah dibuat penelitian lain, dan celah apa yang tersisa?
 | 14 | putri2025 | Putri, D.L.A., Afriansyah, R. dan Prayesy, P.A., 2025. Implementasi user acceptance testing (UAT) pada pengujian sistem informasi akademik dan keuangan santri. TeIKa, 15(2), pp.1-15. | cek; **tahun terbit perlu dicek** (halaman situs menulis 2026) | Rancangan UAT | PDF | |
 | 15 | sulaiman2025 | Sulaiman, M., Ulfa, M., Wardani, K.R.N. dan Yudiastuti, H., 2025. Analisis proses bisnis pada Mind Corpora Indonesia untuk optimalisasi workflow dengan pendekatan BPMN. ZONAsi: Jurnal Sistem Informasi, 7(3), pp.774-787. | SINTA (cek) | BPMN as-is dan to-be + perbandingan kondisi (pola analisis perbandingan B.1.1.4 poin 9) | PDF | |
 | 16 | aprilisa2024 | Aprilisa, S. dan Aulia, R., 2024. Penerapan metode prototype dalam pengembangan sistem informasi inventory barang berbasis web. JUTIN: Jurnal Teknik Industri Terintegrasi, 7(1), pp.333-340. | DOAJ | Pembanding SDLC (Prototype) | PDF (dari v1) | |
+| 37 | ginting2024 | Ginting, T.W., Halim, F., Saragih, R.A.F. dan Harahap, D.F., 2024. Perancangan sistem informasi pembangunan rumah HouseFancy. Jurnal Informatika Polinema, 10(2), pp.157-162. | SINTA (cek) | **Pembanding M2**: progres pembangunan ditampilkan ke pelanggan tanpa tahap verifikasi. Bersama majid2026 membentuk celah: verifikasi untuk internal (Majid) atau tayang ke pembeli tanpa verifikasi (Ginting) | Terbuka | |
+| 38 | mary2025 | Mary, T. dan Febriyani, N., 2025. Peningkatan keamanan sistem informasi berbasis Laravel 12 dengan rate limiting dan role-based access control (RBAC). Jurnal Teknologi dan Sistem Informasi Bisnis (JTEKSIS), 7(3), pp.473-481. | SINTA (cek) | **Contoh pengembangan lanjut**: RBAC (Spatie) ditambahkan pada sistem Laravel yang sudah berjalan; kualitas diukur sebelum dan sesudah. Mengisi kolom "sistem yang sudah berjalan" pada Tabel 2.1 | Terbuka | |
 
-## K2. Landasan pengendalian (7)
+## K2. Landasan pengendalian (9)
 
 Pertanyaan: mengapa M1-M3 adalah masalah (urgensi), dan apa dasar rancangan F1-F5?
 
@@ -54,6 +56,8 @@ Pertanyaan: mengapa M1-M3 adalah masalah (urgensi), dan apa dasar rancangan F1-F
 | 21 | coso2013 | Committee of Sponsoring Organizations of the Treadway Commission, 2013. Internal control - integrated framework. Durham: AICPA. | Kerangka acuan | Prinsip 10: pemisahan tugas yang tidak sejalan sebagai aktivitas pengendalian | Perpus (ringkasan eksekutif gratis di coso.org) | |
 | 22 | nist2020 | Joint Task Force, 2020. NIST SP 800-53 Rev. 5 Security and privacy controls for information systems and organizations. Gaithersburg: National Institute of Standards and Technology. | Standar | AC-2(9) pembatasan akun bersama, AC-5 pemisahan tugas, AU-2/AU-3 isi catatan audit, IA-2 identitas unik | PDF | |
 | 23 | owasp2021 | OWASP Foundation, 2021. Application security verification standard 4.0.3. OWASP. | Standar | V4 kendali akses, V7 pencatatan; dasar kriteria uji black box | PDF | |
+| 39 | groll2025 | Groll, S., Fuchs, L. dan Pernul, G., 2025. Separation of duty in information security. ACM Computing Surveys, 57(7), 180, pp.1-35. | Scopus Q1 (ACM) | Tinjauan sistematis pemisahan tugas, termasuk penegakan dalam workflow; penguat 2.3 dan aturan F3 bersama kim2020 | Perpus (teks lengkap tidak terbuka) | |
+| 40 | song2019 | Song, Y., Faklaris, C., Cai, Z., Hong, J.I. dan Dabbish, L., 2019. Normal and easy: account sharing practices in the workplace. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW), 83, pp.1-25. | Scopus (ACM) | **Urgensi M1**: berbagi akun di tempat kerja adalah norma; akibatnya aktivitas tidak dapat dipertanggungjawabkan dan mantan pegawai tetap punya akses. Pendamping moh2024 | Terbuka (naskah di par.nsf.gov) | |
 
 ## K3. Metode (9)
 
@@ -71,7 +75,7 @@ Pertanyaan: dengan cara apa pengembangan lanjut ini dikerjakan dan diuji?
 | 31 | omg2013 | Object Management Group, 2013. Business process model and notation (BPMN) version 2.0.2. Needham: OMG. | Standar | Notasi BPMN | PDF | Ya (v1) |
 | 32 | omg2017 | Object Management Group, 2017. OMG unified modeling language (OMG UML) version 2.5.1. Needham: OMG. | Standar | Notasi use case, kelas, sekuens, activity (state machine untuk alur status F3) | PDF | |
 
-## K4. Domain (4)
+## K4. Domain (5)
 
 Pertanyaan: mengapa informasi progres yang benar penting bagi pembeli rumah?
 
@@ -81,6 +85,7 @@ Pertanyaan: mengapa informasi progres yang benar penting bagi pembeli rumah?
 | 34 | rehman2022 | Rehman, M.S.U., Shafiq, M.T. dan Ullah, F., 2022. Automated computer vision-based construction progress monitoring: a systematic review. Buildings, 12(7), 1037. | Scopus (MDPI) | Pelaporan progres manual rawan salah dan lambat; posisi penelitian (verifikasi manusia, bukan otomasi visual) | PDF | |
 | 35 | shabrina2022 | Shabrina, R. dan Aminah, 2022. Perlindungan konsumen terhadap keterlambatan penyerahan rumah. Notarius, 15(2), pp.893-908. | SINTA (cek) | Hak konsumen atas informasi dan penyerahan rumah | PDF | |
 | 36 | alvita2021 | Alvita, A., 2021. Kepastian hukum bagi konsumen atas perjanjian pengikatan jual beli rumah susun. Indonesian Notary, 3(1), Article 9. | cek | PPJB dan perlindungan pembeli (cadangan; buang bila tidak dipakai) | PDF | |
+| 41 | crommelin2024 | Crommelin, L., Loosemore, M., Easthope, H. dan Randolph, B., 2024. How information asymmetries exacerbate building defects risks for purchasers of Australian residential multi-owned properties. Building Research & Information, 52(6), pp.644-657. | Scopus (Taylor & Francis) | **Urgensi M2**: pembeli properti inden berada pada asimetri informasi dan tidak dapat memeriksa bangunan sebelum selesai; pendamping wong2020 | cek (mungkin akses terbuka) | |
 
 ## Peraturan (di luar hitungan)
 
@@ -96,9 +101,9 @@ Pertanyaan: mengapa informasi progres yang benar penting bagi pembeli rumah?
 
 | | M1 akun bersama | M2 progres tanpa verifikasi | M3 hapus permanen, audit sempit |
 |---|---|---|---|
-| Urgensi (Bab 1, Bab 4) | moh2024, nist2020 (AC-2(9), IA-2), coso2013 | wong2020, uu8-1999, permenpupr11-2019 | nist2020 (AU), regueiro2021, uu27-2022 |
-| Dasar rancangan (Bab 2) | kim2025, anas2024, owasp2021 (V4) | kim2025, kim2020 | owasp2021 (V7), nist2020 (AU-3) |
-| Penelitian terdahulu | asrofi2026, yuricha2023, majid2026 | majid2026, alimran2026, wantah2026 | dewi2026, regueiro2021 |
+| Urgensi (Bab 1, Bab 4) | moh2024, song2019, nist2020 (AC-2(9), IA-2), coso2013 | wong2020, crommelin2024, uu8-1999, permenpupr11-2019 | nist2020 (AU), regueiro2021, uu27-2022 |
+| Dasar rancangan (Bab 2) | kim2025, anas2024, owasp2021 (V4) | kim2025, kim2020, groll2025 | owasp2021 (V7), nist2020 (AU-3) |
+| Penelitian terdahulu | asrofi2026, yuricha2023, majid2026, mary2025 | majid2026, ginting2024, alimran2026, wantah2026 | dewi2026, regueiro2021 |
 
 ## Hal yang masih harus dicek
 
@@ -106,3 +111,4 @@ Pertanyaan: mengapa informasi progres yang benar penting bagi pembeli rumah?
 2. Tahun terbit putri2025 (situs menulis 2026, terbitan Vol. 15 No. 2 tertulis 2025).
 3. DOI dewi2026 dan sulaiman2025 tidak tercetak di PDF-nya; ambil dari halaman artikel bila ada.
 4. Clarke dan O'Connor (2012) dari v1 tidak dimasukkan karena lebih dari 10 tahun; kuhrmann2019 dipakai sebagai gantinya. Bila Bab 3 tetap membutuhkan kerangka faktor situasionalnya, pakai sebagai pengecualian dengan persetujuan pembimbing.
+5. Entri 37-41 ditambahkan 12 Oktober 2026; metadata dicek ke Crossref (DOI di BibTeX). Nomor tidak diurutkan ulang agar rujukan nomor lama tetap berlaku. Cek peringkat SINTA JIP Polinema dan JTEKSIS; cek akses terbuka crommelin2024.

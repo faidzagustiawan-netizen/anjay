@@ -8,6 +8,9 @@ Halaman tercetak setiap sitasi sudah dicek ke PDF:
 - Moh, et al. (2024): 219-220. Anas, Elgamal dan Youssef (2024): 773. Yuricha dan Phan (2023): 342. OWASP (2021): 36 (V4), 44-45 (V7).
 - Regueiro, et al. (2021): hlm. 2 artikel 341. Rehman, Shafiq dan Ullah (2022): abstrak dan simpulan artikel 1037. UU 27/2022: Pasal 31, 43, 44.
 - Dumas, et al. (2018): 17 (as-is), 22 (to-be), 159 (penemuan proses), 229 (issue register), 297 (rancangan ulang). OMG (2013): 25-26. OMG (2017): 305 state machine, 639-640 use case dan aktor.
+Draf 2 bagian 2.1, 12 Oktober 2026: delapan penelitian dalam dua kelompok, kolom menurut cara penerapan. Rofi'ah dan Lutfi (2024), Al Imran, et al. (2026), dan Yuricha dan Phan (2023) dikeluarkan dari tabel (Yuricha tetap di 2.4).
+- Halaman 2.1 dicek ke PDF: Majid 1148 (verifikasi), 1149 (riwayat); Herdiansah 457 (informasi ke konsumen); Wantah 299 (peran), 301 (riwayat), 304 (hapus), 305 (saran log); Dewi 352 (peran), 357 (isi log).
+- Ginting (2024) dan Mary (2025) baru dicek dari abstrak; sel bertanda [CEK PDF] dan semua sel kedua penelitian itu harus dicocokkan ke PDF.
 Penanda [TAMBAH BILA DIDAPAT] = sumber yang direncanakan tetapi PDF-nya belum ada; jangan disitasi sebelum dibaca.
 -->
 
@@ -15,25 +18,29 @@ Bab ini memuat kajian penelitian terdahulu dan teori yang dipakai pada analisis,
 
 ## 2.1 Kajian Pustaka
 
-Tabel 2.1 membandingkan sepuluh penelitian terdahulu menurut objek dan empat kemampuan pengendalian yang menjadi fokus penelitian ini. Tanda "-" berarti kemampuan tersebut tidak dibahas dalam artikelnya.
+Tabel 2.1 membandingkan delapan penelitian terdahulu dalam dua kelompok. Kelompok pertama berobjek perumahan dan dipakai untuk menunjukkan celah pada domain penelitian ini. Kelompok kedua berasal dari bidang lain yang sudah menerapkan kemampuan pengendalian yang dibutuhkan, dan dipakai sebagai sumber pola rancangan. Kolom tabel mencatat cara setiap kemampuan diterapkan, bukan hanya ada atau tidaknya. Tanda "-" berarti hal tersebut tidak dibahas dalam artikelnya.
 
 **Tabel 2.1 Perbandingan penelitian terdahulu**
 
-| Penelitian | Objek | Kendali akses berbasis peran | Verifikasi sebelum data dipakai pihak lain | Jejak audit | Sistem yang sudah berjalan |
-|---|---|---|---|---|---|
-| Majid, Santoso dan Siswanto (2026) | Pembangunan perumahan | Ya (mandor, staf konstruksi, pimpinan) | Ya, laporan diverifikasi staf konstruksi sebelum tampil ke pimpinan | - | Tidak, sistem baru |
-| Herdiansah, et al. (2025) | Pembangunan unit rumah | - | - | - | Tidak, sistem baru |
-| Wanita, et al. (2023) | Progres pembangunan perumahan | - | - | - | Tidak, sistem baru |
-| Suharso dan Rahman (2026) | Penjualan dan konstruksi perumahan | - | - | - | Tidak, sistem baru |
-| Rofi'ah dan Lutfi (2024) | Proyek pekerjaan umum | Ya | Ya, oleh petugas dinas | - | Tidak, sistem baru |
-| Asrofi, Kasmawi dan Ristra (2026) | Administrasi masjid | Ya, diuji per peran | - | - | Tidak, sistem baru |
-| Yuricha dan Phan (2023) | Rantai pasok | Ya, izin per modul | - | - | - |
-| Al Imran, et al. (2026) | Penerimaan mahasiswa | - | Ya, verifikasi dokumen dalam alur kerja | - | Tidak, sistem baru |
-| Wantah, et al. (2026) | Pengadaan barang | Ya (staf, penyetuju, admin) | Ya, persetujuan berjenjang | Riwayat pengajuan | Tidak, sistem baru |
-| Dewi dan Asmunin (2026) | Pencatatan transaksi | Ya | - | Ya, log aktivitas | Tidak, sistem baru |
-| **Penelitian ini** | **Sistem informasi pengembang perumahan** | **Ya, akun per staf dan penugasan per proyek** | **Ya, sebelum progres terbit ke pembeli; pengaju tidak dapat menyetujui ajuannya sendiri** | **Ya, seluruh entitas, nilai lama dan baru** | **Ya, pengembangan lanjut** |
+| Penelitian | Objek dan metode | Kendali akses | Verifikasi: oleh siapa, untuk siapa | Penolakan persetujuan atas ajuan sendiri | Jejak audit | Penghapusan | Pengujian |
+|---|---|---|---|---|---|---|---|
+| *Kelompok A: objek perumahan* | | | | | | | |
+| Majid, Santoso dan Siswanto (2026) | Monitoring pembangunan perumahan; Agile-Kanban; sistem baru | Tiga peran: mandor, staf konstruksi, pimpinan | Staf konstruksi memverifikasi laporan mandor; hanya laporan terverifikasi tampil ke pimpinan (p.1148) | Pelapor dan pemeriksa dipisah per peran; pemeriksaan per ajuan tidak dibahas | Riwayat laporan per proyek, mandor, dan status (p.1149) | - | UAT 80% dan validasi pakar |
+| Herdiansah, et al. (2025); Wanita, et al. (2023) | Monitoring progres unit rumah; RAD dan Agile; sistem baru | Admin proyek | - | - | - | - | *Black box*; UAT kuesioner 82% |
+| Ginting, et al. (2024) | Rancangan sistem pembangunan rumah; SDLC; sistem baru | Akses pelanggan dibuka setelah pemesanan | Tidak ada; progres langsung tampil ke pelanggan | - | - | - | - (rancangan) [CEK PDF] |
+| Suharso dan Rahman (2026) | *Dashboard* penjualan dan konstruksi perumahan; *Incremental*; sistem baru | - | - | - | - | - | *Black box, equivalence partitioning* |
+| *Kelompok B: pola pengendalian dari bidang lain* | | | | | | | |
+| Mary dan Febriyani (2025) | Sistem informasi berita; **sistem Laravel yang sudah berjalan** | RBAC (Spatie) dan pembatasan laju permintaan | - | - | - | - | Perbandingan sebelum dan sesudah perubahan [CEK PDF] |
+| Asrofi, Kasmawi dan Ristra (2026) | Sistem informasi masjid; sistem baru | Empat peran: admin, pengurus, bendahara, publik | - | - | - | - | Uji akses per peran |
+| Wantah, et al. (2026) | Pengadaan barang; sistem baru | Tiga peran: staf, penyetuju, admin (p.299) | Penyetuju memeriksa ajuan staf (p.299) | Pengaju dan penyetuju dipisah per peran; pemeriksaan per ajuan tidak dibahas | Tabel riwayat persetujuan (p.301); log aktivitas disarankan untuk penelitian berikutnya (p.305) | Admin menghapus data langsung (p.304) | *Black box* 12 skenario |
+| Dewi dan Asmunin (2026) | Pencatatan transaksi; *Prototype*; sistem baru | Dua peran: pemilik, karyawan (p.352) | - | - | Log aktivitas: pengguna, waktu, jenis aktivitas, detail perubahan (p.357) | - | *Black box* 20 skenario; UAT 89,06% |
+| **Penelitian ini** | **Sistem informasi pengembang perumahan; *Incremental*; pengembangan lanjut sistem yang sudah berjalan** | **Akun per staf, matriks hak akses, penugasan per proyek** | **Pemeriksa memverifikasi progres sebelum terbit ke pembeli** | **Ya, sistem menolak persetujuan atas ajuan sendiri** | **Seluruh entitas, termasuk nilai lama dan nilai baru** | **Hapus sementara, dapat dipulihkan, dengan batas waktu** | ***Black box* (EP, BVA, keadaan hingga), regresi, uji terima per peran** |
 
-Penelitian pada objek perumahan berfokus pada pencatatan dan penyajian progres, sedangkan kendali akses, verifikasi, dan jejak audit muncul terpisah pada penelitian di bidang lain. Dari penelitian yang ditelaah, belum ada yang menggabungkan ketiganya, dan seluruhnya membangun sistem baru. Di tingkat internasional, pemantauan progres konstruksi diarahkan pada otomasi berbasis visi komputer, tetapi praktik di lapangan masih manual dan otomasi tersebut masih bersifat eksperimental serta tetap membutuhkan campur tangan manusia (Rehman, Shafiq dan Ullah, 2022). Karena itu, penelitian ini menempatkan pemeriksaan progres pada manusia melalui alur verifikasi. Penelitian ini mengisi celah tersebut dengan menambahkan ketiga kemampuan itu pada sistem yang sudah dipakai, sehingga integrasi dengan data dan fitur lama ikut menjadi bagian dari masalah yang diselesaikan.
+Pada kelompok A, verifikasi progres hanya ditemukan pada Majid, Santoso dan Siswanto (2026, p.1148), dan hasilnya disajikan kepada pimpinan internal. Sebaliknya, Ginting, et al. (2024) menampilkan progres langsung kepada pelanggan tanpa tahap pemeriksaan, padahal Herdiansah, et al. (2025, p.457) mencatat bahwa informasi progres yang diterima konsumen sering kurang akurat. Belum ada penelitian pada objek ini yang memeriksa progres sebelum progres sampai ke pembeli. Seluruhnya juga membangun sistem baru dan tidak membahas jejak audit maupun penghapusan data.
+
+Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), dan lingkupnya terbatas pada kendali akses.
+
+Penelitian ini menggabungkan pola-pola tersebut pada sistem yang sudah dipakai, dengan tiga pembeda: pemisahan tugas dinamis pada alur verifikasi, verifikasi sebelum progres terbit ke pembeli, serta jejak audit dengan nilai lama dan baru yang disertai penghapusan yang dapat dipulihkan. Karena sistemnya sudah berjalan, integrasi dengan data dan fitur lama ikut menjadi bagian dari masalah yang diselesaikan. Pemeriksaan progres tetap dilakukan manusia, karena otomasi pemantauan progres berbasis visi komputer masih bersifat eksperimental dan tetap membutuhkan campur tangan manusia (Rehman, Shafiq dan Ullah, 2022).
 
 ## 2.2 Pengembangan Lanjut Perangkat Lunak
 

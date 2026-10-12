@@ -41,7 +41,7 @@ Hanya teori yang dipakai di Bab 3-4. Tidak ada definisi umum seperti "pengertian
 
 | Subbab | Isi | Dipakai di | Sumber |
 |---|---|---|---|
-| 2.1 Kajian pustaka | **Tabel 2.1** perbandingan 8-10 penelitian (objek, metode, kendali akses, verifikasi, jejak audit, hapus aman, pengujian), lalu satu paragraf posisi penelitian | 1.1, 4.2 | majid2026, herdiansah2025, wanita2023, suharso2026, rofiah2024, asrofi2026, yuricha2023, alimran2026, dewi2026, regueiro2021 |
+| 2.1 Kajian pustaka | **Tabel 2.1** delapan penelitian dalam dua kelompok (A objek perumahan, B pola pengendalian dari bidang lain); kolom: objek dan metode, kendali akses, verifikasi (oleh, untuk), penolakan persetujuan atas ajuan sendiri, jejak audit, penghapusan, pengujian; lalu tiga paragraf: celah kelompok A, pola dan batas kelompok B, posisi penelitian | 1.1, 4.2 | majid2026, herdiansah2025, wanita2023, ginting2024, suharso2026, mary2025, asrofi2026, wantah2026, dewi2026, rehman2022 |
 | 2.2 Pengembangan lanjut sebagai pemeliharaan perfektif | Jenis pemeliharaan; syarat integrasi dengan sistem berjalan | 3.1, 3.7 | swebok2024 atau iso14764, pressman2010 |
 | 2.3 Pengendalian internal dan pemisahan tugas | Prinsip pemisahan tugas yang tidak sejalan; SoD statis (F1) dan dinamis (F3) | 4.2, 4.5 | coso2013, kim2025, kim2020, nist2020 (AC-5) |
 | 2.4 Identitas unik dan kendali akses berbasis peran | Larangan akun bersama, identitas unik, matriks hak akses, akses yang tidak terkendali sebagai kerentanan | 4.2, 4.4 | nist2020 (AC-2(9), IA-2), moh2024, anas2024, owasp2021 (V4) |
