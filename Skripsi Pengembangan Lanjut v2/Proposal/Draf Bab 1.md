@@ -32,7 +32,7 @@ Berdasarkan masalah tersebut, penelitian ini melakukan pengembangan lanjut fitur
 |---|---|---|---|---|
 | M1 Akun admin dipakai bersama; pembagian tugas tidak tercermin | F1 Akun per staf dan matriks hak akses; F2 Penugasan staf per proyek | 1 | Setiap peran hanya menjalankan aksi sesuai matriks; staf hanya mengakses proyek yang ditugaskan | U1 keterlacakan tindakan ke orang; U5 penolakan aksi di luar hak |
 | M2 Sistem belum mewajibkan pemeriksaan orang kedua sebelum progres terbit | F3 Alur verifikasi progres untuk ajuan baru dan revisi (diajukan, disetujui atau dikembalikan, terbit) | 2 | Hanya transisi status yang sah yang diterima; pengaju tidak dapat menyetujui ajuannya sendiri; perubahan atas progres terbit diajukan sebagai revisi dan diperiksa ulang, sementara pembeli tetap melihat versi terbit terakhir; notifikasi hanya setelah disetujui | U2 progres yang terbit tanpa persetujuan tercatat |
-| M3 Perubahan dan penghapusan tidak tertelusur dan tidak dapat dipulihkan | F5 Jejak audit untuk entitas dan operasi yang ditetapkan pada analisis kebutuhan; F4 Penghapusan yang dapat dipulihkan dengan persetujuan | 3 | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 tercatat lengkap (pelaku, waktu, nilai lama dan baru) dan catatan audit tidak dapat diubah atau dihapus pengguna; penghapusan hanya terjadi setelah disetujui pihak berwenang; data terhapus dapat dipulihkan selama masa simpan | U3 cakupan audit; U4 pemulihan penghapusan |
+| M3 Perubahan dan penghapusan tidak tertelusur dan tidak dapat dipulihkan | F5 Jejak audit untuk entitas dan operasi yang ditetapkan pada analisis kebutuhan; F4 Penghapusan yang dapat dipulihkan dengan persetujuan | 3 | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 menghasilkan catatan audit lengkap sesuai jenis operasi sebagaimana didefinisikan pada U3, dan catatan audit tidak dapat diubah atau dihapus pengguna; penghapusan hanya terjadi setelah disetujui pihak berwenang; data terhapus dapat dipulihkan selama masa simpan | U3 cakupan audit; U4 pemulihan penghapusan |
 
 ## 1.2 Rumusan Masalah
 
@@ -51,13 +51,13 @@ Berdasarkan masalah tersebut, penelitian ini melakukan pengembangan lanjut fitur
 ## 1.4 Manfaat
 
 1. Bagi perusahaan pengguna, penelitian ini menghasilkan rancangan dan implementasi pengendalian akses dan jejak audit yang sudah teruji di lingkungan uji.
-2. Bagi pembeli, progres yang diterima telah disetujui oleh pengguna selain pengaju, dan persetujuan tersebut tercatat sebelum penerbitan.
+2. Bagi pembeli, apabila diterapkan, hasil pengembangan memungkinkan pembeli menerima progres yang telah disetujui oleh pengguna selain pengaju, dengan persetujuan yang tercatat sebelum penerbitan.
 3. Bagi keilmuan sistem informasi, penelitian ini memberi contoh penerapan pemisahan tugas dan jejak audit melalui pengembangan lanjut pada sistem informasi perusahaan pengembang perumahan.
 
 ## 1.5 Batasan Masalah
 
 1. Hasil pengembangan diimplementasikan dan dievaluasi di lingkungan uji menggunakan salinan basis data yang dianonimkan; keputusan penerapan pada sistem produksi berada di luar lingkup penelitian.
-2. Pengembangan mencakup panel admin berbasis web beserta layanan *backend*-nya. Aplikasi bergerak untuk pembeli menjadi lingkup penelitian lain dan hanya terdampak pada waktu pengiriman notifikasi.
+2. Pengembangan mencakup panel admin berbasis web beserta layanan *backend*-nya. Pengembangan aplikasi bergerak untuk pembeli berada di luar lingkup penelitian. Dampak pengembangan pada aplikasi tersebut mencakup data progres yang ditampilkan dan waktu pengiriman notifikasi.
 3. Perbandingan mengukur kemampuan pengendalian sistem, bukan efisiensi operasional perusahaan.
 
 ## 1.6 Sistematika Pembahasan
