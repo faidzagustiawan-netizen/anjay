@@ -14,7 +14,7 @@ Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada 
 
 ## 3.2 Subjek, Lokasi, dan Lingkungan Penelitian
 
-Subjek penelitian adalah tiga perusahaan pengembang perumahan pengguna PodoRukun Track, yang dalam naskah disamarkan menjadi Perusahaan A, B, dan C. Keterlibatan perusahaan diwakili oleh perusahaan utama, karena pengawas di perusahaan tersebut mengawasi ketiga perusahaan dan juga yang memantau catatan audit. Penelitian melibatkan perusahaan utama dalam tiga kunjungan. Kunjungan pertama adalah sesi konfirmasi proses bisnis yang berjalan dan kebutuhan. Model proses usulan, matriks hak akses, dan sketsa layar disusun dari hasil kunjungan tersebut, lalu divalidasi pengawas melalui tinjauan daring sebelum analisis kebutuhan ditutup. Kunjungan kedua adalah evaluasi inkremen pertama oleh pengawas. Kunjungan ketiga adalah demo seluruh inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran.
+Subjek penelitian adalah tiga perusahaan pengembang perumahan pengguna PodoRukun Track, yang dalam naskah disamarkan menjadi Perusahaan A, B, dan C. Perusahaan utama mewakili ketiganya, karena pengawasnya mengawasi ketiga perusahaan dan memantau catatan audit. Penelitian melibatkan perusahaan utama dalam tiga kunjungan. Kunjungan pertama adalah sesi konfirmasi proses bisnis yang berjalan dan kebutuhan. Model proses usulan, matriks hak akses, dan sketsa layar disusun dari hasil kunjungan tersebut, lalu divalidasi pengawas melalui tinjauan daring sebelum analisis kebutuhan ditutup. Kunjungan kedua adalah evaluasi inkremen pertama oleh pengawas. Kunjungan ketiga adalah demo seluruh inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran.
 
 Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 29 Agustus 2026 yang telah dianonimkan.
 
@@ -34,16 +34,16 @@ Penelitian ini memakai model proses *incremental* (Pressman, 2010, pp.41-42). Mo
 
 | Model | Prasyarat menurut sumber | Keadaan kasus | Putusan |
 |---|---|---|---|
-| *Waterfall* | Kebutuhan terdefinisi baik dan cukup stabil; pekerjaan berjalan linear sampai selesai (Pressman, 2010, pp.39-41) | Integrasi dan pengujian menumpuk di akhir, sehingga dengan satu pengembang dan tenggat tetap tidak ada bagian yang tuntas bila waktu habis (S3, S4); perubahan dari pembimbing tidak dapat diserap (S1); tanpa iterasi (S6) | Ditolak |
-| *Prototyping* | Pelanggan hanya menetapkan tujuan umum tanpa kebutuhan rinci, atau pengembang belum yakin pada bentuk interaksi (Pressman, 2010, p.43) | Kebutuhan sudah relatif jelas (S1); pengguna tidak dapat terlibat berulang (S2) | Ditolak |
-| RAD | Empat unsur: dukungan manajemen, tim khusus (tim SWAT), metodologi, dan perangkat; paling sesuai untuk sistem besar (McLeod dan Schell, 2008, pp.203-208) | Satu pengembang tanpa tim khusus (S3); pengguna terbatas (S2) | Ditolak |
-| *Spiral* | Analisis risiko yang menggerakkan setiap putaran, untuk banyak pemangku kepentingan (Pressman, 2010, p.45) | Skala dan risiko tidak menuntut analisis risiko formal per putaran | Ditolak |
-| *Scrum*/XP | *Product backlog*, *sprint* dalam kotak waktu, pertemuan harian (Pressman, 2010, p.83); pemrograman berpasangan (Pressman, 2010, p.74) | Tanpa tim dan pemilik produk (S3) | Ditolak |
+| *Waterfall* | Kebutuhan terdefinisi baik dan cukup stabil; pekerjaan berjalan linear sampai selesai (Pressman, 2010, pp.39-41) | Integrasi dan pengujian dilakukan setelah seluruh implementasi, sedangkan rencana ini membutuhkan integrasi dan regresi bertahap pada sistem yang berjalan (S4) serta evaluasi produk inti sebelum fitur yang bergantung padanya dibangun (S5); iterasi yang diminta Panduan (S6) tidak tersedia | Kurang sesuai |
+| *Prototyping* | Pelanggan hanya menetapkan tujuan umum tanpa kebutuhan rinci, atau pengembang belum yakin pada bentuk interaksi (Pressman, 2010, p.43) | Kebutuhan sudah relatif jelas (S1); pengguna tidak dapat terlibat berulang (S2) | Kurang sesuai |
+| RAD | Empat unsur: dukungan manajemen, tim khusus (tim SWAT), metodologi, dan perangkat; paling sesuai untuk sistem besar (McLeod dan Schell, 2008, pp.203-208) | Satu pengembang tanpa tim khusus (S3); pengguna terbatas (S2) | Kurang sesuai |
+| *Spiral* | Analisis risiko yang menggerakkan setiap putaran, untuk banyak pemangku kepentingan (Pressman, 2010, p.45) | Skala dan risiko tidak menuntut analisis risiko formal per putaran | Kurang sesuai |
+| *Scrum*/XP | *Product backlog*, *sprint* dalam kotak waktu, pertemuan harian (Pressman, 2010, p.83); pemrograman berpasangan (Pressman, 2010, p.74) | Tanpa tim dan pemilik produk (S3) | Kurang sesuai |
 | ***Incremental*** | Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya (Pressman, 2010, pp.41-42); sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010, p.42) | Sesuai S3 (satu pengembang, tenggat tetap), S4 (integrasi dan regresi per inkremen), S5 (urutan inkremen mengikuti ketergantungan), S1 dan S7 (analisis di awal, perubahan diserap antarinkremen), S6 (jumlah inkremen sesuai kasus) | **Dipilih** |
 
-*Waterfall* adalah pembanding terdekat, karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih *incremental* adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) paling cocok untuk model ini. Setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Sebaliknya, pada *waterfall* integrasi dan pengujian seluruh fitur baru terjadi di akhir. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya, sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model *prototyping* lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024).
+*Waterfall* adalah pembanding terdekat, karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih *incremental* adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) membuat model ini sangat berguna. Dalam rencana penelitian ini, setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Urutan linear *waterfall* menempatkan integrasi dan pengujian setelah seluruh implementasi, sehingga kurang sesuai dengan kebutuhan regresi bertahap pada sistem yang berjalan. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya, sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model *prototyping* lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024).
 
-Hasil pengembangan tidak dipakai di produksi, sehingga penyerahan setiap inkremen dimaknai sebagai pemasangan di lingkungan uji yang diikuti evaluasi. Pressman (2010, p.41) menyatakan bahwa produk inti dipakai pelanggan atau dievaluasi secara rinci, dan rencana inkremen berikutnya disusun dari hasil pemakaian atau evaluasi tersebut. Pengguna terlibat pada tiga titik: pada kunjungan pertama, pengawas mengonfirmasi model proses *as-is* dan kebutuhan, lalu memvalidasi model proses *to-be*, matriks hak akses, dan sketsa layar melalui tinjauan daring; pada kunjungan kedua, pengawas mengevaluasi inkremen pertama sebagai produk inti dan meninjau sketsa alur verifikasi; pada kunjungan ketiga, staf setiap peran menjalankan uji terima. Setiap inkremen dinyatakan selesai bila tiga syarat terpenuhi:
+Karena hasil pengembangan tidak dipasang di produksi (3.2), penyerahan setiap inkremen berarti pemasangan di lingkungan uji yang diikuti evaluasi (2.6). Pengguna terlibat pada tiga titik: pada kunjungan pertama, pengawas mengonfirmasi model proses *as-is* dan kebutuhan, lalu memvalidasi model proses *to-be*, matriks hak akses, dan sketsa layar melalui tinjauan daring; pada kunjungan kedua, pengawas mengevaluasi inkremen pertama sebagai produk inti dan meninjau sketsa alur verifikasi; pada kunjungan ketiga, staf setiap peran menjalankan uji terima. Setiap inkremen dinyatakan selesai bila tiga syarat terpenuhi:
 
 1. seluruh kasus uji *black box* inkremen tersebut lulus dan dijalankan secara otomatis;
 2. seluruh uji regresi atas fitur lama lulus;
@@ -55,7 +55,7 @@ Alur penelitian ditunjukkan pada Gambar 3.1. Analisis kebutuhan dilakukan sekali
 
 ```mermaid
 flowchart TD
-    A[Studi pustaka, studi data, dan studi kode] --> B[Draf BPMN as-is dan matriks hak akses saat ini]
+    A[Studi pustaka, penelaahan basis data, dan penelaahan kode] --> B[Draf BPMN as-is dan matriks hak akses saat ini]
     B --> K[Kunjungan 1: konfirmasi proses bisnis dan kebutuhan]
     K --> C[Analisis kebutuhan seluruh fitur: BPMN to-be, matriks hak akses, sketsa layar; tinjauan daring oleh pengawas]
     C --> D[Inkremen n: rancangan, implementasi, pengujian]
@@ -73,8 +73,8 @@ flowchart TD
 
 Data dikumpulkan dengan empat cara:
 
-1. Studi data basis data. Salinan basis data per 29 Agustus 2026 ditelusuri untuk mengukur pemakaian akun, cakupan catatan audit, dan penghapusan data. Hasilnya menjadi bukti masalah pada Bab 4.
-2. Studi dokumen dan kode sistem. Kode sumber PodoRukun Track ditelaah untuk mengetahui pengendalian akses dan pencatatan audit yang sudah ada, serta titik integrasi fitur baru.
+1. Penelaahan basis data. Salinan basis data per 29 Agustus 2026 ditelusuri untuk mengukur pemakaian akun, cakupan catatan audit, dan penghapusan data. Ringkasan cara dan hasil awalnya disajikan pada Lampiran B, rinciannya pada Bab 4.
+2. Penelaahan dokumen dan kode sistem. Kode sumber PodoRukun Track ditelaah untuk mengetahui pengendalian akses dan pencatatan audit yang sudah ada, serta titik integrasi fitur baru.
 3. Sesi konfirmasi dan validasi. Pengawas pada perusahaan utama mengisi lembar konfirmasi (Lampiran A), yang memuat pembagian tugas, pemeriksaan progres, penghapusan data, pernyataan atas masalah, konfirmasi model proses *as-is*, arah perbaikan, dan kesediaan terlibat. Rancangan usulan divalidasi kemudian melalui tinjauan daring.
 4. Evaluasi per inkremen. Masukan pengawas atas inkremen pertama (kunjungan kedua) dan masukan pembimbing atas setiap inkremen dicatat dan dipakai sebagai bahan rencana inkremen berikutnya.
 
@@ -93,7 +93,7 @@ Hasil setiap langkah disajikan pada Bab 4.
 
 ## 3.6 Perancangan
 
-Perancangan memakai pendekatan berorientasi objek dengan UML. Pada setiap inkremen dihasilkan diagram kelas, diagram sekuens untuk alur utama, dan rancangan skema data beserta migrasinya. Inkremen 2 juga menghasilkan diagram *state machine* untuk status progres. Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada.
+Perancangan memakai pendekatan berorientasi objek dengan UML. Pada setiap inkremen dihasilkan diagram kelas, diagram sekuens untuk alur utama, dan rancangan skema data beserta migrasinya. Inkremen 2 juga menghasilkan diagram *state machine* untuk status progres, termasuk revisi atas progres yang sudah terbit: selama revisi diperiksa, pembeli tetap melihat versi terbit terakhir, dan notifikasi baru dikirim setelah revisi disetujui. Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada.
 
 ## 3.7 Implementasi dan Integrasi
 
@@ -103,26 +103,38 @@ Implementasi memakai teknologi yang sudah dipakai sistem, yaitu Fastify dan Driz
 
 Pengujian terdiri atas dua bagian:
 
-1. Pengujian *black box* sebagai verifikasi. Kasus uji diturunkan dengan *equivalence partitioning*, *boundary value analysis*, dan pemodelan keadaan hingga untuk transisi status (subbab 2.9). Kasus uji dijalankan otomatis dengan Vitest, sehingga status lulus atau gagal dihasilkan oleh pelari uji, bukan oleh penilaian peneliti.
+1. Pengujian *black box* sebagai verifikasi. Kasus uji diturunkan dengan *equivalence partitioning*, *boundary value analysis*, dan pemodelan keadaan hingga untuk transisi status (subbab 2.9). Kasus uji mencakup perubahan atas progres yang sudah disetujui, otorisasi dan persetujuan penghapusan, pemulihan dan batas masa simpan, serta upaya mengubah atau menghapus catatan audit. Kasus uji dijalankan otomatis dengan Vitest, sehingga status lulus atau gagal dihasilkan oleh pelari uji, bukan oleh penilaian peneliti.
 2. Uji terima sebagai validasi. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menyatakan apakah sistem berperilaku sesuai kebutuhan (Pressman, 2010, p.468). Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan; skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima.
 
 Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, kasus uji dijalankan otomatis, pelaksanaannya direkam, dan instrumen uji terima ditelaah pembimbing sebelum dipakai.
 
 ## 3.9 Analisis Perbandingan
 
-Analisis perbandingan menjawab rumusan masalah keempat. Skenario yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan, lalu hasilnya diukur dengan ukuran pada kolom terakhir Tabel 1.1: keterlacakan tindakan ke orang, persentase progres yang diperiksa sebelum terbit, jumlah entitas yang teraudit, dan data terhapus yang dapat dipulihkan.
+Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan, lalu hasilnya diukur dengan lima ukuran pada Tabel 3.2. Karena sistem lama belum memiliki aksi pengajuan dan persetujuan, skenario pada sistem lama memakai tindakan yang setara secara bisnis, misalnya menyimpan atau mengubah progres secara langsung.
 
-Ukuran tersebut menunjukkan kemampuan yang tersedia, tetapi belum menunjukkan apakah kemampuan itu menahan kesalahan. Karena itu, perbandingan juga memakai skenario kesalahan yang disusun dari pola kesalahan pada basis data (Bab 4), dan setiap skenario dijalankan sama persis pada kedua sistem:
+**Tabel 3.2 Definisi ukuran perbandingan**
 
-1. staf mengajukan progres dengan persentase atau foto yang keliru;
+| Kode | Ukuran | Unit pengamatan | Cara menghitung | Bukti | Target sistem baru |
+|---|---|---|---|---|---|
+| U1 | Keterlacakan tindakan ke orang | Setiap aksi tulis, hapus, setujui, dan pulihkan dalam skenario | Aksi yang tercatat atas identitas perorangan dibagi seluruh aksi | Catatan audit | 100% |
+| U2 | Progres yang terbit tanpa persetujuan tercatat | Setiap ajuan progres baru dan revisi dalam skenario | Jumlah yang tampil kepada pembeli tanpa persetujuan tercatat dari pengguna selain pengaju; sebagai pengimbang, dihitung juga ajuan disetujui yang berhasil tampil dan memicu notifikasi | Status progres, catatan audit, tampilan pembeli, notifikasi | 0 tanpa persetujuan; 100% ajuan disetujui tampil dan memicu notifikasi |
+| U3 | Cakupan audit | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Pasangan yang menghasilkan catatan lengkap dibagi seluruh pasangan. Catatan lengkap berisi pelaku dan waktu, ditambah nilai baru untuk pembuatan, nilai lama dan baru untuk perubahan, nilai lama untuk penghapusan, serta identitas data untuk persetujuan dan pemulihan | Catatan audit | 100% |
+| U4 | Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Penghapusan yang dapat dipulihkan dengan isi dan relasi utuh dibagi seluruh penghapusan; penghapusan tanpa persetujuan harus ditolak | Data sebelum dan sesudah pemulihan | 100% |
+| U5 | Penolakan aksi di luar hak | Kombinasi peran, aksi, dan proyek yang dilarang matriks hak akses dan penugasan, termasuk aksi yang sah bagi suatu peran tetapi dilakukan pada proyek yang tidak ditugaskan | Aksi yang ditolak dibagi seluruh aksi terlarang yang dicoba | Respons sistem, catatan audit | 100% |
+
+U2 mengukur persetujuan yang tercatat, bukan mutu pemeriksaan isi. Sistem tidak dapat membuktikan bahwa pemeriksa memeriksa isi progres, sehingga hal ini diperlakukan sebagai keterbatasan.
+
+Untuk menguji apakah kemampuan tersebut menahan kesalahan, perbandingan juga memakai skenario kesalahan yang disusun dari pola kesalahan pada basis data (Bab 4), dan setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara; langkah pengoperasiannya boleh berbeda sesuai kemampuan masing-masing sistem:
+
+1. staf mengajukan progres dengan persentase atau foto yang keliru, lalu mengubah progres yang sudah terbit;
 2. staf menyetujui progres yang diajukannya sendiri;
 3. staf mengubah atau menghapus data di luar bidangnya, misalnya staf teknis menghapus pembayaran;
 4. staf mengubah nominal pembayaran, lalu perubahan itu ditelusuri;
 5. staf menghapus pembayaran secara keliru, lalu data itu dipulihkan.
 
-Untuk setiap skenario dicatat apakah kesalahan sampai kepada pembeli, apakah tindakan tertelusur ke orang beserta nilai lama dan barunya, dan apakah data dapat dipulihkan. Hasil pada kedua sistem dicatat dari pelaksanaan skenario, tidak diasumsikan. Data historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan langsung dengan hasil skenario. Alur verifikasi menjamin adanya langkah pemeriksaan, bukan bahwa pemeriksa menemukan setiap kesalahan isi; kesalahan yang tetap lolos, misalnya bila pemeriksa tidak teliti atau pengaju dan pemeriksa bersepakat, dilaporkan sebagai keterbatasan.
+Untuk setiap skenario dicatat apakah kesalahan sampai kepada pembeli, apakah tindakan tertelusur ke orang beserta nilai lama dan barunya, dan apakah data dapat dipulihkan. Hasil kedua sistem dicatat dari pelaksanaan skenario. Data historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan langsung dengan hasil skenario. Alur verifikasi memastikan persetujuan oleh pengguna selain pengaju tercatat sebelum penerbitan, tetapi pemeriksaan isi tetap menjadi tanggung jawab pemeriksa; kesalahan yang tetap lolos, misalnya bila pemeriksa tidak teliti atau pengaju dan pemeriksa bersepakat, dilaporkan sebagai keterbatasan.
 
-Model BPMN *as-is* dan *to-be* juga dibandingkan untuk menunjukkan perubahan pembagian tugas. Perbandingan ini mengukur kemampuan pengendalian sistem, bukan efisiensi operasional perusahaan.
+Model BPMN *as-is* dan *to-be* juga dibandingkan untuk menunjukkan perubahan pembagian tugas.
 
 ## 3.10 Etika dan Perlindungan Data
 
@@ -132,7 +144,7 @@ Penelitian dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di
 
 <!-- Diambil dari pengukuran 3 September 2026 di mesin yang sama; perbarui versi saat implementasi dimulai. -->
 
-**Tabel 3.2 Peralatan penelitian**
+**Tabel 3.3 Peralatan penelitian**
 
 | Jenis | Spesifikasi |
 |---|---|
@@ -149,7 +161,7 @@ Penelitian dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di
 
 <!-- Diperbarui 12 Oktober 2026: bimbingan proposal dengan pembimbing 2 minggu ini, kunjungan 1 tanggal 21-23 Oktober, sehingga seluruh jadwal mundur ±1 minggu. P1 (Bab 1-4) ±27 Oktober, Bab 6 ±27 November. Satu inkremen = satu minggu. -->
 
-**Tabel 3.3 Jadwal penelitian**
+**Tabel 3.4 Jadwal penelitian**
 
 | Kegiatan | Waktu |
 |---|---|

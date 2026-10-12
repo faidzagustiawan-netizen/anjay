@@ -92,8 +92,8 @@ Pertanyaan: mengapa informasi progres yang benar penting bagi pembeli rumah?
 | Kunci | Referensi | Dipakai untuk |
 |---|---|---|
 | uu1-2011 | Undang-undang Republik Indonesia nomor 1 tahun 2011 tentang Perumahan dan Kawasan Permukiman. Jakarta: Kementerian Sekretariat Negara Republik Indonesia. | Kewajiban pengembang perumahan |
-| permenpupr11-2019 | Peraturan Menteri Pekerjaan Umum dan Perumahan Rakyat nomor 11/PRT/M/2019 tentang Sistem Perjanjian Pendahuluan Jual Beli Rumah. Jakarta: Kementerian PUPR. | Kewajiban informasi kepada calon pembeli. **Pasal yang menyebut informasi progres pembangunan perlu dibaca langsung** |
-| uu8-1999 | Undang-undang Republik Indonesia nomor 8 tahun 1999 tentang Perlindungan Konsumen. Jakarta: Kementerian Sekretariat Negara Republik Indonesia. | Hak konsumen atas informasi yang benar, jelas, dan jujur (Pasal 4 huruf c) |
+| permenpupr11-2019 | Peraturan Menteri Pekerjaan Umum dan Perumahan Rakyat nomor 11/PRT/M/2019 tentang Sistem Perjanjian Pendahuluan Jual Beli Rumah. Jakarta: Kementerian PUPR. | **Tidak dipakai**: dicabut Pasal 142A PP 12/2021 (dicek 12 Oktober 2026). Kewajiban informasi kepada pembeli kini bertumpu pada UU 8/1999 Pasal 4 huruf c dan Pasal 7 huruf b |
+| uu8-1999 | Undang-undang Republik Indonesia nomor 8 tahun 1999 tentang Perlindungan Konsumen. Jakarta: Kementerian Sekretariat Negara Republik Indonesia. | Hak konsumen atas informasi yang benar, jelas, dan jujur (Pasal 4 huruf c); kewajiban pelaku usaha memberikannya (Pasal 7 huruf b) |
 | uu27-2022 | Undang-undang Republik Indonesia nomor 27 tahun 2022 tentang Pelindungan Data Pribadi. Jakarta: Kementerian Sekretariat Negara Republik Indonesia. | Batas penyimpanan data pada hapus aman (F4) dan jejak audit (F5); etika penggunaan salinan basis data |
 | pp12-2021 | Peraturan Pemerintah Republik Indonesia nomor 12 tahun 2021 tentang Perubahan atas Peraturan Pemerintah nomor 14 tahun 2016 tentang Penyelenggaraan Perumahan dan Kawasan Permukiman. Jakarta: Kementerian Sekretariat Negara Republik Indonesia. | Penyelenggaraan perumahan dan PPJB |
 

@@ -17,7 +17,7 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 | A1 | Di masing-masing perusahaan (A, B, C), berapa orang yang memakai akun admin, dan dari bidang apa saja? | |
 | A2 | Siapa (bidang/jabatan) yang biasanya mengisi: (a) progres, (b) foto dokumentasi, (c) pembayaran, (d) data penjualan dan unit? | |
 | A3 | Bila terjadi salah isi, bagaimana mengetahui siapa yang mengisinya? | |
-| A4 | Mengapa akun admin dipakai bersama: sistem tidak memungkinkan membedakan hak tiap bidang, atau memang dipilih demikian? | |
+| A4 | Bagaimana akun admin dipakai sehari-hari, dan apa alasan akun tersebut dipakai bersama? | |
 
 ## B. Pemeriksaan progres sebelum dilihat pembeli
 
@@ -44,9 +44,9 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 
 | Kode | Masalah | Sesuai / Tidak sesuai | Catatan |
 |---|---|---|---|
-| D1 | M1: Satu akun admin dipakai beberapa orang, sehingga pembagian tugas tidak tercermin di sistem | | |
-| D2 | M2: Informasi progres sampai ke pembeli tanpa pemeriksaan orang kedua | | |
-| D3 | M3: Perubahan dan penghapusan data tidak tertelusur ke orang dan tidak dapat dipulihkan | | |
+| D1 | M1: Semua staf memakai peran admin yang sama, dan tindakan tercatat atas nama akun, bukan orang | | |
+| D2 | M2: Sistem belum mewajibkan dan merekam pemeriksaan orang kedua sebelum progres diterbitkan | | |
+| D3 | M3: Perubahan progres dan foto tidak tercatat, perubahan pembayaran tidak menyimpan nilai lama, dan data yang dihapus tidak dapat dipulihkan | | |
 
 ## E. Konfirmasi kondisi saat ini dan arah perbaikan
 

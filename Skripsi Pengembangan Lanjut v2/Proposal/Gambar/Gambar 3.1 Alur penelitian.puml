@@ -8,7 +8,8 @@ skinparam ActivityBorderThickness 1
 skinparam ArrowThickness 1
 skinparam ActivityDiamondFontSize 10
 start
-:Studi pustaka, studi data, dan studi kode;
+:Studi pustaka, penelaahan basis data,
+dan penelaahan kode;
 :Draf BPMN //as-is// dan
 matriks hak akses saat ini;
 :Kunjungan 1: konfirmasi proses
