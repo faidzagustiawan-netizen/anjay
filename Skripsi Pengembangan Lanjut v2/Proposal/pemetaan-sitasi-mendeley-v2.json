@@ -1,0 +1,794 @@
+[
+  {
+    "paragraph": 87,
+    "start": 383,
+    "end": 402,
+    "citation": "(Kim, et al., 2020)",
+    "keys": [
+      "kim2020"
+    ],
+    "context": "Sebuah sistem informasi yang datanya diisi oleh beberapa bidang dan sebagian diterbitkan kepada pihak luar membutuhkan pengendalian internal yang tidak bertumpu pada kepercayaan antarpegawai. Pada sistem akuntansi, pemisahan tugas (segregation of duties) mencegah kecurangan dengan mempersempit peluang kolusi, dan kelemahannya sering menjadi penyebab gagalnya pengendalian internal (Kim, et al., 2020). Kerangka pengendalian keamanan sistem informasi juga mensyaratkan setiap pengguna teridentifikasi secara unik, membatasi akun bersama karena akun semacam itu menghilangkan akuntabilitas, serta mewajibkan catatan audit memuat jenis, waktu, hasil, dan identitas pelaku setiap kejadian (Joint Task Force, 2020)."
+  },
+  {
+    "paragraph": 87,
+    "start": 687,
+    "end": 711,
+    "citation": "(Joint Task Force, 2020)",
+    "keys": [
+      "nist2020"
+    ],
+    "context": "Sebuah sistem informasi yang datanya diisi oleh beberapa bidang dan sebagian diterbitkan kepada pihak luar membutuhkan pengendalian internal yang tidak bertumpu pada kepercayaan antarpegawai. Pada sistem akuntansi, pemisahan tugas (segregation of duties) mencegah kecurangan dengan mempersempit peluang kolusi, dan kelemahannya sering menjadi penyebab gagalnya pengendalian internal (Kim, et al., 2020). Kerangka pengendalian keamanan sistem informasi juga mensyaratkan setiap pengguna teridentifikasi secara unik, membatasi akun bersama karena akun semacam itu menghilangkan akuntabilitas, serta mewajibkan catatan audit memuat jenis, waktu, hasil, dan identitas pelaku setiap kejadian (Joint Task Force, 2020)."
+  },
+  {
+    "paragraph": 89,
+    "start": 756,
+    "end": 774,
+    "citation": "Moh, et al. (2024)",
+    "keys": [
+      "moh2024"
+    ],
+    "context": "Penelusuran kode sistem dan salinan basis data per 12 Oktober 2026 menemukan tiga masalah. Pertama (M1), seluruh staf operasional memakai satu peran yang sama, yaitu admin, yang memiliki hak ubah dan hapus pada semua modul operasional tanpa pembatasan per proyek. Seluruh 410 catatan progres, 2.324 foto, dan 1.488 pembayaran diisi melalui empat akun admin, dan 99% catatan audit tercatat atas nama akun admin. Satu akun diperkirakan dipakai lebih dari lima orang dari berbagai bidang; jumlah dan alasannya akan dikonfirmasi pada kunjungan pertama. Akibatnya, sistem tidak menegakkan pembagian tugas antarbidang dan tidak dapat menelusuri tindakan ke orangnya. Akun per orang saja tidak menyelesaikan masalah ini selama setiap akun memegang hak yang sama. Moh, et al. (2024) menemukan bahwa berbagi akun di tempat kerja lazim terjadi pada sistem yang dibangun dengan anggapan satu pengguna satu akun."
+  },
+  {
+    "paragraph": 91,
+    "start": 440,
+    "end": 467,
+    "citation": "(Shabrina dan Aminah, 2022)",
+    "keys": [
+      "shabrina2022"
+    ],
+    "context": "Di antara ketiga masalah tersebut, M2 paling langsung berkaitan dengan informasi yang diterima pembeli. Undang-Undang Nomor 8 Tahun 1999 menetapkan hak konsumen atas informasi yang benar, jelas, dan jujur mengenai kondisi barang (Pasal 4 huruf c), sekaligus kewajiban pelaku usaha untuk memberikan informasi tersebut (Pasal 7 huruf b). Pada sengketa keterlambatan penyerahan rumah, hak atas informasi tersebut termasuk yang belum terpenuhi (Shabrina dan Aminah, 2022). Progres yang keliru, misalnya persentase yang berlebih atau foto dari unit lain, langsung sampai kepada pembeli bersama notifikasinya dan tidak dapat ditarik kembali."
+  },
+  {
+    "paragraph": 92,
+    "start": 163,
+    "end": 237,
+    "citation": "(Wanita, et al., 2023; Herdiansah, et al., 2025; Suharso dan Rahman, 2026)",
+    "keys": [
+      "wanita2023",
+      "herdiansah2025",
+      "suharso2026"
+    ],
+    "context": "Penelitian terdahulu tentang sistem pemantauan pembangunan perumahan umumnya membangun sistem baru untuk menggantikan pelaporan manual atau melalui aplikasi pesan (Wanita, et al., 2023; Herdiansah, et al., 2025; Suharso dan Rahman, 2026). Penelitian yang paling dekat, Majid, Santoso dan Siswanto (2026), menerapkan kendali akses berbasis peran untuk mandor, staf konstruksi, dan pimpinan, serta verifikasi laporan oleh staf konstruksi sebelum informasi disajikan kepada pimpinan. Verifikasi tersebut ditujukan bagi pengambilan keputusan internal, dan penelitian itu tidak mencakup jejak audit maupun penghapusan yang dapat dipulihkan. Dari penelitian yang ditelaah, belum ada yang menerapkan pemisahan tugas sebelum progres terbit kepada pembeli sekaligus melengkapi jejak audit pada sistem yang sudah berjalan."
+  },
+  {
+    "paragraph": 92,
+    "start": 269,
+    "end": 303,
+    "citation": "Majid, Santoso dan Siswanto (2026)",
+    "keys": [
+      "majid2026"
+    ],
+    "context": "Penelitian terdahulu tentang sistem pemantauan pembangunan perumahan umumnya membangun sistem baru untuk menggantikan pelaporan manual atau melalui aplikasi pesan (Wanita, et al., 2023; Herdiansah, et al., 2025; Suharso dan Rahman, 2026). Penelitian yang paling dekat, Majid, Santoso dan Siswanto (2026), menerapkan kendali akses berbasis peran untuk mandor, staf konstruksi, dan pimpinan, serta verifikasi laporan oleh staf konstruksi sebelum informasi disajikan kepada pimpinan. Verifikasi tersebut ditujukan bagi pengambilan keputusan internal, dan penelitian itu tidak mencakup jejak audit maupun penghapusan yang dapat dipulihkan. Dari penelitian yang ditelaah, belum ada yang menerapkan pemisahan tugas sebelum progres terbit kepada pembeli sekaligus melengkapi jejak audit pada sistem yang sudah berjalan."
+  },
+  {
+    "paragraph": 93,
+    "start": 477,
+    "end": 493,
+    "citation": "(Pressman, 2010)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Berdasarkan masalah tersebut, penelitian ini melakukan pengembangan lanjut fitur pengendalian akses dan jejak audit pada PodoRukun Track. Pengembangan mencakup akun per staf dengan matriks hak akses, penugasan staf per proyek, alur verifikasi progres yang melarang pengaju menyetujui ajuannya sendiri, penghapusan yang dapat dipulihkan, serta jejak audit untuk entitas dan operasi yang ditetapkan pada analisis kebutuhan. Pengembangan dilakukan dengan model proses incremental (Pressman, 2010) dan dievaluasi di lingkungan uji. Tabel 1.1 merangkum keterkaitan masalah, fitur, inkremen, kriteria uji, dan ukuran perbandingan."
+  },
+  {
+    "paragraph": 153,
+    "start": 0,
+    "end": 34,
+    "citation": "Majid, Santoso dan Siswanto (2026)",
+    "keys": [
+      "majid2026"
+    ],
+    "context": "Majid, Santoso dan Siswanto (2026)"
+  },
+  {
+    "paragraph": 159,
+    "start": 0,
+    "end": 25,
+    "citation": "Herdiansah, et al. (2025)",
+    "keys": [
+      "herdiansah2025"
+    ],
+    "context": "Herdiansah, et al. (2025)"
+  },
+  {
+    "paragraph": 165,
+    "start": 0,
+    "end": 21,
+    "citation": "Wanita, et al. (2023)",
+    "keys": [
+      "wanita2023"
+    ],
+    "context": "Wanita, et al. (2023)"
+  },
+  {
+    "paragraph": 171,
+    "start": 0,
+    "end": 22,
+    "citation": "Ginting, et al. (2024)",
+    "keys": [
+      "ginting2024"
+    ],
+    "context": "Ginting, et al. (2024)"
+  },
+  {
+    "paragraph": 177,
+    "start": 0,
+    "end": 25,
+    "citation": "Suharso dan Rahman (2026)",
+    "keys": [
+      "suharso2026"
+    ],
+    "context": "Suharso dan Rahman (2026)"
+  },
+  {
+    "paragraph": 189,
+    "start": 0,
+    "end": 25,
+    "citation": "Mary dan Febriyani (2025)",
+    "keys": [
+      "mary2025"
+    ],
+    "context": "Mary dan Febriyani (2025)"
+  },
+  {
+    "paragraph": 195,
+    "start": 0,
+    "end": 33,
+    "citation": "Asrofi, Kasmawi dan Ristra (2026)",
+    "keys": [
+      "asrofi2026"
+    ],
+    "context": "Asrofi, Kasmawi dan Ristra (2026)"
+  },
+  {
+    "paragraph": 201,
+    "start": 0,
+    "end": 21,
+    "citation": "Wantah, et al. (2026)",
+    "keys": [
+      "wantah2026"
+    ],
+    "context": "Wantah, et al. (2026)"
+  },
+  {
+    "paragraph": 207,
+    "start": 0,
+    "end": 23,
+    "citation": "Dewi dan Asmunin (2026)",
+    "keys": [
+      "dewi2026"
+    ],
+    "context": "Dewi dan Asmunin (2026)"
+  },
+  {
+    "paragraph": 220,
+    "start": 57,
+    "end": 99,
+    "citation": "Majid, Santoso dan Siswanto (2026, p.1148)",
+    "keys": [
+      "majid2026"
+    ],
+    "context": "Pada kelompok A, verifikasi progres hanya ditemukan pada Majid, Santoso dan Siswanto (2026, p.1148), dan hasilnya disajikan kepada pimpinan internal. Sebaliknya, Ginting, et al. (2024, p.159) menampilkan progres langsung kepada pelanggan tanpa tahap pemeriksaan, padahal Herdiansah, et al. (2025, p.457) mencatat bahwa informasi progres yang diterima konsumen sering kurang akurat. Belum ada penelitian pada objek ini yang memeriksa progres sebelum progres sampai ke pembeli. Seluruhnya juga membangun sistem baru dan tidak membahas jejak audit maupun penghapusan data."
+  },
+  {
+    "paragraph": 220,
+    "start": 162,
+    "end": 191,
+    "citation": "Ginting, et al. (2024, p.159)",
+    "keys": [
+      "ginting2024"
+    ],
+    "context": "Pada kelompok A, verifikasi progres hanya ditemukan pada Majid, Santoso dan Siswanto (2026, p.1148), dan hasilnya disajikan kepada pimpinan internal. Sebaliknya, Ginting, et al. (2024, p.159) menampilkan progres langsung kepada pelanggan tanpa tahap pemeriksaan, padahal Herdiansah, et al. (2025, p.457) mencatat bahwa informasi progres yang diterima konsumen sering kurang akurat. Belum ada penelitian pada objek ini yang memeriksa progres sebelum progres sampai ke pembeli. Seluruhnya juga membangun sistem baru dan tidak membahas jejak audit maupun penghapusan data."
+  },
+  {
+    "paragraph": 220,
+    "start": 271,
+    "end": 303,
+    "citation": "Herdiansah, et al. (2025, p.457)",
+    "keys": [
+      "herdiansah2025"
+    ],
+    "context": "Pada kelompok A, verifikasi progres hanya ditemukan pada Majid, Santoso dan Siswanto (2026, p.1148), dan hasilnya disajikan kepada pimpinan internal. Sebaliknya, Ginting, et al. (2024, p.159) menampilkan progres langsung kepada pelanggan tanpa tahap pemeriksaan, padahal Herdiansah, et al. (2025, p.457) mencatat bahwa informasi progres yang diterima konsumen sering kurang akurat. Belum ada penelitian pada objek ini yang memeriksa progres sebelum progres sampai ke pembeli. Seluruhnya juga membangun sistem baru dan tidak membahas jejak audit maupun penghapusan data."
+  },
+  {
+    "paragraph": 221,
+    "start": 88,
+    "end": 121,
+    "citation": "Asrofi, Kasmawi dan Ristra (2026)",
+    "keys": [
+      "asrofi2026"
+    ],
+    "context": "Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), tetapi lingkupnya terbatas pada kendali akses, dan aksi admin belum dicatat (p.479)."
+  },
+  {
+    "paragraph": 221,
+    "start": 177,
+    "end": 198,
+    "citation": "Wantah, et al. (2026)",
+    "keys": [
+      "wantah2026"
+    ],
+    "context": "Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), tetapi lingkupnya terbatas pada kendali akses, dan aksi admin belum dicatat (p.479)."
+  },
+  {
+    "paragraph": 221,
+    "start": 236,
+    "end": 259,
+    "citation": "Dewi dan Asmunin (2026)",
+    "keys": [
+      "dewi2026"
+    ],
+    "context": "Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), tetapi lingkupnya terbatas pada kendali akses, dan aksi admin belum dicatat (p.479)."
+  },
+  {
+    "paragraph": 221,
+    "start": 298,
+    "end": 332,
+    "citation": "Majid, Santoso dan Siswanto (2026)",
+    "keys": [
+      "majid2026"
+    ],
+    "context": "Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), tetapi lingkupnya terbatas pada kendali akses, dan aksi admin belum dicatat (p.479)."
+  },
+  {
+    "paragraph": 221,
+    "start": 337,
+    "end": 358,
+    "citation": "Wantah, et al. (2026)",
+    "keys": [
+      "wantah2026"
+    ],
+    "context": "Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), tetapi lingkupnya terbatas pada kendali akses, dan aksi admin belum dicatat (p.479)."
+  },
+  {
+    "paragraph": 221,
+    "start": 541,
+    "end": 564,
+    "citation": "Dewi dan Asmunin (2026)",
+    "keys": [
+      "dewi2026"
+    ],
+    "context": "Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), tetapi lingkupnya terbatas pada kendali akses, dan aksi admin belum dicatat (p.479)."
+  },
+  {
+    "paragraph": 221,
+    "start": 625,
+    "end": 646,
+    "citation": "Wantah, et al. (2026)",
+    "keys": [
+      "wantah2026"
+    ],
+    "context": "Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), tetapi lingkupnya terbatas pada kendali akses, dan aksi admin belum dicatat (p.479)."
+  },
+  {
+    "paragraph": 221,
+    "start": 751,
+    "end": 776,
+    "citation": "Mary dan Febriyani (2025)",
+    "keys": [
+      "mary2025"
+    ],
+    "context": "Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (2.3): pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Satu-satunya penelitian yang mengubah sistem yang sudah berjalan adalah Mary dan Febriyani (2025), tetapi lingkupnya terbatas pada kendali akses, dan aksi admin belum dicatat (p.479)."
+  },
+  {
+    "paragraph": 222,
+    "start": 584,
+    "end": 616,
+    "citation": "(Rehman, Shafiq dan Ullah, 2022)",
+    "keys": [
+      "rehman2022"
+    ],
+    "context": "Penelitian ini menggabungkan pola-pola tersebut pada sistem yang sudah dipakai, dengan tiga pembeda: pemisahan tugas dinamis pada alur verifikasi, verifikasi sebelum progres terbit ke pembeli, serta jejak audit dengan nilai lama dan baru yang disertai penghapusan yang dapat dipulihkan. Karena sistemnya sudah berjalan, integrasi dengan data dan fitur lama ikut menjadi bagian dari masalah yang diselesaikan. Pemeriksaan progres tetap dilakukan manusia, karena otomasi pemantauan progres berbasis visi komputer masih bersifat eksperimental dan tetap membutuhkan campur tangan manusia (Rehman, Shafiq dan Ullah, 2022)."
+  },
+  {
+    "paragraph": 224,
+    "start": 137,
+    "end": 188,
+    "citation": "(Lehman, 1997 disitasi dalam Pressman, 2010, p.762)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Perangkat lunak yang dipakai dalam lingkungan nyata harus terus diadaptasi, dan fungsinya harus terus bertambah agar pengguna tetap puas (Lehman, 1997 disitasi dalam Pressman, 2010, p.762). Sebagian besar perangkat lunak yang berjalan pernah dipindahkan ke platform baru, disesuaikan dengan perubahan teknologi, dan ditingkatkan untuk memenuhi kebutuhan baru pengguna (Pressman, 2010, p.763). Peningkatan semacam ini adalah pengembangan lanjut."
+  },
+  {
+    "paragraph": 224,
+    "start": 368,
+    "end": 391,
+    "citation": "(Pressman, 2010, p.763)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Perangkat lunak yang dipakai dalam lingkungan nyata harus terus diadaptasi, dan fungsinya harus terus bertambah agar pengguna tetap puas (Lehman, 1997 disitasi dalam Pressman, 2010, p.762). Sebagian besar perangkat lunak yang berjalan pernah dipindahkan ke platform baru, disesuaikan dengan perubahan teknologi, dan ditingkatkan untuk memenuhi kebutuhan baru pengguna (Pressman, 2010, p.763). Peningkatan semacam ini adalah pengembangan lanjut."
+  },
+  {
+    "paragraph": 225,
+    "start": 254,
+    "end": 277,
+    "citation": "(Pressman, 2010, p.462)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi yang sudah berjalan. Uji regresi, yaitu menjalankan ulang sebagian pengujian yang sudah pernah dilakukan, memastikan perubahan tidak menimbulkan efek samping pada fungsi lama (Pressman, 2010, p.462). Prinsip ini dipakai pada 3.7 untuk membuktikan integrasi."
+  },
+  {
+    "paragraph": 227,
+    "start": 171,
+    "end": 189,
+    "citation": "Kim, et al. (2020)",
+    "keys": [
+      "kim2020"
+    ],
+    "context": "Pemisahan tugas membagi kewenangan atas suatu proses kepada lebih dari satu orang, sehingga tidak ada satu orang pun yang dapat menyelesaikan proses yang rawan sendirian. Kim, et al. (2020) mencatat bahwa masalah pemisahan tugas sering menjadi penyebab kelemahan pengendalian internal, dan pemisahan tugas mencegah kecurangan dengan mempersempit peluang kolusi. Kendali keamanan sistem informasi menerjemahkannya menjadi dua langkah: mengidentifikasi tugas yang harus dipisahkan, lalu menetapkan otorisasi akses yang menegakkan pemisahan itu (Joint Task Force, 2020, p.36)."
+  },
+  {
+    "paragraph": 227,
+    "start": 542,
+    "end": 572,
+    "citation": "(Joint Task Force, 2020, p.36)",
+    "keys": [
+      "nist2020"
+    ],
+    "context": "Pemisahan tugas membagi kewenangan atas suatu proses kepada lebih dari satu orang, sehingga tidak ada satu orang pun yang dapat menyelesaikan proses yang rawan sendirian. Kim, et al. (2020) mencatat bahwa masalah pemisahan tugas sering menjadi penyebab kelemahan pengendalian internal, dan pemisahan tugas mencegah kecurangan dengan mempersempit peluang kolusi. Kendali keamanan sistem informasi menerjemahkannya menjadi dua langkah: mengidentifikasi tugas yang harus dipisahkan, lalu menetapkan otorisasi akses yang menegakkan pemisahan itu (Joint Task Force, 2020, p.36)."
+  },
+  {
+    "paragraph": 228,
+    "start": 0,
+    "end": 25,
+    "citation": "Kim, et al. (2020, p.167)",
+    "keys": [
+      "kim2020"
+    ],
+    "context": "Kim, et al. (2020, p.167) membedakan dua bentuk pemisahan tugas dalam kendali akses berbasis peran:"
+  },
+  {
+    "paragraph": 232,
+    "start": 156,
+    "end": 187,
+    "citation": "(Joint Task Force, 2020, p.132)",
+    "keys": [
+      "nist2020"
+    ],
+    "context": "Pemisahan tugas hanya dapat ditegakkan bila setiap tindakan dapat dikaitkan dengan satu orang. Karena itu, setiap pengguna harus diidentifikasi secara unik (Joint Task Force, 2020, p.132), sedangkan akun bersama hanya boleh dipakai dengan syarat tertentu karena menghilangkan akuntabilitas (Joint Task Force, 2020, p.22). Dalam praktik, berbagi akun lazim terjadi karena banyak sistem dibangun dengan anggapan satu pengguna satu akun, dan pengguna akun bersama cenderung mengorbankan keamanan demi kemudahan akses (Moh, et al., 2024)."
+  },
+  {
+    "paragraph": 232,
+    "start": 290,
+    "end": 320,
+    "citation": "(Joint Task Force, 2020, p.22)",
+    "keys": [
+      "nist2020"
+    ],
+    "context": "Pemisahan tugas hanya dapat ditegakkan bila setiap tindakan dapat dikaitkan dengan satu orang. Karena itu, setiap pengguna harus diidentifikasi secara unik (Joint Task Force, 2020, p.132), sedangkan akun bersama hanya boleh dipakai dengan syarat tertentu karena menghilangkan akuntabilitas (Joint Task Force, 2020, p.22). Dalam praktik, berbagi akun lazim terjadi karena banyak sistem dibangun dengan anggapan satu pengguna satu akun, dan pengguna akun bersama cenderung mengorbankan keamanan demi kemudahan akses (Moh, et al., 2024)."
+  },
+  {
+    "paragraph": 232,
+    "start": 514,
+    "end": 533,
+    "citation": "(Moh, et al., 2024)",
+    "keys": [
+      "moh2024"
+    ],
+    "context": "Pemisahan tugas hanya dapat ditegakkan bila setiap tindakan dapat dikaitkan dengan satu orang. Karena itu, setiap pengguna harus diidentifikasi secara unik (Joint Task Force, 2020, p.132), sedangkan akun bersama hanya boleh dipakai dengan syarat tertentu karena menghilangkan akuntabilitas (Joint Task Force, 2020, p.22). Dalam praktik, berbagi akun lazim terjadi karena banyak sistem dibangun dengan anggapan satu pengguna satu akun, dan pengguna akun bersama cenderung mengorbankan keamanan demi kemudahan akses (Moh, et al., 2024)."
+  },
+  {
+    "paragraph": 233,
+    "start": 280,
+    "end": 304,
+    "citation": "(Yuricha dan Phan, 2023)",
+    "keys": [
+      "yuricha2023"
+    ],
+    "context": "Kendali akses berbasis peran (role-based access control, RBAC) mengelompokkan pengguna ke dalam peran, lalu setiap peran diberi daftar izin per modul. Dua pengguna dalam bagian yang sama dapat memiliki izin berbeda, misalnya boleh membuat pesanan tetapi tidak boleh menyetujuinya (Yuricha dan Phan, 2023). Pemberian izin mengikuti prinsip hak minimum: pengguna hanya mendapat akses yang diperlukan untuk tugasnya (Joint Task Force, 2020, p.36). Dalam penelitian ini, peran dan izinnya disusun sebagai matriks hak akses pada 4.4."
+  },
+  {
+    "paragraph": 233,
+    "start": 413,
+    "end": 443,
+    "citation": "(Joint Task Force, 2020, p.36)",
+    "keys": [
+      "nist2020"
+    ],
+    "context": "Kendali akses berbasis peran (role-based access control, RBAC) mengelompokkan pengguna ke dalam peran, lalu setiap peran diberi daftar izin per modul. Dua pengguna dalam bagian yang sama dapat memiliki izin berbeda, misalnya boleh membuat pesanan tetapi tidak boleh menyetujuinya (Yuricha dan Phan, 2023). Pemberian izin mengikuti prinsip hak minimum: pengguna hanya mendapat akses yang diperlukan untuk tugasnya (Joint Task Force, 2020, p.36). Dalam penelitian ini, peran dan izinnya disusun sebagai matriks hak akses pada 4.4."
+  },
+  {
+    "paragraph": 234,
+    "start": 128,
+    "end": 161,
+    "citation": "(Anas, Elgamal dan Youssef, 2024)",
+    "keys": [
+      "anas2024"
+    ],
+    "context": "Kendali akses yang rusak (broken access control) menempati urutan pertama kerentanan aplikasi web dalam OWASP Top 10 tahun 2021 (Anas, Elgamal dan Youssef, 2024). OWASP Foundation (2021) mensyaratkan kendali akses ditegakkan di sisi server, mengikuti hak minimum, tetap aman ketika terjadi galat, dan melindungi setiap operasi buat, baca, ubah, dan hapus dari akses ke data milik pihak lain (persyaratan 4.1.1, 4.1.3, 4.1.5, dan 4.2.1). Persyaratan ini menjadi sumber kasus uji F1 dan F2."
+  },
+  {
+    "paragraph": 234,
+    "start": 163,
+    "end": 186,
+    "citation": "OWASP Foundation (2021)",
+    "keys": [
+      "owasp2021"
+    ],
+    "context": "Kendali akses yang rusak (broken access control) menempati urutan pertama kerentanan aplikasi web dalam OWASP Top 10 tahun 2021 (Anas, Elgamal dan Youssef, 2024). OWASP Foundation (2021) mensyaratkan kendali akses ditegakkan di sisi server, mengikuti hak minimum, tetap aman ketika terjadi galat, dan melindungi setiap operasi buat, baca, ubah, dan hapus dari akses ke data milik pihak lain (persyaratan 4.1.1, 4.1.3, 4.1.5, dan 4.2.1). Persyaratan ini menjadi sumber kasus uji F1 dan F2."
+  },
+  {
+    "paragraph": 236,
+    "start": 210,
+    "end": 240,
+    "citation": "(Joint Task Force, 2020, p.67)",
+    "keys": [
+      "nist2020"
+    ],
+    "context": "Jejak audit adalah catatan kronologis tentang siapa melakukan apa, kapan, dan dengan hasil apa. Setiap catatan audit harus memuat jenis kejadian, waktu, tempat, sumber, hasil, dan identitas pihak yang terlibat (Joint Task Force, 2020, p.67). OWASP Foundation (2021) menambahkan bahwa kegagalan kendali akses juga harus dicatat, setiap catatan harus cukup untuk menelusuri urutan kejadian, dan catatan harus terlindung dari akses serta perubahan yang tidak sah (persyaratan 7.1.3, 7.1.4, dan 7.3.3). Catatan audit yang disimpan dengan cara biasa rentan dimanipulasi sehingga integritasnya hilang (Regueiro, et al., 2021). Untuk F5, penelitian ini mencatat nilai lama dan nilai baru pada setiap perubahan untuk entitas dan operasi yang ditetapkan pada analisis kebutuhan, dan catatan audit tidak dapat diubah atau dihapus melalui aplikasi, sehingga data yang keliru dapat ditelusuri dan dikembalikan."
+  },
+  {
+    "paragraph": 236,
+    "start": 242,
+    "end": 265,
+    "citation": "OWASP Foundation (2021)",
+    "keys": [
+      "owasp2021"
+    ],
+    "context": "Jejak audit adalah catatan kronologis tentang siapa melakukan apa, kapan, dan dengan hasil apa. Setiap catatan audit harus memuat jenis kejadian, waktu, tempat, sumber, hasil, dan identitas pihak yang terlibat (Joint Task Force, 2020, p.67). OWASP Foundation (2021) menambahkan bahwa kegagalan kendali akses juga harus dicatat, setiap catatan harus cukup untuk menelusuri urutan kejadian, dan catatan harus terlindung dari akses serta perubahan yang tidak sah (persyaratan 7.1.3, 7.1.4, dan 7.3.3). Catatan audit yang disimpan dengan cara biasa rentan dimanipulasi sehingga integritasnya hilang (Regueiro, et al., 2021). Untuk F5, penelitian ini mencatat nilai lama dan nilai baru pada setiap perubahan untuk entitas dan operasi yang ditetapkan pada analisis kebutuhan, dan catatan audit tidak dapat diubah atau dihapus melalui aplikasi, sehingga data yang keliru dapat ditelusuri dan dikembalikan."
+  },
+  {
+    "paragraph": 236,
+    "start": 595,
+    "end": 619,
+    "citation": "(Regueiro, et al., 2021)",
+    "keys": [
+      "regueiro2021"
+    ],
+    "context": "Jejak audit adalah catatan kronologis tentang siapa melakukan apa, kapan, dan dengan hasil apa. Setiap catatan audit harus memuat jenis kejadian, waktu, tempat, sumber, hasil, dan identitas pihak yang terlibat (Joint Task Force, 2020, p.67). OWASP Foundation (2021) menambahkan bahwa kegagalan kendali akses juga harus dicatat, setiap catatan harus cukup untuk menelusuri urutan kejadian, dan catatan harus terlindung dari akses serta perubahan yang tidak sah (persyaratan 7.1.3, 7.1.4, dan 7.3.3). Catatan audit yang disimpan dengan cara biasa rentan dimanipulasi sehingga integritasnya hilang (Regueiro, et al., 2021). Untuk F5, penelitian ini mencatat nilai lama dan nilai baru pada setiap perubahan untuk entitas dan operasi yang ditetapkan pada analisis kebutuhan, dan catatan audit tidak dapat diubah atau dihapus melalui aplikasi, sehingga data yang keliru dapat ditelusuri dan dikembalikan."
+  },
+  {
+    "paragraph": 239,
+    "start": 303,
+    "end": 329,
+    "citation": "(Pressman, 2010, pp.41-42)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Model incremental dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup pekerjaan tidak memungkinkan proses yang sepenuhnya linear. Setiap inkremen menjalankan urutan komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan, sehingga fungsi bertambah dari satu inkremen ke inkremen berikutnya (Pressman, 2010, pp.41-42). Inkremen pertama biasanya berupa produk inti yang dipakai pelanggan atau dievaluasi secara rinci, dan hasil pemakaian atau evaluasi itu menjadi dasar rencana inkremen berikutnya (Pressman, 2010, pp.41-42). Dalam penelitian ini, setiap inkremen dievaluasi di lingkungan uji."
+  },
+  {
+    "paragraph": 239,
+    "start": 509,
+    "end": 535,
+    "citation": "(Pressman, 2010, pp.41-42)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Model incremental dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup pekerjaan tidak memungkinkan proses yang sepenuhnya linear. Setiap inkremen menjalankan urutan komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan, sehingga fungsi bertambah dari satu inkremen ke inkremen berikutnya (Pressman, 2010, pp.41-42). Inkremen pertama biasanya berupa produk inti yang dipakai pelanggan atau dievaluasi secara rinci, dan hasil pemakaian atau evaluasi itu menjadi dasar rencana inkremen berikutnya (Pressman, 2010, pp.41-42). Dalam penelitian ini, setiap inkremen dievaluasi di lingkungan uji."
+  },
+  {
+    "paragraph": 240,
+    "start": 145,
+    "end": 169,
+    "citation": "(Kuhrmann, et al., 2019)",
+    "keys": [
+      "kuhrmann2019"
+    ],
+    "context": "Survei terhadap perusahaan perangkat lunak di Eropa menunjukkan bahwa pendekatan pengembangan dipilih dan dipadukan sesuai kebutuhan tiap proyek (Kuhrmann, et al., 2019). Perbandingan model proses untuk kasus ini disajikan pada 3.3."
+  },
+  {
+    "paragraph": 242,
+    "start": 101,
+    "end": 121,
+    "citation": "Dumas, et al. (2018)",
+    "keys": [
+      "dumas2018"
+    ],
+    "context": "Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Dumas, et al. (2018) menyebut tahap ini penemuan proses (process discovery), yang menghasilkan model proses saat ini (as-is) (p.17), melalui wawancara dengan pelaku proses, pengamatan, dan penelaahan dokumen (p.159). Masalah yang ditemukan dicatat dalam issue register, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah (p.229). Rancangan ulang proses kemudian menghasilkan model proses usulan (to-be) (p.22) secara sistematis (p.297). Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model as-is dan to-be untuk menunjukkan perbaikan alur kerja."
+  },
+  {
+    "paragraph": 242,
+    "start": 551,
+    "end": 574,
+    "citation": "Sulaiman, et al. (2025)",
+    "keys": [
+      "sulaiman2025"
+    ],
+    "context": "Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Dumas, et al. (2018) menyebut tahap ini penemuan proses (process discovery), yang menghasilkan model proses saat ini (as-is) (p.17), melalui wawancara dengan pelaku proses, pengamatan, dan penelaahan dokumen (p.159). Masalah yang ditemukan dicatat dalam issue register, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah (p.229). Rancangan ulang proses kemudian menghasilkan model proses usulan (to-be) (p.22) secara sistematis (p.297). Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model as-is dan to-be untuk menunjukkan perbaikan alur kerja."
+  },
+  {
+    "paragraph": 243,
+    "start": 159,
+    "end": 196,
+    "citation": "(Object Management Group, 2013, p.25)",
+    "keys": [
+      "omg2013"
+    ],
+    "context": "Model proses digambar dengan Business Process Model and Notation (BPMN). Perilaku proses dinyatakan dengan tiga objek alir, yaitu event, activity, dan gateway (Object Management Group, 2013, p.25), sedangkan pembagian tanggung jawab antarpelaku digambarkan dengan pool dan lane (Object Management Group, 2013, p.26). Pembagian lane per bidang memperlihatkan siapa mengerjakan tugas apa, sehingga masalah pemisahan tugas pada M1 dan M2 dapat ditunjukkan pada model as-is."
+  },
+  {
+    "paragraph": 243,
+    "start": 278,
+    "end": 315,
+    "citation": "(Object Management Group, 2013, p.26)",
+    "keys": [
+      "omg2013"
+    ],
+    "context": "Model proses digambar dengan Business Process Model and Notation (BPMN). Perilaku proses dinyatakan dengan tiga objek alir, yaitu event, activity, dan gateway (Object Management Group, 2013, p.25), sedangkan pembagian tanggung jawab antarpelaku digambarkan dengan pool dan lane (Object Management Group, 2013, p.26). Pembagian lane per bidang memperlihatkan siapa mengerjakan tugas apa, sehingga masalah pemisahan tugas pada M1 dan M2 dapat ditunjukkan pada model as-is."
+  },
+  {
+    "paragraph": 246,
+    "start": 157,
+    "end": 200,
+    "citation": "(Object Management Group, 2017, pp.639-640)",
+    "keys": [
+      "omg2017"
+    ],
+    "context": "Diagram use case menyatakan perilaku sistem dari sudut pandang aktor, yaitu peran yang dimainkan pengguna atau sistem lain ketika berinteraksi dengan sistem (Object Management Group, 2017, pp.639-640). Aktor pada penelitian ini adalah peran pada matriks hak akses."
+  },
+  {
+    "paragraph": 247,
+    "start": 142,
+    "end": 180,
+    "citation": "(Object Management Group, 2017, p.305)",
+    "keys": [
+      "omg2017"
+    ],
+    "context": "Diagram state machine memodelkan perilaku yang digerakkan kejadian dengan formalisme mesin keadaan hingga, termasuk urutan interaksi yang sah (Object Management Group, 2017, p.305). Diagram ini menetapkan status progres pada F3 (diajukan, dikembalikan, disetujui, terbit) beserta transisi yang diizinkan, termasuk revisi atas progres yang sudah terbit."
+  },
+  {
+    "paragraph": 248,
+    "start": 100,
+    "end": 128,
+    "citation": "(Pressman, 2010, pp.841-862)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Diagram kelas dan diagram sekuens menggambarkan struktur data dan urutan pemanggilan pada rancangan (Pressman, 2010, pp.841-862)."
+  },
+  {
+    "paragraph": 250,
+    "start": 191,
+    "end": 219,
+    "citation": "(Pressman, 2010, pp.450-451)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Pengujian dibagi menjadi verifikasi, yang memastikan perangkat lunak menjalankan fungsinya dengan benar, dan validasi, yang memastikan perangkat lunak dapat ditelusuri ke kebutuhan pelanggan (Pressman, 2010, pp.450-451). Penelitian ini memakai pengujian black box untuk verifikasi dan uji terima untuk validasi, sesuai syarat B.1.1.4 poin 6 dan 8."
+  },
+  {
+    "paragraph": 252,
+    "start": 153,
+    "end": 176,
+    "citation": "(Pressman, 2010, p.498)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Equivalence partitioning membagi masukan ke dalam kelas sah dan tidak sah; misalnya kondisi boolean menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010, p.498). Fedianto, Aditiawan dan Al Haromainy (2024) memakai teknik ini untuk menguji formulir dan menemukan masukan kosong yang tidak ditangani. Pada penelitian ini, teknik yang sama dipakai untuk menguji kombinasi peran dan aksi pada matriks hak akses."
+  },
+  {
+    "paragraph": 252,
+    "start": 178,
+    "end": 221,
+    "citation": "Fedianto, Aditiawan dan Al Haromainy (2024)",
+    "keys": [
+      "fedianto2024"
+    ],
+    "context": "Equivalence partitioning membagi masukan ke dalam kelas sah dan tidak sah; misalnya kondisi boolean menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010, p.498). Fedianto, Aditiawan dan Al Haromainy (2024) memakai teknik ini untuk menguji formulir dan menemukan masukan kosong yang tidak ditangani. Pada penelitian ini, teknik yang sama dipakai untuk menguji kombinasi peran dan aksi pada matriks hak akses."
+  },
+  {
+    "paragraph": 253,
+    "start": 107,
+    "end": 130,
+    "citation": "(Pressman, 2010, p.498)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Boundary value analysis memilih nilai di tepi kelas karena kesalahan lebih sering terjadi di batas masukan (Pressman, 2010, p.498)."
+  },
+  {
+    "paragraph": 254,
+    "start": 112,
+    "end": 135,
+    "citation": "(Pressman, 2010, p.497)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Pemodelan keadaan hingga (finite state modeling) menurunkan kasus uji dari keadaan dan transisi perangkat lunak (Pressman, 2010, p.497). Teknik ini dipakai untuk menguji setiap transisi status F3, baik yang sah maupun yang harus ditolak."
+  },
+  {
+    "paragraph": 255,
+    "start": 61,
+    "end": 79,
+    "citation": "Ayu, et al. (2024)",
+    "keys": [
+      "ayu2024"
+    ],
+    "context": "Kasus uji dijalankan secara otomatis, seperti yang dilakukan Ayu, et al. (2024) dengan alat pengujian otomatis, dan dijalankan ulang sebagai uji regresi pada setiap inkremen. Uji terima dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010, p.468). Putri, Afriansyah dan Prayesy (2025) memakai kuesioner untuk uji terima. Penelitian ini memakai skenario per peran, karena yang diuji adalah aksi yang boleh dan tidak boleh dilakukan setiap peran."
+  },
+  {
+    "paragraph": 255,
+    "start": 276,
+    "end": 299,
+    "citation": "(Pressman, 2010, p.468)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Kasus uji dijalankan secara otomatis, seperti yang dilakukan Ayu, et al. (2024) dengan alat pengujian otomatis, dan dijalankan ulang sebagai uji regresi pada setiap inkremen. Uji terima dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010, p.468). Putri, Afriansyah dan Prayesy (2025) memakai kuesioner untuk uji terima. Penelitian ini memakai skenario per peran, karena yang diuji adalah aksi yang boleh dan tidak boleh dilakukan setiap peran."
+  },
+  {
+    "paragraph": 255,
+    "start": 301,
+    "end": 337,
+    "citation": "Putri, Afriansyah dan Prayesy (2025)",
+    "keys": [
+      "putri2025"
+    ],
+    "context": "Kasus uji dijalankan secara otomatis, seperti yang dilakukan Ayu, et al. (2024) dengan alat pengujian otomatis, dan dijalankan ulang sebagai uji regresi pada setiap inkremen. Uji terima dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010, p.468). Putri, Afriansyah dan Prayesy (2025) memakai kuesioner untuk uji terima. Penelitian ini memakai skenario per peran, karena yang diuji adalah aksi yang boleh dan tidak boleh dilakukan setiap peran."
+  },
+  {
+    "paragraph": 263,
+    "start": 48,
+    "end": 74,
+    "citation": "(Pressman, 2010, pp.41-42)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Penelitian ini memakai model proses incremental (Pressman, 2010, pp.41-42). Model dipilih dengan membandingkan prasyarat setiap model menurut sumbernya dengan keadaan kasus, karena pendekatan pengembangan perlu disesuaikan dengan konteks proyek (Kuhrmann, et al., 2019). Keadaan kasus yang menentukan adalah sebagai berikut:"
+  },
+  {
+    "paragraph": 263,
+    "start": 245,
+    "end": 269,
+    "citation": "(Kuhrmann, et al., 2019)",
+    "keys": [
+      "kuhrmann2019"
+    ],
+    "context": "Penelitian ini memakai model proses incremental (Pressman, 2010, pp.41-42). Model dipilih dengan membandingkan prasyarat setiap model menurut sumbernya dengan keadaan kasus, karena pendekatan pengembangan perlu disesuaikan dengan konteks proyek (Kuhrmann, et al., 2019). Keadaan kasus yang menentukan adalah sebagai berikut:"
+  },
+  {
+    "paragraph": 277,
+    "start": 86,
+    "end": 112,
+    "citation": "(Pressman, 2010, pp.39-41)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Kebutuhan terdefinisi baik dan cukup stabil; pekerjaan berjalan linear sampai selesai (Pressman, 2010, pp.39-41)"
+  },
+  {
+    "paragraph": 281,
+    "start": 112,
+    "end": 134,
+    "citation": "(Pressman, 2010, p.43)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Pelanggan hanya menetapkan tujuan umum tanpa kebutuhan rinci, atau pengembang belum yakin pada bentuk interaksi (Pressman, 2010, p.43)"
+  },
+  {
+    "paragraph": 285,
+    "start": 116,
+    "end": 153,
+    "citation": "(McLeod dan Schell, 2008, pp.203-208)",
+    "keys": [
+      "mcleod2008"
+    ],
+    "context": "Empat unsur: dukungan manajemen, tim khusus (tim SWAT), metodologi, dan perangkat; paling sesuai untuk sistem besar (McLeod dan Schell, 2008, pp.203-208)"
+  },
+  {
+    "paragraph": 289,
+    "start": 84,
+    "end": 106,
+    "citation": "(Pressman, 2010, p.45)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Analisis risiko yang menggerakkan setiap putaran, untuk banyak pemangku kepentingan (Pressman, 2010, p.45)"
+  },
+  {
+    "paragraph": 293,
+    "start": 60,
+    "end": 82,
+    "citation": "(Pressman, 2010, p.83)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Product backlog, sprint dalam kotak waktu, pertemuan harian (Pressman, 2010, p.83); pemrograman berpasangan (Pressman, 2010, p.74)"
+  },
+  {
+    "paragraph": 293,
+    "start": 108,
+    "end": 130,
+    "citation": "(Pressman, 2010, p.74)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Product backlog, sprint dalam kotak waktu, pertemuan harian (Pressman, 2010, p.83); pemrograman berpasangan (Pressman, 2010, p.74)"
+  },
+  {
+    "paragraph": 297,
+    "start": 167,
+    "end": 193,
+    "citation": "(Pressman, 2010, pp.41-42)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya (Pressman, 2010, pp.41-42); sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010, p.42)"
+  },
+  {
+    "paragraph": 297,
+    "start": 293,
+    "end": 315,
+    "citation": "(Pressman, 2010, p.42)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya (Pressman, 2010, pp.41-42); sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010, p.42)"
+  },
+  {
+    "paragraph": 301,
+    "start": 228,
+    "end": 249,
+    "citation": "Pressman (2010, p.42)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Waterfall adalah pembanding terdekat, karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih incremental adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) membuat model ini sangat berguna. Dalam rencana penelitian ini, setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Urutan linear waterfall menempatkan integrasi dan pengujian setelah seluruh implementasi, sehingga kurang sesuai dengan kebutuhan regresi bertahap pada sistem yang berjalan. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya, sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model incremental juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model prototyping lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024)."
+  },
+  {
+    "paragraph": 301,
+    "start": 881,
+    "end": 903,
+    "citation": "(Pressman, 2010, p.41)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Waterfall adalah pembanding terdekat, karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih incremental adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) membuat model ini sangat berguna. Dalam rencana penelitian ini, setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Urutan linear waterfall menempatkan integrasi dan pengujian setelah seluruh implementasi, sehingga kurang sesuai dengan kebutuhan regresi bertahap pada sistem yang berjalan. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya, sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model incremental juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model prototyping lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024)."
+  },
+  {
+    "paragraph": 301,
+    "start": 1009,
+    "end": 1034,
+    "citation": "Suharso dan Rahman (2026)",
+    "keys": [
+      "suharso2026"
+    ],
+    "context": "Waterfall adalah pembanding terdekat, karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih incremental adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) membuat model ini sangat berguna. Dalam rencana penelitian ini, setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Urutan linear waterfall menempatkan integrasi dan pengujian setelah seluruh implementasi, sehingga kurang sesuai dengan kebutuhan regresi bertahap pada sistem yang berjalan. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya, sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model incremental juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model prototyping lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024)."
+  },
+  {
+    "paragraph": 301,
+    "start": 1128,
+    "end": 1153,
+    "citation": "Aprilisa dan Aulia (2024)",
+    "keys": [
+      "aprilisa2024"
+    ],
+    "context": "Waterfall adalah pembanding terdekat, karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih incremental adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) membuat model ini sangat berguna. Dalam rencana penelitian ini, setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai, sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Urutan linear waterfall menempatkan integrasi dan pengujian setelah seluruh implementasi, sehingga kurang sesuai dengan kebutuhan regresi bertahap pada sistem yang berjalan. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya, sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model incremental juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan model prototyping lazim dipakai bila kebutuhan pengguna belum jelas, seperti pada Aprilisa dan Aulia (2024)."
+  },
+  {
+    "paragraph": 316,
+    "start": 82,
+    "end": 103,
+    "citation": "(Dumas, et al., 2018)",
+    "keys": [
+      "dumas2018"
+    ],
+    "context": "Analisis kebutuhan mengikuti tahap penemuan, analisis, dan rancangan ulang proses (Dumas, et al., 2018) dengan langkah sebagai berikut:"
+  },
+  {
+    "paragraph": 327,
+    "start": 462,
+    "end": 485,
+    "citation": "(Pressman, 2010, p.462)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Implementasi memakai teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada backend, PostgreSQL sebagai basis data, serta React pada panel admin. Integrasi dengan sistem lama dibuktikan dengan dua cara: migrasi skema dijalankan pada salinan data lama, lalu jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan dibandingkan sebelum dan sesudah migrasi; dan seluruh uji regresi atas fitur lama tetap lulus setelah setiap inkremen (Pressman, 2010, p.462). Cakupan regresi meliputi antarmuka pemrograman yang dipakai aplikasi pembeli, karena aplikasi tersebut berada di luar lingkup penelitian ini (1.5) tetapi membaca data progres, dokumentasi, dan pembayaran. Perlakuan data lama, misalnya status progres yang sudah ada dan pemetaan akun admin ke peran baru, ditetapkan pada analisis kebutuhan sebagai kebutuhan nonfungsional kompatibilitas."
+  },
+  {
+    "paragraph": 331,
+    "start": 165,
+    "end": 188,
+    "citation": "(Pressman, 2010, p.468)",
+    "keys": [
+      "pressman2010"
+    ],
+    "context": "Uji terima sebagai validasi. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menyatakan apakah sistem berperilaku sesuai kebutuhan (Pressman, 2010, p.468). Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan; skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima."
+  }
+]

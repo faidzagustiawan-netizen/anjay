@@ -1,0 +1,69 @@
+{
+  "citationID": "MENDELEY_CITATION_14bc3278-3b88-4473-9c0d-ce7269ae2414",
+  "properties": {
+    "noteIndex": 0
+  },
+  "isEdited": false,
+  "manualOverride": {
+    "isManuallyOverridden": false,
+    "citeprocText": "(Kim et al., 2020)",
+    "manualOverrideText": ""
+  },
+  "citationItems": [
+    {
+      "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+      "itemData": {
+        "type": "article-journal",
+        "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+        "title": "Formal Analysis of Segregation of Duties (SoD) in Accounting: A Computational Approach",
+        "author": [
+          {
+            "family": "Kim",
+            "given": "Rosemary",
+            "parse-names": false,
+            "dropping-particle": "",
+            "non-dropping-particle": ""
+          },
+          {
+            "family": "Gangolly",
+            "given": "Jagdish",
+            "parse-names": false,
+            "dropping-particle": "",
+            "non-dropping-particle": ""
+          },
+          {
+            "family": "Ravi",
+            "given": "S S",
+            "parse-names": false,
+            "dropping-particle": "",
+            "non-dropping-particle": ""
+          },
+          {
+            "family": "Rosenkrantz",
+            "given": "Daniel J",
+            "parse-names": false,
+            "dropping-particle": "",
+            "non-dropping-particle": ""
+          }
+        ],
+        "container-title": "Abacus",
+        "DOI": "10.1111/abac.12190",
+        "issued": {
+          "date-parts": [
+            [
+              2020
+            ]
+          ]
+        },
+        "page": "165-212",
+        "issue": "2",
+        "volume": "56",
+        "container-title-short": ""
+      },
+      "isTemporary": false,
+      "suppress-author": false,
+      "composite": false,
+      "author-only": false
+    }
+  ]
+}

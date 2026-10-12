@@ -1,0 +1,1285 @@
+{
+  "9f21af20-edb1-34b1-9387-bf777d213d40": {
+    "type": "article-journal",
+    "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+    "title": "Formal Analysis of Segregation of Duties (SoD) in Accounting: A Computational Approach",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Abacus",
+    "page": "165-212",
+    "issue": "2",
+    "volume": "56",
+    "DOI": "10.1111/abac.12190",
+    "author": [
+      {
+        "family": "Kim",
+        "given": "Rosemary",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Gangolly",
+        "given": "Jagdish",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Ravi",
+        "given": "S S",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Rosenkrantz",
+        "given": "Daniel J",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba": {
+    "type": "report",
+    "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+    "title": "Security and Privacy Controls for Information Systems and Organizations",
+    "author": [
+      {
+        "family": "Joint Task Force",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "DOI": "10.6028/NIST.SP.800-53r5",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "publisher-place": "Gaithersburg, MD",
+    "publisher": "National Institute of Standards and Technology",
+    "issue": "NIST SP 800-53 Rev. 5"
+  },
+  "7a584cc6-9b6e-3264-9a0d-d9ec3ba59c40": {
+    "type": "paper-conference",
+    "id": "7a584cc6-9b6e-3264-9a0d-d9ec3ba59c40",
+    "title": "Understanding How People Share Passwords",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Twentieth Symposium on Usable Privacy and Security (SOUPS 2024)",
+    "page": "219-237",
+    "publisher": "USENIX Association",
+    "publisher-place": "Philadelphia, PA",
+    "author": [
+      {
+        "family": "Moh",
+        "given": "Phoebe",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Yang",
+        "given": "Andrew",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Malkin",
+        "given": "Nathan",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Mazurek",
+        "given": "Michelle L",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "d9f99422-c9c3-38e9-9602-534d0942ee24": {
+    "type": "legislation",
+    "id": "d9f99422-c9c3-38e9-9602-534d0942ee24",
+    "title": "Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+    "number": "27",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "publisher-place": "Jakarta",
+    "publisher": "Kementerian Sekretariat Negara Republik Indonesia"
+  },
+  "29ea0196-1498-3542-9090-7ee7b146f9c1": {
+    "type": "legislation",
+    "id": "29ea0196-1498-3542-9090-7ee7b146f9c1",
+    "title": "Undang-Undang Republik Indonesia Nomor 8 Tahun 1999 tentang Perlindungan Konsumen",
+    "number": "8",
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "publisher-place": "Jakarta",
+    "publisher": "Kementerian Sekretariat Negara Republik Indonesia"
+  },
+  "e53434eb-f9ca-3eea-988a-076a10b05992": {
+    "type": "article-journal",
+    "id": "e53434eb-f9ca-3eea-988a-076a10b05992",
+    "title": "Perlindungan Konsumen terhadap Keterlambatan Penyerahan Rumah",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Notarius",
+    "page": "893-908",
+    "issue": "2",
+    "volume": "15",
+    "DOI": "10.14710/nts.v15i2.37371",
+    "author": [
+      {
+        "family": "Shabrina",
+        "given": "Riana",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Aminah",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "3f657521-6a63-329c-86f0-24d3bd6947b7": {
+    "type": "article-journal",
+    "id": "3f657521-6a63-329c-86f0-24d3bd6947b7",
+    "title": "Sistem Informasi Monitoring Progres Pembangunan Perumahan Rachita Garden di Kabupaten Maros",
+    "author": [
+      {
+        "family": "Wanita",
+        "given": "First",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Andryanto",
+        "given": "A",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Ramlah",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Julianti",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title": "BIT (Fakultas Teknologi Informasi Universitas Budi Luhur)",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "URL": "https://journal.budiluhur.ac.id/index.php/bit/article/download/2320/1357",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "page": "17-23",
+    "issue": "1",
+    "volume": "20"
+  },
+  "271fdac9-86ea-336d-812f-7d505d15867b": {
+    "type": "article-journal",
+    "id": "271fdac9-86ea-336d-812f-7d505d15867b",
+    "title": "Sistem Informasi Proyek Monitoring Pembangunan Unit Rumah pada Perumahan Griya Harmoni Cibugel",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "JIKA (Jurnal Informatika)",
+    "page": "455-461",
+    "issue": "4",
+    "volume": "9",
+    "DOI": "10.31000/jika.v9i4.14835",
+    "author": [
+      {
+        "family": "Herdiansah",
+        "given": "Arief",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Pratama",
+        "given": "Radya Adhi",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Liesnaningsih",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Mabrur",
+        "given": "Nur Shobi",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "33d507c0-1ba6-34ca-b434-02aed8347d57": {
+    "type": "article-journal",
+    "id": "33d507c0-1ba6-34ca-b434-02aed8347d57",
+    "title": "Pengembangan Dashboard Business Intelligence sebagai Alat Monitoring Penjualan dan Konstruksi Unit Perumahan Menggunakan Metode Incremental",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Jurnal Teknologi Informasi: Jurnal Keilmuan dan Aplikasi Bidang Teknik Informatika",
+    "page": "55-68",
+    "issue": "2",
+    "volume": "20",
+    "DOI": "10.47111/jti.v20i2.25283",
+    "author": [
+      {
+        "family": "Suharso",
+        "given": "Wildan",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Rahman",
+        "given": "Kukoh Fatchu",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "832bef09-2065-3195-9f98-4703ee9d9848": {
+    "type": "article-journal",
+    "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+    "title": "Sistem Informasi Monitoring Pembangunan pada PT. Rahayu Lestari Sejahtera",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Jutisi: Jurnal Ilmiah Teknik Informatika dan Sistem Informasi",
+    "page": "1142-1154",
+    "issue": "3",
+    "volume": "15",
+    "DOI": "10.35889/jutisi.v15i3.3727",
+    "author": [
+      {
+        "family": "Majid",
+        "given": "Muhammad Hanan",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Santoso",
+        "given": "Agustinus Budi",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Siswanto",
+        "given": "Edy",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "9642c285-802a-3259-8591-23c10f7f4235": {
+    "type": "book",
+    "id": "9642c285-802a-3259-8591-23c10f7f4235",
+    "title": "Software Engineering: A Practitioner's Approach",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "publisher": "McGraw-Hill",
+    "publisher-place": "New York",
+    "edition": "7th",
+    "author": [
+      {
+        "family": "Pressman",
+        "given": "Roger S",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "c6c5ba29-a2de-3650-a1de-968d8a03484e": {
+    "type": "article-journal",
+    "id": "c6c5ba29-a2de-3650-a1de-968d8a03484e",
+    "title": "Perancangan Sistem Informasi Pembangunan Rumah HouseFancy",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Jurnal Informatika Polinema",
+    "page": "157-162",
+    "issue": "2",
+    "volume": "10",
+    "DOI": "10.33795/jip.v10i2.5010",
+    "author": [
+      {
+        "family": "Ginting",
+        "given": "Tri Wulandari",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Halim",
+        "given": "Fandi",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Saragih",
+        "given": "Reza Aulia Faturahman",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Harahap",
+        "given": "Dolly Febriansyah",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "f2fd21fb-4dc1-39d7-bf47-526deec15360": {
+    "type": "article-journal",
+    "id": "f2fd21fb-4dc1-39d7-bf47-526deec15360",
+    "title": "Peningkatan Keamanan Sistem Informasi Berbasis Laravel 12 dengan Rate Limiting dan Role-Based Access Control (RBAC)",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Jurnal Teknologi dan Sistem Informasi Bisnis",
+    "page": "473-481",
+    "issue": "3",
+    "volume": "7",
+    "DOI": "10.47233/jteksis.v7i3.1976",
+    "author": [
+      {
+        "family": "Mary",
+        "given": "Thomson",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Febriyani",
+        "given": "Nia",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "f1e53b63-4805-3d6f-b68b-74dfe4e02876": {
+    "type": "article-journal",
+    "id": "f1e53b63-4805-3d6f-b68b-74dfe4e02876",
+    "title": "Implementation of Role-Based Access Control (RBAC) in a Web-Based Mosque Information System",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Jurnal Ilmiah Teknologi Informasi Asia",
+    "page": "84-93",
+    "issue": "2",
+    "volume": "20",
+    "DOI": "10.32815/jitika.1233",
+    "author": [
+      {
+        "family": "Asrofi",
+        "given": "Nurul",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Kasmawi",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Ristra",
+        "given": "Pretti",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477": {
+    "type": "article-journal",
+    "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+    "title": "Rancang Bangun Aplikasi Pengadaan Barang Berbasis Web dengan Fitur Approval Workflow pada Unit Karya YPAC Jakarta",
+    "author": [
+      {
+        "family": "Wantah",
+        "given": "M Fachriz Azis",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Ilham",
+        "given": "Farizi",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Hafizh",
+        "given": "Rafi Hibban",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Saptawiguna",
+        "given": "M Rivaldi",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title": "BINER: Jurnal Ilmu Komputer, Teknik dan Multimedia",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "URL": "https://journal.mediapublikasi.id/index.php/Biner/article/view/6291",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "page": "297-305",
+    "issue": "2",
+    "volume": "4"
+  },
+  "c935c97a-4528-3c1c-9a4a-ac30754559ff": {
+    "type": "article-journal",
+    "id": "c935c97a-4528-3c1c-9a4a-ac30754559ff",
+    "title": "Perancangan dan Implementasi Sistem Pencatatan Transaksi Berbasis Web untuk Transparansi Keuangan Agen Brilink dengan Pendekatan Prototype (Studi Kasus: Agen Brilink Toko Ampel)",
+    "author": [
+      {
+        "family": "Dewi",
+        "given": "Intan Rachmalia",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Asmunin",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title": "Jurnal Manajemen Informatika",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "URL": "https://ejournal.unesa.ac.id/index.php/jurnal-manajemen-informatika/article/view/80348",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "page": "350-358",
+    "issue": "2",
+    "volume": "15"
+  },
+  "10abe82f-cce6-30ec-94ab-ca834f66fb3b": {
+    "type": "article-journal",
+    "id": "10abe82f-cce6-30ec-94ab-ca834f66fb3b",
+    "title": "Automated Computer Vision-Based Construction Progress Monitoring: A Systematic Review",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Buildings",
+    "page": "1037",
+    "issue": "7",
+    "volume": "12",
+    "DOI": "10.3390/buildings12071037",
+    "author": [
+      {
+        "family": "Rehman",
+        "given": "Muhammad Sami Ur",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Shafiq",
+        "given": "Muhammad Tariq",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Ullah",
+        "given": "Fahim",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "90b47f18-a7a8-35a0-b8fa-3722e8e4c2fe": {
+    "type": "article-journal",
+    "id": "90b47f18-a7a8-35a0-b8fa-3722e8e4c2fe",
+    "title": "Penerapan Role Based Access Control dalam Sistem Supply Chain Management Berbasis Cloud",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "MALCOM: Indonesian Journal of Machine Learning and Computer Science",
+    "page": "339-348",
+    "issue": "2",
+    "volume": "3",
+    "DOI": "10.57152/malcom.v3i2.1259",
+    "author": [
+      {
+        "family": "Yuricha",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Phan",
+        "given": "Irwan Kurnia",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "a9efed9b-f3bd-3011-9637-bf5d73bbe163": {
+    "type": "article-journal",
+    "id": "a9efed9b-f3bd-3011-9637-bf5d73bbe163",
+    "title": "Survey on Detecting and Preventing Web Application Broken Access Control Attacks",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "International Journal of Electrical and Computer Engineering (IJECE)",
+    "page": "772-781",
+    "issue": "1",
+    "volume": "14",
+    "DOI": "10.11591/ijece.v14i1.pp772-781",
+    "author": [
+      {
+        "family": "Anas",
+        "given": "Ahmed",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Elgamal",
+        "given": "Salwa",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Youssef",
+        "given": "Basheer",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "10c200dd-ade4-3613-9646-e8094bf3b52d": {
+    "type": "report",
+    "id": "10c200dd-ade4-3613-9646-e8094bf3b52d",
+    "title": "Application Security Verification Standard 4.0.3",
+    "author": [
+      {
+        "family": "OWASP Foundation",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "URL": "https://owasp.org/www-project-application-security-verification-standard/",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "publisher": "OWASP Foundation"
+  },
+  "eca6738a-3c11-3aba-922e-9577bae704e9": {
+    "type": "article-journal",
+    "id": "eca6738a-3c11-3aba-922e-9577bae704e9",
+    "title": "A Blockchain-Based Audit Trail Mechanism: Design and Implementation",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Algorithms",
+    "page": "341",
+    "issue": "12",
+    "volume": "14",
+    "DOI": "10.3390/a14120341",
+    "author": [
+      {
+        "family": "Regueiro",
+        "given": "Cristina",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Seco",
+        "given": "Iñaki",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Gutiérrez-Agüero",
+        "given": "Iván",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Urquizu",
+        "given": "Borja",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Mansell",
+        "given": "Jason",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": "Algorithms"
+  },
+  "9ca086b7-5a17-39df-b6af-2a9d87d2ff66": {
+    "type": "article-journal",
+    "id": "9ca086b7-5a17-39df-b6af-2a9d87d2ff66",
+    "title": "Hybrid Software Development Approaches in Practice: A European Perspective",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "IEEE Software",
+    "page": "20-31",
+    "issue": "4",
+    "volume": "36",
+    "DOI": "10.1109/MS.2018.110161245",
+    "author": [
+      {
+        "family": "Kuhrmann",
+        "given": "Marco",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Diebold",
+        "given": "Philipp",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Münch",
+        "given": "Jürgen",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Tell",
+        "given": "Paolo",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Trektere",
+        "given": "Kitija",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "McCaffery",
+        "given": "Fergal",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Garousi",
+        "given": "Vahid",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Felderer",
+        "given": "Michael",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Linssen",
+        "given": "Oliver",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Hanser",
+        "given": "Eckhart",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Prause",
+        "given": "Christian R",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": "IEEE Softw."
+  },
+  "653bedd3-9222-3f90-80fa-e935f61dcecf": {
+    "type": "book",
+    "id": "653bedd3-9222-3f90-80fa-e935f61dcecf",
+    "title": "Fundamentals of Business Process Management",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "publisher-place": "Berlin",
+    "edition": "2nd",
+    "DOI": "10.1007/978-3-662-56509-4",
+    "author": [
+      {
+        "family": "Dumas",
+        "given": "Marlon",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "La Rosa",
+        "given": "Marcello",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Mendling",
+        "given": "Jan",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Reijers",
+        "given": "Hajo A",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "ace0eee8-06aa-3e57-b6fe-7e05475dae60": {
+    "type": "article-journal",
+    "id": "ace0eee8-06aa-3e57-b6fe-7e05475dae60",
+    "title": "Analisis Proses Bisnis pada Mind Corpora Indonesia untuk Optimalisasi Workflow dengan Pendekatan BPMN",
+    "author": [
+      {
+        "family": "Sulaiman",
+        "given": "M",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Ulfa",
+        "given": "Maria",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Wardani",
+        "given": "Kiky Rizky Nova",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Yudiastuti",
+        "given": "Helda",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title": "ZONAsi: Jurnal Sistem Informasi",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "URL": "https://journal.unilak.ac.id/index.php/zn/article/download/29358/8200/105117",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "page": "774-787",
+    "issue": "3",
+    "volume": "7"
+  },
+  "4e0b376e-5c76-3569-aa83-24b3639957a7": {
+    "type": "report",
+    "id": "4e0b376e-5c76-3569-aa83-24b3639957a7",
+    "title": "Business Process Model and Notation (BPMN) Version 2.0.2",
+    "author": [
+      {
+        "family": "Object Management Group",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "URL": "https://www.omg.org/spec/BPMN/2.0.2/About-BPMN",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "publisher-place": "Needham, MA",
+    "publisher": "Object Management Group",
+    "issue": "formal/2013-12-09"
+  },
+  "6d25a963-d1e2-3228-a8be-a6d0aa5ff0b0": {
+    "type": "report",
+    "id": "6d25a963-d1e2-3228-a8be-a6d0aa5ff0b0",
+    "title": "OMG Unified Modeling Language (OMG UML) Version 2.5.1",
+    "author": [
+      {
+        "family": "Object Management Group",
+        "given": "",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "URL": "https://www.omg.org/spec/UML/2.5.1/About-UML",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "publisher-place": "Needham, MA",
+    "publisher": "Object Management Group",
+    "issue": "formal/2017-12-05"
+  },
+  "b0fd24d4-5200-3bda-8a12-064c62120936": {
+    "type": "article-journal",
+    "id": "b0fd24d4-5200-3bda-8a12-064c62120936",
+    "title": "Pengujian Sistem Jaringan Dokumentasi dan Informasi Menggunakan Black Box Testing dan White Box Testing",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Jurnal Publikasi Sistem Informasi dan Manajemen Bisnis (JUPSIM)",
+    "page": "213-221",
+    "issue": "1",
+    "volume": "3",
+    "DOI": "10.55606/jupsim.v3i1.2447",
+    "author": [
+      {
+        "family": "Fedianto",
+        "given": "Muhammad Helmi Satria",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Aditiawan",
+        "given": "Firza Prima",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Al Haromainy",
+        "given": "Muhammad Muharrom",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "364fcb74-249c-3987-a9a9-9d03e2caa199": {
+    "type": "article-journal",
+    "id": "364fcb74-249c-3987-a9a9-9d03e2caa199",
+    "title": "Pengujian Black-Box dan Analisa Kualitas ISO 25010 pada Aplikasi HESTI",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "CESS (Journal of Computing Engineering, System and Science)",
+    "page": "710-721",
+    "issue": "2",
+    "volume": "9",
+    "author": [
+      {
+        "family": "Ayu",
+        "given": "Kurnia Gusti",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Sari",
+        "given": "Dwi Wulandari",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Zein",
+        "given": "Adam",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Fadila",
+        "given": "Rasyif Subhan",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "5fc067dc-ed31-305e-9554-b37ac0ee0574": {
+    "type": "article-journal",
+    "id": "5fc067dc-ed31-305e-9554-b37ac0ee0574",
+    "title": "Implementasi User Acceptance Testing (UAT) pada Pengujian Sistem Informasi Akademik dan Keuangan Santri",
+    "author": [
+      {
+        "family": "Putri",
+        "given": "Devinka Lawagita Alfajri",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Afriansyah",
+        "given": "Riki",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Prayesy",
+        "given": "Putri Armilia",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title": "TeIKa",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ]
+    },
+    "URL": "https://jurnal.unai.edu/teika/article/view/4426",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "page": "1-15",
+    "issue": "2",
+    "volume": "15"
+  },
+  "87ec4ae4-5b63-3719-8e5b-dbf2dbb674ca": {
+    "type": "book",
+    "id": "87ec4ae4-5b63-3719-8e5b-dbf2dbb674ca",
+    "title": "Sistem Informasi Manajemen",
+    "issued": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "publisher": "Salemba Empat",
+    "publisher-place": "Jakarta",
+    "edition": "10",
+    "author": [
+      {
+        "family": "McLeod Jr.",
+        "given": "Raymond",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Schell",
+        "given": "George P",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  },
+  "dc905ece-f4ef-3af2-a172-9b76adef77e3": {
+    "type": "article-journal",
+    "id": "dc905ece-f4ef-3af2-a172-9b76adef77e3",
+    "title": "Penerapan Metode Prototype dalam Pengembangan Sistem Informasi Inventory Barang Berbasis Web",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "JUTIN: Jurnal Teknik Industri Terintegrasi",
+    "page": "333-340",
+    "issue": "1",
+    "volume": "7",
+    "DOI": "10.31004/jutin.v7i1.24749",
+    "author": [
+      {
+        "family": "Aprilisa",
+        "given": "Shinta",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      },
+      {
+        "family": "Aulia",
+        "given": "Rizka",
+        "parse-names": false,
+        "dropping-particle": "",
+        "non-dropping-particle": ""
+      }
+    ],
+    "container-title-short": ""
+  }
+}

@@ -1,12 +1,12 @@
 @startuml
 skinparam dpi 300
 skinparam defaultFontName Calibri
-skinparam defaultFontSize 11
+skinparam defaultFontSize 14
 skinparam shadowing false
 skinparam monochrome true
 skinparam ActivityBorderThickness 1
 skinparam ArrowThickness 1
-skinparam ActivityDiamondFontSize 10
+skinparam ActivityDiamondFontSize 14
 start
 :Studi pustaka, penelaahan basis data,
 dan penelaahan kode;

@@ -1,0 +1,15 @@
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const context = {console};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'citeproc.js'),'utf8'),context);
+const CSL = context.CSL;
+const records = JSON.parse(fs.readFileSync(path.join(__dirname,'item-data-uji.json'),'utf8'));
+const engine = new CSL.Engine({retrieveLocale: lang => fs.readFileSync(path.join(__dirname, lang==='en-GB'?'locales-en-GB.xml':'locales-en-US.xml'),'utf8'),retrieveItem:id=>records[id]},fs.readFileSync(path.join(__dirname,'filkom-harvard-anglia-id.csl'),'utf8'),'en-GB');
+engine.setOutputFormat('html');
+engine.updateItems(Object.keys(records));
+const bibliography=engine.makeBibliography();
+fs.writeFileSync(path.join(__dirname,'contoh-keluaran.html'),'<!doctype html><meta charset="utf-8"><title>Uji Harvard FILKOM</title>'+bibliography[1].join('\n'));
+for(const id of Object.keys(records)) console.log(engine.makeCitationCluster([{id}]));
+console.log(bibliography[1].join('\n'));
