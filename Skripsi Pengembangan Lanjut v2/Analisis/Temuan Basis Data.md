@@ -1,6 +1,6 @@
-# Temuan Basis Data per 29 Agustus 2026
+# Temuan Basis Data
 
-Analisis 12 Oktober 2026 atas salinan `database-backups_podorukuntrack_backup_20260829_045224.sql` (arsip v1, tidak di-commit). Hanya angka agregat; tidak ada data pribadi. Skrip: `Alat/analisis_basis_data.py`, `Alat/analisis_basis_data_lanjut.py`, dan `Alat/analisis_pasangan_pembayaran.py` (argumen: path berkas SQL). Bahan Bab 4.2 dan Lampiran B.
+Naskah memakai salinan **12 Oktober 2026** (bagian 6). Bagian 1-5 adalah analisis awal 12 Oktober 2026 atas salinan `database-backups_podorukuntrack_backup_20260829_045224.sql` (arsip v1, tidak di-commit). Hanya angka agregat; tidak ada data pribadi. Skrip: `Alat/analisis_basis_data.py`, `Alat/analisis_basis_data_lanjut.py`, dan `Alat/analisis_pasangan_pembayaran.py` (argumen: path berkas SQL). Bahan Bab 4.2 dan Lampiran B.
 
 Keterangan kekuatan bukti: **Fakta** = langsung terbaca dari data atau kode; **Indikasi** = pola yang mengarah pada kesalahan tetapi belum membuktikannya; **Perlu konfirmasi** = pola yang bisa punya penjelasan sah. Indikasi dan perlu konfirmasi tidak boleh ditulis sebagai kesalahan di naskah sebelum dikonfirmasi perusahaan.
 
@@ -80,4 +80,27 @@ Batas klaim hasil:
 - Pemulihan berlaku untuk penghapusan yang terjadi setelah fitur aktif dan masih dalam masa simpan. Data yang dulu dihapus fisik tidak kembali.
 - Alur verifikasi menjamin adanya langkah pemeriksaan, bukan bahwa pemeriksa menemukan setiap kesalahan isi.
 - Migrasi dinyatakan aman bila jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah, serta fungsi lama lulus uji regresi.
+
+## 6. Salinan 12 Oktober 2026 (dipakai naskah)
+
+Salinan `database-backups_podorukuntrack_backup_20261012_032452.sql` (folder `Analisis/`, tidak di-commit). Skrip yang sama; hanya angka agregat. Catatan audit pada salinan ini mencakup 4 Agustus sampai 12 Oktober 2026.
+
+| Temuan | 29 Agustus | 12 Oktober | Jenis |
+|---|---|---|---|
+| Progres / foto / pembayaran | 382 / 1.712 / 1.332 | 410 / 2.324 / 1.488 | Fakta |
+| Akun pengisi progres | 4 akun admin (satu akun 188) | 4 akun admin (satu akun 214, 52%) | Fakta |
+| Akun staf | 5 admin, 9 direksi, 3 owner, 1 super_admin | sama | Fakta |
+| Catatan audit atas nama peran admin | 562 dari 572 (98%) | 988 dari 1.001 (99%) | Fakta |
+| Progres pernah diubah setelah dibuat (lebih dari 1 menit) | 198 dari 382 (52%) | 236 dari 410 (58%); median selang ke perubahan terakhir 472 jam | Fakta; alasan belum diketahui |
+| Catatan audit untuk progres dan dokumentasi | 0 | 0 | Fakta |
+| Perubahan pembayaran tanpa nilai lama | 141 | 261 | Fakta |
+| Penghapusan pembayaran permanen, tanpa nominal | 43 | 74 | Fakta |
+| Penghapusan yang pembuatannya tercatat di audit | 32 | 37 | Fakta |
+| Dari itu, dihapus kurang dari sehari setelah dibuat | 30 | 31 | Indikasi koreksi |
+| Diikuti pembayaran baru untuk kepemilikan sama dalam 24 jam (nominal sama / beda) | 13 (3 / 10) | 18 (4 / 14) | Indikasi koreksi nominal |
+| Variasi penulisan nama tahap | 19 | 19 | Fakta |
+| Berkas foto identik lintas proyek terkait progres | 9 | 10 | Perlu konfirmasi |
+| Pembayaran kembar | 7 | 8 | Perlu konfirmasi |
+
+Semua pola pada salinan 29 Agustus masih berlanjut pada 12 Oktober dengan jumlah lebih besar; progres dan foto tetap tidak diaudit. Catatan koreksi: Lampiran B versi sebelumnya menulis "30 dari 43"; yang tepat "30 dari 32 penghapusan yang pembuatannya tercatat".
 

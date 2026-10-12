@@ -21,7 +21,7 @@ Singkatan aksi: **B** baca, **T** tulis (buat, ubah, hapus), **–** tidak boleh
 
 Cakupan data: `admin` dan `direksi` dibatasi per perusahaan; `super_admin` dan `owner` lintas perusahaan (`scopes.js`). Tidak ada pembatasan per proyek dan tidak ada pembatasan per bidang.
 
-Keterangan pemakaian (basis data 29 Agustus 2026): 5 akun `admin` dipakai bersama oleh staf teknis, keuangan, dan pemasaran [konfirmasi A1-A2]; 9 akun `direksi`, 3 `owner`, 1 `super_admin`; peran `customer_service` tersedia tetapi tidak dipakai.
+Keterangan pemakaian (basis data 12 Oktober 2026): 5 akun `admin` dipakai bersama oleh staf teknis, keuangan, dan pemasaran [konfirmasi A1-A2]; 9 akun `direksi`, 3 `owner`, 1 `super_admin`; peran `customer_service` tersedia tetapi tidak dipakai. Komposisi akun sama dengan salinan 29 Agustus 2026.
 
 **Masalah yang tampak dari matriks:** satu kolom `admin` memegang hak tulis atas seluruh modul operasional. Membuat akun `admin` per orang tidak mengubah kolom ini, sehingga staf teknis tetap dapat menghapus pembayaran dan staf keuangan tetap dapat mengubah progres.
 

@@ -58,7 +58,7 @@ Hanya cara meneliti. Daftar kebutuhan dan hasil rancangan **tidak** masuk sini.
 | Subbab | Isi |
 |---|---|
 | 3.1 Tipe dan strategi penelitian | Implementatif-Pengembangan Lanjut (B.1.1.4), pembuatan artefak TI pada sistem yang berjalan |
-| 3.2 Subjek, lokasi, dan lingkungan | Tiga perusahaan pengguna (disamarkan A, B, C); lingkungan uji staging; salinan basis data 29 Agustus 2026 teranonimkan |
+| 3.2 Subjek, lokasi, dan lingkungan | Tiga perusahaan pengguna (disamarkan A, B, C); lingkungan uji staging; salinan basis data 12 Oktober 2026 teranonimkan |
 | 3.3 Model proses dan alur penelitian | **Gambar 3.1** alur penelitian (analisis sekali, lalu tiga inkremen dengan belah ketupat syarat selesai); **Tabel 3.1** perbandingan model proses (Waterfall, Prototyping, RAD, Scrum/XP, Spiral, Incremental) beserta prasyarat dan keadaan kasus S1-S7; syarat selesai inkremen |
 | 3.4 Pengumpulan data | Studi data basis data, studi dokumen dan kode sistem, sesi konfirmasi (lembar konfirmasi, Lampiran A), demo per inkremen |
 | 3.5 Analisis kebutuhan | Langkah: BPMN as-is, analisis masalah, BPMN to-be, aktor dan peran, kebutuhan fungsional dan nonfungsional, use case. Teknik saja, hasilnya di Bab 4 |
@@ -77,7 +77,7 @@ Untuk P1 sekitar 27 Oktober (mundur dari 20 Oktober karena kunjungan 1 pada 21-2
 | Subbab | Isi | Masukan |
 |---|---|---|
 | 4.1 Sistem dan proses bisnis existing | Gambaran singkat PodoRukun Track beserta pengendalian akses dan audit yang sudah ada; **BPMN as-is** untuk tiga proses kunci saja: pelaporan progres, pencatatan pembayaran, serta koreksi dan penghapusan data | Kode sistem, sesi konfirmasi |
-| 4.2 Analisis permasalahan | M1-M3 dengan bukti data, **penyebab** (keterbatasan sistem, prosedur, atau kualitas data), dan dampak pengendaliannya (urgensi, 2.5.1.2); dasar: `Analisis/Temuan Basis Data 29 Agustus 2026.md` | Basis data 29 Agustus, Bab 2.3-2.5 |
+| 4.2 Analisis permasalahan | M1-M3 dengan bukti data, **penyebab** (keterbatasan sistem, prosedur, atau kualitas data), dan dampak pengendaliannya (urgensi, 2.5.1.2); dasar: `Analisis/Temuan Basis Data.md` | Basis data 12 Oktober, Bab 2.3-2.5 |
 | 4.3 Proses bisnis usulan | **BPMN to-be**; letak perubahan dibanding as-is | Dumas |
 | 4.4 Aktor, peran, dan matriks hak akses | Peran dari sesi konfirmasi (misalnya Tim Teknis, Keuangan, Pemasaran, Pemeriksa, Admin); matriks peran terhadap aksi **di seluruh modul** | Sesi konfirmasi, kode `scopes.js` |
 | 4.5 Kebutuhan fungsional dan nonfungsional | Kode KF per inkremen; nonfungsional terbatas pada yang diuji (keterlacakan, integrasi tanpa regresi, kompatibilitas data lama dan API aplikasi pembeli). **Keputusan data lama** sebagai kebutuhan nonfungsional: (1) 382 progres lama berstatus terbit tanpa riwayat pemeriksaan (bukan "disetujui"); (2) 5 akun admin lama dipetakan ke peran baru atau dinonaktifkan setelah akun per staf dibuat; (3) 572 catatan `audit_logs` lama dipertahankan dengan nilai lama kosong; (4) penghapusan pembayaran, progres, dan dokumentasi menjadi hapus sementara, dan trigger `update_total_dibayar` mengabaikan baris terhapus; (5) notifikasi progres dikirim saat terbit, bukan saat disimpan atau diubah; (6) API yang dibaca aplikasi pembeli hanya mengembalikan progres terbit | Temuan basis data, kode |

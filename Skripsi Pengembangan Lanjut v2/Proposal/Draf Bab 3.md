@@ -16,7 +16,7 @@ Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada 
 
 Subjek penelitian adalah tiga perusahaan pengembang perumahan pengguna PodoRukun Track, yang dalam naskah disamarkan menjadi Perusahaan A, B, dan C. Perusahaan utama mewakili ketiganya, karena pengawasnya mengawasi ketiga perusahaan dan memantau catatan audit. Penelitian melibatkan perusahaan utama dalam tiga kunjungan. Kunjungan pertama adalah sesi konfirmasi proses bisnis yang berjalan dan kebutuhan. Model proses usulan, matriks hak akses, dan sketsa layar disusun dari hasil kunjungan tersebut, lalu divalidasi pengawas melalui tinjauan daring sebelum analisis kebutuhan ditutup. Kunjungan kedua adalah evaluasi inkremen pertama oleh pengawas sekaligus tinjauan sketsa alur verifikasi. Kunjungan ketiga adalah demo seluruh inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran.
 
-Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 29 Agustus 2026 yang telah dianonimkan.
+Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 12 Oktober 2026 yang telah dianonimkan.
 
 ## 3.3 Model Proses dan Alur Penelitian
 
@@ -73,7 +73,7 @@ flowchart TD
 
 Data dikumpulkan dengan empat cara:
 
-1. Penelaahan basis data. Salinan basis data per 29 Agustus 2026 ditelusuri untuk mengukur pemakaian akun, cakupan catatan audit, dan penghapusan data. Ringkasan cara dan hasil awalnya disajikan pada Lampiran B, rinciannya pada Bab 4.
+1. Penelaahan basis data. Salinan basis data per 12 Oktober 2026 ditelusuri untuk mengukur pemakaian akun, cakupan catatan audit, dan penghapusan data. Ringkasan cara dan hasil awalnya disajikan pada Lampiran B, rinciannya pada Bab 4.
 2. Penelaahan dokumen dan kode sistem. Kode sumber PodoRukun Track ditelaah untuk mengetahui pengendalian akses dan pencatatan audit yang sudah ada, serta titik integrasi fitur baru.
 3. Sesi konfirmasi dan validasi. Pengawas pada perusahaan utama mengisi lembar konfirmasi (Lampiran A), yang memuat pembagian tugas, pemeriksaan progres, penghapusan data, pernyataan atas masalah, konfirmasi model proses *as-is*, arah perbaikan, dan kesediaan terlibat. Rancangan usulan divalidasi kemudian melalui tinjauan daring.
 4. Evaluasi per inkremen. Masukan pengawas atas inkremen pertama (kunjungan kedua) dan masukan pembimbing atas setiap inkremen dicatat dan dipakai sebagai bahan rencana inkremen berikutnya.

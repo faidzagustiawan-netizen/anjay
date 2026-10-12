@@ -50,14 +50,14 @@ Catatan: berbeda dengan v1, uji terima dan analisis perbandingan **wajib** di v2
 5. **Rangkap peran pengembang-penguji-peneliti** dikhawatirkan pembimbing. Penyangga: black box terotomasi, uji terima oleh staf perusahaan per peran (kini mungkin karena akun tidak lagi dipakai bersama).
 6. Jangan memakai argumen volume (data notifikasi hanya 100 pengiriman). Kegagalan WhatsApp ternyata hanya pada nomor dummy.
 7. Lingkup rekan: Nabil Athaya (aplikasi mobile layanan pelanggan, sudah sempro, menyatakan backend dan dashboard admin adalah lingkup rekan satu tim); Dama Saputra Ganatha (TKMSI, analisis efisiensi sebelum-sesudah pada perusahaan yang sama). Batas lingkup harus tegas.
-8. Data: salinan basis data 29 Agustus 2026 ada di `../Skripsi Pengembangan SI v1/Data project/` (tidak di-commit, memuat data pelanggan). Nama perusahaan disamarkan menjadi Perusahaan A, B, C.
+8. Data: salinan basis data 29 Agustus 2026 ada di `../Skripsi Pengembangan SI v1/Data project/`; salinan **12 Oktober 2026** (dipakai naskah dan lingkungan uji sejak 12 Oktober) ada di `Analisis/database-backups_podorukuntrack_backup_20261012_032452.sql/`. Keduanya tidak di-commit (`*.sql` di .gitignore) karena memuat data pelanggan. Nama perusahaan disamarkan menjadi Perusahaan A, B, C.
 9. Profil PT PodoRukun dari proposal Nabil **belum diverifikasi**; jangan disalin tanpa konfirmasi.
 10. Teknis .docx: jangan sunting dengan ElementTree tanpa mendaftarkan namespace; uji buka dengan Word COM, bukan hanya python-docx. Daftar Isi naskah v1 berupa teks statis; untuk v2 pakai field TOC dari Template.
 
 ## Fakta sistem yang dapat dipakai ulang
 
 - Stack: Fastify 5, Drizzle ORM, PostgreSQL, BullMQ (antrean notifikasi), React 19 + Vite, Vitest sudah ada di backend dan frontend. Aplikasi pembeli: Flutter (lingkup Nabil). Repo: `D:\Podorukuntrack` (tidak selalu ada di mesin ini).
-- Temuan basis data (29 Agustus 2026): 5 akun admin; progres 382, foto 1.712, pembayaran 1.332 diinput oleh 4 akun admin; `audit_logs` sejak Agustus 2026 hanya mencakup pembayaran, penjualan, pengguna; 43 penghapusan pembayaran permanen; notifikasi terkirim seketika setelah progres disimpan.
+- Temuan basis data (12 Oktober 2026; rincian dan perbandingan dengan 29 Agustus di `Analisis/Temuan Basis Data.md`): 5 akun admin; progres 410, foto 2.324, pembayaran 1.488 diinput oleh 4 akun admin; `audit_logs` 4 Agustus-12 Oktober hanya mencakup pembayaran, penjualan, pengguna (988 dari 1.001 atas nama admin); 74 penghapusan pembayaran permanen; notifikasi terkirim seketika setelah progres disimpan atau diubah.
 
 ## Referensi v1 yang layak dipakai ulang (PDF ada di `../Skripsi Pengembangan SI v1/Referensi/Daftar Pustaka/`)
 

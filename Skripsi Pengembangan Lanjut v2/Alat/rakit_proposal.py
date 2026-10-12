@@ -13,7 +13,6 @@ import re
 import sys
 
 import docx
-from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -29,7 +28,6 @@ GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
 
 JUDUL = 'PENGEMBANGAN LANJUT FITUR PENGENDALIAN AKSES DAN JEJAK AUDIT PADA SISTEM INFORMASI PT PODORUKUN'
 TEXT_WIDTH = 8153  # dxa, lebar teks template (A4, margin kiri 4 cm, kanan 3 cm)
-LANSKAP_WIDTH = 12870  # dxa, lebar teks A4 lanskap dengan margin yang sama (29,7 - 4 - 3 cm)
 LAMPIRAN_B = os.path.join(ROOT, 'Proposal', 'Lampiran B Ringkasan Temuan Awal.md')
 
 # Kunci .bib yang disitasi di Bab 1-3 beserta penanda teksnya, untuk memeriksa bahwa semuanya memang muncul.
@@ -171,9 +169,9 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
             if ri:
                 p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             add_inline(p, (data[ci] if ci < len(data) else '').replace('<br>', '\n'))
-            if len(header) >= 7:  # tabel lebar (Tabel 2.1, halaman lanskap): huruf diperkecil
+            if len(header) >= 6:  # tabel lebar tetap tegak (Panduan 3.6.3.2): huruf diperkecil agar muat
                 for r in p.runs:
-                    r.font.size = Pt(9)
+                    r.font.size = Pt(8)
     doc.add_paragraph(style='Body Text')  # jarak setelah tabel
     return t
 
@@ -183,18 +181,6 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
 def baca_md(path):
     teks = open(path, encoding='utf8').read()
     return re.sub(r'<!--.*?-->', '', teks, flags=re.S)
-
-
-def bagian_baru(doc, lanskap):
-    """Mulai section baru (halaman baru) tegak atau lanskap; nomor halaman tetap bersambung."""
-    sec = doc.add_section(WD_SECTION.NEW_PAGE)
-    w, h = sec.page_width, sec.page_height
-    if lanskap != (w > h):
-        sec.page_width, sec.page_height = h, w
-    sec.orientation = WD_ORIENT.LANDSCAPE if lanskap else WD_ORIENT.PORTRAIT
-    pg = sec._sectPr.find(qn('w:pgNumType'))
-    if pg is not None and pg.get(qn('w:start')) is not None:
-        del pg.attrib[qn('w:start')]
 
 
 def sel(baris):
@@ -245,15 +231,10 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
                 rows.append(sel(baris[i]))
                 i += 1
             header, data = rows[0], [r for r in rows[2:]]
-            lebar = len(header) >= 7
-            if lebar:
-                bagian_baru(doc, lanskap=True)
             if tunda_tabel:
                 caption(doc, 'Tabel', tunda_tabel)
                 tunda_tabel = None
-            tabel(doc, header, data, LANSKAP_WIDTH if lebar else TEXT_WIDTH)
-            if lebar:
-                bagian_baru(doc, lanskap=False)
+            tabel(doc, header, data)
             laporan['tabel'] += 1
             continue
         elif re.match(r'^\d+\.\s', s):

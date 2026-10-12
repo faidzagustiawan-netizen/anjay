@@ -26,7 +26,7 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 | B1 | Saat ini progres yang disimpan langsung terlihat oleh pembeli. Apakah ada pemeriksaan di luar sistem sebelum progres disimpan (misalnya lewat pesan atau rapat)? | |
 | B2 | Apakah perusahaan menghendaki progres diperiksa orang kedua sebelum terbit? Siapa yang paling tepat memeriksa? | |
 | B3 | Apa yang sebaiknya terjadi bila pemeriksa menolak progres (dikembalikan dengan catatan, dibatalkan, atau lainnya)? | |
-| B4 | Sekitar separuh catatan progres pernah diubah setelah dibuat, artinya setelah terlihat oleh pembeli. Apa yang biasanya diubah (persentase, tahap, catatan, foto), dan mengapa (pembaruan rutin atau koreksi)? | |
+| B4 | Lebih dari separuh catatan progres pernah diubah setelah dibuat, artinya setelah terlihat oleh pembeli. Apa yang biasanya diubah (persentase, tahap, catatan, foto), dan mengapa (pembaruan rutin atau koreksi)? | |
 | B5 | Pernahkah progres atau foto yang keliru (persentase, tahap, atau foto unit lain) sampai ke pembeli? Pernahkah pembeli mengeluhkannya? Mohon contoh bila ada. | |
 | B6 | Sebagian progres bertanggal lebih maju dari tanggal input, dan beberapa foto yang sama dipakai untuk lebih dari satu unit, termasuk lintas proyek. Apakah keduanya memang disengaja? | |
 
