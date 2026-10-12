@@ -1,0 +1,30 @@
+@startuml
+skinparam dpi 300
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam monochrome true
+skinparam ActivityBorderThickness 1
+skinparam ArrowThickness 1
+skinparam ActivityDiamondFontSize 10
+start
+:Studi pustaka, studi data, dan studi kode;
+:Draf BPMN //as-is// dan
+matriks hak akses saat ini;
+:Kunjungan 1: konfirmasi proses
+bisnis dan kebutuhan;
+:Analisis kebutuhan seluruh fitur:
+BPMN //to-be//, matriks hak akses, sketsa layar
+(tinjauan daring oleh pengawas);
+repeat :Inkremen //n//: rancangan, implementasi, pengujian;
+  while (Kasus uji dan regresi lulus?) is (Tidak)
+    :Perbaikan;
+  endwhile (Ya)
+  :Evaluasi: telaah pembimbing
+  (inkremen 1 juga oleh pengawas, kunjungan 2);
+repeat while (Inkremen terakhir?) is (Belum) not (Ya)
+:Kunjungan 3: demo dan uji terima per peran;
+:Analisis perbandingan sebelum dan sesudah;
+:Kesimpulan dan saran;
+stop
+@enduml

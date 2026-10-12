@@ -1,0 +1,481 @@
+"""Rakit proposal skripsi v2 dari Template Filkom v3.0 dan draf Markdown.
+
+Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
+    python Alat/rakit_proposal.py
+
+Masukan : Proposal/Draf Bab 1-3.md, Proposal/Lembar Konfirmasi Perusahaan.md,
+          Referensi/referensi-v2.bib, Proposal/Gambar/*.png, Template/Template-ProposalSkripsi-v3.0.docx
+Keluaran: Proposal/Proposal Skripsi v2.docx (field daftar isi/tabel/gambar diperbarui lewat Word)
+"""
+import copy
+import os
+import re
+import sys
+
+import docx
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
+OUT = os.path.join(ROOT, 'Proposal', 'Proposal Skripsi v2.docx')
+BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3)]
+LEMBAR = os.path.join(ROOT, 'Proposal', 'Lembar Konfirmasi Perusahaan.md')
+BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
+GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
+
+JUDUL = 'PENGEMBANGAN LANJUT FITUR PENGENDALIAN AKSES DAN JEJAK AUDIT PADA SISTEM INFORMASI PT PODORUKUN'
+TEXT_WIDTH = 8153  # dxa, lebar teks template (A4, margin kiri 4 cm, kanan 3 cm)
+
+# Kunci .bib yang disitasi di Bab 1-3 beserta penanda teksnya, untuk memeriksa bahwa semuanya memang muncul.
+DISITASI = {
+    'majid2026': 'Majid', 'herdiansah2025': 'Herdiansah', 'wanita2023': 'Wanita', 'suharso2026': 'Suharso',
+    'ginting2024': 'Ginting', 'mary2025': 'Mary dan Febriyani', 'asrofi2026': 'Asrofi', 'yuricha2023': 'Yuricha',
+    'wantah2026': 'Wantah', 'dewi2026': 'Dewi dan Asmunin', 'regueiro2021': 'Regueiro', 'fedianto2024': 'Fedianto',
+    'ayu2024': 'Ayu, et al.', 'putri2025': 'Putri, Afriansyah', 'sulaiman2025': 'Sulaiman', 'aprilisa2024': 'Aprilisa',
+    'kim2020': 'Kim, et al., 2020', 'moh2024': 'Moh, et al.', 'anas2024': 'Anas', 'nist2020': 'Joint Task Force',
+    'owasp2021': 'OWASP Foundation', 'kuhrmann2019': 'Kuhrmann', 'pressman2010': 'Pressman', 'mcleod2008': 'McLeod',
+    'dumas2018': 'Dumas', 'omg2013': 'Object Management Group, 2013', 'omg2017': 'Object Management Group, 2017',
+    'rehman2022': 'Rehman', 'shabrina2022': 'Shabrina',
+    'permenpupr11-2019': '11/PRT/M/2019', 'uu8-1999': 'Nomor 8 Tahun 1999', 'uu27-2022': 'Nomor 27 Tahun 2022',
+}
+
+PENANDA = re.compile(r'\[(?:KONFIRMASI|VERIFIKASI|TAMBAH|CEK)[^\]]*\]')
+
+
+# ---------------------------------------------------------------- utilitas XML
+
+def set_text(p, text):
+    """Ganti teks paragraf, mempertahankan format run pertama."""
+    runs = p.runs
+    if not runs:
+        p.add_run(text)
+        return
+    runs[0].text = text
+    for r in runs[1:]:
+        r._r.getparent().remove(r._r)
+
+
+def field_runs(p, instr, shown):
+    """Sisipkan field sederhana (begin-instr-separate-hasil-end) ke paragraf."""
+    def r_with(child):
+        r = OxmlElement('w:r')
+        r.append(child)
+        p._p.append(r)
+    b = OxmlElement('w:fldChar'); b.set(qn('w:fldCharType'), 'begin'); r_with(b)
+    it = OxmlElement('w:instrText'); it.set(qn('xml:space'), 'preserve'); it.text = instr; r_with(it)
+    s = OxmlElement('w:fldChar'); s.set(qn('w:fldCharType'), 'separate'); r_with(s)
+    t = OxmlElement('w:t'); t.text = shown; r_with(t)
+    e = OxmlElement('w:fldChar'); e.set(qn('w:fldCharType'), 'end'); r_with(e)
+
+
+def add_inline(p, text, base_bold=False):
+    """Tambahkan teks berformat Markdown sederhana: ***x***, **x**, *x*, dan penanda draf."""
+    token = re.compile(r'(\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*|' + PENANDA.pattern + ')')
+    for part in token.split(text):
+        if not part:
+            continue
+        bold, italic, mark = base_bold, False, False
+        if part.startswith('***') and part.endswith('***'):
+            part, bold, italic = part[3:-3], True, True
+        elif part.startswith('**') and part.endswith('**'):
+            part, bold = part[2:-2], True
+        elif part.startswith('*') and part.endswith('*') and len(part) > 1:
+            part, italic = part[1:-1], True
+        elif PENANDA.fullmatch(part):
+            mark = True
+        r = p.add_run(part)
+        r.bold = bold or None
+        r.italic = italic or None
+        if mark:
+            r.font.highlight_color = WD_COLOR_INDEX.YELLOW
+
+
+class Penomoran:
+    """Membuat numId baru per daftar agar penomoran List Number dimulai ulang dari 1."""
+
+    def __init__(self, document):
+        self.doc = document
+        self.numbering = document.part.numbering_part.element
+        style = document.styles['List Number']
+        num_id = style.element.pPr.numPr.numId.val
+        num = [n for n in self.numbering.findall(qn('w:num')) if n.get(qn('w:numId')) == str(num_id)][0]
+        self.abstract = num.find(qn('w:abstractNumId')).get(qn('w:val'))
+        self.next_id = max(int(n.get(qn('w:numId'))) for n in self.numbering.findall(qn('w:num'))) + 1
+
+    def baru(self):
+        num = OxmlElement('w:num'); num.set(qn('w:numId'), str(self.next_id))
+        a = OxmlElement('w:abstractNumId'); a.set(qn('w:val'), self.abstract); num.append(a)
+        lo = OxmlElement('w:lvlOverride'); lo.set(qn('w:ilvl'), '0')
+        so = OxmlElement('w:startOverride'); so.set(qn('w:val'), '1'); lo.append(so); num.append(lo)
+        self.numbering.append(num)
+        self.next_id += 1
+        return self.next_id - 1
+
+    @staticmethod
+    def pasang(p, num_id):
+        pPr = p._p.get_or_add_pPr()
+        numPr = OxmlElement('w:numPr')
+        il = OxmlElement('w:ilvl'); il.set(qn('w:val'), '0'); numPr.append(il)
+        ni = OxmlElement('w:numId'); ni.set(qn('w:val'), str(num_id)); numPr.append(ni)
+        pPr.append(numPr)
+
+
+def caption(doc, jenis, judul, posisi_atas=True):
+    """Keterangan tabel/gambar dengan field STYLEREF dan SEQ seperti template."""
+    p = doc.add_paragraph(style='Caption')
+    p.add_run(f'{jenis} ')
+    field_runs(p, ' STYLEREF 1 \\s ', '1')
+    p.add_run('.')
+    field_runs(p, f' SEQ {jenis} \\* ARABIC \\s 1 ', '1')
+    p.add_run(' ')
+    add_inline(p, judul)
+    if posisi_atas:
+        p.paragraph_format.keep_with_next = True
+    return p
+
+
+def tabel(doc, header, rows):
+    widths = []
+    for i in range(len(header)):
+        isi = [len(r[i]) for r in rows if i < len(r)] or [0]
+        rata = sum(isi) / len(isi)
+        terpanjang_kata = max(len(w) for w in (header[i] + ' ' + ' '.join(r[i] for r in rows if i < len(r))).split())
+        widths.append(max(rata, terpanjang_kata * 1.3, 6) ** 0.85)
+    total = sum(widths)
+    widths = [int(TEXT_WIDTH * w / total) for w in widths]
+    t = doc.add_table(rows=1 + len(rows), cols=len(header))
+    tblPr = t._tbl.tblPr
+    borders = OxmlElement('w:tblBorders')
+    for side in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+        e = OxmlElement(f'w:{side}')
+        e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '4'); e.set(qn('w:space'), '0'); e.set(qn('w:color'), '000000')
+        borders.append(e)
+    tblPr.append(borders)
+    trPr = t.rows[0]._tr.get_or_add_trPr()
+    trPr.append(OxmlElement('w:tblHeader'))
+    for ri, data in enumerate([header] + rows):
+        row = t.rows[ri]
+        if ri:
+            cs = OxmlElement('w:cantSplit'); row._tr.get_or_add_trPr().append(cs)
+        for ci in range(len(header)):
+            cell = row.cells[ci]
+            cell.width = Cm(widths[ci] / 567)
+            p = cell.paragraphs[0]
+            p.style = doc.styles['Table Column Title' if ri == 0 else 'Table Content']
+            if ri:
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            add_inline(p, data[ci] if ci < len(data) else '')
+            if len(header) >= 7:  # tabel lebar (Tabel 2.1): huruf diperkecil agar kata tidak terpotong
+                for r in p.runs:
+                    r.font.size = Pt(8)
+    doc.add_paragraph(style='Body Text')  # jarak setelah tabel
+    return t
+
+
+# ---------------------------------------------------------------- Markdown -> docx
+
+def baca_md(path):
+    teks = open(path, encoding='utf8').read()
+    return re.sub(r'<!--.*?-->', '', teks, flags=re.S)
+
+
+def sel(baris):
+    return [c.strip() for c in baris.strip().strip('|').split('|')]
+
+
+def tulis_bab(doc, nomor, path, penomoran, laporan):
+    baris = baca_md(path).split('\n')
+    i = 0
+    tunda_tabel = tunda_gambar = None
+    daftar_num = None
+    daftar_jenis = None
+    while i < len(baris):
+        b = baris[i].rstrip()
+        s = b.strip()
+        if not s:
+            daftar_num = daftar_jenis = None
+            i += 1
+            continue
+        if s.startswith('# '):
+            judul = re.sub(r'^#\s+BAB\s+\d+\s+', '', s)
+            doc.add_paragraph(judul, style='Heading 1')
+        elif s.startswith('## '):
+            judul = re.sub(r'^##\s+\d+(\.\d+)*\s+', '', s)
+            add_inline(doc.add_paragraph(style='Heading 2'), judul)
+        elif re.match(r'^\*\*Tabel \d+\.\d+ ', s):
+            tunda_tabel = re.sub(r'^\*\*Tabel \d+\.\d+ (.*?)\*\*.*$', r'\1', s)
+        elif re.match(r'^\*\*Gambar \d+\.\d+ ', s):
+            tunda_gambar = re.sub(r'^\*\*Gambar (\d+\.\d+) (.*?)\*\*.*$', r'\1|\2', s)
+        elif s.startswith('```'):
+            j = i + 1
+            while not baris[j].strip().startswith('```'):
+                j += 1
+            if tunda_gambar:
+                no, judul = tunda_gambar.split('|')
+                berkas = os.path.join(GAMBAR, f'Gambar {no} {judul}.png')
+                p = doc.add_paragraph(style='Body Text')
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.keep_with_next = True
+                p.add_run().add_picture(berkas, height=Cm(17))
+                caption(doc, 'Gambar', judul, posisi_atas=False)
+                laporan['gambar'] += 1
+                tunda_gambar = None
+            i = j
+        elif s.startswith('|'):
+            rows = []
+            while i < len(baris) and baris[i].strip().startswith('|'):
+                rows.append(sel(baris[i]))
+                i += 1
+            header, data = rows[0], [r for r in rows[2:]]
+            if tunda_tabel:
+                caption(doc, 'Tabel', tunda_tabel)
+                tunda_tabel = None
+            tabel(doc, header, data)
+            laporan['tabel'] += 1
+            continue
+        elif re.match(r'^\d+\.\s', s):
+            if daftar_jenis != 'angka':
+                daftar_num, daftar_jenis = penomoran.baru(), 'angka'
+            p = doc.add_paragraph(style='List Number')
+            Penomoran.pasang(p, daftar_num)
+            add_inline(p, re.sub(r'^\d+\.\s+', '', s))
+        elif s.startswith('- '):
+            daftar_jenis = 'butir'
+            add_inline(doc.add_paragraph(style='List Bullet'), s[2:])
+        else:
+            daftar_num = daftar_jenis = None
+            add_inline(doc.add_paragraph(style='Body Text First Indent'), s)
+        i += 1
+
+
+# ---------------------------------------------------------------- daftar referensi
+
+LATEX = {r"{\~n}": 'ñ', r"{\'e}": 'é', r'{\"u}': 'ü', r'{\"o}': 'ö', r"{\'a}": 'á'}
+
+
+def bersih(s):
+    for k, v in LATEX.items():
+        s = s.replace(k, v)
+    return s
+
+
+def baca_bib(path):
+    teks = bersih(open(path, encoding='utf8').read())
+    entri = {}
+    for m in re.finditer(r'@(\w+)\{([^,]+),(.*?)\n\}', teks, re.S):
+        jenis, kunci, isi = m.group(1).lower(), m.group(2).strip(), m.group(3)
+        f = {}
+        for fm in re.finditer(r'(\w+)\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}', isi):
+            f[fm.group(1).lower()] = fm.group(2)
+        f['_jenis'] = jenis
+        entri[kunci] = f
+    return entri
+
+
+def kalimat(judul):
+    """Huruf kecil gaya kalimat; bagian {..} dipertahankan."""
+    lindung = []
+
+    def simpan(m):
+        lindung.append(m.group(1))
+        return f'\x00{len(lindung) - 1}\x00'
+    t = re.sub(r'\{([^{}]*)\}', simpan, judul)
+    t = t[:1] + t[1:].lower()
+    return re.sub(r'\x00(\d+)\x00', lambda m: lindung[int(m.group(1))], t)
+
+
+def nama(penulis):
+    hasil = []
+    for a in [x.strip() for x in penulis.split(' and ')]:
+        if a.startswith('{') and a.endswith('}'):
+            hasil.append(a[1:-1])
+            continue
+        if a == 'others':
+            continue
+        bagian = [x.strip() for x in a.split(',')]
+        if len(bagian) == 1:
+            hasil.append(bagian[0])
+            continue
+        sur, depan = bagian[0], bagian[-1]
+        akhiran = ' Jr.' if len(bagian) == 3 and bagian[1].startswith('Jr') else ''
+        inisial = ''.join(w[0] + '.' for w in re.split(r'[\s.]+', depan) if w)
+        hasil.append(f'{sur}, {inisial}{akhiran}')
+    if len(hasil) == 1:
+        return hasil[0]
+    return ', '.join(hasil[:-1]) + ' dan ' + hasil[-1]
+
+
+def kunci_urut(f):
+    a = f.get('author') or f.get('editor') or f.get('title')
+    return re.sub(r'[{}]', '', a).lower()
+
+
+def format_ref(k, f):
+    j = f['_jenis']
+    th = f.get('year', '')
+    hal = f.get('pages', '').replace('--', '-')
+    if j == 'misc':  # peraturan
+        return [(f"{f['title']}. {f.get('address', '')}: {f.get('publisher', '')}.", False)]
+    if j == 'article':
+        vol = f.get('volume', '')
+        no = f"({f['number']})" if f.get('number') else ''
+        h = f", pp.{hal}" if '-' in hal else (f", {hal}" if hal else '')
+        return [(f"{nama(f['author'])}, {th}. {kalimat(f['title'])}. ", False),
+                (f"{f['journal']}", True), (f", {vol}{no}{h}.", False)]
+    if j == 'inproceedings':
+        return [(f"{nama(f['author'])}, {th}. {kalimat(f['title'])}. Dalam: ", False), (f['booktitle'], True),
+                (f". {f.get('address', '')}: {f.get('publisher', '')}. pp.{hal}.", False)]
+    if j == 'book':
+        if k == 'mcleod2008':
+            return [('McLeod, R. Jr. dan Schell, G.P., 2008. ', False), ('Sistem informasi manajemen', True),
+                    ('. Edisi 10. Diterjemahkan dari bahasa Inggris oleh A.A. Yulianto dan A.R. Fitriati. '
+                     'Jakarta: Salemba Empat.', False)]
+        siapa = nama(f['author']) if f.get('author') else nama(f['editor']) + ' ed.'
+        ed = f" {f['edition']} ed." if f.get('edition') else ''
+        return [(f"{siapa}, {th}. ", False), (kalimat(f['title']), True),
+                (f".{ed} {f.get('address', '')}: {f.get('publisher', '')}.", False)]
+    if j in ('techreport', 'manual'):
+        org = re.sub(r'[{}]', '', f.get('author', f.get('organization', '')))
+        nomor = f" {f['type']} {f['number']}." if j == 'techreport' else ''
+        tempat = f.get('address', '')
+        penerbit = f.get('institution') or f.get('organization', '')
+        lok = f" {tempat}: {penerbit}." if tempat else f" {penerbit}."
+        return [(f"{org}, {th}.{nomor} ", False), (kalimat(f['title']), True), (f".{lok}", False)]
+    raise ValueError(k)
+
+
+# ---------------------------------------------------------------- lampiran
+
+def tulis_lampiran(doc, penomoran):
+    teks = baca_md(LEMBAR)
+    doc.add_paragraph('LEMBAR KONFIRMASI PROSES BISNIS DAN KEBUTUHAN', style='Appendix Heading 1')
+    p = doc.add_paragraph(style='Body Text First Indent')
+    add_inline(p, 'Lembar ini dipakai pada kunjungan pertama ke perusahaan utama. Narasumber adalah pengawas yang '
+                  'mewakili Perusahaan A, B, dan C. Hasil pengembangan dipakai untuk keperluan skripsi dan diuji di '
+                  'lingkungan uji; sistem yang sedang dipakai perusahaan tidak diubah.')
+    baris = teks.split('\n')
+    i = 0
+    while i < len(baris):
+        s = baris[i].strip()
+        if s.startswith('## ') and not s.startswith('## Persetujuan'):
+            doc.add_paragraph(re.sub(r'^##\s+[A-Z]\.\s+', '', s), style='Appendix Heading 2')
+        elif s.startswith('|') and i + 1 < len(baris) and set(baris[i + 1].strip()) <= set('|-: '):
+            rows = []
+            while i < len(baris) and baris[i].strip().startswith('|'):
+                rows.append(sel(baris[i]))
+                i += 1
+            if rows[0][0] == 'Narasumber':
+                break
+            tabel(doc, rows[0], rows[2:])
+            continue
+        elif s.startswith('Peneliti membawa'):
+            add_inline(doc.add_paragraph(style='Body Text First Indent'), s)
+        i += 1
+    hp = doc.add_paragraph('Persetujuan', style='Appendix Heading 2')
+    hp.paragraph_format.keep_with_next = True
+    t = doc.add_table(rows=1, cols=2)
+    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+    for c, (atas, bawah) in enumerate((('Narasumber', '(..........................................)'),
+                                       ('Peneliti', 'Muhammad Faidz Agustiawan'))):
+        sel_ = t.rows[0].cells[c]
+        p1 = sel_.paragraphs[0]
+        p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p1.paragraph_format.space_after = Cm(2)
+        p1.add_run(atas)
+        p2 = sel_.add_paragraph()
+        p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p2.add_run(bawah)
+
+
+# ---------------------------------------------------------------- utama
+
+def main():
+    doc = docx.Document(TEMPLATE)
+    body = doc.element.body
+    anak = list(body)
+
+    # Sampul
+    p = doc.paragraphs
+    set_text(p[0], JUDUL)
+    set_text(p[6], 'Muhammad Faidz Agustiawan')
+    set_text(p[7], 'NIM: 235150400111013')
+    set_text(p[18], 'PROGRAM STUDI SISTEM INFORMASI')
+    set_text(p[19], 'DEPARTEMEN SISTEM INFORMASI')
+    set_text(p[23], '2026')
+    # Judul tiga baris (template satu baris): buang paragraf kosong penutup sampul dan satu baris kosong
+    # di bawah judul, agar sampul tetap satu halaman dan tidak muncul halaman kosong sebelum daftar isi.
+    for kosong in (p[24], p[4]):
+        assert not kosong.text.strip()
+        kosong._p.getparent().remove(kosong._p)
+
+    # Buang isi contoh template: dari "PENDAHULUAN" sampai sebelum sectPr akhir
+    awal = next(i for i, el in enumerate(anak) if el.tag == qn('w:p') and ''.join(el.itertext()).startswith('PENDAHULUAN'))
+    for el in anak[awal:]:
+        if el.tag != qn('w:sectPr'):
+            body.remove(el)
+
+    penomoran = Penomoran(doc)
+    laporan = {'tabel': 0, 'gambar': 0}
+    for no, path in enumerate(BAB, 1):
+        tulis_bab(doc, no, path, penomoran, laporan)
+
+    # Daftar referensi
+    teks_bab = ''.join(baca_md(b) for b in BAB)
+    hilang = [k for k, penanda in DISITASI.items() if penanda not in teks_bab]
+    if hilang:
+        sys.exit(f'Penanda sitasi tidak ditemukan di naskah: {hilang}')
+    bib = baca_bib(BIB)
+    doc.add_paragraph('DAFTAR REFERENSI', style='Reference Heading')
+    for k in sorted(DISITASI, key=lambda k: kunci_urut(bib[k])):
+        rp = doc.add_paragraph(style='References')
+        for teks, miring in format_ref(k, bib[k]):
+            r = rp.add_run(teks)
+            r.italic = miring or None
+
+    tulis_lampiran(doc, penomoran)
+    doc.save(OUT)
+    print(f"tersimpan: {OUT}\nreferensi: {len(DISITASI)} | tabel: {laporan['tabel']} | gambar: {laporan['gambar']}")
+    perbarui_field(OUT)
+
+
+def perbarui_field(path):
+    """Perbarui daftar isi, daftar tabel/gambar, dan nomor keterangan lewat Word (Windows + Word wajib ada).
+
+    Field TOC template memakai koma sebagai pemisah daftar style; Word dengan pengaturan regional
+    Indonesia memakai titik koma, sehingga pemisahnya disesuaikan dengan pengaturan mesin.
+    """
+    try:
+        import win32com.client as w32
+    except ImportError:
+        print('pywin32 tidak ada: buka di Word lalu tekan Ctrl+A, F9')
+        return
+    w = w32.DispatchEx('Word.Application')
+    w.Visible = False
+    w.DisplayAlerts = 0
+    try:
+        sep = w.International(17)  # wdListSeparator
+        d = w.Documents.Open(os.path.abspath(path))
+        for i in range(1, d.TablesOfContents.Count + 1):
+            f = d.TablesOfContents(i).Range.Fields(1)
+            kode = f.Code.Text
+            m = re.search(r'\\[tT] "([^"]*)"', kode)
+            if m and sep != ',':
+                f.Code.Text = kode.replace(m.group(1), m.group(1).replace(',', sep))
+        d.Fields.Update()
+        for i in range(1, d.TablesOfContents.Count + 1):
+            d.TablesOfContents(i).Update()
+        for i in range(1, d.TablesOfFigures.Count + 1):
+            d.TablesOfFigures(i).Update()
+        d.Repaginate()
+        print('halaman:', d.ComputeStatistics(2))
+        d.Save()
+        d.Close(False)
+    finally:
+        w.Quit()
+
+
+if __name__ == '__main__':
+    main()

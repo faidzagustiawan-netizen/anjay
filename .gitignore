@@ -24,3 +24,6 @@ __pycache__/
 
 # Folder kerja review sementara
 .review_*/
+
+# Alat bantu besar (unduh ulang dari rilis resmi)
+Skripsi Pengembangan Lanjut v2/Alat/*.jar

@@ -19,7 +19,8 @@ Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi kepu
 
 ## Tenggat
 
-- **20 Oktober 2026: P1, Bab 1-4 selesai.** Bab 4 = bab hasil pertama, yaitu analisis (proses bisnis existing, analisis masalah, kebutuhan dan pemodelannya).
+- **Minggu 13-16 Oktober 2026: bimbingan proposal (Bab 1-3) dengan Bu Faiz** untuk persetujuan revisi ke pengembangan lanjut. Fokus saat ini.
+- **±27 Oktober 2026: P1, Bab 1-4 selesai** (mundur dari 20 Oktober, diputuskan 12 Oktober). Bab 4 = bab hasil pertama, yaitu analisis (proses bisnis existing, analisis masalah, kebutuhan dan pemodelannya).
 - Jalur kritis: sesi konfirmasi kebutuhan dengan perusahaan harus terjadi sebelum Bab 4 dapat diselesaikan.
 
 ## Syarat kecukupan B.1.1.4 (daftar periksa)
@@ -38,7 +39,7 @@ Catatan: berbeda dengan v1, uji terima dan analisis perbandingan **wajib** di v2
 - Satu gagasan satu tempat; setiap teori Bab 2 harus terpakai di bab lain; tidak ada definisi umum; penelitian terdahulu berbentuk tabel perbandingan + satu paragraf posisi; tabel dan gambar tidak diparafrasekan.
 - Tulang punggung naskah: tabel pemetaan masalah - fitur - tujuan - kriteria uji.
 - Bertahap, tiap tahap disetujui penulis.
-- Referensi minimal 30, terbitan 2016 ke atas (buku teks dan standar dikecualikan), nasional SINTA dan internasional bereputasi. Yang tidak dapat diakses cukup didaftar. Keluaran: tabel Markdown + BibTeX di `Referensi/`.
+- Referensi secukupnya (30 hanya keinginan, bukan target), terbitan 2016 ke atas (buku teks dan standar dikecualikan), nasional SINTA dan internasional bereputasi. Yang tidak dapat diakses cukup didaftar. Keluaran: tabel Markdown + BibTeX di `Referensi/`.
 
 ## Pelajaran dari v1 (yang tetap berlaku)
 
@@ -82,9 +83,9 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - Ditolak: Prototyping (kebutuhan relatif jelas, akses pengguna terbatas), RAD (tim dan JAD; McLeod hlm. 208), Scrum/XP (tanpa tim/PO), Spiral (analisis risiko formal). Waterfall paling dekat; kalah pada S1, S5, S6. Tulis perbandingannya jujur.
 - **Inkremen:** 1 = F1 + F2 (M1, fondasi); 2 = F3 (M2); 3 = F5 + F4 (M3). **F6 dikeluarkan**, masuk saran di Bab Penutup.
 - **Syarat selesai inkremen:** kasus uji black box lulus (terotomasi) + regresi lulus + evaluasi dicatat sebagai rencana inkremen berikutnya (inkremen 1 oleh pengawas di kunjungan 2; semua inkremen ditelaah pembimbing).
-- **Tiga kunjungan** (7 Oktober, final): (1) ±12-13 Okt konfirmasi + validasi BPMN as-is/to-be, matriks hak akses, sketsa layar; (2) ±28 Okt evaluasi inkremen 1 (produk inti) oleh pengawas + tinjauan sketsa F3; (3) ±13-14 Nov demo seluruh inkremen + uji terima per peran. Luring.
+- **Tiga kunjungan** (diperbarui 12 Oktober): (1) 21-23 Okt konfirmasi as-is dan kebutuhan saja; BPMN to-be, matriks hak akses, dan sketsa layar disusun sesudahnya lalu ditinjau pengawas secara daring ±26 Okt (to-be tidak dibawa ke kunjungan 1 agar tidak menggiring jawaban); (2) ±4 Nov evaluasi inkremen 1 (produk inti) oleh pengawas + tinjauan sketsa F3; (3) ±19-20 Nov demo seluruh inkremen + uji terima per peran. Luring.
 - **Semua kunjungan ke perusahaan utama saja** (7 Oktober): pengawasnya mewakili ketiga perusahaan dan sudah memantau audit. Pengawas = kandidat peran pemeriksa (F3) dan pembaca jejak audit (F5); pastikan di butir B2 dan C4.
-- **Tenggat:** Bab 4 selesai 20 Oktober; **Bab 6 selesai 20 November** (satu inkremen = satu minggu, jadwal di Draf Bab 3 Tabel 3.3).
+- **Tenggat:** Bab 4 selesai ±27 Oktober; **Bab 6 selesai ±27 November** (satu inkremen = satu minggu, jadwal di Draf Bab 3 Tabel 3.3).
 - **Alat:** Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5; Java 21 sudah ada).
 - **Integrasi** dibuktikan pada salinan kode dan basis data sistem berjalan (migrasi data lama + uji regresi).
 - **Analisis perbandingan (poin 9):** kemampuan pengendalian sistem lama vs baru dengan skenario sama (entitas teraudit, aksi tertelusur ke orang, progres terverifikasi sebelum terbit, data terhapus yang dapat dipulihkan) + BPMN as-is vs to-be. Bukan dampak efisiensi (tidak ada data operasional; menghindari irisan dengan Dama).
@@ -95,12 +96,13 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - [x] Tahap 0: saring arsip v1 (7 Oktober 2026)
 - [x] Tahap 1: peta kebutuhan referensi (K1-K4 disetujui 7 Oktober; peraturan di luar hitungan)
 - [x] Tahap 2: 36 referensi + 5 peraturan, `Referensi/Daftar Referensi v2.md` + `referensi-v2.bib` (7 Oktober). Sisa: cek SINTA dan butir di bagian "Hal yang masih harus dicek"; seluruhnya belum dibaca
-- [ ] Sesi konfirmasi perusahaan (paling lambat 13 Oktober)
+- [ ] Bimbingan proposal dengan Bu Faiz (13-16 Oktober)
+- [ ] Kunjungan 1 perusahaan (21-23 Oktober); bahan: lembar konfirmasi, `Proposal/Gambar/BPMN/AS-IS-*`, matriks hak akses bagian A
 - [x] Tahap 3: pemilihan SDLC (Incremental, 7 Oktober)
 - [x] Tahap 4: kerangka bab (`Proposal/Kerangka Bab 1-4.md`, 4 rumusan masalah) + lembar konfirmasi md/docx (7 Oktober)
 - [ ] Tahap 5: penulisan Bab 1-4
   - [x] Bab 1 draf 2 (`Proposal/Draf Bab 1.md`, 7 Oktober): disetujui setelah 8 temuan penilaian diterapkan. Sisa penanda: [KONFIRMASI A1/B1/C1] (sesi perusahaan), [VERIFIKASI KODE] (pengendalian akses dan audit yang sudah ada).
   - [x] Bab 2 draf 1 (`Proposal/Draf Bab 2.md`, 7 Oktober). 2.2 masih bertanda [TAMBAH BILA DIDAPAT] untuk ISO 14764/SWEBOK.
-  - Daftar referensi hanya memuat yang disitasi (Panduan). Tersitasi di Bab 1-2: 27. Bab 3 menambah McLeod dan Aprilisa (29); butuh minimal 1 lagi (SWEBOK, Kim 2025, COSO, atau Wong) agar 30.
+  - Daftar referensi hanya memuat yang disitasi (Panduan). Tersitasi di Bab 1-3: 29 (per 12 Oktober). Angka 30 bukan target; jangan menambah sitasi yang tidak dibutuhkan isi naskah.
   - Pelajaran: halaman tercetak PDF tidak selalu = nomor halaman PDF dikurangi tetap (Dumas offset 21-28, Moh ada sampul). Selalu cek angka tercetak di halaman itu sendiri.
   - Susunan bab skripsi disetujui: Bab 4 Analisis Kebutuhan; Bab 5 Perancangan dan Implementasi (per inkremen); Bab 6 Pengujian dan Analisis Perbandingan; Bab 7 Penutup.
