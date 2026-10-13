@@ -14,7 +14,7 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 
 | Kode | Pertanyaan | Jawaban |
 |---|---|---|
-| A1 | Di masing-masing perusahaan (A, B, C), berapa orang yang memakai akun admin, dan dari bidang apa saja? | |
+| A1 | Di setiap perusahaan (A, B, C), berapa orang yang memakai akun admin, dan dari bidang apa saja? | |
 | A2 | Siapa (bidang/jabatan) yang biasanya mengisi: (a) progres, (b) foto dokumentasi, (c) pembayaran, (d) data penjualan dan unit? | |
 | A3 | Bila terjadi salah isi, bagaimana mengetahui siapa yang mengisinya? | |
 | A4 | Bagaimana akun admin dipakai sehari-hari, dan apa alasan akun tersebut dipakai bersama? | |
@@ -50,7 +50,7 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 
 ## E. Konfirmasi kondisi saat ini dan arah perbaikan
 
-Peneliti membawa draf model proses saat ini dan matriks hak akses saat ini. Narasumber menyatakan kesesuaiannya. Bagian ini diisi setelah bagian A-D, agar jawaban sebelumnya tidak dipengaruhi draf.
+Peneliti membawa draf model proses saat ini dan matriks hak akses saat ini. Narasumber menyatakan kesesuaiannya. Bagian ini diisi setelah bagian A-D agar jawaban sebelumnya tidak dipengaruhi draf.
 
 | Kode | Yang dikonfirmasi | Sesuai / Perlu diubah | Catatan |
 |---|---|---|---|

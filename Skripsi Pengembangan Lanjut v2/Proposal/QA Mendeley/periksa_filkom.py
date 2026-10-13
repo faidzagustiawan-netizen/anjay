@@ -16,13 +16,19 @@ SECONDARY = {'(Lehman, 1997 disitasi dalam Pressman, 2010, p.762)',
 # koreksi sitasi 13 Okt 2026: teks yang harus hilang dan yang harus ada
 GONE = ['tidak boleh menyetujuinya', 'berbagi akun di tempat kerja', 'penyebab gagalnya',
         'lazim terjadi karena banyak sistem', 'tanpa tahap pemeriksaan,', 'membedakan dua bentuk',
-        'Survei terhadap perusahaan', 'perlu disesuaikan dengan konteks proyek',
+        'Survei terhadap perusahaan', 'ke orangnya', 'masing-masing sistem', 'UAT 80%', 'Monitoring pembangunan', 'perlu disesuaikan dengan konteks proyek',
         'lazim dipakai bila kebutuhan pengguna belum jelas', 'Tidak ada; progres langsung',
         '(p.159). Masalah', '(to-be) (p.22)', 'Schell, 2008', 'doi.org/10.47111']
 PRESENT = ['(Yuricha dan Phan, 2023, p.342)', '(Pressman, 2010, p.76)', '(McLeod Jr. dan Schell, 2007, pp.203–208)',
            'penelaahan dokumen (pp.165–172)', 'model proses usulan (to-be) (p.21)',
            'Diterjemahkan dari Bahasa Inggris oleh A.A. Yulianto dan A.R. Fitriati. 2008. Jakarta: Salemba Empat.',
-           '<https://e-journal.upr.ac.id/index.php/JTI/article/view/25283> [Diakses 13 Oktober 2026]']
+           '<https://e-journal.upr.ac.id/index.php/JTI/article/view/25283> [Diakses 7 Oktober 2026]',
+           # koreksi bahasa 13 Okt 2026
+           'https://doi.org/10.36342/ztavmp10.', 'https://doi.org/10.36080/bit.v20i1.2320.',
+           'kemampuan setiap sistem', 'Di setiap perusahaan', 'Untuk F5, sistem mencatat', 'pelari uji (test runner)',
+           'Rapid Application Development (RAD)', 'siklus hidup pengembangan sistem (SDLC)', 'Extreme Programming (XP)',
+           'Kendali akses berbasis peran (RBAC) dengan Spatie', 'Di antara penelitian yang ditelaah, satu-satunya']
+BODY_COMMA = re.compile(r', (sehingga|karena|agar) ')
 with ZipFile(base / (stem + '.docx')) as z:
     assert z.testzip() is None
     for name in z.namelist():
@@ -61,9 +67,9 @@ with ZipFile(base / (stem + '.docx')) as z:
     for i in records.values():
         assert any(normalize(i['title']) in normalize(s) for s in entries),i['title']
         if i.get('URL') and not i.get('DOI'):
-            assert i['accessed']['date-parts'][0] in ([2026,10,12],[2026,10,13]),i['title']
-    assert sum('Diakses 12 Oktober 2026' in s for s in entries)==8
-    assert sum('Diakses 13 Oktober 2026' in s for s in entries)==2
+            assert i['accessed']['date-parts'][0]==[2026,10,7],i['title']
+    assert sum('Diakses 7 Oktober 2026' in s for s in entries)==8
+    assert not any('Diakses 12 Oktober' in s or 'Diakses 13 Oktober' in s for s in entries)
     assert not any(s.startswith('Anon.') for s in entries)
     assert not any(' and ' in s.split('. ',1)[0] for s in entries)
     for s in entries:
@@ -75,6 +81,8 @@ with ZipFile(base / (stem + '.docx')) as z:
     assert c5 in alltext
     assert 'Sebagian besar penghapusan pembayaran' not in alltext
     for g in GONE: assert g not in alltext, g
+    body=alltext[alltext.find('Latar Belakang'):alltext.find('DAFTAR REFERENSI', alltext.find('Latar Belakang'))]
+    assert not BODY_COMMA.search(body), BODY_COMMA.search(body)
     for k in PRESENT: assert k in alltext, k
     assert any(i.get('prefix')=='Lehman, 1997 disitasi dalam ' for c in citations for i in c['citationItems'])
     ex=E.fromstring(z.read('word/webextensions/webextension1.xml'))
@@ -101,7 +109,7 @@ assert not re.search(r'[^,] et al\.,', flat)
 for g in ('tidak boleh menyetujuinya','Schell, 2008','doi.org/10.47111'): assert g not in flat, g
 assert re.search(r'NIST SP 800\s*-\s*53 Rev\. 5', joined)
 assert 'Anon. 1999' not in joined and 'Anon. 2022' not in joined
-assert joined.count('Diakses 12 Oktober 2026')==8
+assert joined.count('Diakses 7 Oktober 2026')==8
 
 out=Path(__file__).parent/('Filkom' if 'pedoman Filkom' in stem else 'Utama')
 out.mkdir(exist_ok=True)
@@ -120,6 +128,6 @@ for index in range(len(doc)):
     if index+1 in [3,7,8,13,27,28,29,31,33]:
         render(page,1.7).save(out/f'halaman-{index+1:02}.png')
 sheet.save(out/'seluruh-halaman.png')
-report={'sitasi':83,'sumber_unik':31,'daftar_referensi':31,'rujukan_halaman':38,'sitasi_sekunder':3,'koreksi_sitasi':'13 Oktober 2026','penggantian_manual':0,'tanggal_akses_tercetak':10,'halaman_pdf':34,'C5':'sudah diperbaiki','gaya':style}
+report={'sitasi':83,'sumber_unik':31,'daftar_referensi':31,'rujukan_halaman':38,'sitasi_sekunder':3,'koreksi_sitasi':'13 Oktober 2026','penggantian_manual':0,'tanggal_akses_tercetak':8,'koreksi_bahasa':'13 Oktober 2026','halaman_pdf':34,'C5':'sudah diperbaiki','gaya':style}
 (out/'hasil-pemeriksaan.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
 print(json.dumps(report,ensure_ascii=False))

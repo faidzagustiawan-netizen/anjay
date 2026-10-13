@@ -40,3 +40,9 @@ Skrip: `Proposal/koreksi_sitasi_20261013.py`. Cadangan: `... - sebelum koreksi s
 5. ~~Simpan PDF Ginting (2024) dan Mary dan Febriyani (2025) ke `Referensi/PDF/`.~~ Selesai 13 Okt 2026 (Ginting 614.745 byte; Mary 524.202 byte, SHA-256 06cd4396…1698).
 
 Klaim Mary dicek ke PDF (13 Okt 2026, lewat penampil PDF situs jurnal): hlm. 473 Website Sekolah XYZ yang sering diretas dan dialihkan ke situs judi; hlm. 475 pengujian di lingkungan lokal; hlm. 478–479 skor kualitas kode sebelum dan sesudah, skala 10; hlm. 479 "tidak ada logging eksplisit, bisa ditambahkan untuk tracking admin actions". Label "website sekolah" pada Tabel 2.1 benar; abstrak Inggris di halaman situs dan Crossref yang menyebut "news information system" berbeda dari PDF.
+
+## Koreksi bahasa dan tanggal akses (13 Oktober 2026)
+
+Skrip `Proposal/koreksi_bahasa_20261013.py` (cadangan `... - sebelum koreksi bahasa 20261013.docx`): 17 koma sebelum anak kalimat dihapus, "masing-masing + nomina" diganti "setiap", singkatan RAD/SDLC/XP/SWAT/RBAC/UAT/EP/BVA dijelaskan, "Monitoring" menjadi "Pemantauan" di Tabel 2.1, cetak miring diseragamkan, enam perbaikan kalimat efektif. Gambar 3.1 dikecilkan ke tinggi 550 pt agar tetap 34 halaman.
+
+Tanggal akses: Panduan Filkom (3.6.6.3 butir 10, 11, 14, 18) mewajibkan [Tanggal diakses] untuk sumber yang dirujuk lewat URL; entri ber-DOI tidak memerlukannya. Putri (10.36342/ztavmp10) dan Wanita (10.36080/bit.v20i1.2320) ternyata punya DOI terdaftar, jadi kini memakai DOI tanpa tanggal akses (dokumen dan pustaka Mendeley). Delapan entri ber-URL memakai tanggal akses pertama, 7 Oktober 2026, sesuai keputusan penulis: kedelapan PDF sumbernya diunduh pada tanggal itu (waktu pembuatan file, commit 63bf43a). Diterapkan lewat `Proposal/koreksi_tanggal_akses_20261013.py` dan kolom Date accessed di pustaka Mendeley; URL Moh juga ditambahkan ke pustaka Mendeley agar sama dengan naskah.
