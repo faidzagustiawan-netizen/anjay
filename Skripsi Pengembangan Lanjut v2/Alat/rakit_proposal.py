@@ -40,6 +40,7 @@ DISITASI = {
     'owasp2021': 'OWASP Foundation', 'kuhrmann2019': 'Kuhrmann', 'pressman2010': 'Pressman', 'mcleod2008': 'McLeod',
     'dumas2018': 'Dumas', 'omg2013': 'Object Management Group, 2013', 'omg2017': 'Object Management Group, 2017',
     'rehman2022': 'Rehman', 'shabrina2022': 'Shabrina',
+    'istqb2019': 'ISTQB', 'nist53a2022': 'SP 800-53A',
     'uu8-1999': 'Nomor 8 Tahun 1999', 'uu27-2022': 'Nomor 27 Tahun 2022',
 }
 

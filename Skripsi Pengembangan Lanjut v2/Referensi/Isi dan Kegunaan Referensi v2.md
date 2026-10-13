@@ -118,3 +118,9 @@ Sebelum P1 tanggal 20 Oktober, cukup baca sembilan sumber pertama di daftar urut
 8. OWASP ASVS V4 hlm. 36 dan V7 hlm. 44-45.
 9. Wanita (2023), Herdiansah (2025), Suharso (2026): abstrak dan simpulan untuk Tabel 2.1.
 10. Sisanya saat Bab 2 dan Bab 3 ditulis.
+
+## Tambahan landasan evaluasi (13 Oktober 2026)
+
+- ISTQB (2019): 2.1–2.2, hlm. 15–16, menghubungkan kebutuhan, kriteria penerimaan, dan kasus uji; 3.2, hlm. 20, mendasari pemilihan jalur dan aturan bisnis sebagai cakupan uji terima. Penerapan pada subbab 2.9 dan 3.8 terbatas pada bagian tersebut.
+- Joint Task Force (2022), NIST SP 800-53A Rev. 5: 2.4, hlm. 11–12, mendasari tujuan, objek, metode, dan bukti penilaian; 3.3, hlm. 31, menjelaskan temuan terpenuhi dan belum terpenuhi, termasuk bukti tidak cukup. Penerapan pada subbab 2.10 dan 3.9 memakai penelaahan dan pengujian kontrol terpilih.
+- Tabel 3.3 menghubungkan U1–U5 ke teori dan kebutuhan bisnis. U4 berasal dari kebutuhan pemulihan F4 dan masalah M3; tidak dinyatakan sebagai kewajiban penghapusan sementara dari NIST. Perbandingan dua versi bersifat deskriptif dalam lingkungan uji.

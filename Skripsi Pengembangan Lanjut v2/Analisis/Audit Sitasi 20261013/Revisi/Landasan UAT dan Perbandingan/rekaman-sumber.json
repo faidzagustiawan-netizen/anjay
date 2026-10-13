@@ -1,0 +1,52 @@
+[
+  {
+    "id": "68125bb1-aa8b-5548-9831-f29ae6fc7968",
+    "type": "report",
+    "author": [
+      {
+        "literal": "ISTQB"
+      }
+    ],
+    "title": "Certified Tester Foundation Level Syllabus – Acceptance Testing",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "number": "Version 2019",
+    "publisher": "International Software Testing Qualifications Board",
+    "URL": "https://istqb.org/wp-content/uploads/2024/11/ISTQB-CT-AcT_Syllabus_v1.0_2019.pdf",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "id": "a8f733a7-eb70-5500-b2cf-0d5a7a09d1f6",
+    "type": "report",
+    "author": [
+      {
+        "literal": "Joint Task Force"
+      }
+    ],
+    "title": "Assessing Security and Privacy Controls in Information Systems and Organizations",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "number": "NIST SP 800-53A Rev. 5",
+    "publisher": "National Institute of Standards and Technology",
+    "publisher-place": "Gaithersburg, MD",
+    "DOI": "10.6028/NIST.SP.800-53Ar5"
+  }
+]

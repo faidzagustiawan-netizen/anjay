@@ -1,0 +1,23 @@
+{
+  "sitasi": 91,
+  "sumber_unik": 34,
+  "daftar_referensi": 34,
+  "rujukan_halaman": 46,
+  "sitasi_sekunder": 5,
+  "koreksi_sitasi": "13 Oktober 2026",
+  "penggantian_manual": 0,
+  "tanggal_akses_tercetak": 9,
+  "koreksi_bahasa": "13 Oktober 2026",
+  "halaman_pdf": 36,
+  "C5": "sudah diperbaiki",
+  "gaya": {
+    "id": "https://csl.mendeley.com/styles/816695391/filkom-ub-harvard-anglia-indonesia",
+    "title": "Harvard-Anglia - FILKOM UB v3.0 (Indonesia)",
+    "format": "author-date",
+    "defaultLocale": "en-GB",
+    "isLocaleCodeValid": true
+  },
+  "audit_diterapkan": true,
+  "gambar_incremental": true,
+  "landasan_uat_perbandingan": true
+}

@@ -115,11 +115,15 @@ Pengujian terdiri atas dua bagian:
 1. Pengujian *black box* sebagai verifikasi. Kasus uji diturunkan dengan *equivalence partitioning*, *boundary value analysis*, dan pemodelan keadaan hingga untuk transisi status (subbab 2.9). Kasus uji mencakup perubahan atas progres yang sudah disetujui, otorisasi dan persetujuan penghapusan, pemulihan dan batas masa simpan, serta upaya mengubah atau menghapus catatan audit. Kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti.
 2. Uji terima sebagai validasi. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menyatakan apakah sistem berperilaku sesuai kebutuhan (Pressman, 2010, p.468). Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan; skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima.
 
-Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, kasus uji dijalankan otomatis, pelaksanaannya direkam, dan instrumen uji terima ditelaah pembimbing sebelum dipakai.
+Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran, mengacu pada pendekatan berbasis kebutuhan (ISTQB, 2019, pp.15–16). Cakupan meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan; instrumen ditelaah pembimbing. Ambang seluruh skenario wajib lulus merupakan kriteria penerimaan penelitian ini yang disepakati perusahaan.
+
+Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, kasus uji dijalankan otomatis dan pelaksanaannya direkam.
 
 ## 3.9 Analisis Perbandingan
 
 Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan, lalu hasilnya diukur dengan lima ukuran pada Tabel 3.2. Karena sistem lama belum memiliki aksi pengajuan dan persetujuan, skenario pada sistem lama memakai tindakan yang setara secara bisnis, misalnya menyimpan atau mengubah progres secara langsung.
+
+Perbandingan dilakukan secara deskriptif pada dua versi sistem di lingkungan uji. Data awal, tujuan bisnis, dan kondisi penugasan staf disetarakan; data dikembalikan ke kondisi awal sebelum setiap skenario. Penilaian pada setiap versi mengadaptasi metode penelaahan dan pengujian NIST SP 800-53A Rev. 5 (Joint Task Force, 2022, pp.11–12). Penelaahan memeriksa matriks hak akses, aturan verifikasi, dan struktur catatan audit; pengujian menjalankan skenario dan mencocokkan respons, perubahan data, serta catatan audit dengan kriteria yang ditetapkan. Hasil aktual dan bukti setiap skenario dicatat sebelum dihitung menurut Tabel 3.2.
 
 **Tabel 3.2 Definisi ukuran perbandingan**
 
@@ -130,6 +134,20 @@ Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan b
 | U3 | Cakupan audit | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Pasangan yang menghasilkan catatan lengkap dibagi seluruh pasangan. Catatan lengkap berisi pelaku dan waktu, ditambah nilai baru untuk pembuatan, nilai lama dan baru untuk perubahan, nilai lama untuk penghapusan, serta identitas data untuk persetujuan dan pemulihan | Catatan audit | 100% |
 | U4 | Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Penghapusan yang dapat dipulihkan dengan isi dan relasi utuh dibagi seluruh penghapusan; penghapusan tanpa persetujuan harus ditolak | Data sebelum dan sesudah pemulihan | 100% |
 | U5 | Penolakan aksi di luar hak | Kombinasi peran, aksi, dan proyek yang dilarang matriks hak akses dan penugasan, termasuk aksi yang sah bagi suatu peran tetapi dilakukan pada proyek yang tidak ditugaskan | Aksi yang ditolak dibagi seluruh aksi terlarang yang dicoba | Respons sistem, catatan audit | 100% |
+
+Dasar penurunan U1–U5 disajikan pada Tabel 3.3. Definisi, rumus, dan target pada Tabel 3.2 merupakan operasionalisasi peneliti untuk kasus ini. Tujuan kontrol mengikuti teori pada subbab 2.3–2.5 dan kebutuhan bisnis yang dikonfirmasi pada Bab 4. Target sistem baru ditetapkan sebagai kriteria keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST.
+
+**Tabel 3.3 Dasar penurunan ukuran perbandingan**
+
+| Kode | Dasar | Penurunan menjadi kriteria |
+|---|---|---|
+| U1 | Identitas unik (NIST IA-2) dan identitas pelaku audit (AU-3); subbab 2.4–2.5. | Aksi dapat dikaitkan dengan akun perorangan dan staf pemiliknya, bukan hanya akun bersama. |
+| U2 | Pemisahan tugas (NIST AC-5), pemisahan tugas dinamis (subbab 2.3), dan kebutuhan verifikasi F3. | Pengaju dan penyetuju berbeda; progres baru atau revisi hanya tampil dan memicu notifikasi setelah persetujuan tercatat. |
+| U3 | Isi catatan audit (NIST AU-3), keterlacakan kejadian (OWASP ASVS 7.1.4), dan kebutuhan F5; subbab 2.5. | Cakupan dihitung atas pasangan entitas–operasi yang ditetapkan; kelengkapan mencakup pelaku, waktu, serta data perubahan sesuai operasi pada Tabel 3.2. |
+| U4 | Kebutuhan pemulihan F4 untuk masalah penghapusan permanen M3; subbab 1.1 dan 2.5. | Data yang dihapus dalam masa simpan dapat dipulihkan dengan isi dan relasi utuh; penghapusan tanpa persetujuan ditolak. |
+| U5 | Hak minimum (NIST AC-6), OWASP ASVS 4.1.3 dan 4.2.1, serta kebutuhan peran dan penugasan F1–F2; subbab 2.4. | Aksi terlarang menurut kombinasi peran, aksi, dan proyek ditolak; percobaan di luar proyek penugasan termasuk cakupan. |
+
+Untuk U5, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji; hasil tersebut tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan.
 
 U2 mengukur persetujuan yang tercatat, bukan mutu pemeriksaan isi. Sistem tidak dapat membuktikan bahwa pemeriksa memeriksa isi progres sehingga hal ini diperlakukan sebagai keterbatasan.
 
@@ -153,7 +171,7 @@ Penelitian dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di
 
 <!-- Diambil dari pengukuran 3 September 2026 di mesin yang sama; perbarui versi saat implementasi dimulai. -->
 
-**Tabel 3.3 Peralatan penelitian**
+**Tabel 3.4 Peralatan penelitian**
 
 | Jenis | Spesifikasi |
 |---|---|
@@ -170,7 +188,7 @@ Penelitian dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di
 
 <!-- Diperbarui 12 Oktober 2026: bimbingan proposal dengan pembimbing 2 minggu ini, kunjungan 1 tanggal 21-23 Oktober, sehingga seluruh jadwal mundur ±1 minggu. P1 (Bab 1-4) ±27 Oktober, Bab 6 ±27 November. Satu inkremen = satu minggu. -->
 
-**Tabel 3.4 Jadwal penelitian**
+**Tabel 3.5 Jadwal penelitian**
 
 | Kegiatan | Waktu |
 |---|---|

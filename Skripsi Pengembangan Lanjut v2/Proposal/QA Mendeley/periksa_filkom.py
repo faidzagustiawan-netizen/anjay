@@ -41,6 +41,7 @@ PRESENT = ['(Yuricha dan Phan, 2023, p.342)', '(Pressman, 2010, p.76)', '(McLeod
            '(Pressman, 2010, p.40)', 'tetap diperiksa melalui uji regresi (subbab 3.7)',
            'Gambar 3.1 Model incremental', 'Gambar 3.2 Alur penelitian',
            'Sumber: Pressman (2010, p.42), Figure 2.5.']
+PRESENT += ['Penilaian Kemampuan Pengendalian', 'Tabel 3.3 Dasar penurunan ukuran perbandingan', 'Tabel 3.4 Peralatan penelitian', 'Tabel 3.5 Jadwal penelitian', '(ISTQB, 2019, pp.15–16)', '(ISTQB, 2019, p.20)', '(Joint Task Force, 2022, pp.11–12)', '(Joint Task Force, 2022, p.31)', 'data dikembalikan ke kondisi awal sebelum setiap skenario', 'operasionalisasi peneliti untuk kasus ini']
 BODY_COMMA = re.compile(r', (sehingga|karena|agar) ')
 with ZipFile(base / (stem + '.docx')) as z:
     assert z.testzip() is None
@@ -68,26 +69,27 @@ with ZipFile(base / (stem + '.docx')) as z:
                     assert i['author-only'] is True
                     year=i['itemData']['issued']['date-parts'][0][0]
                     assert text == f"Undang-Undang Nomor {i['itemData']['number']} Tahun {year}",text
-    assert len(citations)==85
-    assert len(records)==32
-    assert sum(bool(i.get('locator')) for c in citations for i in c['citationItems'])==40
+    assert len(citations)==91
+    assert len(records)==34
+    assert sum(bool(i.get('locator')) for c in citations for i in c['citationItems'])==46
     assert not any(c.get('manualOverride',{}).get('isManuallyOverridden') for c in citations)
     bib=r.xpath('//w:sdt[w:sdtPr/w:tag[@w:val="MENDELEY_BIBLIOGRAPHY"]]/w:sdtContent/w:p',namespaces=ns)
     entries=[''.join(p.xpath('.//w:t/text()',namespaces=ns)) for p in bib]
     entries=[s for s in entries if s.strip()]
-    assert len(entries)==32
+    assert len(entries)==34
     normalize=lambda s:' '.join(s.replace('\u2019',"'").replace('\u2018',"'").replace('\u2013','-').split())
     for i in records.values():
         assert any(normalize(i['title']) in normalize(s) for s in entries),i['title']
         if i.get('URL') and not i.get('DOI'):
-            assert i['accessed']['date-parts'][0]==[2026,10,7],i['title']
+            assert i['accessed']['date-parts'][0]==([2026,10,13] if i['author'][0].get('literal')=='ISTQB' else [2026,10,7]),i['title']
     assert sum('Diakses 7 Oktober 2026' in s for s in entries)==8
-    assert not any('Diakses 12 Oktober' in s or 'Diakses 13 Oktober' in s for s in entries)
+    assert sum('Diakses 13 Oktober 2026' in s for s in entries)==1
+    assert not any('Diakses 12 Oktober' in s for s in entries)
     assert not any(s.startswith('Anon.') for s in entries)
     assert not any(' and ' in s.split('. ',1)[0] for s in entries)
     for s in entries:
         if 'Undang-Undang' in s: assert 'Jakarta: Kementerian Sekretariat Negara Republik Indonesia' in s
-        if 'Joint Task Force' in s: assert 'NIST SP 800-53 Rev. 5' in s and 'National Institute of Standards and Technology' in s
+        if 'Joint Task Force' in s: assert ('NIST SP 800-53A Rev. 5' if ', 2022.' in s else 'NIST SP 800-53 Rev. 5') in s and 'National Institute of Standards and Technology' in s
         if s.startswith('Object Management Group'): assert 'Needham, MA: Object Management Group' in s
     alltext=''.join(r.xpath('//w:t/text()',namespaces=ns))
     for bad in ('danartikel', 'terhapus.Dalam', 'backend-nya.Pengembangan',
@@ -133,6 +135,9 @@ for g in ('tidak boleh menyetujuinya','Schell, 2008','doi.org/10.47111'): assert
 assert re.search(r'NIST SP 800\s*-\s*53 Rev\. 5', joined)
 assert 'Anon. 1999' not in joined and 'Anon. 2022' not in joined
 assert joined.count('Diakses 7 Oktober 2026')==8
+assert joined.count('Diakses 13 Oktober 2026')==1
+for added in ('2.10 Penilaian Kemampuan Pengendalian', 'Tabel 3.3 Dasar penurunan ukuran perbandingan', '(ISTQB, 2019, pp.15–16)', '(Joint Task Force, 2022, pp.11–12)'):
+    assert added in re.sub(r'(?<=\d)\s*–\s*(?=\d)', '–', flat), added
 
 out=Path(__file__).parent/('Filkom' if 'pedoman Filkom' in stem else 'Utama')
 out.mkdir(exist_ok=True)
@@ -151,6 +156,6 @@ for index in range(len(doc)):
     if index+1 in [3,7,8,13,27,28,29,31,33]:
         render(page,1.7).save(out/f'halaman-{index+1:02}.png')
 sheet.save(out/'seluruh-halaman.png')
-report={'sitasi':len(citations),'sumber_unik':len(records),'daftar_referensi':len(entries),'rujukan_halaman':40,'sitasi_sekunder':len(SECONDARY),'koreksi_sitasi':'13 Oktober 2026','penggantian_manual':0,'tanggal_akses_tercetak':8,'koreksi_bahasa':'13 Oktober 2026','halaman_pdf':len(reader.pages),'C5':'sudah diperbaiki','gaya':style,'audit_diterapkan':True,'gambar_incremental':True}
+report={'sitasi':len(citations),'sumber_unik':len(records),'daftar_referensi':len(entries),'rujukan_halaman':46,'sitasi_sekunder':len(SECONDARY),'koreksi_sitasi':'13 Oktober 2026','penggantian_manual':0,'tanggal_akses_tercetak':9,'koreksi_bahasa':'13 Oktober 2026','halaman_pdf':len(reader.pages),'C5':'sudah diperbaiki','gaya':style,'audit_diterapkan':True,'gambar_incremental':True,'landasan_uat_perbandingan':True}
 (out/'hasil-pemeriksaan.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
 print(json.dumps(report,ensure_ascii=False))

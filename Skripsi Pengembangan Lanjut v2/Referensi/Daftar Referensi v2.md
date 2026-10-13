@@ -112,3 +112,12 @@ Pertanyaan: mengapa informasi progres yang benar penting bagi pembeli rumah?
 3. DOI dewi2026 dan sulaiman2025 tidak tercetak di PDF-nya; ambil dari halaman artikel bila ada.
 4. Clarke dan O'Connor (2012) dari v1 tidak dimasukkan karena lebih dari 10 tahun; kuhrmann2019 dipakai sebagai gantinya. Bila Bab 3 tetap membutuhkan kerangka faktor situasionalnya, pakai sebagai pengecualian dengan persetujuan pembimbing.
 5. Entri 37-41 ditambahkan 12 Oktober 2026; metadata dicek ke Crossref (DOI di BibTeX). Nomor tidak diurutkan ulang agar rujukan nomor lama tetap berlaku. Cek peringkat SINTA JIP Polinema dan JTEKSIS; cek akses terbuka crommelin2024.
+
+## Landasan evaluasi yang ditambahkan 13 Oktober 2026
+
+| Kunci | Referensi primer | Dipakai untuk | Bagian diperiksa |
+|---|---|---|---|
+| istqb2019 | ISTQB, 2019. Certified Tester Foundation Level Syllabus – Acceptance Testing. Version 2019. International Software Testing Qualifications Board. | Kriteria penerimaan, keterlacakan kebutuhan–skenario, dan cakupan jalur proses pada 2.9 dan 3.8 | Bagian 2.1–2.2, hlm. 15–16; bagian 3.2, hlm. 20 |
+| nist53a2022 | Joint Task Force, 2022. Assessing Security and Privacy Controls in Information Systems and Organizations. NIST SP 800-53A Rev. 5. Gaithersburg, MD: NIST. DOI: 10.6028/NIST.SP.800-53Ar5. | Prosedur penelaahan dan pengujian kontrol terpilih pada 2.10 dan 3.9 | Bagian 2.4, hlm. 11–12; bagian 3.3, hlm. 31 |
+
+Kedua PDF disimpan di `Referensi/PDF`. NIST SP 800-53A berbeda dari katalog kontrol SP 800-53 (nist2020). PDF resmi SP 800-53A yang diakses memuat pembaruan minor sampai rilis 5.2.0 (2025); tahun rujukan tetap 2022 sesuai publikasi Rev. 5. Rumus U1–U5 dan targetnya merupakan operasionalisasi penelitian, bukan metrik baku NIST.
