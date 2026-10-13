@@ -33,9 +33,9 @@ Skrip: `Proposal/koreksi_sitasi_20261013.py`. Cadangan: `... - sebelum koreksi s
 
 ## Masih perlu dikerjakan penulis
 
-1. Unggah CSL baru ke style Mendeley `filkom-ub-harvard-anglia-indonesia`.
-2. Ubah pustaka Mendeley: McLeod (tahun 2007, penerjemah), Suharso (hapus DOI, isi URL dan tanggal akses).
-3. Sebelum langkah 1–2 selesai, jangan tekan Refresh atau Update Bibliography di Mendeley Cite.
+1. ~~Unggah CSL baru ke style Mendeley `filkom-ub-harvard-anglia-indonesia`.~~ Selesai 13 Okt 2026 (updated 08:19:16 UTC); keluaran gaya online sama persis dengan naskah untuk 83 sitasi dan 31 entri.
+2. ~~Ubah pustaka Mendeley: McLeod (tahun 2007, penerjemah), Suharso (hapus DOI, isi URL dan tanggal akses).~~ Selesai 13 Okt 2026 lewat Mendeley web.
+3. Refresh di Mendeley Cite kini aman.
 4. Sesudah setiap refresh daftar referensi: tambahkan lagi "2008. " sebelum "Jakarta: Salemba Empat" pada entri McLeod, dan hapus paragraf kosong di akhir daftar bila muncul halaman kosong.
 5. ~~Simpan PDF Ginting (2024) dan Mary dan Febriyani (2025) ke `Referensi/PDF/`.~~ Selesai 13 Okt 2026 (Ginting 614.745 byte; Mary 524.202 byte, SHA-256 06cd4396…1698).
 
