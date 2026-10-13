@@ -1,0 +1,5346 @@
+[
+  {
+    "paragraph": 87,
+    "display": "(Kim, et al., 2020)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_e45e243f-c55b-49f9-a0af-ac9d6399bd0e",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Kim, et al., 2020)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+          "itemData": {
+            "type": "article-journal",
+            "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+            "title": "Formal Analysis of Segregation of Duties (SoD) in Accounting: A Computational Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "container-title": "Abacus",
+            "page": "165-212",
+            "issue": "2",
+            "volume": "56",
+            "DOI": "10.1111/abac.12190",
+            "author": [
+              {
+                "family": "Kim",
+                "given": "Rosemary",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Gangolly",
+                "given": "Jagdish",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ravi",
+                "given": "S S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Rosenkrantz",
+                "given": "Daniel J",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 87,
+    "display": "(Joint Task Force, 2020)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_3d892eda-acaa-444d-8a2c-de269885d31a",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Joint Task Force, 2020)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+          "itemData": {
+            "type": "report",
+            "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+            "title": "Security and Privacy Controls for Information Systems and Organizations",
+            "author": [
+              {
+                "family": "Joint Task Force",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "DOI": "10.6028/NIST.SP.800-53r5",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "publisher-place": "Gaithersburg, MD",
+            "publisher": "National Institute of Standards and Technology",
+            "issue": "NIST SP 800-53 Rev. 5",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 89,
+    "display": "(2024)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_f61f319e-9ae1-4028-a1f5-14d8206a3591",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2024)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "7a584cc6-9b6e-3264-9a0d-d9ec3ba59c40",
+          "itemData": {
+            "type": "paper-conference",
+            "id": "7a584cc6-9b6e-3264-9a0d-d9ec3ba59c40",
+            "title": "Understanding How People Share Passwords",
+            "issued": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            },
+            "container-title": "Twentieth Symposium on Usable Privacy and Security (SOUPS 2024)",
+            "page": "219-237",
+            "publisher": "USENIX Association",
+            "publisher-place": "Philadelphia, PA",
+            "author": [
+              {
+                "family": "Moh",
+                "given": "Phoebe",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Yang",
+                "given": "Andrew",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Malkin",
+                "given": "Nathan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Mazurek",
+                "given": "Michelle L",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "",
+            "URL": "https://www.usenix.org/conference/soups2024/presentation/moh",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            }
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 90,
+    "display": "Undang-Undang Nomor 27 Tahun 2022",
+    "data": {
+      "citationID": "MENDELEY_CITATION_cf5c1efa-7f13-4478-bdcb-d33ba16e505d",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "Undang-Undang Nomor 27 Tahun 2022",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "d9f99422-c9c3-38e9-9602-534d0942ee24",
+          "itemData": {
+            "type": "legislation",
+            "id": "d9f99422-c9c3-38e9-9602-534d0942ee24",
+            "title": "Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+            "number": "27",
+            "issued": {
+              "date-parts": [
+                [
+                  2022
+                ]
+              ]
+            },
+            "publisher-place": "Jakarta",
+            "publisher": "Kementerian Sekretariat Negara Republik Indonesia",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": true
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 91,
+    "display": "Undang-Undang Nomor 8 Tahun 1999",
+    "data": {
+      "citationID": "MENDELEY_CITATION_93ff3d40-9e29-4864-8bde-878a32e5bb85",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "Undang-Undang Nomor 8 Tahun 1999",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "29ea0196-1498-3542-9090-7ee7b146f9c1",
+          "itemData": {
+            "type": "legislation",
+            "id": "29ea0196-1498-3542-9090-7ee7b146f9c1",
+            "title": "Undang-Undang Republik Indonesia Nomor 8 Tahun 1999 tentang Perlindungan Konsumen",
+            "number": "8",
+            "issued": {
+              "date-parts": [
+                [
+                  1999
+                ]
+              ]
+            },
+            "publisher-place": "Jakarta",
+            "publisher": "Kementerian Sekretariat Negara Republik Indonesia",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": true
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 91,
+    "display": "(Shabrina dan Aminah, 2022)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_d1256f1c-67ee-401c-91df-9019ec3840d8",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Shabrina dan Aminah, 2022)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "e53434eb-f9ca-3eea-988a-076a10b05992",
+          "itemData": {
+            "type": "article-journal",
+            "id": "e53434eb-f9ca-3eea-988a-076a10b05992",
+            "title": "Perlindungan Konsumen terhadap Keterlambatan Penyerahan Rumah",
+            "issued": {
+              "date-parts": [
+                [
+                  2022
+                ]
+              ]
+            },
+            "container-title": "Notarius",
+            "page": "893-908",
+            "issue": "2",
+            "volume": "15",
+            "DOI": "10.14710/nts.v15i2.37371",
+            "author": [
+              {
+                "family": "Shabrina",
+                "given": "Riana",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Aminah",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 92,
+    "display": "(Wanita, et al., 2023; Herdiansah, et al., 2025; Suharso dan Rahman, 2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_9627a710-b4b6-456d-ac77-8ddfd6982bae",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Wanita, et al., 2023; Herdiansah, et al., 2025; Suharso dan Rahman, 2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "3f657521-6a63-329c-86f0-24d3bd6947b7",
+          "itemData": {
+            "type": "article-journal",
+            "id": "3f657521-6a63-329c-86f0-24d3bd6947b7",
+            "title": "Sistem Informasi Monitoring Progres Pembangunan Perumahan Rachita Garden di Kabupaten Maros",
+            "author": [
+              {
+                "family": "Wanita",
+                "given": "First",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Andryanto",
+                "given": "A",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ramlah",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Julianti",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "BIT (Fakultas Teknologi Informasi Universitas Budi Luhur)",
+            "issued": {
+              "date-parts": [
+                [
+                  2023
+                ]
+              ]
+            },
+            "page": "17-23",
+            "issue": "1",
+            "volume": "20",
+            "container-title-short": "",
+            "DOI": "10.36080/bit.v20i1.2320"
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        },
+        {
+          "id": "271fdac9-86ea-336d-812f-7d505d15867b",
+          "itemData": {
+            "type": "article-journal",
+            "id": "271fdac9-86ea-336d-812f-7d505d15867b",
+            "title": "Sistem Informasi Proyek Monitoring Pembangunan Unit Rumah pada Perumahan Griya Harmoni Cibugel",
+            "issued": {
+              "date-parts": [
+                [
+                  2025
+                ]
+              ]
+            },
+            "container-title": "JIKA (Jurnal Informatika)",
+            "page": "455-461",
+            "issue": "4",
+            "volume": "9",
+            "DOI": "10.31000/jika.v9i4.14835",
+            "author": [
+              {
+                "family": "Herdiansah",
+                "given": "Arief",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Pratama",
+                "given": "Radya Adhi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Liesnaningsih",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Mabrur",
+                "given": "Nur Shobi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        },
+        {
+          "id": "33d507c0-1ba6-34ca-b434-02aed8347d57",
+          "itemData": {
+            "type": "article-journal",
+            "id": "33d507c0-1ba6-34ca-b434-02aed8347d57",
+            "title": "Pengembangan Dashboard Business Intelligence sebagai Alat Monitoring Penjualan dan Konstruksi Unit Perumahan Menggunakan Metode Incremental",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jurnal Teknologi Informasi: Jurnal Keilmuan dan Aplikasi Bidang Teknik Informatika",
+            "page": "55-68",
+            "issue": "2",
+            "volume": "20",
+            "author": [
+              {
+                "family": "Suharso",
+                "given": "Wildan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Rahman",
+                "given": "Kukoh Fatchu",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "",
+            "URL": "https://e-journal.upr.ac.id/index.php/JTI/article/view/25283",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            }
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 92,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_5e062c6f-66a7-42ad-b841-26a680ad6043",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+          "itemData": {
+            "type": "article-journal",
+            "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+            "title": "Sistem Informasi Monitoring Pembangunan pada PT. Rahayu Lestari Sejahtera",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jutisi: Jurnal Ilmiah Teknik Informatika dan Sistem Informasi",
+            "page": "1142-1154",
+            "issue": "3",
+            "volume": "15",
+            "DOI": "10.35889/jutisi.v15i3.3727",
+            "author": [
+              {
+                "family": "Majid",
+                "given": "Muhammad Hanan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Santoso",
+                "given": "Agustinus Budi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Siswanto",
+                "given": "Edy",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 93,
+    "display": "(Pressman, 2010)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_a535f243-0dfe-4411-ab0b-1b260b11b6c2",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 153,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_3dc16c63-4c0b-4b36-aa5f-6b0768aa7b19",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+          "itemData": {
+            "type": "article-journal",
+            "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+            "title": "Sistem Informasi Monitoring Pembangunan pada PT. Rahayu Lestari Sejahtera",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jutisi: Jurnal Ilmiah Teknik Informatika dan Sistem Informasi",
+            "page": "1142-1154",
+            "issue": "3",
+            "volume": "15",
+            "DOI": "10.35889/jutisi.v15i3.3727",
+            "author": [
+              {
+                "family": "Majid",
+                "given": "Muhammad Hanan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Santoso",
+                "given": "Agustinus Budi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Siswanto",
+                "given": "Edy",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 159,
+    "display": "(2025)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_95551206-0b33-423f-bbe1-4e9e2ba95601",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2025)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "271fdac9-86ea-336d-812f-7d505d15867b",
+          "itemData": {
+            "type": "article-journal",
+            "id": "271fdac9-86ea-336d-812f-7d505d15867b",
+            "title": "Sistem Informasi Proyek Monitoring Pembangunan Unit Rumah pada Perumahan Griya Harmoni Cibugel",
+            "issued": {
+              "date-parts": [
+                [
+                  2025
+                ]
+              ]
+            },
+            "container-title": "JIKA (Jurnal Informatika)",
+            "page": "455-461",
+            "issue": "4",
+            "volume": "9",
+            "DOI": "10.31000/jika.v9i4.14835",
+            "author": [
+              {
+                "family": "Herdiansah",
+                "given": "Arief",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Pratama",
+                "given": "Radya Adhi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Liesnaningsih",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Mabrur",
+                "given": "Nur Shobi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 165,
+    "display": "(2023)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_bce28288-785b-4a06-858c-98bb8b848bb0",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2023)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "3f657521-6a63-329c-86f0-24d3bd6947b7",
+          "itemData": {
+            "type": "article-journal",
+            "id": "3f657521-6a63-329c-86f0-24d3bd6947b7",
+            "title": "Sistem Informasi Monitoring Progres Pembangunan Perumahan Rachita Garden di Kabupaten Maros",
+            "author": [
+              {
+                "family": "Wanita",
+                "given": "First",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Andryanto",
+                "given": "A",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ramlah",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Julianti",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "BIT (Fakultas Teknologi Informasi Universitas Budi Luhur)",
+            "issued": {
+              "date-parts": [
+                [
+                  2023
+                ]
+              ]
+            },
+            "page": "17-23",
+            "issue": "1",
+            "volume": "20",
+            "container-title-short": "",
+            "DOI": "10.36080/bit.v20i1.2320"
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 171,
+    "display": "(2024)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_058a695d-8afa-46c0-a9c9-7344f4a7a97d",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2024)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "c6c5ba29-a2de-3650-a1de-968d8a03484e",
+          "itemData": {
+            "type": "article-journal",
+            "id": "c6c5ba29-a2de-3650-a1de-968d8a03484e",
+            "title": "Perancangan Sistem Informasi Pembangunan Rumah HouseFancy",
+            "issued": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            },
+            "container-title": "Jurnal Informatika Polinema",
+            "page": "157-162",
+            "issue": "2",
+            "volume": "10",
+            "DOI": "10.33795/jip.v10i2.5010",
+            "author": [
+              {
+                "family": "Ginting",
+                "given": "Tri Wulandari",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Halim",
+                "given": "Fandi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Saragih",
+                "given": "Reza Aulia Faturahman",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Harahap",
+                "given": "Dolly Febriansyah",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 177,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_41795b27-3e7e-4e11-99a7-9b2c9d0f35b7",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "33d507c0-1ba6-34ca-b434-02aed8347d57",
+          "itemData": {
+            "type": "article-journal",
+            "id": "33d507c0-1ba6-34ca-b434-02aed8347d57",
+            "title": "Pengembangan Dashboard Business Intelligence sebagai Alat Monitoring Penjualan dan Konstruksi Unit Perumahan Menggunakan Metode Incremental",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jurnal Teknologi Informasi: Jurnal Keilmuan dan Aplikasi Bidang Teknik Informatika",
+            "page": "55-68",
+            "issue": "2",
+            "volume": "20",
+            "author": [
+              {
+                "family": "Suharso",
+                "given": "Wildan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Rahman",
+                "given": "Kukoh Fatchu",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "",
+            "URL": "https://e-journal.upr.ac.id/index.php/JTI/article/view/25283",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            }
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 189,
+    "display": "(2025)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_e13218b2-a37d-45fe-a7d6-47cc3b15cc71",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2025)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f2fd21fb-4dc1-39d7-bf47-526deec15360",
+          "itemData": {
+            "type": "article-journal",
+            "id": "f2fd21fb-4dc1-39d7-bf47-526deec15360",
+            "title": "Peningkatan Keamanan Sistem Informasi Berbasis Laravel 12 dengan Rate Limiting dan Role-Based Access Control (RBAC)",
+            "issued": {
+              "date-parts": [
+                [
+                  2025
+                ]
+              ]
+            },
+            "container-title": "Jurnal Teknologi dan Sistem Informasi Bisnis",
+            "page": "473-481",
+            "issue": "3",
+            "volume": "7",
+            "DOI": "10.47233/jteksis.v7i3.1976",
+            "author": [
+              {
+                "family": "Mary",
+                "given": "Thomson",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Febriyani",
+                "given": "Nia",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 195,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_276b25e4-2392-4258-91b0-8aa829f24b11",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f1e53b63-4805-3d6f-b68b-74dfe4e02876",
+          "itemData": {
+            "type": "article-journal",
+            "id": "f1e53b63-4805-3d6f-b68b-74dfe4e02876",
+            "title": "Implementation of Role-Based Access Control (RBAC) in a Web-Based Mosque Information System",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jurnal Ilmiah Teknologi Informasi Asia",
+            "page": "84-93",
+            "issue": "2",
+            "volume": "20",
+            "DOI": "10.32815/jitika.1233",
+            "author": [
+              {
+                "family": "Asrofi",
+                "given": "Nurul",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Kasmawi",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ristra",
+                "given": "Pretti",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 201,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_9a12e4b2-707d-45d4-86eb-799f62a9d262",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+          "itemData": {
+            "type": "article-journal",
+            "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+            "title": "Rancang Bangun Aplikasi Pengadaan Barang Berbasis Web dengan Fitur Approval Workflow pada Unit Karya YPAC Jakarta",
+            "author": [
+              {
+                "family": "Wantah",
+                "given": "M Fachriz Azis",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ilham",
+                "given": "Farizi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Hafizh",
+                "given": "Rafi Hibban",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Saptawiguna",
+                "given": "M Rivaldi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "BINER: Jurnal Ilmu Komputer, Teknik dan Multimedia",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://journal.mediapublikasi.id/index.php/Biner/article/view/6291",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "page": "297-305",
+            "issue": "2",
+            "volume": "4",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 207,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_712b897a-81f7-49a0-a5b7-e67f6121be3b",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "c935c97a-4528-3c1c-9a4a-ac30754559ff",
+          "itemData": {
+            "type": "article-journal",
+            "id": "c935c97a-4528-3c1c-9a4a-ac30754559ff",
+            "title": "Perancangan dan Implementasi Sistem Pencatatan Transaksi Berbasis Web untuk Transparansi Keuangan Agen Brilink dengan Pendekatan Prototype (Studi Kasus: Agen Brilink Toko Ampel)",
+            "author": [
+              {
+                "family": "Dewi",
+                "given": "Intan Rachmalia",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Asmunin",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "Jurnal Manajemen Informatika",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://ejournal.unesa.ac.id/index.php/jurnal-manajemen-informatika/article/view/80348",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "page": "350-358",
+            "issue": "2",
+            "volume": "15",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 220,
+    "display": "(2026, p.1148)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_f9dbb31b-558f-4140-adca-59e6cf9aff97",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026, p.1148)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+          "itemData": {
+            "type": "article-journal",
+            "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+            "title": "Sistem Informasi Monitoring Pembangunan pada PT. Rahayu Lestari Sejahtera",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jutisi: Jurnal Ilmiah Teknik Informatika dan Sistem Informasi",
+            "page": "1142-1154",
+            "issue": "3",
+            "volume": "15",
+            "DOI": "10.35889/jutisi.v15i3.3727",
+            "author": [
+              {
+                "family": "Majid",
+                "given": "Muhammad Hanan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Santoso",
+                "given": "Agustinus Budi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Siswanto",
+                "given": "Edy",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false,
+          "locator": "1148",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 220,
+    "display": "(2024, p.159)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_5419ca16-74c0-4c3d-8c51-a8f7c628b96c",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2024, p.159)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "c6c5ba29-a2de-3650-a1de-968d8a03484e",
+          "itemData": {
+            "type": "article-journal",
+            "id": "c6c5ba29-a2de-3650-a1de-968d8a03484e",
+            "title": "Perancangan Sistem Informasi Pembangunan Rumah HouseFancy",
+            "issued": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            },
+            "container-title": "Jurnal Informatika Polinema",
+            "page": "157-162",
+            "issue": "2",
+            "volume": "10",
+            "DOI": "10.33795/jip.v10i2.5010",
+            "author": [
+              {
+                "family": "Ginting",
+                "given": "Tri Wulandari",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Halim",
+                "given": "Fandi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Saragih",
+                "given": "Reza Aulia Faturahman",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Harahap",
+                "given": "Dolly Febriansyah",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false,
+          "locator": "159",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 220,
+    "display": "(2025, p.457)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_0bdc5bd6-9ea6-4f35-aa80-e8db9049e93a",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2025, p.457)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "271fdac9-86ea-336d-812f-7d505d15867b",
+          "itemData": {
+            "type": "article-journal",
+            "id": "271fdac9-86ea-336d-812f-7d505d15867b",
+            "title": "Sistem Informasi Proyek Monitoring Pembangunan Unit Rumah pada Perumahan Griya Harmoni Cibugel",
+            "issued": {
+              "date-parts": [
+                [
+                  2025
+                ]
+              ]
+            },
+            "container-title": "JIKA (Jurnal Informatika)",
+            "page": "455-461",
+            "issue": "4",
+            "volume": "9",
+            "DOI": "10.31000/jika.v9i4.14835",
+            "author": [
+              {
+                "family": "Herdiansah",
+                "given": "Arief",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Pratama",
+                "given": "Radya Adhi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Liesnaningsih",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Mabrur",
+                "given": "Nur Shobi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false,
+          "locator": "457",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 221,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_0a759af3-2736-44d4-9263-bc49b042d49e",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f1e53b63-4805-3d6f-b68b-74dfe4e02876",
+          "itemData": {
+            "type": "article-journal",
+            "id": "f1e53b63-4805-3d6f-b68b-74dfe4e02876",
+            "title": "Implementation of Role-Based Access Control (RBAC) in a Web-Based Mosque Information System",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jurnal Ilmiah Teknologi Informasi Asia",
+            "page": "84-93",
+            "issue": "2",
+            "volume": "20",
+            "DOI": "10.32815/jitika.1233",
+            "author": [
+              {
+                "family": "Asrofi",
+                "given": "Nurul",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Kasmawi",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ristra",
+                "given": "Pretti",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 221,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_5c3b06b9-fc1e-476f-bf80-85c82c0bea5a",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+          "itemData": {
+            "type": "article-journal",
+            "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+            "title": "Rancang Bangun Aplikasi Pengadaan Barang Berbasis Web dengan Fitur Approval Workflow pada Unit Karya YPAC Jakarta",
+            "author": [
+              {
+                "family": "Wantah",
+                "given": "M Fachriz Azis",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ilham",
+                "given": "Farizi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Hafizh",
+                "given": "Rafi Hibban",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Saptawiguna",
+                "given": "M Rivaldi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "BINER: Jurnal Ilmu Komputer, Teknik dan Multimedia",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://journal.mediapublikasi.id/index.php/Biner/article/view/6291",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "page": "297-305",
+            "issue": "2",
+            "volume": "4",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 221,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_846cc147-a066-46fb-bedb-6cc8c457b0c4",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "c935c97a-4528-3c1c-9a4a-ac30754559ff",
+          "itemData": {
+            "type": "article-journal",
+            "id": "c935c97a-4528-3c1c-9a4a-ac30754559ff",
+            "title": "Perancangan dan Implementasi Sistem Pencatatan Transaksi Berbasis Web untuk Transparansi Keuangan Agen Brilink dengan Pendekatan Prototype (Studi Kasus: Agen Brilink Toko Ampel)",
+            "author": [
+              {
+                "family": "Dewi",
+                "given": "Intan Rachmalia",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Asmunin",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "Jurnal Manajemen Informatika",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://ejournal.unesa.ac.id/index.php/jurnal-manajemen-informatika/article/view/80348",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "page": "350-358",
+            "issue": "2",
+            "volume": "15",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 221,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_727d3d3c-e03f-4206-9da2-b8f69cb15b7a",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+          "itemData": {
+            "type": "article-journal",
+            "id": "832bef09-2065-3195-9f98-4703ee9d9848",
+            "title": "Sistem Informasi Monitoring Pembangunan pada PT. Rahayu Lestari Sejahtera",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jutisi: Jurnal Ilmiah Teknik Informatika dan Sistem Informasi",
+            "page": "1142-1154",
+            "issue": "3",
+            "volume": "15",
+            "DOI": "10.35889/jutisi.v15i3.3727",
+            "author": [
+              {
+                "family": "Majid",
+                "given": "Muhammad Hanan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Santoso",
+                "given": "Agustinus Budi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Siswanto",
+                "given": "Edy",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 221,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_83ba402c-ed63-4dba-bd31-27341545ff97",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+          "itemData": {
+            "type": "article-journal",
+            "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+            "title": "Rancang Bangun Aplikasi Pengadaan Barang Berbasis Web dengan Fitur Approval Workflow pada Unit Karya YPAC Jakarta",
+            "author": [
+              {
+                "family": "Wantah",
+                "given": "M Fachriz Azis",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ilham",
+                "given": "Farizi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Hafizh",
+                "given": "Rafi Hibban",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Saptawiguna",
+                "given": "M Rivaldi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "BINER: Jurnal Ilmu Komputer, Teknik dan Multimedia",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://journal.mediapublikasi.id/index.php/Biner/article/view/6291",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "page": "297-305",
+            "issue": "2",
+            "volume": "4",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 221,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_df36fd94-0d72-4788-9607-35e4376d02aa",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "c935c97a-4528-3c1c-9a4a-ac30754559ff",
+          "itemData": {
+            "type": "article-journal",
+            "id": "c935c97a-4528-3c1c-9a4a-ac30754559ff",
+            "title": "Perancangan dan Implementasi Sistem Pencatatan Transaksi Berbasis Web untuk Transparansi Keuangan Agen Brilink dengan Pendekatan Prototype (Studi Kasus: Agen Brilink Toko Ampel)",
+            "author": [
+              {
+                "family": "Dewi",
+                "given": "Intan Rachmalia",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Asmunin",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "Jurnal Manajemen Informatika",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://ejournal.unesa.ac.id/index.php/jurnal-manajemen-informatika/article/view/80348",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "page": "350-358",
+            "issue": "2",
+            "volume": "15",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 221,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_53956459-4a6f-4677-94a9-ab6cf6c5afdc",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+          "itemData": {
+            "type": "article-journal",
+            "id": "218b4b0d-fb19-3e4c-9c7a-c8e9b2364477",
+            "title": "Rancang Bangun Aplikasi Pengadaan Barang Berbasis Web dengan Fitur Approval Workflow pada Unit Karya YPAC Jakarta",
+            "author": [
+              {
+                "family": "Wantah",
+                "given": "M Fachriz Azis",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ilham",
+                "given": "Farizi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Hafizh",
+                "given": "Rafi Hibban",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Saptawiguna",
+                "given": "M Rivaldi",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "BINER: Jurnal Ilmu Komputer, Teknik dan Multimedia",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://journal.mediapublikasi.id/index.php/Biner/article/view/6291",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "page": "297-305",
+            "issue": "2",
+            "volume": "4",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 221,
+    "display": "(2025)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_df2fbe6e-ac6b-45bc-8eee-4a0ff961cf51",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2025)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f2fd21fb-4dc1-39d7-bf47-526deec15360",
+          "itemData": {
+            "type": "article-journal",
+            "id": "f2fd21fb-4dc1-39d7-bf47-526deec15360",
+            "title": "Peningkatan Keamanan Sistem Informasi Berbasis Laravel 12 dengan Rate Limiting dan Role-Based Access Control (RBAC)",
+            "issued": {
+              "date-parts": [
+                [
+                  2025
+                ]
+              ]
+            },
+            "container-title": "Jurnal Teknologi dan Sistem Informasi Bisnis",
+            "page": "473-481",
+            "issue": "3",
+            "volume": "7",
+            "DOI": "10.47233/jteksis.v7i3.1976",
+            "author": [
+              {
+                "family": "Mary",
+                "given": "Thomson",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Febriyani",
+                "given": "Nia",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 222,
+    "display": "(Rehman, Shafiq dan Ullah, 2022)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_19c24c5c-dd53-4992-959f-1bc3968cf065",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Rehman, Shafiq dan Ullah, 2022)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "10abe82f-cce6-30ec-94ab-ca834f66fb3b",
+          "itemData": {
+            "type": "article-journal",
+            "id": "10abe82f-cce6-30ec-94ab-ca834f66fb3b",
+            "title": "Automated Computer Vision-Based Construction Progress Monitoring: A Systematic Review",
+            "issued": {
+              "date-parts": [
+                [
+                  2022
+                ]
+              ]
+            },
+            "container-title": "Buildings",
+            "page": "1037",
+            "issue": "7",
+            "volume": "12",
+            "DOI": "10.3390/buildings12071037",
+            "author": [
+              {
+                "family": "Rehman",
+                "given": "Muhammad Sami Ur",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Shafiq",
+                "given": "Muhammad Tariq",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ullah",
+                "given": "Fahim",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 224,
+    "display": "(Lehman, 1997 disitasi dalam Pressman, 2010, p.762)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_1cb252df-9030-4c11-8cf5-5018abe4ccb6",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Lehman, 1997 disitasi dalam Pressman, 2010, p.762)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "762",
+          "label": "page",
+          "prefix": "Lehman, 1997 disitasi dalam "
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 224,
+    "display": "(Osborne dan Chikofsky, 1990 disitasi dalam Pressman, 2010, p.763)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_8a4ebeb0-1747-4c2e-9a84-8c99294ee6d9",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Osborne dan Chikofsky, 1990 disitasi dalam Pressman, 2010, p.763)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "763",
+          "label": "page",
+          "prefix": "Osborne dan Chikofsky, 1990 disitasi dalam "
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 225,
+    "display": "(Pressman, 2010, p.462)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_cf81c77e-b748-4449-8a45-db01cf1635f5",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.462)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "462",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 227,
+    "display": "(2020)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_faae73af-60b8-40fe-8ddc-32451bf86dc4",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2020)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+          "itemData": {
+            "type": "article-journal",
+            "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+            "title": "Formal Analysis of Segregation of Duties (SoD) in Accounting: A Computational Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "container-title": "Abacus",
+            "page": "165-212",
+            "issue": "2",
+            "volume": "56",
+            "DOI": "10.1111/abac.12190",
+            "author": [
+              {
+                "family": "Kim",
+                "given": "Rosemary",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Gangolly",
+                "given": "Jagdish",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ravi",
+                "given": "S S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Rosenkrantz",
+                "given": "Daniel J",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 227,
+    "display": "(Joint Task Force, 2020, p.36)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_3fb96441-4644-490f-bef7-27d04df37fc8",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Joint Task Force, 2020, p.36)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+          "itemData": {
+            "type": "report",
+            "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+            "title": "Security and Privacy Controls for Information Systems and Organizations",
+            "author": [
+              {
+                "family": "Joint Task Force",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "DOI": "10.6028/NIST.SP.800-53r5",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "publisher-place": "Gaithersburg, MD",
+            "publisher": "National Institute of Standards and Technology",
+            "issue": "NIST SP 800-53 Rev. 5",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "36",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 228,
+    "display": "(2020, p.167)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_43ac814a-ef37-4f22-bc5a-024b437320b7",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2020, p.167)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+          "itemData": {
+            "type": "article-journal",
+            "id": "9f21af20-edb1-34b1-9387-bf777d213d40",
+            "title": "Formal Analysis of Segregation of Duties (SoD) in Accounting: A Computational Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "container-title": "Abacus",
+            "page": "165-212",
+            "issue": "2",
+            "volume": "56",
+            "DOI": "10.1111/abac.12190",
+            "author": [
+              {
+                "family": "Kim",
+                "given": "Rosemary",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Gangolly",
+                "given": "Jagdish",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ravi",
+                "given": "S S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Rosenkrantz",
+                "given": "Daniel J",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false,
+          "locator": "167",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 232,
+    "display": "(Joint Task Force, 2020, p.132)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_160c92e8-1051-4461-886a-5e316cd0fe3d",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Joint Task Force, 2020, p.132)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+          "itemData": {
+            "type": "report",
+            "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+            "title": "Security and Privacy Controls for Information Systems and Organizations",
+            "author": [
+              {
+                "family": "Joint Task Force",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "DOI": "10.6028/NIST.SP.800-53r5",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "publisher-place": "Gaithersburg, MD",
+            "publisher": "National Institute of Standards and Technology",
+            "issue": "NIST SP 800-53 Rev. 5",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "132",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 232,
+    "display": "(Joint Task Force, 2020, p.22)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_709be700-8ec9-4f66-b27e-f150bb3e0789",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Joint Task Force, 2020, p.22)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+          "itemData": {
+            "type": "report",
+            "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+            "title": "Security and Privacy Controls for Information Systems and Organizations",
+            "author": [
+              {
+                "family": "Joint Task Force",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "DOI": "10.6028/NIST.SP.800-53r5",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "publisher-place": "Gaithersburg, MD",
+            "publisher": "National Institute of Standards and Technology",
+            "issue": "NIST SP 800-53 Rev. 5",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "22",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 232,
+    "display": "(Moh, et al., 2024)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_6006845d-0b20-4502-a691-c6525014c50f",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Moh, et al., 2024)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "7a584cc6-9b6e-3264-9a0d-d9ec3ba59c40",
+          "itemData": {
+            "type": "paper-conference",
+            "id": "7a584cc6-9b6e-3264-9a0d-d9ec3ba59c40",
+            "title": "Understanding How People Share Passwords",
+            "issued": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            },
+            "container-title": "Twentieth Symposium on Usable Privacy and Security (SOUPS 2024)",
+            "page": "219-237",
+            "publisher": "USENIX Association",
+            "publisher-place": "Philadelphia, PA",
+            "author": [
+              {
+                "family": "Moh",
+                "given": "Phoebe",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Yang",
+                "given": "Andrew",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Malkin",
+                "given": "Nathan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Mazurek",
+                "given": "Michelle L",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "",
+            "URL": "https://www.usenix.org/conference/soups2024/presentation/moh",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            }
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 233,
+    "display": "(Yuricha dan Phan, 2023, p.342)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_c4b0bbe6-5fdb-4797-85cc-27ee3fcbbbb7",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Yuricha dan Phan, 2023, p.342)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "90b47f18-a7a8-35a0-b8fa-3722e8e4c2fe",
+          "itemData": {
+            "type": "article-journal",
+            "id": "90b47f18-a7a8-35a0-b8fa-3722e8e4c2fe",
+            "title": "Penerapan Role Based Access Control dalam Sistem Supply Chain Management Berbasis Cloud",
+            "issued": {
+              "date-parts": [
+                [
+                  2023
+                ]
+              ]
+            },
+            "container-title": "MALCOM: Indonesian Journal of Machine Learning and Computer Science",
+            "page": "339-348",
+            "issue": "2",
+            "volume": "3",
+            "DOI": "10.57152/malcom.v3i2.1259",
+            "author": [
+              {
+                "family": "Yuricha",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Phan",
+                "given": "Irwan Kurnia",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "342",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 233,
+    "display": "(Joint Task Force, 2020, p.36)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_ab468ed8-2e12-4dff-95f1-39176a4999c4",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Joint Task Force, 2020, p.36)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+          "itemData": {
+            "type": "report",
+            "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+            "title": "Security and Privacy Controls for Information Systems and Organizations",
+            "author": [
+              {
+                "family": "Joint Task Force",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "DOI": "10.6028/NIST.SP.800-53r5",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "publisher-place": "Gaithersburg, MD",
+            "publisher": "National Institute of Standards and Technology",
+            "issue": "NIST SP 800-53 Rev. 5",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "36",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 234,
+    "display": "(Anas, Elgamal dan Youssef, 2024)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_9578033a-8c21-446a-9d45-dc1f533b177d",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Anas, Elgamal dan Youssef, 2024)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "a9efed9b-f3bd-3011-9637-bf5d73bbe163",
+          "itemData": {
+            "type": "article-journal",
+            "id": "a9efed9b-f3bd-3011-9637-bf5d73bbe163",
+            "title": "Survey on Detecting and Preventing Web Application Broken Access Control Attacks",
+            "issued": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            },
+            "container-title": "International Journal of Electrical and Computer Engineering (IJECE)",
+            "page": "772-781",
+            "issue": "1",
+            "volume": "14",
+            "DOI": "10.11591/ijece.v14i1.pp772-781",
+            "author": [
+              {
+                "family": "Anas",
+                "given": "Ahmed",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Elgamal",
+                "given": "Salwa",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Youssef",
+                "given": "Basheer",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 234,
+    "display": "(2021)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_4be7459d-c895-4fc2-bcf4-96af0cb52c92",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2021)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "10c200dd-ade4-3613-9646-e8094bf3b52d",
+          "itemData": {
+            "type": "report",
+            "id": "10c200dd-ade4-3613-9646-e8094bf3b52d",
+            "title": "Application Security Verification Standard 4.0.3",
+            "author": [
+              {
+                "family": "OWASP Foundation",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://owasp.org/www-project-application-security-verification-standard/",
+            "issued": {
+              "date-parts": [
+                [
+                  2021
+                ]
+              ]
+            },
+            "publisher": "OWASP Foundation",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 236,
+    "display": "(Joint Task Force, 2020, p.67)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_4176478a-d0d9-472c-8588-d737f4b513e9",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Joint Task Force, 2020, p.67)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+          "itemData": {
+            "type": "report",
+            "id": "f59e2dc7-b02d-32fb-abb9-33f9b09ff4ba",
+            "title": "Security and Privacy Controls for Information Systems and Organizations",
+            "author": [
+              {
+                "family": "Joint Task Force",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "DOI": "10.6028/NIST.SP.800-53r5",
+            "issued": {
+              "date-parts": [
+                [
+                  2020
+                ]
+              ]
+            },
+            "publisher-place": "Gaithersburg, MD",
+            "publisher": "National Institute of Standards and Technology",
+            "issue": "NIST SP 800-53 Rev. 5",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "67",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 236,
+    "display": "(2021)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_6c9516b1-2e92-43a5-88f3-95f6f5972e2f",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2021)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "10c200dd-ade4-3613-9646-e8094bf3b52d",
+          "itemData": {
+            "type": "report",
+            "id": "10c200dd-ade4-3613-9646-e8094bf3b52d",
+            "title": "Application Security Verification Standard 4.0.3",
+            "author": [
+              {
+                "family": "OWASP Foundation",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://owasp.org/www-project-application-security-verification-standard/",
+            "issued": {
+              "date-parts": [
+                [
+                  2021
+                ]
+              ]
+            },
+            "publisher": "OWASP Foundation",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 236,
+    "display": "(Regueiro, et al., 2021)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_044fe4be-ca83-476d-8a68-31febe386984",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Regueiro, et al., 2021)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "eca6738a-3c11-3aba-922e-9577bae704e9",
+          "itemData": {
+            "type": "article-journal",
+            "id": "eca6738a-3c11-3aba-922e-9577bae704e9",
+            "title": "A Blockchain-Based Audit Trail Mechanism: Design and Implementation",
+            "issued": {
+              "date-parts": [
+                [
+                  2021
+                ]
+              ]
+            },
+            "container-title": "Algorithms",
+            "page": "341",
+            "issue": "12",
+            "volume": "14",
+            "DOI": "10.3390/a14120341",
+            "author": [
+              {
+                "family": "Regueiro",
+                "given": "Cristina",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Seco",
+                "given": "Iñaki",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Gutiérrez-Agüero",
+                "given": "Iván",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Urquizu",
+                "given": "Borja",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Mansell",
+                "given": "Jason",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "Algorithms"
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 237,
+    "display": "Undang-Undang Nomor 27 Tahun 2022",
+    "data": {
+      "citationID": "MENDELEY_CITATION_01ff6906-eed8-4fd5-9842-542e9463cd6d",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "Undang-Undang Nomor 27 Tahun 2022",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "d9f99422-c9c3-38e9-9602-534d0942ee24",
+          "itemData": {
+            "type": "legislation",
+            "id": "d9f99422-c9c3-38e9-9602-534d0942ee24",
+            "title": "Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+            "number": "27",
+            "issued": {
+              "date-parts": [
+                [
+                  2022
+                ]
+              ]
+            },
+            "publisher-place": "Jakarta",
+            "publisher": "Kementerian Sekretariat Negara Republik Indonesia",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": true
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 239,
+    "display": "(Pressman, 2010, pp.41–42)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_33c9041d-e2a3-4334-bf7b-388ad4313901",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, pp.41–42)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "41-42",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 239,
+    "display": "(Pressman, 2010, pp.41–42)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_23b3fdd8-5286-43b5-bce0-8725286f6673",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, pp.41–42)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "41-42",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 240,
+    "display": "(Kuhrmann, et al., 2019)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_e6da0f80-c771-43ca-859b-47763faa53ee",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Kuhrmann, et al., 2019)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9ca086b7-5a17-39df-b6af-2a9d87d2ff66",
+          "itemData": {
+            "type": "article-journal",
+            "id": "9ca086b7-5a17-39df-b6af-2a9d87d2ff66",
+            "title": "Hybrid Software Development Approaches in Practice: A European Perspective",
+            "issued": {
+              "date-parts": [
+                [
+                  2019
+                ]
+              ]
+            },
+            "container-title": "IEEE Software",
+            "page": "20-31",
+            "issue": "4",
+            "volume": "36",
+            "DOI": "10.1109/MS.2018.110161245",
+            "author": [
+              {
+                "family": "Kuhrmann",
+                "given": "Marco",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Diebold",
+                "given": "Philipp",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Münch",
+                "given": "Jürgen",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Tell",
+                "given": "Paolo",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Trektere",
+                "given": "Kitija",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "McCaffery",
+                "given": "Fergal",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Garousi",
+                "given": "Vahid",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Felderer",
+                "given": "Michael",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Linssen",
+                "given": "Oliver",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Hanser",
+                "given": "Eckhart",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Prause",
+                "given": "Christian R",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "IEEE Softw."
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 242,
+    "display": "(2018)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_9d09f01c-44fc-487c-b0b1-125c376c7642",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2018)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "653bedd3-9222-3f90-80fa-e935f61dcecf",
+          "itemData": {
+            "type": "book",
+            "id": "653bedd3-9222-3f90-80fa-e935f61dcecf",
+            "title": "Fundamentals of Business Process Management",
+            "issued": {
+              "date-parts": [
+                [
+                  2018
+                ]
+              ]
+            },
+            "publisher": "Springer",
+            "publisher-place": "Berlin",
+            "edition": "2nd",
+            "DOI": "10.1007/978-3-662-56509-4",
+            "author": [
+              {
+                "family": "Dumas",
+                "given": "Marlon",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "La Rosa",
+                "given": "Marcello",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Mendling",
+                "given": "Jan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Reijers",
+                "given": "Hajo A",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 242,
+    "display": "(2025)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_0bc9a2c3-2cce-489f-99fc-10810e536c81",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2025)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "ace0eee8-06aa-3e57-b6fe-7e05475dae60",
+          "itemData": {
+            "type": "article-journal",
+            "id": "ace0eee8-06aa-3e57-b6fe-7e05475dae60",
+            "title": "Analisis Proses Bisnis pada Mind Corpora Indonesia untuk Optimalisasi Workflow dengan Pendekatan BPMN",
+            "author": [
+              {
+                "family": "Sulaiman",
+                "given": "M",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Ulfa",
+                "given": "Maria",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Wardani",
+                "given": "Kiky Rizky Nova",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Yudiastuti",
+                "given": "Helda",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "ZONAsi: Jurnal Sistem Informasi",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://journal.unilak.ac.id/index.php/zn/article/download/29358/8200/105117",
+            "issued": {
+              "date-parts": [
+                [
+                  2025
+                ]
+              ]
+            },
+            "page": "774-787",
+            "issue": "3",
+            "volume": "7",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 243,
+    "display": "(Object Management Group, 2013, p.25)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_4cb64d2a-2641-47e8-9c16-0299ed57d1b9",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Object Management Group, 2013, p.25)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "4e0b376e-5c76-3569-aa83-24b3639957a7",
+          "itemData": {
+            "type": "report",
+            "id": "4e0b376e-5c76-3569-aa83-24b3639957a7",
+            "title": "Business Process Model and Notation (BPMN) Version 2.0.2",
+            "author": [
+              {
+                "family": "Object Management Group",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://www.omg.org/spec/BPMN/2.0.2/About-BPMN",
+            "issued": {
+              "date-parts": [
+                [
+                  2013
+                ]
+              ]
+            },
+            "publisher-place": "Needham, MA",
+            "publisher": "Object Management Group",
+            "issue": "formal/2013-12-09",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "25",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 243,
+    "display": "(Object Management Group, 2013, p.26)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_1c583f51-8abf-46cb-a490-e781673fd330",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Object Management Group, 2013, p.26)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "4e0b376e-5c76-3569-aa83-24b3639957a7",
+          "itemData": {
+            "type": "report",
+            "id": "4e0b376e-5c76-3569-aa83-24b3639957a7",
+            "title": "Business Process Model and Notation (BPMN) Version 2.0.2",
+            "author": [
+              {
+                "family": "Object Management Group",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://www.omg.org/spec/BPMN/2.0.2/About-BPMN",
+            "issued": {
+              "date-parts": [
+                [
+                  2013
+                ]
+              ]
+            },
+            "publisher-place": "Needham, MA",
+            "publisher": "Object Management Group",
+            "issue": "formal/2013-12-09",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "26",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 246,
+    "display": "(Object Management Group, 2017, pp.639–640)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_c6ecd56c-1b7e-4c6b-b6e4-1bf4a03de23d",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Object Management Group, 2017, pp.639–640)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "6d25a963-d1e2-3228-a8be-a6d0aa5ff0b0",
+          "itemData": {
+            "type": "report",
+            "id": "6d25a963-d1e2-3228-a8be-a6d0aa5ff0b0",
+            "title": "OMG Unified Modeling Language (OMG UML) Version 2.5.1",
+            "author": [
+              {
+                "family": "Object Management Group",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://www.omg.org/spec/UML/2.5.1/About-UML",
+            "issued": {
+              "date-parts": [
+                [
+                  2017
+                ]
+              ]
+            },
+            "publisher-place": "Needham, MA",
+            "publisher": "Object Management Group",
+            "issue": "formal/2017-12-05",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "639-640",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 247,
+    "display": "(Object Management Group, 2017, p.305)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_c24b4c84-8ed0-4b7f-82a0-3a449f2cf40e",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Object Management Group, 2017, p.305)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "6d25a963-d1e2-3228-a8be-a6d0aa5ff0b0",
+          "itemData": {
+            "type": "report",
+            "id": "6d25a963-d1e2-3228-a8be-a6d0aa5ff0b0",
+            "title": "OMG Unified Modeling Language (OMG UML) Version 2.5.1",
+            "author": [
+              {
+                "family": "Object Management Group",
+                "given": "",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            },
+            "URL": "https://www.omg.org/spec/UML/2.5.1/About-UML",
+            "issued": {
+              "date-parts": [
+                [
+                  2017
+                ]
+              ]
+            },
+            "publisher-place": "Needham, MA",
+            "publisher": "Object Management Group",
+            "issue": "formal/2017-12-05",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "305",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 248,
+    "display": "(Pressman, 2010, pp.841–862)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_38fed556-e2c5-4625-8444-39ed89994253",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, pp.841–862)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "841-862",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 250,
+    "display": "(Pressman, 2010, pp.450–451)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_e4ed798c-5444-494e-b4d9-83a7c38736b0",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, pp.450–451)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "450-451",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 252,
+    "display": "(Pressman, 2010, p.498)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_f5811042-67dd-410c-bf8c-21e66b90ef18",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.498)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "498",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 252,
+    "display": "(2024)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_5f8a4e17-d0ea-4f79-9c3e-28c8d2ba957a",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2024)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "b0fd24d4-5200-3bda-8a12-064c62120936",
+          "itemData": {
+            "type": "article-journal",
+            "id": "b0fd24d4-5200-3bda-8a12-064c62120936",
+            "title": "Pengujian Sistem Jaringan Dokumentasi dan Informasi Menggunakan Black Box Testing dan White Box Testing",
+            "issued": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            },
+            "container-title": "Jurnal Publikasi Sistem Informasi dan Manajemen Bisnis (JUPSIM)",
+            "page": "213-221",
+            "issue": "1",
+            "volume": "3",
+            "DOI": "10.55606/jupsim.v3i1.2447",
+            "author": [
+              {
+                "family": "Fedianto",
+                "given": "Muhammad Helmi Satria",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Aditiawan",
+                "given": "Firza Prima",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Al Haromainy",
+                "given": "Muhammad Muharrom",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 253,
+    "display": "(Pressman, 2010, p.498)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_b4655533-7d37-41ca-97df-8f219f3ba7b3",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.498)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "498",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 254,
+    "display": "(Pressman, 2010, p.497)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_448b400a-2c48-4b8c-ba09-0a505b990bfb",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.497)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "497",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 255,
+    "display": "(2024)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_874ada86-0a33-49c8-b1e1-da5900344683",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2024)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "364fcb74-249c-3987-a9a9-9d03e2caa199",
+          "itemData": {
+            "type": "article-journal",
+            "id": "364fcb74-249c-3987-a9a9-9d03e2caa199",
+            "title": "Pengujian Black-Box dan Analisa Kualitas ISO 25010 pada Aplikasi HESTI",
+            "issued": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            },
+            "container-title": "CESS (Journal of Computing Engineering, System and Science)",
+            "page": "710-721",
+            "issue": "2",
+            "volume": "9",
+            "author": [
+              {
+                "family": "Ayu",
+                "given": "Kurnia Gusti",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Sari",
+                "given": "Dwi Wulandari",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Zein",
+                "given": "Adam",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Fadila",
+                "given": "Rasyif Subhan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "",
+            "DOI": "10.24114/cess.v9i2.61621"
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 255,
+    "display": "(Pressman, 2010, p.468)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_b1324e7c-c13f-4b13-8b49-373ea3c12e2e",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.468)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "468",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 255,
+    "display": "(2025)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_62ef1378-5c4d-46ad-94a1-f19e4009bbbe",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2025)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "5fc067dc-ed31-305e-9554-b37ac0ee0574",
+          "itemData": {
+            "type": "article-journal",
+            "id": "5fc067dc-ed31-305e-9554-b37ac0ee0574",
+            "title": "Implementasi User Acceptance Testing (UAT) pada Pengujian Sistem Informasi Akademik dan Keuangan Santri",
+            "author": [
+              {
+                "family": "Putri",
+                "given": "Devinka Lawagita Alfajri",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Afriansyah",
+                "given": "Riki",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Prayesy",
+                "given": "Putri Armilia",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title": "TeIKa",
+            "issued": {
+              "date-parts": [
+                [
+                  2025
+                ]
+              ]
+            },
+            "page": "1-15",
+            "issue": "2",
+            "volume": "15",
+            "container-title-short": "",
+            "DOI": "10.36342/ztavmp10"
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 263,
+    "display": "(Pressman, 2010, pp.41–42)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_d8557f8d-d9d0-48aa-9644-52534c21279e",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, pp.41–42)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "41-42",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 263,
+    "display": "(Kuhrmann, et al., 2019)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_9542998c-f450-47f5-ba9b-7c9e32e1db84",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Kuhrmann, et al., 2019)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9ca086b7-5a17-39df-b6af-2a9d87d2ff66",
+          "itemData": {
+            "type": "article-journal",
+            "id": "9ca086b7-5a17-39df-b6af-2a9d87d2ff66",
+            "title": "Hybrid Software Development Approaches in Practice: A European Perspective",
+            "issued": {
+              "date-parts": [
+                [
+                  2019
+                ]
+              ]
+            },
+            "container-title": "IEEE Software",
+            "page": "20-31",
+            "issue": "4",
+            "volume": "36",
+            "DOI": "10.1109/MS.2018.110161245",
+            "author": [
+              {
+                "family": "Kuhrmann",
+                "given": "Marco",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Diebold",
+                "given": "Philipp",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Münch",
+                "given": "Jürgen",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Tell",
+                "given": "Paolo",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Trektere",
+                "given": "Kitija",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "McCaffery",
+                "given": "Fergal",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Garousi",
+                "given": "Vahid",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Felderer",
+                "given": "Michael",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Linssen",
+                "given": "Oliver",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Hanser",
+                "given": "Eckhart",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Prause",
+                "given": "Christian R",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "IEEE Softw."
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 277,
+    "display": "(Pressman, 2010, pp.39–41)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_0ce15d3d-fbd1-422b-bce6-cf9cffedbc33",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, pp.39–41)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "39-41",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 281,
+    "display": "(Pressman, 2010, p.43)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_84e9fd7b-2cdf-4b87-b93f-67e8ebb81ff3",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.43)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "43",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 285,
+    "display": "(McLeod Jr. dan Schell, 2007, pp.203–208)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_011f9e38-48c8-4aef-8011-8600d339f8bd",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(McLeod Jr. dan Schell, 2007, pp.203–208)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "87ec4ae4-5b63-3719-8e5b-dbf2dbb674ca",
+          "itemData": {
+            "type": "book",
+            "id": "87ec4ae4-5b63-3719-8e5b-dbf2dbb674ca",
+            "title": "Sistem Informasi Manajemen",
+            "issued": {
+              "date-parts": [
+                [
+                  2007
+                ]
+              ]
+            },
+            "publisher": "Salemba Empat",
+            "publisher-place": "Jakarta",
+            "edition": "10",
+            "author": [
+              {
+                "family": "McLeod Jr.",
+                "given": "Raymond",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Schell",
+                "given": "George P",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "",
+            "translator": [
+              {
+                "family": "Yulianto",
+                "given": "Ali Akbar"
+              },
+              {
+                "family": "Fitriati",
+                "given": "Afia R."
+              }
+            ]
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "203-208",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 289,
+    "display": "(Boehm, 2001 disitasi dalam Pressman, 2010, p.45)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_233feeab-2c5f-4266-b1a4-2035c53d9c3f",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Boehm, 2001 disitasi dalam Pressman, 2010, p.45)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "45",
+          "label": "page",
+          "prefix": "Boehm, 2001 disitasi dalam "
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 293,
+    "display": "(Pressman, 2010, p.83)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_648f9005-c2e8-4db7-9c19-fd74fa7461cf",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.83)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "83",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 293,
+    "display": "(Pressman, 2010, p.76)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_21fa6324-8853-4cf3-83ec-cab6d62b3db5",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.76)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "76",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 297,
+    "display": "(Pressman, 2010, pp.41–42)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_95e42d38-6ac6-41a9-b909-50869b8675ba",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, pp.41–42)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "41-42",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 297,
+    "display": "(Pressman, 2010, p.42)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_1109a1eb-0fb5-483b-9abe-7de455cbc3de",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.42)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "42",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 301,
+    "display": "(2010, p.42)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_15c29aa9-2dd4-42a6-8669-e7b8d3f973c1",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2010, p.42)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false,
+          "locator": "42",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 301,
+    "display": "(Pressman, 2010, p.41)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_c5ea8063-6d86-4593-b2a6-211f769e73d8",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.41)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "41",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 301,
+    "display": "(2026)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_8bb6507c-d20b-4598-a91b-f3ee1377db9b",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2026)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "33d507c0-1ba6-34ca-b434-02aed8347d57",
+          "itemData": {
+            "type": "article-journal",
+            "id": "33d507c0-1ba6-34ca-b434-02aed8347d57",
+            "title": "Pengembangan Dashboard Business Intelligence sebagai Alat Monitoring Penjualan dan Konstruksi Unit Perumahan Menggunakan Metode Incremental",
+            "issued": {
+              "date-parts": [
+                [
+                  2026
+                ]
+              ]
+            },
+            "container-title": "Jurnal Teknologi Informasi: Jurnal Keilmuan dan Aplikasi Bidang Teknik Informatika",
+            "page": "55-68",
+            "issue": "2",
+            "volume": "20",
+            "author": [
+              {
+                "family": "Suharso",
+                "given": "Wildan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Rahman",
+                "given": "Kukoh Fatchu",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": "",
+            "URL": "https://e-journal.upr.ac.id/index.php/JTI/article/view/25283",
+            "accessed": {
+              "date-parts": [
+                [
+                  2026,
+                  10,
+                  7
+                ]
+              ]
+            }
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 301,
+    "display": "(2024)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_b2d496b1-3008-4dd2-879f-1f30ca0c912d",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(2024)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "dc905ece-f4ef-3af2-a172-9b76adef77e3",
+          "itemData": {
+            "type": "article-journal",
+            "id": "dc905ece-f4ef-3af2-a172-9b76adef77e3",
+            "title": "Penerapan Metode Prototype dalam Pengembangan Sistem Informasi Inventory Barang Berbasis Web",
+            "issued": {
+              "date-parts": [
+                [
+                  2024
+                ]
+              ]
+            },
+            "container-title": "JUTIN: Jurnal Teknik Industri Terintegrasi",
+            "page": "333-340",
+            "issue": "1",
+            "volume": "7",
+            "DOI": "10.31004/jutin.v7i1.24749",
+            "author": [
+              {
+                "family": "Aprilisa",
+                "given": "Shinta",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Aulia",
+                "given": "Rizka",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": true,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 316,
+    "display": "(Dumas, et al., 2018)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_ce3355b8-8516-49ad-903f-497f937e1bee",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Dumas, et al., 2018)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "653bedd3-9222-3f90-80fa-e935f61dcecf",
+          "itemData": {
+            "type": "book",
+            "id": "653bedd3-9222-3f90-80fa-e935f61dcecf",
+            "title": "Fundamentals of Business Process Management",
+            "issued": {
+              "date-parts": [
+                [
+                  2018
+                ]
+              ]
+            },
+            "publisher": "Springer",
+            "publisher-place": "Berlin",
+            "edition": "2nd",
+            "DOI": "10.1007/978-3-662-56509-4",
+            "author": [
+              {
+                "family": "Dumas",
+                "given": "Marlon",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "La Rosa",
+                "given": "Marcello",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Mendling",
+                "given": "Jan",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              },
+              {
+                "family": "Reijers",
+                "given": "Hajo A",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 327,
+    "display": "(Pressman, 2010, p.462)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_a0a4bc8d-1d63-4e9f-bb69-7aabcc7f9c31",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.462)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "462",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 331,
+    "display": "(Pressman, 2010, p.468)",
+    "data": {
+      "citationID": "MENDELEY_CITATION_464f896a-ddcb-4405-9af2-918dcdde0019",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "(Pressman, 2010, p.468)",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "9642c285-802a-3259-8591-23c10f7f4235",
+          "itemData": {
+            "type": "book",
+            "id": "9642c285-802a-3259-8591-23c10f7f4235",
+            "title": "Software Engineering: A Practitioner's Approach",
+            "issued": {
+              "date-parts": [
+                [
+                  2010
+                ]
+              ]
+            },
+            "publisher": "McGraw-Hill",
+            "publisher-place": "New York",
+            "edition": "7th",
+            "author": [
+              {
+                "family": "Pressman",
+                "given": "Roger S",
+                "parse-names": false,
+                "dropping-particle": "",
+                "non-dropping-particle": ""
+              }
+            ],
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": false,
+          "locator": "468",
+          "label": "page"
+        }
+      ]
+    }
+  },
+  {
+    "paragraph": 383,
+    "display": "Undang-Undang Nomor 27 Tahun 2022",
+    "data": {
+      "citationID": "MENDELEY_CITATION_3ee70cd6-3069-4f56-a136-0ce7958344ff",
+      "properties": {
+        "noteIndex": 0
+      },
+      "isEdited": false,
+      "manualOverride": {
+        "isManuallyOverridden": false,
+        "citeprocText": "Undang-Undang Nomor 27 Tahun 2022",
+        "manualOverrideText": ""
+      },
+      "citationItems": [
+        {
+          "id": "d9f99422-c9c3-38e9-9602-534d0942ee24",
+          "itemData": {
+            "type": "legislation",
+            "id": "d9f99422-c9c3-38e9-9602-534d0942ee24",
+            "title": "Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+            "number": "27",
+            "issued": {
+              "date-parts": [
+                [
+                  2022
+                ]
+              ]
+            },
+            "publisher-place": "Jakarta",
+            "publisher": "Kementerian Sekretariat Negara Republik Indonesia",
+            "container-title-short": ""
+          },
+          "isTemporary": false,
+          "suppress-author": false,
+          "composite": false,
+          "author-only": true
+        }
+      ]
+    }
+  }
+]

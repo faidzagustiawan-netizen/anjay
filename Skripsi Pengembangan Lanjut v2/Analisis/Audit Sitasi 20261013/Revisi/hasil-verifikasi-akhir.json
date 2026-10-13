@@ -1,0 +1,79 @@
+{
+  "checked_at_local": "2026-10-13T16:18:10.789708",
+  "documents": {
+    "Proposal Skripsi v2 - sitasi Mendeley": {
+      "sitasi": 84,
+      "sumber_unik": 32,
+      "daftar_referensi": 32,
+      "rujukan_halaman": 39,
+      "sitasi_sekunder": 5,
+      "koreksi_sitasi": "13 Oktober 2026",
+      "penggantian_manual": 0,
+      "tanggal_akses_tercetak": 8,
+      "koreksi_bahasa": "13 Oktober 2026",
+      "halaman_pdf": 33,
+      "C5": "sudah diperbaiki",
+      "gaya": {
+        "id": "https://csl.mendeley.com/styles/816695391/filkom-ub-harvard-anglia-indonesia",
+        "title": "Harvard-Anglia - FILKOM UB v3.0 (Indonesia)",
+        "format": "author-date",
+        "defaultLocale": "en-GB",
+        "isLocaleCodeValid": true
+      },
+      "audit_diterapkan": true,
+      "citation_displays_missing_from_pdf": [],
+      "files": {
+        "Proposal Skripsi v2 - sitasi Mendeley.docx": {
+          "sha256": "08c875dbf3961002454220741505f6f01ab32f177a440dfdb035979db2b30f2d",
+          "modified_at_local": "2026-10-13T16:16:37.104079"
+        },
+        "Proposal Skripsi v2 - sitasi Mendeley.pdf": {
+          "sha256": "318d724727bfb0fa3c7ce4c6686defbab50a79b50954e4f64cf2934714f78bf4",
+          "modified_at_local": "2026-10-13T16:16:41.198564"
+        }
+      }
+    },
+    "Proposal Skripsi v2 - sitasi Mendeley - pedoman Filkom": {
+      "sitasi": 84,
+      "sumber_unik": 32,
+      "daftar_referensi": 32,
+      "rujukan_halaman": 39,
+      "sitasi_sekunder": 5,
+      "koreksi_sitasi": "13 Oktober 2026",
+      "penggantian_manual": 0,
+      "tanggal_akses_tercetak": 8,
+      "koreksi_bahasa": "13 Oktober 2026",
+      "halaman_pdf": 33,
+      "C5": "sudah diperbaiki",
+      "gaya": {
+        "id": "https://csl.mendeley.com/styles/816695391/filkom-ub-harvard-anglia-indonesia",
+        "title": "Harvard-Anglia - FILKOM UB v3.0 (Indonesia)",
+        "format": "author-date",
+        "defaultLocale": "en-GB",
+        "isLocaleCodeValid": true
+      },
+      "audit_diterapkan": true,
+      "citation_displays_missing_from_pdf": [],
+      "files": {
+        "Proposal Skripsi v2 - sitasi Mendeley - pedoman Filkom.docx": {
+          "sha256": "a4ba0de9f919b3bd953632b6c1f2a382387da7d6796b11953cc55c4fd5e5cd5b",
+          "modified_at_local": "2026-10-13T16:16:48.016539"
+        },
+        "Proposal Skripsi v2 - sitasi Mendeley - pedoman Filkom.pdf": {
+          "sha256": "90fac7bb8be0072a37e3ff6d043b6bbffae6a19fd2b61fcbc43285783ef01d61",
+          "modified_at_local": "2026-10-13T16:16:51.097585"
+        }
+      }
+    }
+  },
+  "drafts": {
+    "Draf Bab 1.md": "00f5d3c25e768b01f2a7d5d3e3ca807a387870e7fc14db90d85c083263556f65",
+    "Draf Bab 2.md": "83492c1a0954a29d9ada15eaada32398813087b6f8618d229b03b4e029783f46",
+    "Draf Bab 3.md": "302334a887dae0caeca6793fadc1bbd7709d288757005214ad4274d8d6901f8c"
+  },
+  "reviewed_system_documents": {
+    "DatabaseSchema.md": "ceb37c3541880afa5bafa7cebe8343d3bd9d0f34e2d5ea1b499066b5608e1da6",
+    "APISpecification.md": "4f633e9e408b89ae0f5418aef75c33915dbaeb2fb2437ce13e01666f8c7545ea",
+    "SystemArchitecture.md": "d1c055e91fab5fc992aa32ecc5a155ce029dc7a80b307d5a1c6a1a0b76aa4b65"
+  }
+}

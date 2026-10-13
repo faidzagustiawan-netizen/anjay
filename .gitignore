@@ -27,3 +27,12 @@ __pycache__/
 
 # Alat bantu besar (unduh ulang dari rilis resmi)
 Skripsi Pengembangan Lanjut v2/Alat/*.jar
+
+# Cache Python, file sementara Word/skrip, dan render QA (bisa dibuat ulang)
+__pycache__/
+*.pressman-tmp
+~WRL*.tmp
+Skripsi Pengembangan Lanjut v2/Proposal/QA Mendeley/Utama/
+
+# Arsip lokal cadangan proposal (tidak di-commit)
+Skripsi Pengembangan Lanjut v2/Arsip/

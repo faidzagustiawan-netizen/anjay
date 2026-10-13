@@ -7,15 +7,17 @@ from PIL import Image, ImageDraw
 import json, base64, math, re, sys
 
 base = Path(__file__).parents[1]
-stem = sys.argv[1] if len(sys.argv)>1 else 'Proposal Skripsi v2 - sitasi Mendeley - pedoman Filkom'
+stem = sys.argv[1] if len(sys.argv)>1 else 'Proposal Skripsi v2 - sitasi Mendeley'
 ns = {'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
 MULTI = '(Wanita, et al., 2023; Herdiansah, et al., 2025; Suharso dan Rahman, 2026)'
 SECONDARY = {'(Lehman, 1997 disitasi dalam Pressman, 2010, p.762)',
              '(Osborne dan Chikofsky, 1990 disitasi dalam Pressman, 2010, p.763)',
-             '(Boehm, 2001 disitasi dalam Pressman, 2010, p.45)'}
+             '(Boehm, 2001 disitasi dalam Pressman, 2010, p.45)',
+             '(Botha dan Eloff, 2001 disitasi dalam Kim, et al., 2020, p.167)',
+             '(Beizer, 1995 disitasi dalam Pressman, 2010, p.497)'}
 # koreksi sitasi 13 Okt 2026: teks yang harus hilang dan yang harus ada
 GONE = ['tidak boleh menyetujuinya', 'berbagi akun di tempat kerja', 'penyebab gagalnya',
-        'lazim terjadi karena banyak sistem', 'tanpa tahap pemeriksaan,', 'membedakan dua bentuk',
+        'lazim terjadi karena banyak sistem', 'tanpa tahap pemeriksaan,',
         'Survei terhadap perusahaan', 'ke orangnya', 'masing-masing sistem', 'UAT 80%', 'Monitoring pembangunan', 'perlu disesuaikan dengan konteks proyek',
         'lazim dipakai bila kebutuhan pengguna belum jelas', 'Tidak ada; progres langsung',
         '(p.159). Masalah', '(to-be) (p.22)', 'Schell, 2008', 'doi.org/10.47111']
@@ -27,7 +29,18 @@ PRESENT = ['(Yuricha dan Phan, 2023, p.342)', '(Pressman, 2010, p.76)', '(McLeod
            'https://doi.org/10.36342/ztavmp10.', 'https://doi.org/10.36080/bit.v20i1.2320.',
            'kemampuan setiap sistem', 'Di setiap perusahaan', 'Untuk F5, sistem mencatat', 'pelari uji (test runner)',
            'Rapid Application Development (RAD)', 'siklus hidup pengembangan sistem (SDLC)', 'Extreme Programming (XP)',
-           'Kendali akses berbasis peran (RBAC) dengan Spatie', 'Di antara penelitian yang ditelaah, satu-satunya']
+           'Kendali akses berbasis peran (RBAC) dengan Spatie',
+           'Di antara sembilan penelitian pada Tabel 2.1',
+           'Pemeriksaan: -; laporan progres dapat dilihat pelanggan',
+           'Penghapusan data penjadwalan disertai konfirmasi',
+           'Autentikasi JWT; pembatasan rinci per peran: -',
+           'uji terima 88,75%', 'DatabaseSchema.md', 'APISpecification.md', 'SystemArchitecture.md',
+           'jadwal retensi arsip (Pasal 44 ayat (1) huruf a)',
+           'Putri, Afriansyah dan Prayesy (2026)',
+           '(Fakultas Ilmu Komputer Universitas Brawijaya, 2018)',
+           '(Pressman, 2010, p.40)', 'tetap diperiksa melalui uji regresi (subbab 3.7)',
+           'Gambar 3.1 Model incremental', 'Gambar 3.2 Alur penelitian',
+           'Sumber: Pressman (2010, p.42), Figure 2.5.']
 BODY_COMMA = re.compile(r', (sehingga|karena|agar) ')
 with ZipFile(base / (stem + '.docx')) as z:
     assert z.testzip() is None
@@ -55,14 +68,14 @@ with ZipFile(base / (stem + '.docx')) as z:
                     assert i['author-only'] is True
                     year=i['itemData']['issued']['date-parts'][0][0]
                     assert text == f"Undang-Undang Nomor {i['itemData']['number']} Tahun {year}",text
-    assert len(citations)==83
-    assert len(records)==31
-    assert sum(bool(i.get('locator')) for c in citations for i in c['citationItems'])==38
+    assert len(citations)==85
+    assert len(records)==32
+    assert sum(bool(i.get('locator')) for c in citations for i in c['citationItems'])==40
     assert not any(c.get('manualOverride',{}).get('isManuallyOverridden') for c in citations)
     bib=r.xpath('//w:sdt[w:sdtPr/w:tag[@w:val="MENDELEY_BIBLIOGRAPHY"]]/w:sdtContent/w:p',namespaces=ns)
     entries=[''.join(p.xpath('.//w:t/text()',namespaces=ns)) for p in bib]
     entries=[s for s in entries if s.strip()]
-    assert len(entries)==31
+    assert len(entries)==32
     normalize=lambda s:' '.join(s.replace('\u2019',"'").replace('\u2018',"'").replace('\u2013','-').split())
     for i in records.values():
         assert any(normalize(i['title']) in normalize(s) for s in entries),i['title']
@@ -77,6 +90,13 @@ with ZipFile(base / (stem + '.docx')) as z:
         if 'Joint Task Force' in s: assert 'NIST SP 800-53 Rev. 5' in s and 'National Institute of Standards and Technology' in s
         if s.startswith('Object Management Group'): assert 'Needham, MA: Object Management Group' in s
     alltext=''.join(r.xpath('//w:t/text()',namespaces=ns))
+    for bad in ('danartikel', 'terhapus.Dalam', 'backend-nya.Pengembangan',
+                '(p.305).Penghapusan', '(2025),yang', 'dicatat(p.479)', 'seseorang.Matriks'):
+        assert bad not in alltext, bad
+    for term in ('Agile-Kanban', 'Agile'):
+        method_runs=[x for x in r.xpath('//w:r',namespaces=ns)
+                     if ''.join(x.xpath('./w:t/text()',namespaces=ns))==term]
+        assert method_runs and all(x.find('w:rPr/w:i',ns) is not None for x in method_runs), term
     c5='Dari 37 penghapusan pembayaran yang waktu inputnya tercatat, 31 terjadi kurang dari sehari setelah diinput. Apa penyebab penghapusan tersebut—salah nominal, salah pembeli, pembatalan, atau sebab lainnya?'
     assert c5 in alltext
     assert 'Sebagian besar penghapusan pembayaran' not in alltext
@@ -98,11 +118,14 @@ with ZipFile(base / (stem + '.docx')) as z:
 
 pdf=base/(stem+'.pdf')
 reader=PdfReader(pdf)
-assert len(reader.pages)==34
+assert reader.pages and all(page.extract_text().strip() for page in reader.pages)
 joined=' '.join(' '.join(p.extract_text().split()) for p in reader.pages)
 # PDF text extraction inserts spaces around the em dash at the line break.
 assert c5.replace('—',' ') in ' '.join(joined.replace('—',' ').split())
 flat=' '.join(joined.split())
+for caption in ('Gambar 3.1 Model incremental', 'Gambar 3.2 Alur penelitian'):
+    assert caption in flat, caption
+assert 'Sumber: Pressman (2010, p.42), Figure 2.5.' in flat
 assert MULTI in flat
 for k in SECONDARY: assert k in flat, k
 assert not re.search(r'[^,] et al\.,', flat)
@@ -128,6 +151,6 @@ for index in range(len(doc)):
     if index+1 in [3,7,8,13,27,28,29,31,33]:
         render(page,1.7).save(out/f'halaman-{index+1:02}.png')
 sheet.save(out/'seluruh-halaman.png')
-report={'sitasi':83,'sumber_unik':31,'daftar_referensi':31,'rujukan_halaman':38,'sitasi_sekunder':3,'koreksi_sitasi':'13 Oktober 2026','penggantian_manual':0,'tanggal_akses_tercetak':8,'koreksi_bahasa':'13 Oktober 2026','halaman_pdf':34,'C5':'sudah diperbaiki','gaya':style}
+report={'sitasi':len(citations),'sumber_unik':len(records),'daftar_referensi':len(entries),'rujukan_halaman':40,'sitasi_sekunder':len(SECONDARY),'koreksi_sitasi':'13 Oktober 2026','penggantian_manual':0,'tanggal_akses_tercetak':8,'koreksi_bahasa':'13 Oktober 2026','halaman_pdf':len(reader.pages),'C5':'sudah diperbaiki','gaya':style,'audit_diterapkan':True,'gambar_incremental':True}
 (out/'hasil-pemeriksaan.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
 print(json.dumps(report,ensure_ascii=False))

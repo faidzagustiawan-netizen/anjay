@@ -1,0 +1,24 @@
+{
+  "files": {
+    "Proposal Skripsi v2 - sitasi Mendeley.docx": {
+      "sha256": "d36d540d30482fa071a1f07eab4e4ae51c1d5ad5effbd03aa7c911e185199247",
+      "mtime_local": "2026-10-13T15:41:15.256890"
+    },
+    "Proposal Skripsi v2 - sitasi Mendeley.pdf": {
+      "sha256": "95c25a776eefcb4978394582d64fa3a79389f7f77680b75069ad71d9cf926733",
+      "mtime_local": "2026-10-13T15:41:19.513760"
+    }
+  },
+  "checks": {
+    "citation_controls": 83,
+    "item_occurrences": 85,
+    "unique_items": 31,
+    "bibliography_entries": 31,
+    "empty_controls": 0,
+    "titles_missing_in_bibliography": [],
+    "citation_displays_missing_in_pdf": [],
+    "tracked_insertions": 0,
+    "tracked_deletions": 0,
+    "pdf_pages": 34
+  }
+}

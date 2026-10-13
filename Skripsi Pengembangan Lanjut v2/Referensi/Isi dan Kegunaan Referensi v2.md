@@ -32,7 +32,7 @@ K1 mengisi Tabel 2.1 dan paragraf celah di 1.1. Pola umumnya sama: sistem dibang
 | **Regueiro dkk. (2021)**, Algorithms 14(12) | Log audit penting untuk transparansi dan integritas, tetapi implementasi biasa rentan dimanipulasi; diusulkan jejak audit berbasis blockchain | 2.5. Dasar mengapa jejak audit harus tahan ubah; blockchain **tidak** ditiru, cukup batasan bahwa log hanya boleh ditambah |
 | **Fedianto, Aditiawan & Al Haromainy (2024)**, JUPSIM 3(1) | Black box (equivalence partitioning) dan white box (basis path) pada sistem JDIH; tiga sampel uji gagal, efektivitas 62,5% | 2.9. Contoh teknik EP |
 | **Ayu, Sari, Zein & Fadila (2024)**, CESS 9(2) | Black box dengan alat otomatis Katalon pada aplikasi helpdesk; analisis ISO 25010 | 2.9. Contoh **black box terotomasi**. ISO di dalamnya tidak dipakai (pelajaran sempro v1) |
-| **Putri, Afriansyah & Prayesy (2025)**, TeIKa 15(2) | UAT 31 responden, 22 butir (kemudahan, kepuasan, fungsionalitas, kinerja), semua di atas 88% | 2.9. Pembanding rancangan UAT; skripsi ini memakai UAT berbasis skenario per peran, bukan kuesioner |
+| **Putri, Afriansyah & Prayesy (2026)**, TeIKa 15(2), terbitan berlabel 2025 | UAT 31 responden, 22 butir (kemudahan, kepuasan, fungsionalitas, kinerja), semua di atas 88% | 2.9. Pembanding rancangan UAT; skripsi ini memakai UAT berbasis skenario per peran, bukan kuesioner. Tahun mengikuti format sitasi penerbit. |
 | **Sulaiman dkk. (2025)**, ZONAsi 7(3) | Analisis proses bisnis Mind Corpora dengan BPMN 2.0 dan simulasi Bizagi; as-is 16 hari 11 jam menjadi to-be 9 hari 11 jam | 2.7 dan Bab 4. Contoh pola **as-is ke to-be** |
 | **Aprilisa & Aulia (2024)**, JUTIN 7(1) | SI inventory dengan Prototype dan DFD | Tabel 3.1 (pembanding SDLC), cadangan |
 

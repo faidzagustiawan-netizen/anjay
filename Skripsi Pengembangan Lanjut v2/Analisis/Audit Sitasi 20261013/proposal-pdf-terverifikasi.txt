@@ -1,0 +1,1866 @@
+PENGEMBANGAN LANJUT FITUR PENGENDALIAN AKSES 
+DAN JEJAK AUDIT PADA SISTEM INFORMASI PT 
+PODORUKUN 
+PROPOSAL SKRIPSI 
+ 
+ 
+Disusun oleh: 
+Muhammad Faidz Agustiawan 
+NIM: 235150400111013 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PROGRAM STUDI SISTEM INFORMASI 
+DEPARTEMEN SISTEM INFORMASI 
+FAKULTAS ILMU KOMPUTER 
+UNIVERSITAS BRAWIJAYA 
+MALANG 
+2026 
+
+ii 
+ 
+DAFTAR ISI 
+DAFTAR ISI ................................................................................................................ ii 
+DAFTAR TABEL ......................................................................................................... iv 
+DAFTAR GAMBAR ..................................................................................................... v 
+DAFTAR LAMPIRAN ................................................................................................. vi 
+BAB 1 PENDAHULUAN ............................................................................................. 1 
+1.1 Latar Belakang ........................................................................................ 1 
+1.2 Rumusan Masalah .................................................................................. 3 
+1.3 Tujuan .................................................................................................... 4 
+1.4 Manfaat .................................................................................................. 4 
+1.5 Batasan Masalah .................................................................................... 4 
+1.6 Sistematika Pembahasan ....................................................................... 4 
+BAB 2 LANDASAN KEPUSTAKAAN ........................................................................... 5 
+2.1 Kajian Pustaka ........................................................................................ 5 
+2.2 Pengembangan Lanjut Perangkat Lunak ............................................... 7 
+2.3 Pemisahan Tugas ................................................................................... 8 
+2.4 Identitas Unik dan Kendali Akses Berbasis Peran .................................. 8 
+2.5 Jejak Audit dan Penghapusan yang Dapat Dipulihkan........................... 9 
+2.6 Model Proses Incremental ..................................................................... 9 
+2.7 Analisis dan Pemodelan Proses Bisnis ................................................... 9 
+2.8 Pemodelan Berorientasi Objek ............................................................ 10 
+2.9 Pengujian Black Box dan Uji Terima .................................................... 10 
+BAB 3 METODOLOGI PENELITIAN ......................................................................... 12 
+3.1 Tipe dan Strategi Penelitian ................................................................. 12 
+3.2 Subjek, Lokasi, dan Lingkungan Penelitian .......................................... 12 
+3.3 Model Proses dan Alur Penelitian ....................................................... 12 
+3.4 Pengumpulan Data .............................................................................. 15 
+3.5 Analisis Kebutuhan .............................................................................. 16 
+3.6 Perancangan ........................................................................................ 16 
+3.7 Implementasi dan Integrasi ................................................................. 16 
+3.8 Pengujian ............................................................................................. 17 
+
+iii 
+ 
+3.9 Analisis Perbandingan .......................................................................... 17 
+3.10 Etika dan Perlindungan Data ............................................................. 19 
+3.11 Peralatan Penelitian ........................................................................... 19 
+3.12 Jadwal Penelitian ............................................................................... 19 
+DAFTAR REFERENSI ............................................................................................... 21 
+LAMPIRAN A LEMBAR KONFIRMASI PROSES BISNIS DAN KEBUTUHAN ............... 24 
+LAMPIRAN B RINGKASAN TEMUAN AWAL BASIS DATA DAN KODE ..................... 27 
+
+iv 
+ 
+DAFTAR TABEL 
+Tabel 1.1 Keterkaitan masalah, fitur, dan ukuran keberhasilan ............................. 3 
+Tabel 2.1 Perbandingan penelitian terdahulu ........................................................ 5 
+Tabel 3.1 Perbandingan model proses perangkat lunak ...................................... 13 
+Tabel 3.2 Definisi ukuran perbandingan ............................................................... 18 
+Tabel 3.3 Peralatan penelitian .............................................................................. 19 
+Tabel 3.4 Jadwal penelitian ................................................................................... 19 
+ 
+
+v 
+ 
+DAFTAR GAMBAR 
+Gambar 3.1 Alur penelitian ................................................................................... 15 
+ 
+
+vi 
+ 
+DAFTAR LAMPIRAN 
+LAMPIRAN A LEMBAR KONFIRMASI PROSES BISNIS DAN KEBUTUHAN ............... 24 
+A.1 Pembagian tugas dan pemakaian akun ............................................... 24 
+A.2 Pemeriksaan progres sebelum dilihat pembeli ................................... 24 
+A.3 Perubahan dan penghapusan data ..................................................... 25 
+A.4 Pernyataan atas masalah..................................................................... 25 
+A.5 Konfirmasi kondisi saat ini dan arah perbaikan .................................. 25 
+A.6 Kesediaan terlibat ................................................................................ 26 
+A.7 Persetujuan .......................................................................................... 26 
+LAMPIRAN B RINGKASAN TEMUAN AWAL BASIS DATA DAN KODE ..................... 27 
+B.1 Temuan ................................................................................................ 27 
+ 
+
+1 
+ 
+ 
+BAB 1 PENDAHULUAN 
+1.1 Latar Belakang 
+Sebuah sistem informasi yang datanya diisi oleh beberapa bidang dan sebagian 
+diterbitkan kepada pihak luar membutuhkan pengendalian internal yang tidak 
+bertumpu pada kepercayaan antarpegawai. Pada sistem akuntansi, pemisahan 
+tugas (segregation of duties) mencegah kecurangan dengan mempersempit 
+peluang kolusi, dan masalahnya sering menjadi salah satu penyebab lemahnya 
+pengendalian internal (Kim, et al., 2020). Kerangka pengendalian keamanan 
+sistem informasi juga mensyaratkan setiap pengguna teridentifikasi secara unik, 
+membatasi akun bersama karena akun semacam itu menghilangkan akuntabilitas, 
+serta mewajibkan catatan audit memuat jenis, waktu, hasil, dan identitas pelaku 
+setiap kejadian (Joint Task Force, 2020). 
+PodoRukun Track adalah sistem informasi berbasis web dan aplikasi bergerak 
+yang dipakai tiga anak perusahaan PT PodoRukun yang bertindak langsung sebagai 
+pengembang perumahan. Melalui panel admin, tim teknis mencatat progres 
+pembangunan dan foto dokumentasi, bagian keuangan mencatat pembayaran, 
+dan bagian pemasaran mengelola penjualan unit. Progres yang disimpan langsung 
+tampil pada aplikasi pembeli dan memicu notifikasi aplikasi kepada pembeli unit 
+tersebut, termasuk ketika tahap atau persentasenya diubah. 
+Penelusuran kode sistem dan salinan basis data per 12 Oktober 2026 
+menemukan tiga masalah. Pertama (M1), seluruh staf operasional memakai satu 
+peran yang sama, yaitu admin, yang memiliki hak ubah dan hapus pada semua 
+modul operasional tanpa pembatasan per proyek. Seluruh 410 catatan progres, 
+2.324 foto, dan 1.488 pembayaran diisi melalui empat akun admin, dan 99% 
+catatan audit tercatat atas nama akun admin. Satu akun diperkirakan dipakai lebih 
+dari lima orang dari berbagai bidang; jumlah dan alasannya akan dikonfirmasi pada 
+kunjungan pertama. Akibatnya, sistem tidak menegakkan pembagian tugas 
+antarbidang dan tidak dapat menelusuri tindakan ke pelakunya. Akun per orang 
+saja tidak menyelesaikan masalah ini selama setiap akun memegang hak yang 
+sama. Moh, et al. (2024) mencatat bahwa banyak sistem dibangun dengan 
+anggapan satu akun dipakai satu pengguna, padahal berbagi akun lazim terjadi. 
+Kedua (M2), sistem belum mewajibkan dan merekam pemeriksaan orang 
+kedua sebelum progres terbit kepada pembeli; ada atau tidaknya pemeriksaan di 
+luar sistem akan dikonfirmasi pada kunjungan pertama. Lebih dari separuh catatan 
+progres (236 dari 410) pernah diubah setelah terbit, tetapi isi, alasan, dan pelaku 
+perubahannya tidak dapat diketahui. Ketiga (M3), catatan audit yang mulai 
+berjalan pada Agustus 2026 hanya mencakup pembayaran, penjualan, dan 
+pengguna. Perubahan progres dan foto tidak tercatat, perubahan pembayaran 
+dicatat tanpa nilai lama, dan 74 penghapusan pembayaran berlangsung permanen 
+tanpa mencatat nominal yang dihapus. Dari 37 penghapusan yang waktu inputnya 
+tercatat, 31 terjadi kurang dari sehari setelah pembayaran diinput; pola ini 
+mengindikasikan koreksi salah input. Menurut keterangan awal, perusahaan 
+
+2 
+ 
+ 
+belum melaporkan kehilangan data sehingga M3 diperlakukan sebagai risiko 
+pengendalian; penyebab penghapusan tersebut akan dikonfirmasi pada 
+kunjungan pertama. Sistem juga menyimpan data pribadi pembeli, sedangkan 
+Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi 
+mewajibkan pengendali data merekam seluruh kegiatan pemrosesan data pribadi; 
+catatan audit yang belum menyeluruh membuat kewajiban tersebut sulit 
+dibuktikan. Ringkasan ketiga temuan beserta cara memperolehnya disajikan pada 
+Lampiran B. 
+Di antara ketiga masalah tersebut, M2 paling langsung berkaitan dengan 
+informasi yang diterima pembeli. Undang-Undang Nomor 8 Tahun 1999 
+menetapkan hak konsumen atas informasi yang benar, jelas, dan jujur mengenai 
+kondisi barang (Pasal 4 huruf c), sekaligus kewajiban pelaku usaha untuk 
+memberikan informasi tersebut (Pasal 7 huruf b). Pada sengketa keterlambatan 
+penyerahan rumah, hak atas informasi tersebut termasuk yang belum terpenuhi 
+(Shabrina dan Aminah, 2022). Progres yang keliru, misalnya persentase yang 
+berlebih atau foto dari unit lain, langsung sampai kepada pembeli bersama 
+notifikasinya dan tidak dapat ditarik kembali. 
+Penelitian terdahulu tentang sistem pemantauan pembangunan perumahan 
+umumnya membangun sistem baru untuk menggantikan pelaporan manual atau 
+pelaporan melalui aplikasi pesan (Wanita, et al., 2023; Herdiansah, et al., 2025; 
+Suharso dan Rahman, 2026). Penelitian yang paling dekat, Majid, Santoso dan 
+Siswanto (2026), menerapkan kendali akses berbasis peran untuk mandor, staf 
+konstruksi, dan pimpinan, serta verifikasi laporan oleh staf konstruksi sebelum 
+informasi disajikan kepada pimpinan. Verifikasi tersebut ditujukan bagi 
+pengambilan keputusan internal, dan penelitian itu tidak mencakup jejak audit 
+maupun penghapusan yang dapat dipulihkan. Dari penelitian yang ditelaah, belum 
+ada yang menerapkan pemisahan tugas sebelum progres terbit kepada pembeli 
+sekaligus melengkapi jejak audit pada sistem yang sudah berjalan. 
+Berdasarkan masalah tersebut, penelitian ini melakukan pengembangan lanjut 
+fitur pengendalian akses dan jejak audit pada PodoRukun Track. Pengembangan 
+mencakup akun per staf dengan matriks hak akses, penugasan staf per proyek, 
+alur verifikasi progres yang melarang pengaju menyetujui ajuannya sendiri, 
+penghapusan yang dapat dipulihkan, serta jejak audit untuk entitas dan operasi 
+yang ditetapkan pada analisis kebutuhan. Pengembangan dilakukan dengan 
+model proses incremental (Pressman, 2010) dan dievaluasi di lingkungan uji. Tabel 
+1.1 merangkum keterkaitan masalah, fitur, inkremen, kriteria uji, dan ukuran 
+perbandingan. 
+
+3 
+ 
+ 
+Tabel 1.1 Keterkaitan masalah, fitur, dan ukuran keberhasilan 
+Masalah 
+Fitur 
+Inkremen 
+Kriteria uji 
+Ukuran 
+perbandingan 
+(Tabel 3.2) 
+M1 Akun 
+admin 
+dipakai 
+bersama; 
+pembagian 
+tugas tidak 
+tercermin 
+F1 Akun per staf 
+dan matriks hak 
+akses; F2 
+Penugasan staf 
+per proyek 
+1 
+Setiap peran hanya 
+menjalankan aksi sesuai 
+matriks; staf hanya 
+mengakses proyek yang 
+ditugaskan 
+U1 
+keterlacakan 
+tindakan ke 
+orang; U5 
+penolakan 
+aksi di luar 
+hak 
+M2 Sistem 
+belum 
+mewajibkan 
+pemeriksaan 
+orang kedua 
+sebelum 
+progres 
+terbit 
+F3 Alur verifikasi 
+progres untuk 
+ajuan baru dan 
+revisi (diajukan, 
+disetujui atau 
+dikembalikan, 
+terbit) 
+2 
+Hanya transisi status yang 
+sah yang diterima; pengaju 
+tidak dapat menyetujui 
+ajuannya sendiri; perubahan 
+atas progres terbit diajukan 
+sebagai revisi dan diperiksa 
+ulang, sementara pembeli 
+tetap melihat versi terbit 
+terakhir; notifikasi hanya 
+setelah disetujui 
+U2 progres 
+yang terbit 
+tanpa 
+persetujuan 
+tercatat 
+M3 
+Perubahan 
+dan 
+penghapusan 
+tidak 
+tertelusur 
+dan tidak 
+dapat 
+dipulihkan 
+F5 Jejak audit 
+untuk entitas 
+dan operasi yang 
+ditetapkan pada 
+analisis 
+kebutuhan; F4 
+Penghapusan 
+yang dapat 
+dipulihkan 
+dengan 
+persetujuan 
+3 
+Pasangan entitas dan 
+operasi yang ditetapkan 
+pada Bab 4 menghasilkan 
+catatan audit lengkap sesuai 
+jenis operasi sebagaimana 
+didefinisikan pada U3, dan 
+catatan audit tidak dapat 
+diubah atau dihapus 
+pengguna; penghapusan 
+hanya terjadi setelah 
+disetujui pihak berwenang; 
+data terhapus dapat 
+dipulihkan selama masa 
+simpan 
+U3 cakupan 
+audit; U4 
+pemulihan 
+penghapusan 
+ 
+1.2 Rumusan Masalah 
+1. Bagaimana hasil analisis proses bisnis dan kebutuhan pengembangan lanjut 
+fitur pengendalian akses dan jejak audit pada Sistem Informasi PT PodoRukun 
+untuk mengatasi masalah pada Tabel 1.1? 
+2. Bagaimana rancangan dan implementasi pengembangan lanjut yang 
+memenuhi kebutuhan tersebut dan terintegrasi dengan sistem yang berjalan? 
+3. Bagaimana hasil pengujian black box dan uji terima pengembangan lanjut 
+tersebut? 
+4. Bagaimana perbandingan kemampuan pengendalian sistem sebelum dan 
+sesudah pengembangan lanjut? 
+
+4 
+ 
+ 
+1.3 Tujuan 
+1. Menganalisis proses bisnis dan menyusun kebutuhan pengembangan lanjut 
+fitur pengendalian akses dan jejak audit pada Sistem Informasi PT PodoRukun. 
+2. Merancang dan mengimplementasikan pengembangan lanjut tersebut secara 
+terintegrasi dengan sistem yang berjalan. 
+3. Menguji hasil pengembangan lanjut dengan pengujian black box dan uji terima. 
+4. Membandingkan kemampuan pengendalian sistem sebelum dan sesudah 
+pengembangan lanjut berdasarkan ukuran pada Tabel 1.1. 
+1.4 Manfaat 
+1. Bagi perusahaan pengguna, penelitian ini menghasilkan rancangan dan 
+implementasi pengendalian akses dan jejak audit yang sudah teruji di 
+lingkungan uji. 
+2. Bagi pembeli, apabila diterapkan, hasil pengembangan memungkinkan 
+pembeli menerima progres yang telah disetujui oleh pengguna selain pengaju, 
+dengan persetujuan yang tercatat sebelum penerbitan. 
+3. Bagi keilmuan sistem informasi, penelitian ini memberi contoh penerapan 
+pemisahan tugas dan jejak audit melalui pengembangan lanjut pada sistem 
+informasi perusahaan pengembang perumahan. 
+1.5 Batasan Masalah 
+1. Hasil pengembangan diimplementasikan dan dievaluasi di lingkungan uji 
+menggunakan salinan basis data yang dianonimkan; keputusan penerapan 
+pada sistem produksi berada di luar lingkup penelitian. 
+2. Pengembangan mencakup panel admin berbasis web beserta layanan 
+backend-nya. Pengembangan aplikasi bergerak untuk pembeli berada di luar 
+lingkup penelitian. Dampak pengembangan pada aplikasi tersebut mencakup 
+data progres yang ditampilkan dan waktu pengiriman notifikasi. 
+3. Perbandingan mengukur kemampuan pengendalian sistem, bukan efisiensi 
+operasional perusahaan. 
+1.6 Sistematika Pembahasan 
+Bab 1 Pendahuluan memuat latar belakang, rumusan masalah, tujuan, 
+manfaat, dan batasan masalah. Bab 2 Landasan Kepustakaan memuat kajian 
+penelitian terdahulu dan teori yang dipakai pada analisis, perancangan, dan 
+pengujian. Bab 3 Metodologi Penelitian menjelaskan tipe penelitian, model proses 
+incremental, serta cara pengumpulan data, analisis, perancangan, implementasi, 
+pengujian, dan perbandingan. Bab 4 Analisis Kebutuhan menyajikan proses bisnis 
+yang berjalan dan usulannya, analisis masalah, serta kebutuhan dan 
+pemodelannya. Bab 5 Perancangan dan Implementasi menyajikan hasil tiap 
+inkremen. Bab 6 Pengujian dan Analisis Perbandingan menyajikan hasil pengujian 
+black box, uji terima, dan perbandingan sebelum dan sesudah pengembangan. 
+Bab 7 Penutup memuat kesimpulan dan saran. 
+
+5 
+ 
+ 
+BAB 2 LANDASAN KEPUSTAKAAN 
+Bab ini memuat kajian penelitian terdahulu dan teori yang dipakai pada 
+analisis, perancangan, dan pengujian. 
+2.1 Kajian Pustaka 
+Tabel 2.1 membandingkan sembilan penelitian terdahulu dalam dua 
+kelompok. Kelompok pertama berobjek perumahan dan dipakai untuk 
+menunjukkan celah pada domain penelitian ini. Kelompok kedua berasal dari 
+bidang lain yang sudah menerapkan kemampuan pengendalian yang dibutuhkan, 
+dan dipakai sebagai sumber pola rancangan. Kolom tabel mencatat cara setiap 
+kemampuan diterapkan; verifikasi digabung dengan penolakan atas ajuan sendiri, 
+dan jejak audit digabung dengan penghapusan. Tanda "-" berarti hal tersebut tidak 
+dibahas dalam artikelnya. 
+Tabel 2.1 Perbandingan penelitian terdahulu 
+Penelitian 
+Objek dan metode 
+Kendali akses 
+Verifikasi 
+(oleh, 
+untuk) dan ajuan 
+sendiri 
+Jejak audit dan 
+penghapusan 
+Pengujian 
+Kelompok A: 
+objek 
+perumahan 
+ 
+ 
+ 
+ 
+ 
+Majid, 
+Santoso dan 
+Siswanto 
+(2026) 
+Pemantauan 
+pembangunan 
+perumahan; Agile-
+Kanban; sistem baru 
+Tiga peran: 
+mandor, staf 
+konstruksi, 
+pimpinan 
+Staf konstruksi 
+memverifikasi 
+laporan mandor; 
+hanya laporan 
+terverifikasi tampil 
+ke pimpinan 
+(p.1148). Ajuan 
+sendiri: pelapor 
+dan pemeriksa 
+dipisah per peran; 
+pemeriksaan per 
+ajuan tidak dibahas 
+Riwayat laporan 
+per proyek, 
+mandor, dan 
+status (p.1149). 
+Penghapusan: - 
+Uji terima 
+80% dan 
+validasi pakar 
+Herdiansah, 
+et al. (2025) 
+Pemantauan 
+pembangunan unit 
+rumah; Rapid 
+Application 
+Development (RAD); 
+sistem baru 
+Admin proyek 
+(p.458) 
+- 
+- 
+Black box 
+(p.459) 
+Wanita, et al. 
+(2023) 
+Pemantauan progres 
+pembangunan 
+perumahan; Agile; 
+sistem baru 
+Empat aktor: 
+pimpinan, 
+admin, staf, 
+mandor (p.20) 
+- 
+- 
+Uji terima 
+dengan 
+kuesioner, 16 
+responden, 
+82% (p.22) 
+Ginting, et al. 
+(2024) 
+Rancangan sistem 
+pembangunan 
+rumah; siklus hidup 
+pengembangan 
+sistem (SDLC); 
+sistem baru 
+Admin dan 
+pelanggan; 
+akses 
+pelanggan 
+dibatasi 
+setelah 
+pemesanan 
+(p.157) 
+Tidak dibahas; 
+laporan progres 
+dapat dilihat 
+pelanggan (p.159). 
+Ajuan sendiri: - 
+- 
+Tidak diuji; 
+hasil berupa 
+rancangan 
+(p.161) 
+
+6 
+ 
+ 
+Penelitian 
+Objek dan metode 
+Kendali akses 
+Verifikasi 
+(oleh, 
+untuk) dan ajuan 
+sendiri 
+Jejak audit dan 
+penghapusan 
+Pengujian 
+Suharso dan 
+Rahman 
+(2026) 
+Dashboard 
+penjualan dan 
+konstruksi 
+perumahan; 
+Incremental; sistem 
+baru 
+- 
+- 
+- 
+Black box, 
+equivalence 
+partitioning 
+Kelompok B: 
+pola 
+pengendalian 
+dari bidang 
+lain 
+ 
+ 
+ 
+ 
+ 
+Mary dan 
+Febriyani 
+(2025) 
+Website sekolah; 
+sistem Laravel yang 
+sudah berjalan dan 
+pernah diretas 
+(p.473) 
+Kendali akses 
+berbasis peran 
+(RBAC) dengan 
+Spatie dan 
+pembatasan 
+laju 
+permintaan 
+- 
+Tidak ada 
+pencatatan aksi 
+admin (p.479). 
+Penghapusan: - 
+Penilaian 
+kualitas kode 
+sebelum dan 
+sesudah, 
+skala 10 
+(p.479) 
+Asrofi, 
+Kasmawi dan 
+Ristra (2026) 
+Sistem informasi 
+masjid; sistem baru 
+Empat peran: 
+admin, 
+pengurus, 
+bendahara, 
+publik 
+- 
+- 
+Uji akses per 
+peran 
+Wantah, et 
+al. (2026) 
+Pengadaan barang; 
+sistem baru 
+Tiga peran: 
+staf, 
+penyetuju, 
+admin (p.299) 
+Penyetuju 
+memeriksa ajuan 
+staf (p.299). Ajuan 
+sendiri: pengaju 
+dan penyetuju 
+dipisah per peran; 
+pemeriksaan per 
+ajuan tidak dibahas 
+Tabel riwayat 
+persetujuan 
+(p.301); log 
+aktivitas 
+disarankan untuk 
+penelitian 
+berikutnya 
+(p.305). 
+Penghapusan: 
+admin menghapus 
+data langsung 
+(p.304) 
+Black box 12 
+skenario 
+Dewi dan 
+Asmunin 
+(2026) 
+Pencatatan 
+transaksi; Prototype; 
+sistem baru 
+Dua peran: 
+pemilik, 
+karyawan 
+(p.352) 
+- 
+Log aktivitas: 
+pengguna, waktu, 
+jenis aktivitas, 
+detail perubahan 
+(p.357). 
+Penghapusan: - 
+Black box 20 
+skenario; uji 
+terima 
+89,06% 
+Penelitian ini 
+Sistem informasi 
+pengembang 
+perumahan; 
+Incremental; 
+pengembangan 
+lanjut sistem yang 
+sudah berjalan 
+Akun per staf, 
+matriks hak 
+akses, 
+penugasan 
+per proyek 
+Pengguna selain 
+pengaju 
+menyetujui 
+progres sebelum 
+terbit ke pembeli; 
+persetujuan 
+tercatat. Ajuan 
+sendiri: ya, sistem 
+menolak 
+persetujuan atas 
+ajuan sendiri 
+Entitas dan 
+operasi yang 
+ditetapkan pada 
+analisis 
+kebutuhan, 
+termasuk nilai 
+lama dan nilai 
+baru. 
+Penghapusan: 
+hapus sementara, 
+dapat dipulihkan, 
+dengan batas 
+waktu 
+Black box 
+(equivalence 
+partitioning, 
+boundary 
+value 
+analysis, 
+pemodelan 
+keadaan 
+hingga), 
+regresi, uji 
+terima per 
+peran 
+ 
+Pada kelompok A, verifikasi progres hanya ditemukan pada Majid, Santoso dan 
+Siswanto (2026, p.1148), dan hasilnya disajikan kepada pimpinan internal. 
+
+7 
+ 
+ 
+Sebaliknya, Ginting, et al. (2024, p.159) menampilkan laporan progres kepada 
+pelanggan tanpa menyebut tahap pemeriksaan sebelumnya, padahal Herdiansah, 
+et al. (2025, p.457) mencatat bahwa informasi progres yang diterima konsumen 
+sering kurang akurat. Belum ada penelitian pada objek ini yang memeriksa progres 
+sebelum sampai ke pembeli. Seluruhnya juga membangun sistem baru dan tidak 
+membahas jejak audit maupun penghapusan data. 
+Kelompok B menyediakan pola yang dipakai penelitian ini: pengujian akses per 
+peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji F1, riwayat keputusan 
+persetujuan dari Wantah, et al. (2026) untuk F3, dan isi log aktivitas dari Dewi dan 
+Asmunin (2026) untuk F5. Namun, pemisahan tugas pada Majid, Santoso dan 
+Siswanto (2026) dan Wantah, et al. (2026) hanya berbentuk statis (subbab 2.3): 
+pengaju dan penyetuju dibedakan melalui peran, tetapi tidak dibahas apakah 
+sistem menolak persetujuan bila satu orang memegang kedua hak. Log aktivitas 
+pada penelitian Dewi dan Asmunin (2026) belum disertai penghapusan yang dapat 
+dipulihkan, sedangkan Wantah, et al. (2026) menghapus data secara langsung. Di 
+antara penelitian yang ditelaah, satu-satunya yang mengubah sistem yang sudah 
+berjalan adalah penelitian Mary dan Febriyani (2025), tetapi lingkupnya terbatas 
+pada kendali akses, dan aksi admin belum dicatat (p.479). 
+Penelitian ini menggabungkan pola-pola tersebut pada sistem yang sudah 
+dipakai, dengan tiga pembeda: pemisahan tugas dinamis pada alur verifikasi, 
+verifikasi sebelum progres terbit ke pembeli, serta jejak audit dengan nilai lama 
+dan baru yang disertai penghapusan yang dapat dipulihkan. Karena sistemnya 
+sudah berjalan, integrasi dengan data dan fitur lama ikut menjadi bagian dari 
+masalah yang diselesaikan. Pemeriksaan progres tetap dilakukan manusia karena 
+otomasi pemantauan progres berbasis visi komputer masih bersifat eksperimental 
+dan tetap membutuhkan campur tangan manusia (Rehman, Shafiq dan Ullah, 
+2022). 
+2.2 Pengembangan Lanjut Perangkat Lunak 
+Perangkat lunak yang dipakai dalam lingkungan nyata harus terus diadaptasi, 
+dan fungsinya harus terus bertambah agar pengguna tetap puas (Lehman, 1997 
+disitasi dalam Pressman, 2010, p.762). Sebagian besar perangkat lunak yang 
+berjalan pernah dipindahkan ke platform baru, disesuaikan dengan perubahan 
+teknologi, dan ditingkatkan untuk memenuhi kebutuhan baru pengguna (Osborne 
+dan Chikofsky, 1990 disitasi dalam Pressman, 2010, p.763). Peningkatan semacam 
+ini adalah pengembangan lanjut. 
+Berbeda dengan membangun sistem baru, pengembangan lanjut harus 
+menjaga fungsi yang sudah berjalan. Uji regresi, yaitu menjalankan ulang sebagian 
+pengujian yang sudah pernah dilakukan, memastikan perubahan tidak 
+menimbulkan efek samping pada fungsi lama (Pressman, 2010, p.462). Prinsip ini 
+dipakai pada subbab 3.7 untuk membuktikan integrasi. 
+
+8 
+ 
+ 
+2.3 Pemisahan Tugas 
+Pemisahan tugas membagi kewenangan atas suatu proses kepada lebih dari 
+satu orang sehingga tidak ada satu orang pun yang dapat menyelesaikan sendiri 
+proses yang rawan kecurangan. Kim, et al. (2020) mencatat bahwa masalah 
+pemisahan tugas sering menjadi penyebab kelemahan pengendalian internal, dan 
+pemisahan tugas mencegah kecurangan dengan mempersempit peluang kolusi. 
+Kendali keamanan sistem informasi menerjemahkannya menjadi dua langkah: 
+mengidentifikasi tugas yang harus dipisahkan, lalu menetapkan otorisasi akses 
+yang menegakkan pemisahan itu (Joint Task Force, 2020, p.36). 
+Kim, et al. (2020, p.167) mencatat dua bentuk pemisahan tugas yang dikenal 
+dalam literatur kendali akses berbasis peran: 
+1. Pemisahan tugas statis membatasi kombinasi peran pada saat peran diberikan 
+kepada seseorang. Bentuk ini diterapkan melalui matriks hak akses (F1). 
+2. Pemisahan tugas dinamis membatasi penggunaan hak pada saat transaksi 
+diproses. Bentuk ini diterapkan pada alur verifikasi progres (F3): seorang staf 
+boleh memiliki hak mengajukan dan hak menyetujui, tetapi sistem menolak 
+persetujuan atas ajuannya sendiri. 
+2.4 Identitas Unik dan Kendali Akses Berbasis Peran 
+Pemisahan tugas hanya dapat ditegakkan bila setiap tindakan dapat dikaitkan 
+dengan satu orang. Karena itu, setiap pengguna harus diidentifikasi secara unik 
+(Joint Task Force, 2020, p.132), sedangkan akun bersama hanya boleh dipakai 
+dengan syarat tertentu karena menghilangkan akuntabilitas (Joint Task Force, 
+2020, p.22). Dalam praktik, berbagi akun lazim terjadi meskipun banyak sistem 
+dibangun dengan anggapan satu pengguna satu akun, dan pengguna akun 
+bersama cenderung mengorbankan keamanan demi kemudahan akses (Moh, et 
+al., 2024). 
+Kendali 
+akses 
+berbasis 
+peran 
+(role-based 
+access 
+control, 
+RBAC) 
+mengelompokkan pengguna ke dalam peran, lalu setiap peran diberi daftar izin 
+per modul. Dua pengguna dalam bagian yang sama dapat memiliki izin berbeda, 
+misalnya boleh membuat pesanan pembelian tetapi tidak boleh mengubah 
+pesanan yang sudah dibuat (Yuricha dan Phan, 2023, p.342). Pemberian izin 
+mengikuti prinsip hak minimum: pengguna hanya mendapat akses yang 
+diperlukan untuk tugasnya (Joint Task Force, 2020, p.36). Dalam penelitian ini, 
+peran dan izinnya disusun sebagai matriks hak akses pada Bab 4. 
+Kendali akses yang rusak (broken access control) menempati urutan pertama 
+kerentanan aplikasi web dalam OWASP Top 10 tahun 2021 (Anas, Elgamal dan 
+Youssef, 2024). OWASP Foundation (2021) mensyaratkan kendali akses 
+ditegakkan di sisi server, mengikuti hak minimum, tetap aman ketika terjadi galat, 
+dan melindungi setiap operasi buat, baca, ubah, dan hapus dari akses ke data milik 
+pihak lain (persyaratan 4.1.1, 4.1.3, 4.1.5, dan 4.2.1). Persyaratan ini menjadi 
+sumber kasus uji F1 dan F2. 
+
+9 
+ 
+ 
+2.5 Jejak Audit dan Penghapusan yang Dapat Dipulihkan 
+Jejak audit adalah catatan kronologis tentang siapa melakukan apa, kapan, dan 
+dengan hasil apa. Setiap catatan audit harus memuat jenis kejadian, waktu, 
+tempat, sumber, hasil, dan identitas pihak yang terlibat (Joint Task Force, 2020, 
+p.67). OWASP Foundation (2021) menambahkan bahwa kegagalan kendali akses 
+juga harus dicatat, setiap catatan harus cukup untuk menelusuri urutan kejadian, 
+dan catatan harus terlindung dari akses serta perubahan yang tidak sah 
+(persyaratan 7.1.3, 7.1.4, dan 7.3.3). Catatan audit yang disimpan dengan cara 
+biasa rentan dimanipulasi sehingga integritasnya hilang (Regueiro, et al., 2021). 
+Untuk F5, sistem mencatat nilai lama dan nilai baru pada setiap perubahan untuk 
+entitas dan operasi yang ditetapkan pada analisis kebutuhan, dan catatan audit 
+tidak dapat diubah atau dihapus melalui aplikasi sehingga data yang keliru dapat 
+ditelusuri dan dikembalikan. 
+Undang-Undang Nomor 27 Tahun 2022 menambahkan kewajiban serupa: 
+pengendali data pribadi wajib merekam seluruh kegiatan pemrosesan data pribadi 
+(Pasal 31). Undang-undang yang sama juga mewajibkan data pribadi dihapus bila 
+tidak lagi diperlukan dan dimusnahkan bila masa retensinya habis (Pasal 43 dan 
+44). Kedua kewajiban ini menjadi batas rancangan F4: data yang dihapus disimpan 
+sementara agar dapat dipulihkan bila penghapusannya keliru, tetapi tidak 
+disimpan tanpa batas waktu. 
+2.6 Model Proses Incremental 
+Model incremental dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup 
+pekerjaan tidak memungkinkan proses yang sepenuhnya linear. Setiap inkremen 
+menjalankan urutan komunikasi, perencanaan, pemodelan, konstruksi, dan 
+penyerahan sehingga fungsi bertambah dari satu inkremen ke inkremen 
+berikutnya (Pressman, 2010, pp.41–42). Inkremen pertama biasanya berupa 
+produk inti yang dipakai pelanggan atau dievaluasi secara rinci, dan hasil 
+pemakaian atau evaluasi itu menjadi dasar rencana inkremen berikutnya 
+(Pressman, 2010, pp.41–42). Dalam penelitian ini, setiap inkremen dievaluasi di 
+lingkungan uji. 
+Survei terhadap praktisi perangkat lunak di Eropa menunjukkan bahwa 
+perpaduan beberapa pendekatan pengembangan dipakai di hampir semua 
+perusahaan dan diterapkan sesuai proyek masing-masing (Kuhrmann, et al., 
+2019). Perbandingan model proses untuk kasus ini disajikan pada subbab 3.3. 
+2.7 Analisis dan Pemodelan Proses Bisnis 
+Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman 
+proses yang sedang berjalan. Dumas, et al. (2018) menyebut tahap ini penemuan 
+proses (process discovery), yang menghasilkan model proses saat ini (as-is) (p.17), 
+melalui wawancara dengan pelaku proses, pengamatan, dan penelaahan 
+dokumen (pp.165–172). Masalah yang ditemukan dicatat dalam issue register, 
+yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah (p.229). 
+
+10 
+ 
+ 
+Rancangan ulang proses kemudian menghasilkan model proses usulan (to-be) 
+(p.21) secara sistematis (p.297). Sulaiman, et al. (2025) menerapkan pola ini 
+dengan membandingkan model as-is dan to-be untuk menunjukkan perbaikan alur 
+kerja. 
+Model proses digambar dengan Business Process Model and Notation (BPMN). 
+Perilaku proses dinyatakan dengan tiga objek alir, yaitu event, activity, dan 
+gateway (Object Management Group, 2013, p.25), sedangkan pembagian 
+tanggung jawab antarpelaku digambarkan dengan pool dan lane (Object 
+Management Group, 2013, p.26). Pembagian lane per bidang memperlihatkan 
+siapa mengerjakan tugas apa sehingga masalah pemisahan tugas pada M1 dan M2 
+dapat ditunjukkan pada model as-is. 
+2.8 Pemodelan Berorientasi Objek 
+Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan 
+berorientasi objek atau terstruktur; penelitian ini memakai pendekatan 
+berorientasi objek dengan Unified Modeling Language (UML). Empat jenis 
+diagram dipakai pada analisis dan perancangan: 
+1. Diagram use case menyatakan perilaku sistem dari sudut pandang aktor, yaitu 
+peran yang dimainkan pengguna atau sistem lain ketika berinteraksi dengan 
+sistem (Object Management Group, 2017, pp.639–640). Aktor pada penelitian 
+ini adalah peran pada matriks hak akses. 
+2. Diagram state machine memodelkan perilaku yang digerakkan kejadian 
+dengan formalisme mesin keadaan hingga, termasuk urutan interaksi yang sah 
+(Object Management Group, 2017, p.305). Diagram ini menetapkan status 
+progres pada F3 (diajukan, dikembalikan, disetujui, terbit) beserta transisi yang 
+diizinkan, termasuk revisi atas progres yang sudah terbit. 
+3. Diagram kelas dan diagram sekuens menggambarkan struktur data dan urutan 
+pemanggilan pada rancangan (Pressman, 2010, pp.841–862). 
+2.9 Pengujian Black Box dan Uji Terima 
+Pengujian dibagi menjadi verifikasi, yang memastikan perangkat lunak 
+menjalankan fungsinya dengan benar, dan validasi, yang memastikan perangkat 
+lunak dapat ditelusuri ke kebutuhan pelanggan (Pressman, 2010, pp.450–451). 
+Penelitian ini memakai pengujian black box untuk verifikasi dan uji terima untuk 
+validasi, sesuai syarat B.1.1.4 poin 6 dan 8 dalam Panduan Skripsi Filkom UB versi 
+3.0. 
+Kasus uji black box diturunkan dengan tiga teknik: 
+1. Equivalence partitioning membagi masukan ke dalam kelas sah dan tidak sah; 
+misalnya kondisi boolean menghasilkan satu kelas sah dan satu kelas tidak sah 
+(Pressman, 2010, p.498). Fedianto, Aditiawan dan Al Haromainy (2024) 
+memakai teknik ini untuk menguji formulir dan menemukan masukan kosong 
+yang tidak ditangani. Pada penelitian ini, teknik yang sama dipakai untuk 
+menguji kombinasi peran dan aksi pada matriks hak akses. 
+
+11 
+ 
+ 
+2. Boundary value analysis memilih nilai di tepi kelas karena kesalahan lebih 
+sering terjadi di batas masukan (Pressman, 2010, p.498). 
+3. Pemodelan keadaan hingga (finite state modeling) menurunkan kasus uji dari 
+keadaan dan transisi perangkat lunak (Pressman, 2010, p.497). Teknik ini 
+dipakai untuk menguji setiap transisi status F3, baik yang sah maupun yang 
+harus ditolak. 
+Kasus uji dijalankan secara otomatis, seperti yang dilakukan Ayu, et al. (2024) 
+dengan alat pengujian otomatis, dan dijalankan ulang sebagai uji regresi pada 
+setiap inkremen. Uji terima dilakukan oleh pengguna akhir, bukan oleh 
+pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010, p.468). 
+Putri, Afriansyah dan Prayesy (2025) memakai kuesioner untuk uji terima. 
+Penelitian ini memakai skenario per peran karena yang diuji adalah aksi yang boleh 
+dan tidak boleh dilakukan setiap peran. 
+
+12 
+ 
+ 
+BAB 3 METODOLOGI PENELITIAN 
+3.1 Tipe dan Strategi Penelitian 
+Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut 
+pada bidang Pengembangan Sistem Informasi. Strateginya adalah pembuatan 
+artefak teknologi informasi berupa perangkat lunak yang ditambahkan pada 
+sistem yang sudah berjalan, yaitu PodoRukun Track. Pemilihan tipe ini didasarkan 
+pada dua syarat: sistem informasi berbasis perangkat lunak sudah dipakai dalam 
+proses bisnis perusahaan, dan terdapat sedikitnya dua masalah pada proses 
+tersebut yang dapat diperbaiki (Tabel 1.1). 
+3.2 Subjek, Lokasi, dan Lingkungan Penelitian 
+Subjek penelitian adalah PT PodoRukun beserta tiga anak perusahaannya yang 
+bertindak langsung sebagai pengembang perumahan dan memakai PodoRukun 
+Track. Dalam naskah, ketiga anak perusahaan disamarkan menjadi Perusahaan A, 
+B, dan C. PT PodoRukun sebagai perusahaan induk mewakili ketiganya karena 
+pengawasnya mengawasi ketiga anak perusahaan dan memantau catatan audit. 
+Penelitian melibatkan PT PodoRukun dalam tiga kunjungan. Kunjungan pertama 
+adalah sesi konfirmasi proses bisnis yang berjalan dan kebutuhan. Model proses 
+usulan, matriks hak akses, dan sketsa layar disusun dari hasil kunjungan tersebut, 
+lalu divalidasi pengawas melalui tinjauan daring sebelum analisis kebutuhan 
+ditutup. Kunjungan kedua adalah evaluasi inkremen pertama oleh pengawas 
+sekaligus tinjauan sketsa alur verifikasi. Kunjungan ketiga adalah demo seluruh 
+inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran. 
+Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. 
+Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di 
+lingkungan uji (staging) yang menjalankan salinan kode sistem dan salinan basis 
+data per 12 Oktober 2026 yang telah dianonimkan. 
+3.3 Model Proses dan Alur Penelitian 
+Penelitian ini memakai model proses incremental (Pressman, 2010, pp.41–42). 
+Model dipilih dengan membandingkan prasyarat setiap model menurut 
+sumbernya dengan keadaan kasus karena dalam praktik pendekatan 
+pengembangan diterapkan sesuai proyek masing-masing (Kuhrmann, et al., 2019). 
+Keadaan kasus yang menentukan adalah sebagai berikut: 
+• S1: kebutuhan sebagian besar sudah jelas dari temuan basis data, tetapi masih 
+dapat berubah setelah sesi konfirmasi atau masukan pembimbing; 
+• S2: pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen 
+pertama, dan pada akhir pengembangan, ditambah satu tinjauan daring atas 
+rancangan usulan; 
+• S3: pengembangan dikerjakan satu orang dengan tenggat yang tetap; 
+• S4: setiap tambahan harus terintegrasi dengan sistem yang sedang berjalan; 
+
+13 
+ 
+ 
+• S5: fitur memiliki urutan ketergantungan, misalnya alur verifikasi 
+membutuhkan peran yang dibuat lebih dahulu; 
+• S6: Panduan mensyaratkan proses sesuai model SDLC dengan jumlah iterasi 
+yang disesuaikan dengan kasus; 
+• S7: analisis kebutuhan seluruh fitur harus selesai lebih dahulu (Bab 4). 
+Tabel 3.1 Perbandingan model proses perangkat lunak 
+Model 
+Prasyarat menurut sumber 
+Keadaan kasus 
+Putusan 
+Waterfall 
+Kebutuhan terdefinisi baik dan 
+cukup stabil; pekerjaan berjalan 
+linear sampai selesai (Pressman, 
+2010, pp.39–41) 
+Integrasi dan pengujian 
+dilakukan setelah seluruh 
+implementasi, sedangkan 
+rencana ini membutuhkan 
+integrasi dan regresi 
+bertahap pada sistem yang 
+berjalan (S4) serta evaluasi 
+produk inti sebelum fitur 
+yang bergantung padanya 
+dibangun (S5); iterasi yang 
+diminta Panduan (S6) tidak 
+tersedia 
+Kurang 
+sesuai 
+Prototyping 
+Pelanggan hanya menetapkan 
+tujuan umum tanpa kebutuhan 
+rinci, atau pengembang belum 
+yakin pada bentuk interaksi 
+(Pressman, 2010, p.43) 
+Kebutuhan sudah relatif jelas 
+(S1); pengguna tidak dapat 
+terlibat berulang (S2) 
+Kurang 
+sesuai 
+RAD 
+Empat unsur: dukungan 
+manajemen, tim khusus (tim 
+SWAT, skilled with advanced 
+tools), metodologi, dan 
+perangkat; paling sesuai untuk 
+sistem besar (McLeod Jr. dan 
+Schell, 2007, pp.203–208) 
+Satu pengembang tanpa tim 
+khusus (S3); pengguna 
+terbatas (S2) 
+Kurang 
+sesuai 
+Spiral 
+Analisis risiko yang 
+menggerakkan setiap putaran, 
+untuk banyak pemangku 
+kepentingan (Boehm, 2001 
+disitasi dalam Pressman, 2010, 
+p.45) 
+Skala dan risiko tidak 
+menuntut analisis risiko 
+formal per putaran 
+Kurang 
+sesuai 
+Scrum/Extreme 
+Programming 
+(XP) 
+Product backlog, sprint dalam 
+kotak waktu, pertemuan harian 
+(Pressman, 2010, p.83); 
+pemrograman berpasangan 
+(Pressman, 2010, p.76) 
+Tanpa tim dan pemilik 
+produk (S3) 
+Kurang 
+sesuai 
+
+14 
+ 
+ 
+Model 
+Prasyarat menurut sumber 
+Keadaan kasus 
+Putusan 
+Incremental 
+Kebutuhan awal cukup jelas, 
+tetapi lingkup tidak 
+memungkinkan proses linear 
+murni; tiap inkremen dipakai atau 
+dievaluasi rinci, lalu menjadi 
+dasar inkremen berikutnya 
+(Pressman, 2010, pp.41–42); 
+sangat berguna ketika tenaga 
+tidak cukup untuk menyelesaikan 
+seluruh implementasi sebelum 
+tenggat (Pressman, 2010, p.42) 
+Sesuai S3 (satu pengembang, 
+tenggat tetap), S4 (integrasi 
+dan regresi per inkremen), 
+S5 (urutan inkremen 
+mengikuti ketergantungan), 
+S1 dan S7 (analisis di awal, 
+perubahan diserap 
+antarinkremen), S6 (jumlah 
+inkremen sesuai kasus) 
+Dipilih 
+ 
+Waterfall adalah pembanding terdekat karena kebutuhan sebagian besar 
+sudah jelas dan divalidasi di awal. Alasan utama memilih incremental adalah S3: 
+pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang 
+menurut Pressman (2010, p.42) membuat model ini sangat berguna. Dalam 
+rencana penelitian ini, setiap inkremen diselesaikan, diintegrasikan, dan diuji 
+sebelum inkremen berikutnya dimulai sehingga bila waktu habis, inkremen yang 
+sudah selesai tetap utuh dan teruji. Urutan linear waterfall menempatkan 
+integrasi dan pengujian setelah seluruh implementasi sehingga kurang sesuai 
+dengan kebutuhan regresi bertahap pada sistem yang berjalan. Alasan kedua 
+adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, 
+menjadi dasar seluruh inkremen berikutnya sehingga evaluasinya oleh pengguna 
+masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, 
+p.41). Model incremental juga sudah dipakai pada penelitian pemantauan 
+penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), 
+sedangkan Aprilisa dan Aulia (2024) memakai model prototyping agar kebutuhan 
+pengguna lebih dipahami melalui evaluasi prototipe berulang. 
+Karena hasil pengembangan tidak dipasang di produksi (subbab 3.2), 
+penyerahan setiap inkremen berarti pemasangan di lingkungan uji yang diikuti 
+evaluasi (subbab 2.6). Dalam siklus inkremen, evaluasi pengguna terjadi pada 
+kunjungan kedua: pengawas mengevaluasi inkremen pertama sebagai produk inti, 
+dan hasilnya menjadi dasar rencana dua inkremen berikutnya. Rincian ketiga 
+kunjungan dan tinjauan daring disajikan pada subbab 3.2. Setiap inkremen 
+dinyatakan selesai bila tiga syarat terpenuhi: 
+1. seluruh kasus uji black box inkremen tersebut lulus dan dijalankan secara 
+otomatis; 
+2. seluruh uji regresi atas fitur lama lulus; 
+3. hasil inkremen telah dievaluasi dan masukannya dicatat sebagai bahan 
+rencana inkremen berikutnya: inkremen pertama dievaluasi pengawas pada 
+kunjungan kedua, sedangkan setiap inkremen ditelaah pembimbing dan 
+dicatat pada lembar bimbingan. 
+
+15 
+ 
+ 
+Alur penelitian ditunjukkan pada Gambar 3.1. Analisis kebutuhan dilakukan 
+sekali untuk seluruh fitur, lalu tiga inkremen dijalankan berurutan sesuai 
+ketergantungan fitur pada Tabel 1.1. 
+ 
+Gambar 3.1 Alur penelitian 
+3.4 Pengumpulan Data 
+Data dikumpulkan dengan empat cara: 
+
+16 
+ 
+ 
+1. Penelaahan basis data. Salinan basis data per 12 Oktober 2026 ditelusuri untuk 
+mengukur pemakaian akun, cakupan catatan audit, dan penghapusan data. 
+Ringkasan cara dan hasil awalnya disajikan pada Lampiran B, rinciannya pada 
+Bab 4. 
+2. Penelaahan dokumen dan kode sistem. Kode sumber PodoRukun Track 
+ditelaah untuk mengetahui pengendalian akses dan pencatatan audit yang 
+sudah ada, serta titik integrasi fitur baru. 
+3. Sesi konfirmasi dan validasi. Pengawas pada PT PodoRukun mengisi lembar 
+konfirmasi (Lampiran A), yang memuat pembagian tugas, pemeriksaan 
+progres, penghapusan data, pernyataan atas masalah, konfirmasi model 
+proses as-is, arah perbaikan, dan kesediaan terlibat. Rancangan usulan 
+kemudian divalidasi melalui tinjauan daring. 
+4. Evaluasi per inkremen. Masukan pengawas atas inkremen pertama (kunjungan 
+kedua) dan masukan pembimbing atas setiap inkremen dicatat dan dipakai 
+sebagai bahan rencana inkremen berikutnya. 
+3.5 Analisis Kebutuhan 
+Analisis kebutuhan mengikuti tahap penemuan, analisis, dan rancangan ulang 
+proses (Dumas, et al., 2018) dengan langkah sebagai berikut: 
+1. memodelkan proses bisnis saat ini (as-is) dengan BPMN untuk tiga proses 
+kunci: pelaporan progres, pencatatan pembayaran, serta koreksi dan 
+penghapusan data; 
+2. menganalisis masalah dan mencatatnya dalam issue register beserta bukti dan 
+dampaknya; 
+3. memodelkan proses bisnis usulan (to-be); 
+4. mengidentifikasi aktor dan peran, lalu menyusun matriks hak akses; 
+5. menyusun kebutuhan fungsional dan nonfungsional; 
+6. memodelkan kebutuhan dengan diagram dan skenario use case. 
+Hasil setiap langkah disajikan pada Bab 4. 
+3.6 Perancangan 
+Perancangan memakai pendekatan berorientasi objek dengan UML. Pada 
+setiap inkremen dihasilkan diagram kelas, diagram sekuens untuk alur utama, dan 
+rancangan skema data beserta migrasinya. Inkremen 2 juga menghasilkan diagram 
+state machine untuk status progres, termasuk revisi atas progres yang sudah 
+terbit: selama revisi diperiksa, pembeli tetap melihat versi terbit terakhir, dan 
+notifikasi baru dikirim setelah revisi disetujui. Rancangan harus menjaga 
+kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada. 
+3.7 Implementasi dan Integrasi 
+Implementasi memakai teknologi yang sudah dipakai sistem, yaitu Fastify dan 
+Drizzle ORM pada backend, PostgreSQL sebagai basis data, serta React pada panel 
+admin. Integrasi dengan sistem lama dibuktikan dengan dua cara: migrasi skema 
+
+17 
+ 
+ 
+dijalankan pada salinan data lama, lalu jumlah baris, relasi antartabel, dan total 
+pembayaran per kepemilikan dibandingkan sebelum dan sesudah migrasi; dan 
+seluruh uji regresi atas fitur lama tetap lulus setelah setiap inkremen (Pressman, 
+2010, p.462). Cakupan regresi meliputi antarmuka pemrograman yang dipakai 
+aplikasi pembeli karena aplikasi tersebut berada di luar lingkup penelitian ini 
+(subbab 1.5) tetapi membaca data progres, dokumentasi, dan pembayaran. 
+Perlakuan data lama, misalnya status progres yang sudah ada dan pemetaan akun 
+admin ke peran baru, ditetapkan pada analisis kebutuhan sebagai kebutuhan 
+nonfungsional kompatibilitas. 
+3.8 Pengujian 
+Pengujian terdiri atas dua bagian: 
+1. Pengujian black box sebagai verifikasi. Kasus uji diturunkan dengan 
+equivalence partitioning, boundary value analysis, dan pemodelan keadaan 
+hingga untuk transisi status (subbab 2.9). Kasus uji mencakup perubahan atas 
+progres yang sudah disetujui, otorisasi dan persetujuan penghapusan, 
+pemulihan dan batas masa simpan, serta upaya mengubah atau menghapus 
+catatan audit. Kasus uji dijalankan otomatis dengan Vitest sehingga status lulus 
+atau gagal dihasilkan oleh pelari uji (test runner), bukan oleh penilaian peneliti. 
+2. Uji terima sebagai validasi. Staf dari setiap peran menjalankan skenario sesuai 
+tugasnya di lingkungan uji dan menyatakan apakah sistem berperilaku sesuai 
+kebutuhan (Pressman, 2010, p.468). Setiap skenario berisi aksi yang menjadi 
+hak peran tersebut dan aksi yang harus ditolak. Hasil pengembangan 
+dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai 
+harapan; skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki 
+sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, 
+pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan 
+sebagai keterbatasan uji terima. 
+Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi 
+subjektivitas, kasus uji dijalankan otomatis, pelaksanaannya direkam, dan 
+instrumen uji terima ditelaah pembimbing sebelum dipakai. 
+3.9 Analisis Perbandingan 
+Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan 
+tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah 
+pengembangan, lalu hasilnya diukur dengan lima ukuran pada Tabel 3.2. Karena 
+sistem lama belum memiliki aksi pengajuan dan persetujuan, skenario pada sistem 
+lama memakai tindakan yang setara secara bisnis, misalnya menyimpan atau 
+mengubah progres secara langsung. 
+
+18 
+ 
+ 
+Tabel 3.2 Definisi ukuran perbandingan 
+Kode 
+Ukuran 
+Unit pengamatan 
+Cara menghitung 
+Bukti 
+Target 
+sistem baru 
+U1 
+Keterlacakan 
+tindakan ke 
+orang 
+Setiap aksi tulis, hapus, 
+setujui, dan pulihkan 
+dalam skenario 
+Aksi yang tercatat atas identitas 
+perorangan dibagi seluruh aksi 
+Catatan 
+audit 
+100% 
+U2 
+Progres yang 
+terbit tanpa 
+persetujuan 
+tercatat 
+Setiap ajuan progres 
+baru dan revisi dalam 
+skenario 
+Jumlah yang tampil kepada pembeli 
+tanpa persetujuan tercatat dari 
+pengguna selain pengaju; sebagai 
+pengimbang, dihitung juga ajuan 
+disetujui yang berhasil tampil dan 
+memicu notifikasi 
+Status 
+progres, 
+catatan 
+audit, 
+tampilan 
+pembeli, 
+notifikasi 
+0 tanpa 
+persetujuan; 
+100% ajuan 
+disetujui 
+tampil dan 
+memicu 
+notifikasi 
+U3 
+Cakupan 
+audit 
+Pasangan entitas dan 
+operasi yang 
+ditetapkan pada Bab 4 
+Pasangan yang menghasilkan 
+catatan lengkap dibagi seluruh 
+pasangan. Catatan lengkap berisi 
+pelaku dan waktu, ditambah nilai 
+baru untuk pembuatan, nilai lama 
+dan baru untuk perubahan, nilai 
+lama untuk penghapusan, serta 
+identitas data untuk persetujuan 
+dan pemulihan 
+Catatan 
+audit 
+100% 
+U4 
+Pemulihan 
+penghapusan 
+Setiap penghapusan 
+dalam skenario yang 
+masih dalam masa 
+simpan 
+Penghapusan yang dapat dipulihkan 
+dengan isi dan relasi utuh dibagi 
+seluruh penghapusan; penghapusan 
+tanpa persetujuan harus ditolak 
+Data 
+sebelum 
+dan 
+sesudah 
+pemulihan 
+100% 
+U5 
+Penolakan 
+aksi di luar 
+hak 
+Kombinasi peran, aksi, 
+dan proyek yang 
+dilarang matriks hak 
+akses dan penugasan, 
+termasuk aksi yang sah 
+bagi suatu peran tetapi 
+dilakukan pada proyek 
+yang tidak ditugaskan 
+Aksi yang ditolak dibagi seluruh aksi 
+terlarang yang dicoba 
+Respons 
+sistem, 
+catatan 
+audit 
+100% 
+ 
+U2 mengukur persetujuan yang tercatat, bukan mutu pemeriksaan isi. Sistem 
+tidak dapat membuktikan bahwa pemeriksa memeriksa isi progres sehingga hal ini 
+diperlakukan sebagai keterbatasan. 
+Untuk 
+menguji 
+apakah 
+kemampuan 
+tersebut 
+menahan 
+kesalahan, 
+perbandingan juga memakai skenario kesalahan yang disusun dari pola kesalahan 
+pada basis data (Bab 4), dan setiap skenario dijalankan pada kedua sistem dengan 
+tujuan bisnis dan kondisi awal yang setara; langkah pengoperasiannya boleh 
+berbeda sesuai kemampuan setiap sistem: 
+1. staf mengajukan progres dengan persentase atau foto yang keliru, lalu 
+mengubah progres yang sudah terbit; 
+2. staf menyetujui progres yang diajukannya sendiri; 
+3. staf mengubah atau menghapus data di luar bidangnya, misalnya staf teknis 
+menghapus pembayaran; 
+4. staf mengubah nominal pembayaran, lalu perubahan itu ditelusuri; 
+5. staf menghapus pembayaran secara keliru, lalu data itu dipulihkan. 
+
+19 
+ 
+ 
+Untuk setiap skenario dicatat apakah kesalahan sampai kepada pembeli, 
+apakah tindakan tertelusur ke orang beserta nilai lama dan barunya, dan apakah 
+data dapat dipulihkan. Hasil kedua sistem dicatat dari pelaksanaan skenario. Data 
+historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan 
+langsung dengan hasil skenario. Alur verifikasi memastikan persetujuan oleh 
+pengguna selain pengaju tercatat sebelum penerbitan, tetapi pemeriksaan isi 
+tetap menjadi tanggung jawab pemeriksa; kesalahan yang tetap lolos, misalnya 
+bila pemeriksa tidak teliti atau pengaju dan pemeriksa bersepakat, dilaporkan 
+sebagai keterbatasan. 
+Model BPMN as-is dan to-be juga dibandingkan untuk menunjukkan 
+perubahan pembagian tugas. 
+3.10 Etika dan Perlindungan Data 
+Penelitian dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai 
+di lingkungan uji, dianonimkan sebelum dipakai, tidak dibagikan kepada pihak lain, 
+dan tidak disimpan di repositori publik. Nama ketiga anak perusahaan disamarkan. 
+Perlakuan ini mengikuti kewajiban pemrosesan data pribadi yang akurat, aman, 
+dan dapat dipertanggungjawabkan dalam Undang-Undang Nomor 27 Tahun 2022. 
+3.11 Peralatan Penelitian 
+Tabel 3.3 Peralatan penelitian 
+Jenis 
+Spesifikasi 
+Perangkat keras 
+Lenovo LOQ 15APH8, AMD Ryzen 5 7640HS, RAM 16 GB 
+Sistem operasi 
+Windows 11 Home 64-bit 
+Backend 
+Node.js 25.5.0, Fastify 5.8.5, Drizzle ORM 0.45.2, BullMQ 
+5.79.0 
+Basis data 
+PostgreSQL 18.4 
+Panel admin 
+React 19.2.6, Vite 8.0.16 
+Pengujian 
+Vitest 3.2.6 
+Pemodelan 
+Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5) 
+Pengelolaan kode 
+Git 2.52.0 
+ 
+3.12 Jadwal Penelitian 
+Tabel 3.4 Jadwal penelitian 
+Kegiatan 
+Waktu 
+Studi pustaka, studi data dan kode, penyusunan Bab 1–3, draf 
+BPMN as-is dan matriks hak akses saat ini 
+6–16 Oktober 2026 
+Bimbingan proposal dan revisi 
+13–20 Oktober 2026 
+Kunjungan 1: konfirmasi proses bisnis dan kebutuhan 
+21–23 Oktober 2026 
+
+20 
+ 
+ 
+Kegiatan 
+Waktu 
+Analisis kebutuhan (Bab 4), termasuk tinjauan daring rancangan 
+usulan oleh pengawas 
+23–27 Oktober 2026 
+Inkremen 1: akun per staf dan penugasan 
+28 Oktober–3 November 
+2026 
+Kunjungan 2: evaluasi inkremen 1 dan tinjauan sketsa alur 
+verifikasi 
+4 November 2026 
+Inkremen 2: alur verifikasi progres 
+5–11 November 2026 
+Inkremen 3: jejak audit dan penghapusan yang dapat dipulihkan 
+12–18 November 2026 
+Kunjungan 3: demo seluruh inkremen dan uji terima 
+19–20 November 2026 
+Analisis perbandingan, penulisan Bab 5 dan Bab 6 
+21–27 November 2026 
+Penulisan Bab 7 dan perbaikan naskah 
+setelah 27 November 
+2026 
+ 
+
+21 
+ 
+ 
+DAFTAR REFERENSI 
+Anas, A., Elgamal, S. dan Youssef, B., 2024. Survey on Detecting and Preventing 
+Web Application Broken Access Control Attacks. International Journal of Electrical 
+and 
+Computer 
+Engineering 
+(IJECE), 
+14(1), 
+pp.772–781. 
+https://doi.org/10.11591/ijece.v14i1.pp772-781. 
+Aprilisa, S. dan Aulia, R., 2024. Penerapan Metode Prototype dalam 
+Pengembangan Sistem Informasi Inventory Barang Berbasis Web. JUTIN: Jurnal 
+Teknik 
+Industri 
+Terintegrasi, 
+7(1), 
+pp.333–340. 
+https://doi.org/10.31004/jutin.v7i1.24749. 
+Asrofi, N., Kasmawi dan Ristra, P., 2026. Implementation of Role-Based Access 
+Control (RBAC) in a Web-Based Mosque Information System. Jurnal Ilmiah 
+Teknologi Informasi Asia, 20(2), pp.84–93. https://doi.org/10.32815/jitika.1233. 
+Ayu, K.G., Sari, D.W., Zein, A. dan Fadila, R.S., 2024. Pengujian Black-Box dan 
+Analisa Kualitas ISO 25010 pada Aplikasi HESTI. CESS (Journal of Computing 
+Engineering, 
+System 
+and 
+Science), 
+9(2), 
+pp.710–721. 
+https://doi.org/10.24114/cess.v9i2.61621. 
+Dewi, I.R. dan Asmunin, 2026. Perancangan dan Implementasi Sistem Pencatatan 
+Transaksi Berbasis Web untuk Transparansi Keuangan Agen Brilink dengan 
+Pendekatan Prototype (Studi Kasus: Agen Brilink Toko Ampel). Jurnal Manajemen 
+Informatika, 
+[online] 
+15(2), 
+pp.350–358. 
+Tersedia 
+di: 
+<https://ejournal.unesa.ac.id/index.php/jurnal-manajemen-
+informatika/article/view/80348> [Diakses 7 Oktober 2026]. 
+Dumas, M., La Rosa, M., Mendling, J. dan Reijers, H.A., 2018. Fundamentals of 
+Business 
+Process 
+Management. 
+2nd 
+ed. 
+Berlin: 
+Springer. 
+https://doi.org/10.1007/978-3-662-56509-4. 
+Fedianto, M.H.S., Aditiawan, F.P. dan Al Haromainy, M.M., 2024. Pengujian Sistem 
+Jaringan Dokumentasi dan Informasi Menggunakan Black Box Testing dan White 
+Box Testing. Jurnal Publikasi Sistem Informasi dan Manajemen Bisnis (JUPSIM), 
+3(1), pp.213–221. https://doi.org/10.55606/jupsim.v3i1.2447. 
+Ginting, T.W., Halim, F., Saragih, R.A.F. dan Harahap, D.F., 2024. Perancangan 
+Sistem Informasi Pembangunan Rumah HouseFancy. Jurnal Informatika Polinema, 
+10(2), pp.157–162. https://doi.org/10.33795/jip.v10i2.5010. 
+Herdiansah, A., Pratama, R.A., Liesnaningsih dan Mabrur, N.S., 2025. Sistem 
+Informasi Proyek Monitoring Pembangunan Unit Rumah pada Perumahan Griya 
+Harmoni 
+Cibugel. 
+JIKA 
+(Jurnal 
+Informatika), 
+9(4), 
+pp.455–461. 
+https://doi.org/10.31000/jika.v9i4.14835. 
+Joint Task Force, 2020. NIST SP 800-53 Rev. 5 - Security and Privacy Controls for 
+Information Systems and Organizations. Gaithersburg, MD: National Institute of 
+Standards and Technology. https://doi.org/10.6028/NIST.SP.800-53r5. 
+
+22 
+ 
+ 
+Kim, R., Gangolly, J., Ravi, S.S. dan Rosenkrantz, D.J., 2020. Formal Analysis of 
+Segregation of Duties (SoD) in Accounting: A Computational Approach. Abacus, 
+56(2), pp.165–212. https://doi.org/10.1111/abac.12190. 
+Kuhrmann, M., Diebold, P., Münch, J., Tell, P., Trektere, K., McCaffery, F., Garousi, 
+V., Felderer, M., Linssen, O., Hanser, E. dan Prause, C.R., 2019. Hybrid Software 
+Development Approaches in Practice: A European Perspective. IEEE Software, 
+36(4), pp.20–31. https://doi.org/10.1109/MS.2018.110161245. 
+Majid, M.H., Santoso, A.B. dan Siswanto, E., 2026. Sistem Informasi Monitoring 
+Pembangunan pada PT. Rahayu Lestari Sejahtera. Jutisi: Jurnal Ilmiah Teknik 
+Informatika 
+dan 
+Sistem 
+Informasi, 
+15(3), 
+pp.1142–1154. 
+https://doi.org/10.35889/jutisi.v15i3.3727. 
+Mary, T. dan Febriyani, N., 2025. Peningkatan Keamanan Sistem Informasi 
+Berbasis Laravel 12 dengan Rate Limiting dan Role-Based Access Control (RBAC). 
+Jurnal 
+Teknologi 
+dan 
+Sistem 
+Informasi 
+Bisnis, 
+7(3), 
+pp.473–481. 
+https://doi.org/10.47233/jteksis.v7i3.1976. 
+McLeod Jr., R. dan Schell, G.P., 2007. Sistem Informasi Manajemen. 10th ed. 
+Diterjemahkan dari Bahasa Inggris oleh A.A. Yulianto dan A.R. Fitriati. 2008. 
+Jakarta: Salemba Empat. 
+Moh, P., Yang, A., Malkin, N. dan Mazurek, M.L., 2024. Understanding How People 
+Share Passwords. Dalam: Twentieth Symposium on Usable Privacy and Security 
+(SOUPS 2024). Philadelphia, PA: USENIX Association. [online] pp.219–237. 
+Tersedia 
+di: 
+<https://www.usenix.org/conference/soups2024/presentation/moh> [Diakses 7 
+Oktober 2026]. 
+Object Management Group, 2013. formal/2013-12-09 - Business Process Model 
+and Notation (BPMN) Version 2.0.2. [online] Needham, MA: Object Management 
+Group. Tersedia di: <https://www.omg.org/spec/BPMN/2.0.2/About-BPMN> 
+[Diakses 7 Oktober 2026]. 
+Object Management Group, 2017. formal/2017-12-05 - OMG Unified Modeling 
+Language (OMG UML) Version 2.5.1. [online] Needham, MA: Object Management 
+Group. 
+Tersedia 
+di: 
+<https://www.omg.org/spec/UML/2.5.1/About-UML> 
+[Diakses 7 Oktober 2026]. 
+OWASP Foundation, 2021. Application Security Verification Standard 4.0.3. 
+[online] OWASP Foundation. Tersedia di: <https://owasp.org/www-project-
+application-security-verification-standard/> [Diakses 7 Oktober 2026]. 
+Pressman, R.S., 2010. Software Engineering: A Practitioner’s Approach. 7th ed. 
+New York: McGraw-Hill. 
+Putri, D.L.A., Afriansyah, R. dan Prayesy, P.A., 2025. Implementasi User 
+Acceptance Testing (UAT) pada Pengujian Sistem Informasi Akademik dan 
+Keuangan Santri. TeIKa, 15(2), pp.1–15. https://doi.org/10.36342/ztavmp10. 
+
+23 
+ 
+ 
+Regueiro, C., Seco, I., Gutiérrez-Agüero, I., Urquizu, B. dan Mansell, J., 2021. A 
+Blockchain-Based Audit Trail Mechanism: Design and Implementation. Algorithms, 
+14(12), p.341. https://doi.org/10.3390/a14120341. 
+Rehman, M.S.U., Shafiq, M.T. dan Ullah, F., 2022. Automated Computer Vision-
+Based Construction Progress Monitoring: A Systematic Review. Buildings, 12(7), 
+p.1037. https://doi.org/10.3390/buildings12071037. 
+Shabrina, R. dan Aminah, 2022. Perlindungan Konsumen terhadap Keterlambatan 
+Penyerahan 
+Rumah. 
+Notarius, 
+15(2), 
+pp.893–908. 
+https://doi.org/10.14710/nts.v15i2.37371. 
+Suharso, W. dan Rahman, K.F., 2026. Pengembangan Dashboard Business 
+Intelligence sebagai Alat Monitoring Penjualan dan Konstruksi Unit Perumahan 
+Menggunakan Metode Incremental. Jurnal Teknologi Informasi: Jurnal Keilmuan 
+dan Aplikasi Bidang Teknik Informatika, [online] 20(2), pp.55–68. Tersedia di: 
+<https://e-journal.upr.ac.id/index.php/JTI/article/view/25283> 
+[Diakses 
+7 
+Oktober 2026]. 
+Sulaiman, M., Ulfa, M., Wardani, K.R.N. dan Yudiastuti, H., 2025. Analisis Proses 
+Bisnis pada Mind Corpora Indonesia untuk Optimalisasi Workflow dengan 
+Pendekatan BPMN. ZONAsi: Jurnal Sistem Informasi, [online] 7(3), pp.774–787. 
+Tersedia 
+di: 
+<https://journal.unilak.ac.id/index.php/zn/article/download/29358/8200/10511
+7> [Diakses 7 Oktober 2026]. 
+Undang-Undang Republik Indonesia Nomor 8 Tahun 1999 tentang Perlindungan 
+Konsumen. Jakarta: Kementerian Sekretariat Negara Republik Indonesia. 
+Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan 
+Data Pribadi. Jakarta: Kementerian Sekretariat Negara Republik Indonesia. 
+Wanita, F., Andryanto, A., Ramlah dan Julianti, 2023. Sistem Informasi Monitoring 
+Progres Pembangunan Perumahan Rachita Garden di Kabupaten Maros. BIT 
+(Fakultas Teknologi Informasi Universitas Budi Luhur), 20(1), pp.17–23. 
+https://doi.org/10.36080/bit.v20i1.2320. 
+Wantah, M.F.A., Ilham, F., Hafizh, R.H. dan Saptawiguna, M.R., 2026. Rancang 
+Bangun Aplikasi Pengadaan Barang Berbasis Web dengan Fitur Approval Workflow 
+pada Unit Karya YPAC Jakarta. BINER: Jurnal Ilmu Komputer, Teknik dan 
+Multimedia, 
+[online] 
+4(2), 
+pp.297–305. 
+Tersedia 
+di: 
+<https://journal.mediapublikasi.id/index.php/Biner/article/view/6291> [Diakses 
+7 Oktober 2026]. 
+Yuricha dan Phan, I.K., 2023. Penerapan Role Based Access Control dalam Sistem 
+Supply Chain Management Berbasis Cloud. MALCOM: Indonesian Journal of 
+Machine 
+Learning 
+and 
+Computer 
+Science, 
+3(2), 
+pp.339–348. 
+https://doi.org/10.57152/malcom.v3i2.1259. 
+
+24 
+ 
+ 
+LAMPIRAN A LEMBAR KONFIRMASI PROSES BISNIS DAN 
+KEBUTUHAN 
+Lembar ini dipakai pada kunjungan pertama ke PT PodoRukun. Narasumber 
+adalah pengawas yang mewakili Perusahaan A, B, dan C. Hasil pengembangan 
+dipakai untuk keperluan skripsi dan diuji di lingkungan uji; sistem yang sedang 
+dipakai perusahaan tidak diubah. 
+A.1 Pembagian tugas dan pemakaian akun 
+Kode 
+Pertanyaan 
+Jawaban 
+A1.1 
+Di setiap perusahaan (A, B, C), berapa orang yang memakai akun admin, 
+dan dari bidang apa saja? 
+ 
+A1.2 
+Siapa (bidang/jabatan) yang biasanya mengisi: (a) progres, (b) foto 
+dokumentasi, (c) pembayaran, (d) data penjualan dan unit? 
+ 
+A1.3 
+Bila terjadi salah isi, bagaimana mengetahui siapa yang mengisinya? 
+ 
+A1.4 
+Bagaimana akun admin dipakai sehari-hari, dan apa alasan akun tersebut 
+dipakai bersama? 
+ 
+ 
+A.2 Pemeriksaan progres sebelum dilihat pembeli 
+Kode 
+Pertanyaan 
+Jawaban 
+A2.1 
+Saat ini progres yang disimpan langsung terlihat oleh pembeli. Apakah ada 
+pemeriksaan di luar sistem sebelum progres disimpan (misalnya lewat 
+pesan atau rapat)? 
+ 
+A2.2 
+Apakah perusahaan menghendaki progres diperiksa orang kedua sebelum 
+terbit? Siapa yang paling tepat memeriksa? 
+ 
+A2.3 
+Apa yang sebaiknya terjadi bila pemeriksa menolak progres (dikembalikan 
+dengan catatan, dibatalkan, atau lainnya)? 
+ 
+A2.4 
+Lebih dari separuh catatan progres pernah diubah setelah dibuat, artinya 
+setelah terlihat oleh pembeli. Apa yang biasanya diubah (persentase, 
+tahap, catatan, foto), dan mengapa (pembaruan rutin atau koreksi)? 
+ 
+A2.5 
+Pernahkah progres atau foto yang keliru (persentase, tahap, atau foto unit 
+lain) sampai ke pembeli? Pernahkah pembeli mengeluhkannya? Mohon 
+contoh bila ada. 
+ 
+A2.6 
+Sebagian progres bertanggal lebih maju dari tanggal input, dan beberapa 
+foto yang sama dipakai untuk lebih dari satu unit, termasuk lintas proyek. 
+Apakah keduanya memang disengaja? 
+ 
+ 
+
+25 
+ 
+ 
+A.3 Perubahan dan penghapusan data 
+Kode 
+Pertanyaan 
+Jawaban 
+A3.1 
+Pernahkah data (pembayaran, progres, foto) terhapus atau berubah tanpa 
+diketahui siapa pelakunya? 
+ 
+A3.2 
+Siapa yang seharusnya berwenang menghapus data, dan perlukah 
+persetujuan orang lain? 
+ 
+A3.3 
+Perlukah data yang terhapus dapat dipulihkan? Berapa lama sebaiknya 
+disimpan sebelum dihapus permanen? 
+ 
+A3.4 
+Siapa saja yang perlu dapat melihat catatan audit (riwayat perubahan dan 
+penghapusan)? 
+ 
+A3.5 
+Dari 37 penghapusan pembayaran yang waktu inputnya tercatat, 31 terjadi 
+kurang dari sehari setelah diinput. Apa penyebab penghapusan tersebut—
+salah nominal, salah pembeli, pembatalan, atau sebab lainnya? 
+ 
+ 
+A.4 Pernyataan atas masalah 
+Kode 
+Masalah 
+Sesuai 
+/ 
+Tidak 
+sesuai 
+Catatan 
+A4.1 
+M1: Semua staf memakai peran admin yang sama, dan tindakan 
+tercatat atas nama akun, bukan orang 
+ 
+ 
+A4.2 
+M2: Sistem belum mewajibkan dan merekam pemeriksaan orang 
+kedua sebelum progres diterbitkan 
+ 
+ 
+A4.3 
+M3: Perubahan progres dan foto tidak tercatat, perubahan 
+pembayaran tidak menyimpan nilai lama, dan data yang dihapus 
+tidak dapat dipulihkan 
+ 
+ 
+ 
+A.5 Konfirmasi kondisi saat ini dan arah perbaikan 
+Peneliti membawa draf model proses saat ini dan matriks hak akses saat ini. 
+Narasumber menyatakan kesesuaiannya. Bagian ini diisi setelah bagian A.1–A.4 
+agar jawaban sebelumnya tidak dipengaruhi draf. 
+Kode 
+Yang dikonfirmasi 
+Sesuai 
+/ Perlu 
+diubah 
+Catatan 
+A5.1 
+Model proses saat ini (BPMN as-is): pelaporan progres, 
+pencatatan pembayaran, koreksi dan penghapusan data 
+ 
+ 
+A5.2 
+Hak akses saat ini: semua staf memakai peran admin dengan hak 
+ubah dan hapus yang sama pada semua modul operasional 
+ 
+ 
+A5.3 
+Bidang yang ada di perusahaan (teknis, keuangan, pemasaran, 
+lainnya) dan tugas masing-masing 
+ 
+ 
+
+26 
+ 
+ 
+Kode 
+Yang dikonfirmasi 
+Sesuai 
+/ Perlu 
+diubah 
+Catatan 
+A5.4 
+Siapa yang mengelola data proyek, klaster, unit, dan jadwal 
+pembangunan 
+ 
+ 
+A5.5 
+Pemeriksa progres: satu untuk ketiga perusahaan atau per 
+perusahaan 
+ 
+ 
+A5.6 
+Siapa yang boleh menghapus data, perlu persetujuan siapa, dan 
+siapa yang boleh memulihkan 
+ 
+ 
+ 
+A.6 Kesediaan terlibat 
+Kode 
+Permohonan 
+Bersedia 
+/ Tidak 
+Keterangan 
+A6.1 
+Tinjauan daring (sekitar 26 Oktober 2026): 
+pengawas memeriksa model proses usulan, 
+matriks hak akses, dan sketsa layar yang 
+disusun dari hasil kunjungan ini, sekitar 30 
+menit 
+ 
+Media yang paling 
+memungkinkan (pesan, 
+panggilan video, surel): 
+A6.2 
+Kunjungan kedua (sekitar 4 November 2026): 
+pengawas melihat dan menilai tahap pertama 
+(akun per staf dan peran), sekitar 30 menit 
+ 
+Waktu yang paling 
+memungkinkan: 
+A6.3 
+Kunjungan ketiga (sekitar 19–20 November 
+2026): demo hasil pengembangan, lalu staf dari 
+tiap peran mencoba sistem (uji terima, sekitar 
+30–45 menit per orang) 
+ 
+Peran dan jumlah staf 
+yang dapat hadir:  
+Bila staf suatu peran 
+tidak dapat hadir, 
+apakah pengawas 
+bersedia menjalankan 
+skenario peran 
+tersebut? 
+A6.4 
+Salinan basis data teranonimkan dipakai di 
+lingkungan uji dan tidak dibagikan ke pihak lain 
+ 
+ 
+ 
+A.7 Persetujuan 
+Narasumber 
+(..........................................) 
+Peneliti 
+Muhammad Faidz Agustiawan 
+
+27 
+ 
+ 
+LAMPIRAN B RINGKASAN TEMUAN AWAL BASIS DATA DAN 
+KODE 
+Angka pada subbab 1.1 diperoleh dari dua sumber. Pertama, salinan basis data 
+PodoRukun Track per 12 Oktober 2026 ditelaah dengan skrip, dan hasilnya 
+disajikan dalam bentuk angka agregat tanpa mencantumkan data pribadi. Catatan 
+audit pada salinan tersebut mencakup 4 Agustus sampai 12 Oktober 2026. Kedua, 
+kode sumber sistem ditelaah untuk mengetahui pengendalian akses, pencatatan 
+audit, dan cara penghapusan data. Temuan dibedakan menjadi fakta, yaitu yang 
+langsung terbaca dari data atau kode, dan indikasi, yaitu pola yang mengarah pada 
+kesalahan tetapi belum membuktikannya. Indikasi akan dikonfirmasi pada 
+kunjungan pertama (Lampiran A). 
+B.1 Temuan 
+Masalah 
+Temuan 
+Cara memperoleh 
+Jenis 
+M1 
+Peran operasional staf hanya admin; 
+pembatasan data hanya per perusahaan 
+Penelaahan kode 
+pembatasan akses dan 
+otorisasi rute 
+Fakta 
+M1 
+410 progres, 2.324 foto, dan 1.488 
+pembayaran diisi melalui empat akun 
+admin 
+Penghitungan pengisi 
+pada tabel progres, 
+dokumentasi, dan 
+pembayaran 
+Fakta 
+M1 
+988 dari 1.001 catatan audit (99%) 
+tercatat atas nama akun admin 
+Penghitungan pelaku 
+pada tabel catatan audit 
+Fakta 
+M2 
+Progres yang disimpan langsung tampil 
+kepada pembeli dan memicu notifikasi, 
+termasuk saat diubah 
+Penelaahan kode layanan 
+progres 
+Fakta 
+M2 
+236 dari 410 progres pernah diubah 
+setelah dibuat; isi, alasan, dan pelaku 
+perubahan tidak diketahui 
+Perbandingan waktu 
+pembuatan dan waktu 
+perubahan terakhir 
+Fakta; 
+alasan 
+perubahan 
+belum 
+diketahui 
+M3 
+Catatan audit hanya mencakup 
+pembayaran, penjualan, dan pengguna; 
+progres dan foto tidak tercatat 
+Penghitungan jenis 
+entitas pada tabel 
+catatan audit dan 
+penelaahan kode 
+Fakta 
+M3 
+261 perubahan pembayaran tercatat 
+tanpa nilai lama; 74 penghapusan 
+pembayaran tanpa nominal yang 
+dihapus 
+Penelaahan isi catatan 
+audit 
+Fakta 
+M3 
+Dari 37 penghapusan pembayaran yang 
+waktu inputnya tercatat, 31 terjadi 
+kurang dari sehari setelah diinput 
+Perbandingan waktu 
+input dan waktu 
+penghapusan pada 
+catatan audit 
+Indikasi 
+koreksi 
+salah 
+input 
+
+28 
+ 
+ 
+Masalah 
+Temuan 
+Cara memperoleh 
+Jenis 
+M3 
+Penghapusan progres, foto, dan 
+pembayaran bersifat permanen 
+Penelaahan kode 
+penghapusan 
+Fakta 
+ 

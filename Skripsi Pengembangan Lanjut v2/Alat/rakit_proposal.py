@@ -210,6 +210,16 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             tunda_tabel = re.sub(r'^\*\*Tabel \d+\.\d+ (.*?)\*\*.*$', r'\1', s)
         elif re.match(r'^\*\*Gambar \d+\.\d+ ', s):
             tunda_gambar = re.sub(r'^\*\*Gambar (\d+\.\d+) (.*?)\*\*.*$', r'\1|\2', s)
+        elif s.startswith('![') and tunda_gambar:
+            no, judul = tunda_gambar.split('|')
+            berkas = os.path.join(GAMBAR, f'Gambar {no} {judul}.png')
+            p = doc.add_paragraph(style='Body Text')
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.keep_with_next = True
+            p.add_run().add_picture(berkas, width=Cm(TEXT_WIDTH / 1440 * 2.54))
+            caption(doc, 'Gambar', judul, posisi_atas=False)
+            laporan['gambar'] += 1
+            tunda_gambar = None
         elif s.startswith('```'):
             j = i + 1
             while not baris[j].strip().startswith('```'):

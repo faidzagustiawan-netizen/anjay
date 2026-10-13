@@ -1,0 +1,62 @@
+{
+  "Proposal Skripsi v2 - sitasi Mendeley": {
+    "pages": 34,
+    "figure_pdf_page": 21,
+    "hashes": {
+      "Proposal Skripsi v2 - sitasi Mendeley.docx": "59ae4a7ffe4608e7ae4ad55b145b5d402a2cb4402a9ee5adef446c0f72dbb9da",
+      "Proposal Skripsi v2 - sitasi Mendeley.pdf": "ae7e136d2f3cc06e759d9f06d3d72b6df73e66ab8fddbfe544135aad4b38b5c9"
+    },
+    "checks": {
+      "sitasi": 85,
+      "sumber_unik": 32,
+      "daftar_referensi": 32,
+      "rujukan_halaman": 40,
+      "sitasi_sekunder": 5,
+      "koreksi_sitasi": "13 Oktober 2026",
+      "penggantian_manual": 0,
+      "tanggal_akses_tercetak": 8,
+      "koreksi_bahasa": "13 Oktober 2026",
+      "halaman_pdf": 34,
+      "C5": "sudah diperbaiki",
+      "gaya": {
+        "id": "https://csl.mendeley.com/styles/816695391/filkom-ub-harvard-anglia-indonesia",
+        "title": "Harvard-Anglia - FILKOM UB v3.0 (Indonesia)",
+        "format": "author-date",
+        "defaultLocale": "en-GB",
+        "isLocaleCodeValid": true
+      },
+      "audit_diterapkan": true,
+      "gambar_incremental": true
+    }
+  },
+  "Proposal Skripsi v2 - sitasi Mendeley - pedoman Filkom": {
+    "pages": 34,
+    "figure_pdf_page": 21,
+    "hashes": {
+      "Proposal Skripsi v2 - sitasi Mendeley - pedoman Filkom.docx": "a2931987c7faace9dac70ef9807c7b76d2a0b1bf376534be716d3f15d52f713d",
+      "Proposal Skripsi v2 - sitasi Mendeley - pedoman Filkom.pdf": "6b92373c60414a302a7727c00a3604c8bf56053a828f4f506da4669179b85ec3"
+    },
+    "checks": {
+      "sitasi": 85,
+      "sumber_unik": 32,
+      "daftar_referensi": 32,
+      "rujukan_halaman": 40,
+      "sitasi_sekunder": 5,
+      "koreksi_sitasi": "13 Oktober 2026",
+      "penggantian_manual": 0,
+      "tanggal_akses_tercetak": 8,
+      "koreksi_bahasa": "13 Oktober 2026",
+      "halaman_pdf": 34,
+      "C5": "sudah diperbaiki",
+      "gaya": {
+        "id": "https://csl.mendeley.com/styles/816695391/filkom-ub-harvard-anglia-indonesia",
+        "title": "Harvard-Anglia - FILKOM UB v3.0 (Indonesia)",
+        "format": "author-date",
+        "defaultLocale": "en-GB",
+        "isLocaleCodeValid": true
+      },
+      "audit_diterapkan": true,
+      "gambar_incremental": true
+    }
+  }
+}

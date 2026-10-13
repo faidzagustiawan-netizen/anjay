@@ -35,14 +35,14 @@ Penelitian ini memakai model proses *incremental* (Pressman, 2010, pp.41-42). Mo
 
 | Model | Prasyarat menurut sumber | Keadaan kasus | Putusan |
 |---|---|---|---|
-| *Waterfall* | Kebutuhan terdefinisi baik dan cukup stabil; pekerjaan berjalan linear sampai selesai (Pressman, 2010, pp.39-41) | Integrasi dan pengujian dilakukan setelah seluruh implementasi, sedangkan rencana ini membutuhkan integrasi dan regresi bertahap pada sistem yang berjalan (S4) serta evaluasi produk inti sebelum fitur yang bergantung padanya dibangun (S5); iterasi yang diminta Panduan (S6) tidak tersedia | Kurang sesuai |
+| *Waterfall* | Kebutuhan terdefinisi baik dan cukup stabil; pekerjaan berjalan linear sampai selesai (Pressman, 2010, pp.39-41) | Alur linear kurang sesuai dengan rencana penyerahan, integrasi, dan regresi per inkremen (S4), serta evaluasi produk inti sebelum fitur berikutnya dibangun (S5). Iterasi dapat diakomodasi secara tidak langsung (p.40); S6 bukan dasar untuk meniadakan model ini | Kurang sesuai |
 | *Prototyping* | Pelanggan hanya menetapkan tujuan umum tanpa kebutuhan rinci, atau pengembang belum yakin pada bentuk interaksi (Pressman, 2010, p.43) | Kebutuhan sudah relatif jelas (S1); pengguna tidak dapat terlibat berulang (S2) | Kurang sesuai |
 | RAD | Empat unsur: dukungan manajemen, tim khusus (tim SWAT, *skilled with advanced tools*), metodologi, dan perangkat; paling sesuai untuk sistem besar (McLeod dan Schell, 2007, pp.203-208) | Satu pengembang tanpa tim khusus (S3); pengguna terbatas (S2) | Kurang sesuai |
 | *Spiral* | Analisis risiko yang menggerakkan setiap putaran, untuk banyak pemangku kepentingan (Boehm, 2001 disitasi dalam Pressman, 2010, p.45) | Skala dan risiko tidak menuntut analisis risiko formal per putaran | Kurang sesuai |
 | *Scrum*/*Extreme Programming* (XP) | *Product backlog*, *sprint* dalam kotak waktu, pertemuan harian (Pressman, 2010, p.83); pemrograman berpasangan (Pressman, 2010, p.76) | Tanpa tim dan pemilik produk (S3) | Kurang sesuai |
 | ***Incremental*** | Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya (Pressman, 2010, pp.41-42); sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010, p.42) | Sesuai S3 (satu pengembang, tenggat tetap), S4 (integrasi dan regresi per inkremen), S5 (urutan inkremen mengikuti ketergantungan), S1 dan S7 (analisis di awal, perubahan diserap antarinkremen), S6 (jumlah inkremen sesuai kasus) | **Dipilih** |
 
-*Waterfall* adalah pembanding terdekat karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih *incremental* adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) membuat model ini sangat berguna. Dalam rencana penelitian ini, setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Urutan linear *waterfall* menempatkan integrasi dan pengujian setelah seluruh implementasi sehingga kurang sesuai dengan kebutuhan regresi bertahap pada sistem yang berjalan. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan Aprilisa dan Aulia (2024) memakai model *prototyping* agar kebutuhan pengguna lebih dipahami melalui evaluasi prototipe berulang.
+*Waterfall* adalah pembanding terdekat karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih *incremental* adalah S3: pengembangan dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010, p.42) membuat model ini sangat berguna. Dalam rencana penelitian ini, setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. *Waterfall* dapat mengakomodasi iterasi secara tidak langsung (Pressman, 2010, p.40), tetapi rencana penelitian ini membutuhkan penyerahan, integrasi, dan regresi per inkremen pada sistem yang berjalan. Alasan kedua adalah evaluasi produk inti: inkremen pertama, yaitu akun per staf dan peran, menjadi dasar seluruh inkremen berikutnya sehingga evaluasinya oleh pengguna masih dapat mengubah rencana dua inkremen sesudahnya (Pressman, 2010, p.41). Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan Aprilisa dan Aulia (2024) memakai model *prototyping* agar kebutuhan pengguna lebih dipahami melalui evaluasi prototipe berulang.
 
 Karena hasil pengembangan tidak dipasang di produksi (3.2), penyerahan setiap inkremen berarti pemasangan di lingkungan uji yang diikuti evaluasi (2.6). Dalam siklus inkremen, evaluasi pengguna terjadi pada kunjungan kedua: pengawas mengevaluasi inkremen pertama sebagai produk inti, dan hasilnya menjadi dasar rencana dua inkremen berikutnya. Rincian ketiga kunjungan dan tinjauan daring disajikan pada 3.2. Setiap inkremen dinyatakan selesai bila tiga syarat terpenuhi:
 
@@ -50,9 +50,17 @@ Karena hasil pengembangan tidak dipasang di produksi (3.2), penyerahan setiap in
 2. seluruh uji regresi atas fitur lama lulus;
 3. hasil inkremen telah dievaluasi dan masukannya dicatat sebagai bahan rencana inkremen berikutnya: inkremen pertama dievaluasi pengawas pada kunjungan kedua, sedangkan setiap inkremen ditelaah pembimbing dan dicatat pada lembar bimbingan.
 
-Alur penelitian ditunjukkan pada Gambar 3.1. Analisis kebutuhan dilakukan sekali untuk seluruh fitur, lalu tiga inkremen dijalankan berurutan sesuai ketergantungan fitur pada Tabel 1.1.
+Gambar 3.1 memperlihatkan model *incremental* menurut Pressman. Setiap inkremen menjalankan komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan sehingga fungsionalitas perangkat lunak bertambah secara bertahap. Dalam penelitian ini, tiga inkremen mengikuti pembagian fitur pada Tabel 1.1; analisis kebutuhan seluruh fitur dilakukan di awal dan hasil evaluasi menjadi masukan bagi rencana inkremen berikutnya.
 
-**Gambar 3.1 Alur penelitian** [akan digambar ulang sebagai gambar]
+**Gambar 3.1 Model incremental**
+
+![Model incremental asli Pressman](Gambar/Gambar 3.1 Model incremental.png)
+
+Sumber: Pressman (2010, p.42), Figure 2.5.
+
+Alur penelitian secara keseluruhan, termasuk kunjungan perusahaan, uji terima, dan analisis perbandingan, ditunjukkan pada Gambar 3.2.
+
+**Gambar 3.2 Alur penelitian**
 
 ```mermaid
 flowchart TD
@@ -75,7 +83,7 @@ flowchart TD
 Data dikumpulkan dengan empat cara:
 
 1. Penelaahan basis data. Salinan basis data per 12 Oktober 2026 ditelusuri untuk mengukur pemakaian akun, cakupan catatan audit, dan penghapusan data. Ringkasan cara dan hasil awalnya disajikan pada Lampiran B, rinciannya pada Bab 4.
-2. Penelaahan dokumen dan kode sistem. Kode sumber PodoRukun Track ditelaah untuk mengetahui pengendalian akses dan pencatatan audit yang sudah ada, serta titik integrasi fitur baru.
+2. Penelaahan dokumen dan kode sistem. Dokumen skema basis data (DatabaseSchema.md), spesifikasi API (APISpecification.md), dan arsitektur sistem (SystemArchitecture.md) ditelaah untuk memahami struktur data, antarmuka layanan, serta pengendalian akses dan pencatatan audit. Isinya dicocokkan dengan kode sumber dan salinan basis data untuk memastikan kondisi implementasi serta menentukan titik integrasi fitur baru.
 3. Sesi konfirmasi dan validasi. Pengawas pada perusahaan utama mengisi lembar konfirmasi (Lampiran A), yang memuat pembagian tugas, pemeriksaan progres, penghapusan data, pernyataan atas masalah, konfirmasi model proses *as-is*, arah perbaikan, dan kesediaan terlibat. Rancangan usulan kemudian divalidasi melalui tinjauan daring.
 4. Evaluasi per inkremen. Masukan pengawas atas inkremen pertama (kunjungan kedua) dan masukan pembimbing atas setiap inkremen dicatat dan dipakai sebagai bahan rencana inkremen berikutnya.
 
