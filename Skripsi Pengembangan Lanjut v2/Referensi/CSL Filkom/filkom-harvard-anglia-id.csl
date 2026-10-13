@@ -15,13 +15,13 @@
     </contributor>
     <category citation-format="author-date"/>
     <summary>Adaptasi bahasa Indonesia dan format peraturan/standar berdasarkan Panduan Skripsi FILKOM UB v3.0, bagian 3.6.6.3. Diturunkan dari Harvard Anglia Ruskin; atribusi dan lisensi asli dipertahankan.</summary>
-    <updated>2026-10-12T00:00:00+07:00</updated>
+    <updated>2026-10-13T00:00:00+07:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale xml:lang="en">
     <terms>
       <term name="interview">interview by</term>
-    <term name="and">dan</term><term name="available at">tersedia di</term><term name="accessed">diakses</term><term name="in">dalam</term><term name="month-01" form="long">Januari</term><term name="month-02" form="long">Februari</term><term name="month-03" form="long">Maret</term><term name="month-04" form="long">April</term><term name="month-05" form="long">Mei</term><term name="month-06" form="long">Juni</term><term name="month-07" form="long">Juli</term><term name="month-08" form="long">Agustus</term><term name="month-09" form="long">September</term><term name="month-10" form="long">Oktober</term><term name="month-11" form="long">November</term><term name="month-12" form="long">Desember</term></terms>
+    <term name="and">dan</term><term name="available at">tersedia di</term><term name="accessed">diakses</term><term name="in">dalam</term><term name="translator" form="verb"><single>diterjemahkan dari Bahasa Inggris oleh</single><multiple>diterjemahkan dari Bahasa Inggris oleh</multiple></term><term name="month-01" form="long">Januari</term><term name="month-02" form="long">Februari</term><term name="month-03" form="long">Maret</term><term name="month-04" form="long">April</term><term name="month-05" form="long">Mei</term><term name="month-06" form="long">Juni</term><term name="month-07" form="long">Juli</term><term name="month-08" form="long">Agustus</term><term name="month-09" form="long">September</term><term name="month-10" form="long">Oktober</term><term name="month-11" form="long">November</term><term name="month-12" form="long">Desember</term></terms>
   </locale>
   <macro name="cite-author">
     <choose>
@@ -147,7 +147,7 @@
     </group>
   </macro>
   <macro name="translator">
-    <names variable="translator">
+    <names variable="translator" suffix=".">
       <label form="verb" text-case="capitalize-first" suffix=" "/>
       <name and="text" delimiter-precedes-last="never" initialize-with="."/>
     </names>
@@ -367,7 +367,7 @@
       </if>
       <else>
         <names variable="author">
-          <name form="short" and="text" sort-separator=", " initialize-with="." delimiter-precedes-last="never" delimiter=", "/>
+          <name form="short" and="text" sort-separator=", " initialize-with="." delimiter-precedes-last="never" delimiter-precedes-et-al="always" delimiter=", "/>
           <substitute>
             <names variable="editor"/>
             <text macro="anon" text-case="capitalize-first"/>

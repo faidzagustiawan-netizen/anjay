@@ -65,7 +65,7 @@ Catatan: berbeda dengan v1, uji terima dan analisis perbandingan **wajib** di v2
 |---|---|---|
 | OMG (2013) BPMN 2.0.2 | notasi proses bisnis | standar, dikecualikan dari batas tahun |
 | Pressman (2010) edisi 7 | model proses, UML (App. 1 hlm. 841-862), black box (hlm. 497-498), V&V (hlm. 450-451) | buku teks; halaman sudah terverifikasi |
-| McLeod dan Schell (2008) | kandidat SDLC (prototipe evolusioner, RAD, berfase), hlm. 200-209 | foto halaman ada |
+| McLeod dan Schell (2007; terjemahan 2008) | kandidat SDLC (prototipe evolusioner, RAD, berfase), hlm. 200-209 | foto halaman ada |
 | Clarke dan O'Connor (2012) | kerangka pemilihan SDLC | jurnal >10 tahun; perlu izin pengecualian atau pengganti terbaru |
 | Motiwalla dan Thompson (2012) | sistem enterprise, kemungkinan pengendalian internal | buku; isi belum dibaca untuk v2 |
 | Herdiansah dkk. (2025) | penelitian terdahulu monitoring pembangunan | JIKA 9(4) |
