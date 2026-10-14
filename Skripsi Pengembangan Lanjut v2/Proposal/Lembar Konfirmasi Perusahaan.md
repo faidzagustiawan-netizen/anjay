@@ -44,9 +44,9 @@ Catatan untuk narasumber: hasil pengembangan dipakai untuk keperluan skripsi dan
 
 | Kode | Masalah | Sesuai / Tidak sesuai | Catatan |
 |---|---|---|---|
-| D1 | M1: Semua staf memakai peran admin yang sama, dan tindakan tercatat atas nama akun, bukan orang | | |
-| D2 | M2: Sistem belum mewajibkan dan merekam pemeriksaan orang kedua sebelum progres diterbitkan | | |
-| D3 | M3: Perubahan progres dan foto tidak tercatat, perubahan pembayaran tidak menyimpan nilai lama, dan data yang dihapus tidak dapat dipulihkan | | |
+| D1 | Semua staf memakai peran admin yang sama, dan tindakan tercatat atas nama akun, bukan orang | | |
+| D2 | Sistem belum mewajibkan dan merekam pemeriksaan orang kedua sebelum progres diterbitkan | | |
+| D3 | Perubahan progres dan foto tidak tercatat, perubahan pembayaran tidak menyimpan nilai lama, dan data yang dihapus tidak dapat dipulihkan | | |
 
 ## E. Konfirmasi kondisi saat ini dan arah perbaikan
 

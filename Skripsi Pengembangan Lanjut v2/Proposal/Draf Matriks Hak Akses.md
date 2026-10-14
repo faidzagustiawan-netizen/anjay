@@ -29,49 +29,49 @@ Keterangan pemakaian (basis data 12 Oktober 2026): 5 akun `admin` dipakai bersam
 
 ### Peran usulan
 
-| Kode | Peran | Dipegang oleh | Status |
-|---|---|---|---|
-| TT | Tim teknis | staf lapangan/teknik | [konfirmasi A2] |
-| KEU | Keuangan | staf keuangan | [konfirmasi A2] |
-| PMS | Pemasaran | staf pemasaran/penjualan | [konfirmasi A2] |
-| PRK | Pemeriksa | pengawas perusahaan utama | [konfirmasi B2] |
-| DIR | Direksi/owner | peran `direksi` dan `owner` yang ada | tetap, hanya baca |
-| ADM | Admin sistem | peran `super_admin` yang ada | tetap; mengelola akun, peran, dan penugasan |
-| PB | Pembeli | peran `customer` yang ada | tetap |
+| Peran | Dipegang oleh | Status |
+|---|---|---|
+| Tim teknis | staf lapangan/teknik | [konfirmasi A2] |
+| Keuangan | staf keuangan | [konfirmasi A2] |
+| Pemasaran | staf pemasaran/penjualan | [konfirmasi A2] |
+| Pemeriksa | pengawas perusahaan utama | [konfirmasi B2] |
+| Direksi/owner | peran `direksi` dan `owner` yang ada | tetap, hanya baca |
+| Admin sistem | peran `super_admin` yang ada | tetap; mengelola akun, peran, dan penugasan |
+| Pembeli | peran `customer` yang ada | tetap |
 
-Aksi pada kolom diberi kode: **A** ajukan, **S** setujui atau kembalikan, **P** pulihkan.
+Selain **B** dan **T**, isi sel memakai lambang aksi: **A** ajukan, **S** setujui atau kembalikan, **P** pulihkan.
 
 ### Matriks
 
-| Modul dan aksi | TT | KEU | PMS | PRK | DIR | ADM | PB | Fitur |
+| Modul dan aksi | Tim teknis | Keuangan | Pemasaran | Pemeriksa | Direksi/owner | Admin sistem | Pembeli | Fitur |
 |---|---|---|---|---|---|---|---|---|
-| Progres: ajukan baru atau revisi | A¹ | – | – | – | – | – | – | F3 |
-| Progres: setujui atau kembalikan (terbit saat disetujui) | – | – | – | S² | – | – | – | F3 |
-| Progres: baca | B¹ | – | B¹ | B | B | B | B (terbit, unit miliknya) | F3 |
-| Foto dokumentasi: unggah sebagai bagian ajuan progres | A¹ | – | – | – | – | – | – | F3 |
-| Pembayaran: catat dan ubah | – | T¹ | – | – | – | – | – | F1, F5 |
-| Pembayaran, progres, foto: hapus (hapus sementara) | A¹ | A¹ | – | S | – | – | – | F4 [konfirmasi C2] |
-| Data terhapus: pulihkan | – | – | – | P | – | P | – | F4 [konfirmasi C3] |
-| Kepemilikan unit, serah terima, retensi | – | – | T¹ | – | B | – | B (miliknya) | F1 |
-| Akun pembeli | – | – | T | – | – | T | – | F1 |
-| Proyek, klaster, unit, jadwal pembangunan | T¹ | – | – | – | B | T | – | F1 [konfirmasi A2] |
-| Akun staf, peran, penugasan proyek | – | – | – | – | – | T³ | – | F1, F2 |
-| Catatan audit: baca | – | – | – | B | B | B | – | F5 [konfirmasi C4] |
-| Catatan audit: ubah atau hapus | – | – | – | – | – | – | – | F5 |
+| Progres: ajukan baru atau revisi | A¹ | – | – | – | – | – | – | Alur verifikasi progres |
+| Progres: setujui atau kembalikan (terbit saat disetujui) | – | – | – | S² | – | – | – | Alur verifikasi progres |
+| Progres: baca | B¹ | – | B¹ | B | B | B | B (terbit, unit miliknya) | Alur verifikasi progres |
+| Foto dokumentasi: unggah sebagai bagian ajuan progres | A¹ | – | – | – | – | – | – | Alur verifikasi progres |
+| Pembayaran: catat dan ubah | – | T¹ | – | – | – | – | – | Akun per staf dan matriks hak akses; jejak audit |
+| Pembayaran, progres, foto: hapus (hapus sementara) | A¹ | A¹ | – | S | – | – | – | Penghapusan yang dapat dipulihkan [konfirmasi C2] |
+| Data terhapus: pulihkan | – | – | – | P | – | P | – | Penghapusan yang dapat dipulihkan [konfirmasi C3] |
+| Kepemilikan unit, serah terima, retensi | – | – | T¹ | – | B | – | B (miliknya) | Akun per staf dan matriks hak akses |
+| Akun pembeli | – | – | T | – | – | T | – | Akun per staf dan matriks hak akses |
+| Proyek, klaster, unit, jadwal pembangunan | T¹ | – | – | – | B | T | – | Akun per staf dan matriks hak akses [konfirmasi A2] |
+| Akun staf, peran, penugasan proyek | – | – | – | – | – | T³ | – | Akun per staf dan matriks hak akses; penugasan staf per proyek |
+| Catatan audit: baca | – | – | – | B | B | B | – | Jejak audit [konfirmasi C4] |
+| Catatan audit: ubah atau hapus | – | – | – | – | – | – | – | Jejak audit |
 
-¹ Hanya untuk proyek yang ditugaskan kepada staf tersebut (F2).
-² Ditolak bila pemeriksa adalah pengaju ajuan yang sama (pemisahan tugas dinamis, 2.3). Seseorang boleh memegang TT dan PRK sekaligus, tetapi tidak dapat menyetujui ajuannya sendiri.
-³ ADM tidak boleh merangkap peran operasional (pemisahan tugas statis, 2.3), agar pengelola akun tidak dapat memberi dirinya hak mengubah data.
+¹ Hanya untuk proyek yang ditugaskan kepada staf tersebut (penugasan staf per proyek).
+² Ditolak bila pemeriksa adalah pengaju ajuan yang sama (pemisahan tugas dinamis, 2.3). Seseorang boleh memegang peran tim teknis dan pemeriksa sekaligus, tetapi tidak dapat menyetujui ajuannya sendiri.
+³ Admin sistem tidak boleh merangkap peran operasional (pemisahan tugas statis, 2.3), agar pengelola akun tidak dapat memberi dirinya hak mengubah data.
 
 ### Aturan yang menyertai
 
-1. Setiap aksi tulis, hapus, setujui, kembalikan, dan pulihkan dicatat di jejak audit beserta pelaku, waktu, nilai lama, dan nilai baru (F5).
+1. Setiap aksi tulis, hapus, setujui, kembalikan, dan pulihkan dicatat di jejak audit beserta pelaku, waktu, nilai lama, dan nilai baru (jejak audit).
 2. Progres yang sudah terbit tidak diubah langsung; perubahan diajukan sebagai revisi dan melewati pemeriksaan lagi. Notifikasi dikirim hanya saat ajuan disetujui.
 3. Lima akun `admin` bersama dinonaktifkan setelah akun per staf dibuat (keputusan data lama, Kerangka 4.5).
 
 ## C. Pertanyaan untuk kunjungan 1 (sudah dipindah ke lembar konfirmasi E3-E6)
 
-1. Apakah pembagian peran TT, KEU, PMS, dan PRK sesuai bidang yang ada? Adakah bidang lain?
+1. Apakah pembagian peran tim teknis, keuangan, pemasaran, dan pemeriksa sesuai bidang yang ada? Adakah bidang lain?
 2. Siapa yang mengelola data proyek, klaster, unit, dan jadwal pembangunan?
 3. Apakah pemeriksa memeriksa seluruh proyek di ketiga perusahaan, atau perlu pemeriksa per perusahaan?
 4. Apakah penghapusan oleh staf perlu disetujui pemeriksa, dan siapa yang boleh memulihkan?

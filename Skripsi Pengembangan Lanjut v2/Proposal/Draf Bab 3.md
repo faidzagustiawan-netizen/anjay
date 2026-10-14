@@ -127,29 +127,29 @@ Perbandingan dilakukan secara deskriptif pada dua versi sistem di lingkungan uji
 
 **Tabel 3.2 Definisi ukuran perbandingan**
 
-| Kode | Ukuran | Unit pengamatan | Cara menghitung | Bukti | Target sistem baru |
-|---|---|---|---|---|---|
-| U1 | Keterlacakan tindakan ke orang | Setiap aksi tulis, hapus, setujui, dan pulihkan dalam skenario | Aksi yang tercatat atas identitas perorangan dibagi seluruh aksi | Catatan audit | 100% |
-| U2 | Progres yang terbit tanpa persetujuan tercatat | Setiap ajuan progres baru dan revisi dalam skenario | Jumlah yang tampil kepada pembeli tanpa persetujuan tercatat dari pengguna selain pengaju; sebagai pengimbang, dihitung juga ajuan disetujui yang berhasil tampil dan memicu notifikasi | Status progres, catatan audit, tampilan pembeli, notifikasi | 0 tanpa persetujuan; 100% ajuan disetujui tampil dan memicu notifikasi |
-| U3 | Cakupan audit | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Pasangan yang menghasilkan catatan lengkap dibagi seluruh pasangan. Catatan lengkap berisi pelaku dan waktu, ditambah nilai baru untuk pembuatan, nilai lama dan baru untuk perubahan, nilai lama untuk penghapusan, serta identitas data untuk persetujuan dan pemulihan | Catatan audit | 100% |
-| U4 | Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Penghapusan yang dapat dipulihkan dengan isi dan relasi utuh dibagi seluruh penghapusan; penghapusan tanpa persetujuan harus ditolak | Data sebelum dan sesudah pemulihan | 100% |
-| U5 | Penolakan aksi di luar hak | Kombinasi peran, aksi, dan proyek yang dilarang matriks hak akses dan penugasan, termasuk aksi yang sah bagi suatu peran tetapi dilakukan pada proyek yang tidak ditugaskan | Aksi yang ditolak dibagi seluruh aksi terlarang yang dicoba | Respons sistem, catatan audit | 100% |
+| Ukuran | Unit pengamatan | Cara menghitung | Bukti | Target sistem baru |
+|---|---|---|---|---|
+| Keterlacakan tindakan ke orang | Setiap aksi tulis, hapus, setujui, dan pulihkan dalam skenario | Aksi yang tercatat atas identitas perorangan dibagi seluruh aksi | Catatan audit | 100% |
+| Progres yang terbit tanpa persetujuan tercatat | Setiap ajuan progres baru dan revisi dalam skenario | Jumlah yang tampil kepada pembeli tanpa persetujuan tercatat dari pengguna selain pengaju; sebagai pengimbang, dihitung juga ajuan disetujui yang berhasil tampil dan memicu notifikasi | Status progres, catatan audit, tampilan pembeli, notifikasi | 0 tanpa persetujuan; 100% ajuan disetujui tampil dan memicu notifikasi |
+| Cakupan audit | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Pasangan yang menghasilkan catatan lengkap dibagi seluruh pasangan. Catatan lengkap berisi pelaku dan waktu, ditambah nilai baru untuk pembuatan, nilai lama dan baru untuk perubahan, nilai lama untuk penghapusan, serta identitas data untuk persetujuan dan pemulihan | Catatan audit | 100% |
+| Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Penghapusan yang dapat dipulihkan dengan isi dan relasi utuh dibagi seluruh penghapusan; penghapusan tanpa persetujuan harus ditolak | Data sebelum dan sesudah pemulihan | 100% |
+| Penolakan aksi di luar hak | Kombinasi peran, aksi, dan proyek yang dilarang matriks hak akses dan penugasan, termasuk aksi yang sah bagi suatu peran tetapi dilakukan pada proyek yang tidak ditugaskan | Aksi yang ditolak dibagi seluruh aksi terlarang yang dicoba | Respons sistem, catatan audit | 100% |
 
-Dasar penurunan U1–U5 disajikan pada Tabel 3.3. Definisi, rumus, dan target pada Tabel 3.2 merupakan operasionalisasi peneliti untuk kasus ini. Tujuan kontrol mengikuti teori pada subbab 2.3–2.5 dan kebutuhan bisnis yang dikonfirmasi pada Bab 4. Target sistem baru ditetapkan sebagai kriteria keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST.
+Dasar penurunan kelima ukuran tersebut disajikan pada Tabel 3.3. Definisi, rumus, dan target pada Tabel 3.2 merupakan operasionalisasi peneliti untuk kasus ini. Tujuan kontrol mengikuti teori pada subbab 2.3–2.5 dan kebutuhan bisnis yang dikonfirmasi pada Bab 4. Target sistem baru ditetapkan sebagai kriteria keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST.
 
 **Tabel 3.3 Dasar penurunan ukuran perbandingan**
 
-| Kode | Dasar | Penurunan menjadi kriteria |
+| Ukuran | Dasar | Penurunan menjadi kriteria |
 |---|---|---|
-| U1 | Identitas unik (NIST IA-2) dan identitas pelaku audit (AU-3); subbab 2.4–2.5. | Aksi dapat dikaitkan dengan akun perorangan dan staf pemiliknya, bukan hanya akun bersama. |
-| U2 | Pemisahan tugas (NIST AC-5), pemisahan tugas dinamis (subbab 2.3), dan kebutuhan verifikasi F3. | Pengaju dan penyetuju berbeda; progres baru atau revisi hanya tampil dan memicu notifikasi setelah persetujuan tercatat. |
-| U3 | Isi catatan audit (NIST AU-3), keterlacakan kejadian (OWASP ASVS 7.1.4), dan kebutuhan F5; subbab 2.5. | Cakupan dihitung atas pasangan entitas–operasi yang ditetapkan; kelengkapan mencakup pelaku, waktu, serta data perubahan sesuai operasi pada Tabel 3.2. |
-| U4 | Kebutuhan pemulihan F4 untuk masalah penghapusan permanen M3; subbab 1.1 dan 2.5. | Data yang dihapus dalam masa simpan dapat dipulihkan dengan isi dan relasi utuh; penghapusan tanpa persetujuan ditolak. |
-| U5 | Hak minimum (NIST AC-6), OWASP ASVS 4.1.3 dan 4.2.1, serta kebutuhan peran dan penugasan F1–F2; subbab 2.4. | Aksi terlarang menurut kombinasi peran, aksi, dan proyek ditolak; percobaan di luar proyek penugasan termasuk cakupan. |
+| Keterlacakan tindakan ke orang | Identitas unik (NIST IA-2) dan identitas pelaku audit (AU-3); subbab 2.4–2.5. | Aksi dapat dikaitkan dengan akun perorangan dan staf pemiliknya, bukan hanya akun bersama. |
+| Progres yang terbit tanpa persetujuan tercatat | Pemisahan tugas (NIST AC-5), pemisahan tugas dinamis (subbab 2.3), dan kebutuhan alur verifikasi progres. | Pengaju dan penyetuju berbeda; progres baru atau revisi hanya tampil dan memicu notifikasi setelah persetujuan tercatat. |
+| Cakupan audit | Isi catatan audit (NIST AU-3), keterlacakan kejadian (OWASP ASVS 7.1.4), dan kebutuhan jejak audit; subbab 2.5. | Cakupan dihitung atas pasangan entitas–operasi yang ditetapkan; kelengkapan mencakup pelaku, waktu, serta data perubahan sesuai operasi pada Tabel 3.2. |
+| Pemulihan penghapusan | Kebutuhan penghapusan yang dapat dipulihkan untuk mengatasi penghapusan permanen; subbab 1.1 dan 2.5. | Data yang dihapus dalam masa simpan dapat dipulihkan dengan isi dan relasi utuh; penghapusan tanpa persetujuan ditolak. |
+| Penolakan aksi di luar hak | Hak minimum (NIST AC-6), OWASP ASVS 4.1.3 dan 4.2.1, serta kebutuhan matriks hak akses dan penugasan staf per proyek; subbab 2.4. | Aksi terlarang menurut kombinasi peran, aksi, dan proyek ditolak; percobaan di luar proyek penugasan termasuk cakupan. |
 
-Untuk U5, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji; hasil tersebut tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan.
+Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji; hasil tersebut tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan.
 
-U2 mengukur persetujuan yang tercatat, bukan mutu pemeriksaan isi. Sistem tidak dapat membuktikan bahwa pemeriksa memeriksa isi progres sehingga hal ini diperlakukan sebagai keterbatasan.
+Ukuran progres yang terbit tanpa persetujuan tercatat mengukur persetujuan yang tercatat, bukan mutu pemeriksaan isi. Sistem tidak dapat membuktikan bahwa pemeriksa memeriksa isi progres sehingga hal ini diperlakukan sebagai keterbatasan.
 
 Untuk menguji apakah kemampuan tersebut menahan kesalahan, perbandingan juga memakai skenario kesalahan yang disusun dari pola kesalahan pada basis data (Bab 4), dan setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara; langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem:
 
