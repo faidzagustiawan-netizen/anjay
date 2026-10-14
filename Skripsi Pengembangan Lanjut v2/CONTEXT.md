@@ -84,7 +84,7 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - **Inkremen:** 1 = F1 + F2 (M1, fondasi); 2 = F3 (M2); 3 = F5 + F4 (M3). **F6 dikeluarkan**, masuk saran di Bab Penutup.
 - **Syarat selesai inkremen:** kasus uji black box lulus (terotomasi) + regresi lulus + evaluasi dicatat sebagai rencana inkremen berikutnya (inkremen 1 oleh pengawas di kunjungan 2; semua inkremen ditelaah pembimbing).
 - **Tiga kunjungan** (diperbarui 12 Oktober): (1) 21-23 Okt konfirmasi as-is dan kebutuhan saja; BPMN to-be, matriks hak akses, dan sketsa layar disusun sesudahnya lalu ditinjau pengawas secara daring ±26 Okt (to-be tidak dibawa ke kunjungan 1 agar tidak menggiring jawaban); (2) ±4 Nov evaluasi inkremen 1 (produk inti) oleh pengawas + tinjauan sketsa F3; (3) ±19-20 Nov demo seluruh inkremen + uji terima per peran. Luring.
-- **Semua kunjungan ke perusahaan utama saja** (7 Oktober): pengawasnya mewakili ketiga perusahaan dan sudah memantau audit. Pengawas = kandidat peran pemeriksa (F3) dan pembaca jejak audit (F5); pastikan di butir B2 dan C4.
+- **Semua kunjungan ke perusahaan utama saja** (7 Oktober): pengawasnya mewakili ketiga perusahaan dan sudah memantau audit. Pengawas = kandidat peran pemeriksa (F3) dan pembaca jejak audit (F5); pastikan di butir A2.2 dan A3.4.
 - **Tenggat:** Bab 4 selesai ±27 Oktober; **Bab 6 selesai ±27 November** (satu inkremen = satu minggu, jadwal di Draf Bab 3 Tabel 3.4).
 - **Alat:** Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5; Java 21 sudah ada).
 - **Integrasi** dibuktikan pada salinan kode dan basis data sistem berjalan (migrasi data lama + uji regresi).

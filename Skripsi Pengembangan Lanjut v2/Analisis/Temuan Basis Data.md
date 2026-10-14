@@ -40,7 +40,7 @@ Dibatalkan setelah dicek: penurunan persentase antarcatatan (71 kasus) **bukan k
 | Penghapusan pembayaran (permanen) | 43 | Fakta |
 | Dihapus ≤1 hari setelah dibuat | 30 dari 43 (70%) | Fakta waktu; **indikasi** koreksi |
 | Pemasangan dengan pengganti (dihitung ulang): penghapusan yang pembuatannya tercatat di audit | 32 dari 43 (11 dibuat sebelum audit berjalan) | Fakta |
-| Dari 32 itu, ada pembayaran baru untuk kepemilikan yang sama ≤24 jam setelah penghapusan | 13: nominal sama 3, nominal berbeda 10; 19 tanpa pengganti | **Indikasi** koreksi nominal; kedekatan waktu belum membuktikan pembayaran baru adalah pengganti. Perlu konfirmasi C5 |
+| Dari 32 itu, ada pembayaran baru untuk kepemilikan yang sama ≤24 jam setelah penghapusan | 13: nominal sama 3, nominal berbeda 10; 19 tanpa pengganti | **Indikasi** koreksi nominal; kedekatan waktu belum membuktikan pembayaran baru adalah pengganti. Perlu konfirmasi A3.5 |
 | Nominal pembayaran yang dihapus tercatat di audit | 0 dari 43 | Fakta: nilai yang dihapus tidak dapat diketahui atau dipulihkan |
 | Perubahan pembayaran yang tercatat | 141, hanya memuat `jumlah_bayar_baru`, **tanpa nilai lama** | Fakta |
 | Pembayaran kembar (kepemilikan, nominal, dan tanggal sama) | 7 | Perlu konfirmasi (dobel input atau cicilan sah) |
@@ -60,14 +60,14 @@ Salinan kode di `D:\PodoRukun\Podorukuntrack\backend` (tanpa git; berkas terakhi
 | Penghapusan fisik (`DELETE FROM`) untuk progres, dokumentasi, pembayaran, dan kepemilikan; komentar pengembang sendiri menyebut "tidak ada soft delete maupun audit log untuk memulihkannya" | `progress.repository.js:267`, `documentation.repository.js:185`, `assignment.repository.js:262-268, 351, 635, 694` |
 | Notifikasi dikirim saat progres dibuat **dan** saat tahap atau persentasenya diubah | `progress.service.js:45, 58-81` |
 
-Jadi sistem belum dapat membatasi tindakan berdasarkan bidang dan proyek, belum mewajibkan dan merekam pemeriksaan sebelum publikasi, dan belum menelusuri perubahan progres dan foto. Akun per orang tetap berguna untuk identifikasi, tetapi dengan peran yang ada tidak membatasi hak ubah dan hapus antarbidang. Mengapa perusahaan berbagi akun tidak dapat disimpulkan dari kode; ditanyakan pada butir A4.
+Jadi sistem belum dapat membatasi tindakan berdasarkan bidang dan proyek, belum mewajibkan dan merekam pemeriksaan sebelum publikasi, dan belum menelusuri perubahan progres dan foto. Akun per orang tetap berguna untuk identifikasi, tetapi dengan peran yang ada tidak membatasi hak ubah dan hapus antarbidang. Mengapa perusahaan berbagi akun tidak dapat disimpulkan dari kode; ditanyakan pada butir A1.4.
 
 ## 4. Implikasi untuk naskah
 
 1. **Rumusan urgensi yang dipertahankan:** sistem telah mendukung kegiatan operasional, tetapi mekanisme pengendaliannya belum memadai untuk membatasi tindakan berdasarkan tanggung jawab, mewajibkan pemeriksaan sebelum publikasi, dan menelusuri perubahan data. Pengembangan diarahkan untuk menegakkan dan merekam kontrol tersebut melalui sistem. Urgensi tidak bergantung pada bukti kerugian; indikasi koreksi pembayaran dan perubahan progres pascaterbit hanya dipakai sebagai konteks operasional, dengan kata "indikasi".
 2. **Penyebab M1 (aspek 4-5):** keterbatasan sistem terverifikasi dari kode (satu peran operasional, tanpa penugasan per proyek). Alasan perusahaan berbagi akun harus dari wawancara (A4), bukan disimpulkan.
 3. **M3:** audit yang ada tidak menyimpan nilai lama maupun nominal yang dihapus, dan tidak mencakup progres serta foto (fakta).
-4. **M2:** tulis "sistem belum mewajibkan dan merekam pemeriksaan sebelum publikasi", bukan "100% progres tidak diperiksa", sampai butir B1 memastikan tidak ada pemeriksaan di luar sistem.
+4. **M2:** tulis "sistem belum mewajibkan dan merekam pemeriksaan sebelum publikasi", bukan "100% progres tidak diperiksa", sampai butir A2.1 memastikan tidak ada pemeriksaan di luar sistem.
 5. **Klaim hukum:** peraturan dipakai sebagai konteks kewajiban (informasi kemajuan pembangunan, perekaman pemrosesan data pribadi) dengan pasal yang tepat, bukan sebagai dasar bahwa fitur tertentu diwajibkan.
 6. Pertanyaan tambahan untuk kunjungan 1: apa yang biasanya diubah pada progres yang sudah terbit; arti tanggal progres yang lebih maju dari tanggal input; apakah satu foto memang dipakai untuk beberapa unit; penyebab pembayaran dihapus lalu diinput ulang.
 

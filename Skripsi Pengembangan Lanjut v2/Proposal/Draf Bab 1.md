@@ -3,7 +3,7 @@
 <!--
 Draf 2, 7 Oktober 2026 (8 temuan penilaian diterapkan). Ditulis dari "Kerangka Bab 1-4.md".
 Penanda VERIFIKASI KODE sudah ditutup 12 Oktober 2026 (Analisis/Temuan Basis Data.md bagian 4a).
-Draf 3, 12 Oktober 2026: paragraf 3-4 diperbarui dengan temuan kode dan basis data (Analisis/Temuan Basis Data.md). Penanda KONFIRMASI diganti kalimat "akan dikonfirmasi pada kunjungan pertama"; butir lembar konfirmasi terkait: A1, A4, B1, B4, C1, C5. Angka indikasi (198 progres berubah, 30 penghapusan cepat) ditulis sebagai indikasi, bukan bukti kesalahan.
+Draf 3, 12 Oktober 2026: paragraf 3-4 diperbarui dengan temuan kode dan basis data (Analisis/Temuan Basis Data.md). Penanda KONFIRMASI diganti kalimat "akan dikonfirmasi pada kunjungan pertama"; butir lembar konfirmasi terkait: A1.1, A1.4, A2.1, A2.4, A3.1, A3.5. Angka indikasi (198 progres berubah, 30 penghapusan cepat) ditulis sebagai indikasi, bukan bukti kesalahan.
 Seluruh sitasi sudah dicocokkan ke PDF-nya (halaman tercetak):
 - Kim, et al. (2020) hlm. 165-166; Joint Task Force (2020) hlm. 22 (AC-2(9)), 36 (AC-5), 67 (AU-3), 132 (IA-2);
 - Moh, et al. (2024) hlm. 219-220; Permen PUPR 11/2019 tidak dipakai lagi (dicabut Pasal 142A PP 12/2021; PP 12/2021 tidak memuat kewajiban informasi kemajuan pembangunan, dicek 12 Okt 2026);
