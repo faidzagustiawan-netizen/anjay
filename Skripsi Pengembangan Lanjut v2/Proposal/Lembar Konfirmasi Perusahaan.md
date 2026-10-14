@@ -38,7 +38,7 @@ Lembar ini dipakai pada kunjungan pertama ke PT PodoRukun. Narasumber adalah pen
 | A3.2 | Siapa yang seharusnya berwenang menghapus data, dan perlukah persetujuan orang lain? | |
 | A3.3 | Perlukah data yang terhapus dapat dipulihkan? Berapa lama sebaiknya disimpan sebelum dihapus permanen? | |
 | A3.4 | Siapa saja yang perlu dapat melihat catatan audit (riwayat perubahan dan penghapusan)? | |
-| A3.5 | Dari 37 penghapusan pembayaran yang waktu inputnya tercatat, 31 terjadi kurang dari sehari setelah diinput. Apa penyebab penghapusan tersebut—salah nominal, salah pembeli, pembatalan, atau sebab lainnya? | |
+| A3.5 | Dari 37 penghapusan pembayaran yang waktu inputnya tercatat, 31 terjadi kurang dari sehari setelah dicatat. Apa penyebab penghapusan tersebut—salah nominal, salah pembeli, pembatalan, atau sebab lainnya? | |
 
 ## A.4 Pernyataan atas masalah
 
@@ -67,7 +67,7 @@ Peneliti membawa draf model proses saat ini dan matriks hak akses saat ini. Nara
 |---|---|---|---|
 | A6.1 | Tinjauan daring (sekitar 26 Oktober 2026): pengawas memeriksa model proses usulan, matriks hak akses, dan sketsa layar yang disusun dari hasil kunjungan ini, sekitar 30 menit | | Media yang paling memungkinkan (pesan, panggilan video, surel): |
 | A6.2 | Kunjungan kedua (sekitar 4 November 2026): pengawas melihat dan menilai tahap pertama (akun per staf dan peran), sekitar 30 menit | | Waktu yang paling memungkinkan: |
-| A6.3 | Kunjungan ketiga (sekitar 19–20 November 2026): demo hasil pengembangan, lalu staf dari tiap peran mencoba sistem (uji terima, sekitar 30–45 menit per orang) | | Peran dan jumlah staf yang dapat hadir: <br>Bila staf suatu peran tidak dapat hadir, apakah pengawas bersedia menjalankan skenario peran tersebut? |
+| A6.3 | Kunjungan ketiga (sekitar 19–20 November 2026): peragaan hasil pengembangan, lalu staf dari tiap peran mencoba sistem (uji terima, sekitar 30–45 menit per orang) | | Peran dan jumlah staf yang dapat hadir: <br>Bila staf suatu peran tidak dapat hadir, apakah pengawas bersedia menjalankan skenario peran tersebut? |
 | A6.4 | Salinan basis data teranonimkan dipakai di lingkungan uji dan tidak dibagikan ke pihak lain | | |
 
 ## A.7 Persetujuan

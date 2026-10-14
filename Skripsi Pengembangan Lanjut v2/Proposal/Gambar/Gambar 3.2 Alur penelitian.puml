@@ -24,7 +24,7 @@ repeat :Inkremen //n//: rancangan, implementasi, pengujian;
   :Evaluasi: telaah pembimbing
   (inkremen 1 juga oleh pengawas, kunjungan 2);
 repeat while (Inkremen terakhir?) is (Belum) not (Ya)
-:Kunjungan 3: demo dan uji terima per peran;
+:Kunjungan 3: peragaan dan uji terima per peran;
 :Analisis perbandingan sebelum dan sesudah;
 :Kesimpulan dan saran;
 stop

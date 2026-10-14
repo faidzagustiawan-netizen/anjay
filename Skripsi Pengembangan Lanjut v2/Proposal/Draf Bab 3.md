@@ -15,7 +15,7 @@ Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada 
 
 ## 3.2 Subjek, Lokasi, dan Lingkungan Penelitian
 
-Subjek penelitian adalah tiga perusahaan pengembang perumahan pengguna PodoRukun Track, yang dalam naskah disamarkan menjadi Perusahaan A, B, dan C. Perusahaan utama mewakili ketiganya karena pengawasnya mengawasi ketiga perusahaan dan memantau catatan audit. Penelitian melibatkan perusahaan utama dalam tiga kunjungan. Kunjungan pertama adalah sesi konfirmasi proses bisnis yang berjalan dan kebutuhan. Model proses usulan, matriks hak akses, dan sketsa layar disusun dari hasil kunjungan tersebut, lalu divalidasi pengawas melalui tinjauan daring sebelum analisis kebutuhan ditutup. Kunjungan kedua adalah evaluasi inkremen pertama oleh pengawas sekaligus tinjauan sketsa alur verifikasi. Kunjungan ketiga adalah demo seluruh inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran.
+Subjek penelitian adalah tiga perusahaan pengembang perumahan pengguna PodoRukun Track, yang dalam naskah disamarkan menjadi Perusahaan A, B, dan C. Perusahaan utama mewakili ketiganya karena pengawasnya mengawasi ketiga perusahaan dan memantau catatan audit. Penelitian melibatkan perusahaan utama dalam tiga kunjungan. Kunjungan pertama adalah sesi konfirmasi proses bisnis yang berjalan dan kebutuhan. Model proses usulan, matriks hak akses, dan sketsa layar disusun dari hasil kunjungan tersebut, lalu divalidasi pengawas melalui tinjauan daring sebelum analisis kebutuhan ditutup. Kunjungan kedua adalah evaluasi inkremen pertama oleh pengawas sekaligus tinjauan sketsa alur verifikasi. Kunjungan ketiga adalah peragaan seluruh inkremen yang dilanjutkan dengan uji terima oleh staf dari setiap peran.
 
 Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 12 Oktober 2026 yang telah dianonimkan.
 
@@ -28,7 +28,7 @@ Penelitian ini memakai model proses *incremental* (Pressman, 2010, pp.41-42). Mo
 - pengembangan dikerjakan satu orang dengan tenggat yang tetap;
 - setiap tambahan harus terintegrasi dengan sistem yang sedang berjalan;
 - fitur memiliki urutan ketergantungan, misalnya alur verifikasi membutuhkan peran yang dibuat lebih dahulu;
-- Panduan mensyaratkan proses sesuai model SDLC dengan jumlah iterasi yang disesuaikan dengan kasus;
+- Panduan Skripsi Filkom mensyaratkan proses sesuai model siklus hidup pengembangan sistem (SDLC) dengan jumlah iterasi yang disesuaikan dengan kasus;
 - analisis kebutuhan seluruh fitur harus selesai lebih dahulu (Bab 4).
 
 **Tabel 3.1 Perbandingan model proses perangkat lunak**
@@ -73,7 +73,7 @@ flowchart TD
     E -- Ya --> F[Evaluasi: telaah pembimbing; inkremen 1 juga oleh pengawas pada kunjungan 2]
     F --> G{Inkremen terakhir?}
     G -- Belum --> D
-    G -- Ya --> H[Kunjungan 3: demo dan uji terima per peran]
+    G -- Ya --> H[Kunjungan 3: peragaan dan uji terima per peran]
     H --> I[Analisis perbandingan sebelum dan sesudah]
     I --> J[Kesimpulan dan saran]
 ```
@@ -115,7 +115,7 @@ Pengujian terdiri atas dua bagian:
 1. Pengujian *black box* sebagai verifikasi. Kasus uji diturunkan dengan *equivalence partitioning*, *boundary value analysis*, dan pemodelan keadaan hingga untuk transisi status (subbab 2.9). Kasus uji mencakup perubahan atas progres yang sudah disetujui, otorisasi dan persetujuan penghapusan, pemulihan dan batas masa simpan, serta upaya mengubah atau menghapus catatan audit. Kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti.
 2. Uji terima sebagai validasi. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menyatakan apakah sistem berperilaku sesuai kebutuhan (Pressman, 2010, p.468). Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan; skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima.
 
-Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran, mengacu pada pendekatan berbasis kebutuhan (ISTQB, 2019, pp.15–16). Cakupan meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan; instrumen ditelaah pembimbing. Ambang seluruh skenario wajib lulus merupakan kriteria penerimaan penelitian ini yang disepakati perusahaan.
+Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran, mengacu pada pendekatan berbasis kebutuhan (ISTQB, 2019, pp.15–16). Cakupan meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan; instrumen ditelaah pembimbing. Ketentuan bahwa seluruh skenario wajib lulus merupakan kriteria penerimaan penelitian ini yang disepakati perusahaan.
 
 Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, kasus uji dijalankan otomatis dan pelaksanaannya direkam.
 
@@ -149,7 +149,7 @@ Dasar penurunan kelima ukuran tersebut disajikan pada Tabel 3.3. Definisi, rumus
 
 Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji; hasil tersebut tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan.
 
-Ukuran progres yang terbit tanpa persetujuan tercatat mengukur persetujuan yang tercatat, bukan mutu pemeriksaan isi. Sistem tidak dapat membuktikan bahwa pemeriksa memeriksa isi progres sehingga hal ini diperlakukan sebagai keterbatasan.
+Ukuran progres yang terbit tanpa persetujuan tercatat hanya menilai adanya persetujuan yang tercatat, bukan mutu pemeriksaan isi. Sistem tidak dapat membuktikan bahwa pemeriksa memeriksa isi progres sehingga hal ini diperlakukan sebagai keterbatasan.
 
 Untuk menguji apakah kemampuan tersebut menahan kesalahan, perbandingan juga memakai skenario kesalahan yang disusun dari pola kesalahan pada basis data (Bab 4), dan setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara; langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem:
 
@@ -200,6 +200,6 @@ Penelitian dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di
 | Kunjungan 2: evaluasi inkremen 1 dan tinjauan sketsa alur verifikasi | 4 November 2026 |
 | Inkremen 2: alur verifikasi progres | 5-11 November 2026 |
 | Inkremen 3: jejak audit dan penghapusan yang dapat dipulihkan | 12-18 November 2026 |
-| Kunjungan 3: demo seluruh inkremen dan uji terima | 19-20 November 2026 |
+| Kunjungan 3: peragaan seluruh inkremen dan uji terima | 19-20 November 2026 |
 | Analisis perbandingan, penulisan Bab 5 dan Bab 6 | 21-27 November 2026 |
 | Penulisan Bab 7 dan perbaikan naskah | setelah 27 November 2026 |
