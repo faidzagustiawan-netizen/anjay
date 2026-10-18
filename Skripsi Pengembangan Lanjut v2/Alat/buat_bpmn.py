@@ -238,7 +238,7 @@ build(
     msgs=[("B1", "S1", "bukti pembayaran"), ("T4", "B2", "riwayat pembayaran")],
     notes=[
         ("N1", "M1: pelaku tercatat sebagai akun admin, bukan orang", "T6", "below"),
-        ("N2", "Cara bukti diterima (WhatsApp, langsung, atau lainnya) [konfirmasi A2]", "S1", "below"),
+        ("N2", "Cara bukti diterima (WhatsApp, langsung, atau lainnya) [konfirmasi A1.5]", "S1", "below"),
     ],
 )
 

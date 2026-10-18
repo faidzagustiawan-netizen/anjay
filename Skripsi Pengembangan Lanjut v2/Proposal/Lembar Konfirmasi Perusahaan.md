@@ -1,6 +1,6 @@
 # Lembar Konfirmasi Proses Bisnis dan Kebutuhan
 
-Draf 7 Oktober 2026, ditambah 12 Oktober 2026 (butir A4, B4-B6, C5, dan perluasan F2 dari temuan basis data). Dipakai pada kunjungan 1 (21-23 Oktober 2026), lalu menjadi Lampiran A. Diperbarui 12 Oktober 2026: kunjungan 1 hanya mengonfirmasi kondisi saat ini dan arah perbaikan; rancangan usulan ditinjau kemudian secara daring (F4). Setelah disetujui, saya ubah ke .docx untuk dicetak. 14 Oktober 2026: disamakan dengan Lampiran A proposal; nomor butir menjadi A1.1-A6.4 (lama: A1-F4; F4 lama menjadi A6.1).
+Draf 7 Oktober 2026, ditambah 12 Oktober 2026 (butir A4, B4-B6, C5, dan perluasan F2 dari temuan basis data). Dipakai pada kunjungan 1 (21-23 Oktober 2026), lalu menjadi Lampiran A. Diperbarui 12 Oktober 2026: kunjungan 1 hanya mengonfirmasi kondisi saat ini dan arah perbaikan; rancangan usulan ditinjau kemudian secara daring (F4). Setelah disetujui, saya ubah ke .docx untuk dicetak. 14 Oktober 2026: disamakan dengan Lampiran A proposal; nomor butir menjadi A1.1-A6.4 (lama: A1-F4; F4 lama menjadi A6.1). 18 Oktober 2026: tambah A1.5 (penerimaan bukti pembayaran, dari BPMN pencatatan pembayaran) dan A5.7 (pemegang akun pengelola sistem, dari matriks hak akses bagian C); Lampiran A proposal disamakan bersama revisi Bu Faiz.
 
 **Penelitian:** Pengembangan lanjut PodoRukun Track (skripsi, Universitas Brawijaya)
 **Peneliti:** Muhammad Faidz Agustiawan (235150400111013)
@@ -18,6 +18,7 @@ Lembar ini dipakai pada kunjungan pertama ke PT PodoRukun. Narasumber adalah pen
 | A1.2 | Siapa (bidang/jabatan) yang biasanya mengisi: (a) progres, (b) foto dokumentasi, (c) pembayaran, (d) data penjualan dan unit? | |
 | A1.3 | Bila terjadi salah isi, bagaimana mengetahui siapa yang mengisinya? | |
 | A1.4 | Bagaimana akun admin dipakai sehari-hari, dan apa alasan akun tersebut dipakai bersama? | |
+| A1.5 | Bagaimana bukti pembayaran dari pembeli diterima, siapa yang mencocokkannya, dan bagaimana cara mencocokkannya sebelum dicatat di sistem? | |
 
 ## A.2 Pemeriksaan progres sebelum dilihat pembeli
 
@@ -60,6 +61,7 @@ Peneliti membawa draf model proses saat ini dan matriks hak akses saat ini. Nara
 | A5.4 | Siapa yang mengelola data proyek, klaster, unit, dan jadwal pembangunan | | |
 | A5.5 | Pemeriksa progres: satu untuk ketiga perusahaan atau per perusahaan | | |
 | A5.6 | Siapa yang boleh menghapus data, perlu persetujuan siapa, dan siapa yang boleh memulihkan | | |
+| A5.7 | Siapa yang memegang akun pengelola sistem, yaitu akun yang membuat dan mengatur akun staf | | |
 
 ## A.6 Kesediaan terlibat
 

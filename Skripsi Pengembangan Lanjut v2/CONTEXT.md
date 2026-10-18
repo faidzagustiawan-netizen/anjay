@@ -19,7 +19,7 @@ Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi kepu
 
 ## Tenggat
 
-- **Minggu 13-16 Oktober 2026: bimbingan proposal (Bab 1-3) dengan Bu Faiz** untuk persetujuan revisi ke pengembangan lanjut. Fokus saat ini.
+- ~~Minggu 13-16 Oktober 2026: bimbingan proposal (Bab 1-3) dengan Bu Faiz~~ selesai; catatan revisi menyusul, Bab 4 (pengambilan data) boleh dimulai. **Fokus saat ini: kunjungan 1 perusahaan 21-23 Oktober.**
 - **±27 Oktober 2026: P1, Bab 1-4 selesai** (mundur dari 20 Oktober, diputuskan 12 Oktober). Bab 4 = bab hasil pertama, yaitu analisis (proses bisnis existing, analisis masalah, kebutuhan dan pemodelannya).
 - Jalur kritis: sesi konfirmasi kebutuhan dengan perusahaan harus terjadi sebelum Bab 4 dapat diselesaikan.
 
@@ -96,8 +96,8 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - [x] Tahap 0: saring arsip v1 (7 Oktober 2026)
 - [x] Tahap 1: peta kebutuhan referensi (K1-K4 disetujui 7 Oktober; peraturan di luar hitungan)
 - [x] Tahap 2: 36 referensi + 5 peraturan, `Referensi/Daftar Referensi v2.md` + `referensi-v2.bib` (7 Oktober). Sisa: cek SINTA dan butir di bagian "Hal yang masih harus dicek"; seluruhnya belum dibaca
-- [ ] Bimbingan proposal dengan Bu Faiz (13-16 Oktober)
-- [ ] Kunjungan 1 perusahaan (21-23 Oktober); bahan: lembar konfirmasi, `Proposal/Gambar/BPMN/AS-IS-*`, matriks hak akses bagian A
+- [x] Bimbingan proposal dengan Bu Faiz (selesai, dicatat 18 Oktober): Bu Faiz memeriksa proposal secara rinci, catatan revisi menyusul. Sudah diizinkan mulai Bab 4, terutama pengambilan data.
+- [ ] Kunjungan 1 perusahaan (21-23 Oktober); bahan: lembar konfirmasi (A1.5 dan A5.7 ditambah 18 Oktober; Lampiran A proposal belum disamakan), `Proposal/Bahan Cetak Kunjungan 1 - Kondisi Saat Ini.pdf` (matriks bagian A bahasa awam + BPMN AS-IS 1-3, dari `Alat/cetak_bahan_kunjungan.py`)
 - [x] Tahap 3: pemilihan SDLC (Incremental, 7 Oktober)
 - [x] Tahap 4: kerangka bab (`Proposal/Kerangka Bab 1-4.md`, 4 rumusan masalah) + lembar konfirmasi md/docx (7 Oktober)
 - [ ] Tahap 5: penulisan Bab 1-4

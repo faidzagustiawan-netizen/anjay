@@ -1,6 +1,6 @@
 # Draf Matriks Hak Akses
 
-Draf 12 Oktober 2026 untuk validasi pada kunjungan 1 (butir A5.3), lalu menjadi bahan Bab 4.4. Bagian A diturunkan dari kode (salinan `D:\PodoRukun\Podorukuntrack\backend`, berkas terakhir diubah 5 Oktober 2026). Bagian B adalah **hipotesis peneliti** untuk mengarahkan pertanyaan, **tidak dibawa sebagai bahan validasi** pada kunjungan 1; matriks usulan yang sebenarnya disusun setelah kunjungan dan ditinjau pengawas secara daring (lembar konfirmasi A6.1).
+Draf 12 Oktober 2026 untuk validasi pada kunjungan 1 (butir A5.2), lalu menjadi bahan Bab 4.4. Bagian A diturunkan dari kode (salinan `D:\PodoRukun\Podorukuntrack\backend`, berkas terakhir diubah 5 Oktober 2026). Bagian B adalah **hipotesis peneliti** untuk mengarahkan pertanyaan, **tidak dibawa sebagai bahan validasi** pada kunjungan 1; matriks usulan yang sebenarnya disusun setelah kunjungan dan ditinjau pengawas secara daring (lembar konfirmasi A6.1).
 
 Singkatan aksi: **B** baca, **T** tulis (buat, ubah, hapus), **–** tidak boleh.
 
@@ -69,7 +69,7 @@ Selain **B** dan **T**, isi sel memakai lambang aksi: **A** ajukan, **S** setuju
 2. Progres yang sudah terbit tidak diubah langsung; perubahan diajukan sebagai revisi dan melewati pemeriksaan lagi. Notifikasi dikirim hanya saat ajuan disetujui.
 3. Lima akun `admin` bersama dinonaktifkan setelah akun per staf dibuat (keputusan data lama, Kerangka 4.5).
 
-## C. Pertanyaan untuk kunjungan 1 (sudah dipindah ke lembar konfirmasi A5.3–A5.6)
+## C. Pertanyaan untuk kunjungan 1 (sudah dipindah ke lembar konfirmasi A5.3–A5.7)
 
 1. Apakah pembagian peran tim teknis, keuangan, pemasaran, dan pemeriksa sesuai bidang yang ada? Adakah bidang lain?
 2. Siapa yang mengelola data proyek, klaster, unit, dan jadwal pembangunan?

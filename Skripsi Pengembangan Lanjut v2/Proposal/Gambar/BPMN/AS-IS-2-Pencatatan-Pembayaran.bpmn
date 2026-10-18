@@ -6,7 +6,7 @@
     <bpmn:messageFlow id="Msg_0" name="bukti pembayaran" sourceRef="B1" targetRef="S1" />
     <bpmn:messageFlow id="Msg_1" name="riwayat pembayaran" sourceRef="T4" targetRef="B2" />
     <bpmn:textAnnotation id="N1"><bpmn:text>M1: pelaku tercatat sebagai akun admin, bukan orang</bpmn:text></bpmn:textAnnotation>
-    <bpmn:textAnnotation id="N2"><bpmn:text>Cara bukti diterima (WhatsApp, langsung, atau lainnya) [konfirmasi A2]</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N2"><bpmn:text>Cara bukti diterima (WhatsApp, langsung, atau lainnya) [konfirmasi A1.5]</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="As_N1" sourceRef="N1" targetRef="T6" />
     <bpmn:association id="As_N2" sourceRef="N2" targetRef="S1" />
   </bpmn:collaboration>
