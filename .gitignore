@@ -36,3 +36,8 @@ Skripsi Pengembangan Lanjut v2/Proposal/QA Mendeley/Utama/
 
 # Arsip lokal cadangan proposal (tidak di-commit)
 Skripsi Pengembangan Lanjut v2/Arsip/
+
+# Salinan lokal PodoRukun Track (repo git tersendiri + data Postgres berisi data pelanggan)
+Skripsi Pengembangan Lanjut v2/Sistem/backend/
+Skripsi Pengembangan Lanjut v2/Sistem/frontend/
+Skripsi Pengembangan Lanjut v2/Sistem/.local/

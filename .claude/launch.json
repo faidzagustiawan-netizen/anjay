@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prtrack-backend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start"],
+      "cwd": "Skripsi Pengembangan Lanjut v2/Sistem/backend",
+      "port": 3000
+    },
+    {
+      "name": "prtrack-frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "Skripsi Pengembangan Lanjut v2/Sistem/frontend",
+      "port": 5173
+    }
+  ]
+}

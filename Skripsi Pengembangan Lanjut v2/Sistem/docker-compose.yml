@@ -1,0 +1,13 @@
+# Redis lokal untuk PodoRukun Track (skripsi v2).
+# Postgres tidak di sini: memakai PostgreSQL 18 bawaan Windows (lihat README).
+# Password dibaca dari backend/.env:  docker compose --env-file backend/.env up -d
+name: podorukuntrack-skripsi
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: prtrack_skripsi_redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD:?REDIS_PASSWORD wajib diisi di backend/.env}
+    ports:
+      - "127.0.0.1:6380:6379"
