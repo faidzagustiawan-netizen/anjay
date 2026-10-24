@@ -1,0 +1,45 @@
+"""Render berkas BPMN menjadi PNG dengan bpmn-js (sama dengan cetak_bahan_kunjungan.py).
+
+Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
+    python Alat/render_bpmn_png.py NAMA [NAMA ...]
+NAMA = nama berkas di Proposal/Gambar/BPMN tanpa .bpmn. PNG disimpan di folder yang sama.
+Butuh Playwright + Chromium dan akses ke unpkg.com.
+"""
+import os
+import sys
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BPMN_DIR = os.path.join(ROOT, "Proposal", "Gambar", "BPMN")
+BPMN_JS = "https://unpkg.com/bpmn-js@17.11.1/dist/bpmn-viewer.production.min.js"
+
+
+def main(names):
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page()
+        pg.set_content(f"<html><body><div id='c' style='width:2000px;height:1200px'></div>"
+                       f"<script src='{BPMN_JS}'></script></body></html>")
+        pg.wait_for_function("window.BpmnJS !== undefined")
+        for nama in names:
+            xml = open(os.path.join(BPMN_DIR, nama + ".bpmn"), encoding="utf-8").read()
+            svg = pg.evaluate("""async (xml) => {
+                document.getElementById('c').innerHTML = '';
+                const v = new BpmnJS({ container: '#c' });
+                const r = await v.importXML(xml);
+                if (r.warnings.length) console.warn(r.warnings.map(w => w.message).join('; '));
+                const { svg } = await v.saveSVG();
+                v.destroy();
+                return svg;
+            }""", xml)
+            pp = b.new_page(device_scale_factor=2)
+            pp.set_content("<html><body style='margin:0;background:#fff'>" + svg + "</body></html>")
+            pp.query_selector("svg").screenshot(path=os.path.join(BPMN_DIR, nama + ".png"))
+            pp.close()
+            print("png:", nama)
+        b.close()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

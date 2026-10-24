@@ -179,102 +179,107 @@ def build(name, title, pools, nodes, flows, msgs=(), notes=(), label_below=()):
     print("tersimpan:", path, "|", title)
 
 
-# ------------------------------------------------------------ 1. Pelaporan progres
-build(
-    "AS-IS-1-Pelaporan-Progres", "Pelaporan progres pembangunan (as-is)",
-    pools=[
-        ("P_Peng", "Perusahaan pengembang", [
-            ("L_Tek", "Tim teknis (memakai akun admin bersama)", 170),
-            ("L_Sys", "PodoRukun Track", 250),
-        ]),
-        ("P_Beli", "Pembeli", [("L_Beli", "Pembeli")]),
-    ],
-    nodes=[
-        ("S1", "start", "Pekerjaan tahap di lapangan berjalan", "L_Tek", 0, -20),
-        ("T1", "task", "Memeriksa lapangan dan memotret", "L_Tek", 1, -20),
-        ("T2", "task", "Masuk panel admin dengan akun admin bersama", "L_Tek", 2, -20),
-        ("T3", "task", "Mengisi tahap, persentase, tanggal, dan catatan", "L_Tek", 3, -20),
-        ("T4", "task", "Menyimpan progres", "L_Sys", 4, -50),
-        ("T5", "task", "Mengirim notifikasi push ke pembeli unit", "L_Sys", 5, -50),
-        ("T6", "task", "Mengunggah foto dokumentasi", "L_Tek", 6, -20),
-        ("T7", "task", "Menyimpan foto ke penyimpanan berkas", "L_Sys", 7, -50),
-        ("E1", "end", "Progres dan foto tampil di aplikasi pembeli", "L_Sys", 8, -50),
-        ("B1", "task", "Menerima notifikasi dan melihat progres", "L_Beli", 5),
-    ],
-    flows=[("S1", "T1", ""), ("T1", "T2", ""), ("T2", "T3", ""), ("T3", "T4", ""), ("T4", "T5", ""),
-           ("T5", "T6", ""), ("T6", "T7", ""), ("T7", "E1", "")],
-    msgs=[("T5", "B1", "notifikasi progres")],
-    notes=[
-        ("N1", "M2: tidak ada pemeriksaan orang kedua; simpan = terbit", "T4", "below"),
-        ("N2", "Tahap diisi bebas (19 variasi penulisan untuk ±4 tahap)", "T3", "right"),
-        ("N3", "M3: perubahan progres dan foto tidak diaudit", "T7", "below"),
-    ],
-)
+def main():
+    # ------------------------------------------------------------ 1. Pelaporan progres
+    build(
+        "AS-IS-1-Pelaporan-Progres", "Pelaporan progres pembangunan (as-is)",
+        pools=[
+            ("P_Peng", "Perusahaan pengembang", [
+                ("L_Tek", "Tim teknis (memakai akun admin bersama)", 170),
+                ("L_Sys", "PodoRukun Track", 250),
+            ]),
+            ("P_Beli", "Pembeli", [("L_Beli", "Pembeli")]),
+        ],
+        nodes=[
+            ("S1", "start", "Pekerjaan tahap di lapangan berjalan", "L_Tek", 0, -20),
+            ("T1", "task", "Memeriksa lapangan dan memotret", "L_Tek", 1, -20),
+            ("T2", "task", "Masuk panel admin dengan akun admin bersama", "L_Tek", 2, -20),
+            ("T3", "task", "Mengisi tahap, persentase, tanggal, dan catatan", "L_Tek", 3, -20),
+            ("T4", "task", "Menyimpan progres", "L_Sys", 4, -50),
+            ("T5", "task", "Mengirim notifikasi push ke pembeli unit", "L_Sys", 5, -50),
+            ("T6", "task", "Mengunggah foto dokumentasi", "L_Tek", 6, -20),
+            ("T7", "task", "Menyimpan foto ke penyimpanan berkas", "L_Sys", 7, -50),
+            ("E1", "end", "Progres dan foto tampil di aplikasi pembeli", "L_Sys", 8, -50),
+            ("B1", "task", "Menerima notifikasi dan melihat progres", "L_Beli", 5),
+        ],
+        flows=[("S1", "T1", ""), ("T1", "T2", ""), ("T2", "T3", ""), ("T3", "T4", ""), ("T4", "T5", ""),
+               ("T5", "T6", ""), ("T6", "T7", ""), ("T7", "E1", "")],
+        msgs=[("T5", "B1", "notifikasi progres")],
+        notes=[
+            ("N1", "M2: tidak ada pemeriksaan orang kedua; simpan = terbit", "T4", "below"),
+            ("N2", "Tahap diisi bebas (19 variasi penulisan untuk ±4 tahap)", "T3", "right"),
+            ("N3", "M3: perubahan progres dan foto tidak diaudit", "T7", "below"),
+        ],
+    )
 
-# ------------------------------------------------------------ 2. Pencatatan pembayaran
-build(
-    "AS-IS-2-Pencatatan-Pembayaran", "Pencatatan pembayaran (as-is)",
-    pools=[
-        ("P_Beli", "Pembeli", [("L_Beli", "Pembeli")]),
-        ("P_Peng", "Perusahaan pengembang", [
-            ("L_Keu", "Keuangan (memakai akun admin bersama)", 240),
-            ("L_Sys", "PodoRukun Track", 240),
-        ]),
-    ],
-    nodes=[
-        ("B1", "task", "Membayar dan mengirim bukti pembayaran", "L_Beli", 0),
-        ("B2", "task", "Melihat riwayat pembayaran", "L_Beli", 4),
-        ("S1", "start", "Bukti pembayaran diterima", "L_Keu", 0, -50),
-        ("T1", "task", "Mencocokkan bukti dengan rekening", "L_Keu", 1, -50),
-        ("T2", "task", "Masuk panel admin dengan akun admin bersama", "L_Keu", 2, -50),
-        ("T3", "task", "Mencatat nominal, tanggal, catatan, dan bukti", "L_Keu", 3, -50),
-        ("T4", "task", "Menyimpan pembayaran", "L_Sys", 4, -50),
-        ("T5", "task", "Menghitung ulang total dibayar", "L_Sys", 5, -50),
-        ("T6", "task", "Mencatat audit payment.created", "L_Sys", 6, -50),
-        ("E1", "end", "Pembayaran tercatat", "L_Sys", 7, -50),
-    ],
-    flows=[("S1", "T1", ""), ("T1", "T2", ""), ("T2", "T3", ""), ("T3", "T4", ""), ("T4", "T5", ""),
-           ("T5", "T6", ""), ("T6", "E1", "")],
-    msgs=[("B1", "S1", "bukti pembayaran"), ("T4", "B2", "riwayat pembayaran")],
-    notes=[
-        ("N1", "M1: pelaku tercatat sebagai akun admin, bukan orang", "T6", "below"),
-        ("N2", "Cara bukti diterima (WhatsApp, langsung, atau lainnya) [konfirmasi A1.5]", "S1", "below"),
-    ],
-)
+    # ------------------------------------------------------------ 2. Pencatatan pembayaran
+    build(
+        "AS-IS-2-Pencatatan-Pembayaran", "Pencatatan pembayaran (as-is)",
+        pools=[
+            ("P_Beli", "Pembeli", [("L_Beli", "Pembeli")]),
+            ("P_Peng", "Perusahaan pengembang", [
+                ("L_Keu", "Keuangan (memakai akun admin bersama)", 240),
+                ("L_Sys", "PodoRukun Track", 240),
+            ]),
+        ],
+        nodes=[
+            ("B1", "task", "Membayar dan mengirim bukti pembayaran", "L_Beli", 0),
+            ("B2", "task", "Melihat riwayat pembayaran", "L_Beli", 4),
+            ("S1", "start", "Bukti pembayaran diterima", "L_Keu", 0, -50),
+            ("T1", "task", "Mencocokkan bukti dengan rekening", "L_Keu", 1, -50),
+            ("T2", "task", "Masuk panel admin dengan akun admin bersama", "L_Keu", 2, -50),
+            ("T3", "task", "Mencatat nominal, tanggal, catatan, dan bukti", "L_Keu", 3, -50),
+            ("T4", "task", "Menyimpan pembayaran", "L_Sys", 4, -50),
+            ("T5", "task", "Menghitung ulang total dibayar", "L_Sys", 5, -50),
+            ("T6", "task", "Mencatat audit payment.created", "L_Sys", 6, -50),
+            ("E1", "end", "Pembayaran tercatat", "L_Sys", 7, -50),
+        ],
+        flows=[("S1", "T1", ""), ("T1", "T2", ""), ("T2", "T3", ""), ("T3", "T4", ""), ("T4", "T5", ""),
+               ("T5", "T6", ""), ("T6", "E1", "")],
+        msgs=[("B1", "S1", "bukti pembayaran"), ("T4", "B2", "riwayat pembayaran")],
+        notes=[
+            ("N1", "M1: pelaku tercatat sebagai akun admin, bukan orang", "T6", "below"),
+            ("N2", "Cara bukti diterima (WhatsApp, langsung, atau lainnya) [konfirmasi A1.5]", "S1", "below"),
+        ],
+    )
 
-# ------------------------------------------------------------ 3. Koreksi dan penghapusan data
-build(
-    "AS-IS-3-Koreksi-Penghapusan", "Koreksi dan penghapusan data (as-is)",
-    pools=[
-        ("P_Peng", "Perusahaan pengembang", [
-            ("L_Staf", "Staf bidang mana pun (akun admin bersama)", 220),
-            ("L_Sys", "PodoRukun Track", 330),
-        ]),
-        ("P_Beli", "Pembeli", [("L_Beli", "Pembeli")]),
-    ],
-    nodes=[
-        ("S1", "start", "Kesalahan data diketahui", "L_Staf", 0),
-        ("G1", "xor", "Jenis koreksi?", "L_Staf", 1, 0),
-        ("T1", "task", "Mengubah progres, foto, atau pembayaran", "L_Staf", 2, -50),
-        ("T2", "task", "Menghapus progres, foto, atau pembayaran", "L_Staf", 6, 50),
-        ("T3", "task", "Menimpa nilai lama dengan nilai baru", "L_Sys", 2, -100),
-        ("G2", "xor", "Entitas pembayaran?", "L_Sys", 3, -100),
-        ("T4", "task", "Mencatat audit tanpa nilai lama", "L_Sys", 4, -100),
-        ("T5", "task", "Mengirim ulang notifikasi bila tahap atau persentase berubah", "L_Sys", 5, 0),
-        ("T6", "task", "Menghapus baris secara permanen", "L_Sys", 6, 100),
-        ("G3", "xor", "Entitas pembayaran?", "L_Sys", 7, 100),
-        ("T7", "task", "Mencatat audit tanpa nominal", "L_Sys", 8, 10),
-        ("E1", "end", "Data berubah; nilai lama hilang", "L_Sys", 9, -100),
-        ("E2", "end", "Data terhapus; tidak dapat dipulihkan", "L_Sys", 9, 100),
-        ("B1", "task", "Menerima notifikasi ulang", "L_Beli", 5),
-    ],
-    flows=[("S1", "G1", ""), ("G1", "T1", "ubah"), ("G1", "T2", "hapus"), ("T1", "T3", ""), ("T3", "G2", ""),
-           ("G2", "T4", "ya"), ("G2", "T5", "tidak (progres)"), ("T4", "E1", ""), ("T5", "E1", ""),
-           ("T2", "T6", ""), ("T6", "G3", ""), ("G3", "T7", "ya"), ("G3", "E2", "tidak"), ("T7", "E2", "")],
-    msgs=[("T5", "B1", "notifikasi ulang")],
-    notes=[
-        ("N1", "M1: hak ubah dan hapus sama untuk semua staf, semua modul operasional", "T1", "right"),
-        ("N2", "M3: progres dan foto tidak diaudit sama sekali", "T3", "left"),
-    ],
-    label_below=("G3",),
-)
+    # ------------------------------------------------------------ 3. Koreksi dan penghapusan data
+    build(
+        "AS-IS-3-Koreksi-Penghapusan", "Koreksi dan penghapusan data (as-is)",
+        pools=[
+            ("P_Peng", "Perusahaan pengembang", [
+                ("L_Staf", "Staf bidang mana pun (akun admin bersama)", 220),
+                ("L_Sys", "PodoRukun Track", 330),
+            ]),
+            ("P_Beli", "Pembeli", [("L_Beli", "Pembeli")]),
+        ],
+        nodes=[
+            ("S1", "start", "Kesalahan data diketahui", "L_Staf", 0),
+            ("G1", "xor", "Jenis koreksi?", "L_Staf", 1, 0),
+            ("T1", "task", "Mengubah progres, foto, atau pembayaran", "L_Staf", 2, -50),
+            ("T2", "task", "Menghapus progres, foto, atau pembayaran", "L_Staf", 6, 50),
+            ("T3", "task", "Menimpa nilai lama dengan nilai baru", "L_Sys", 2, -100),
+            ("G2", "xor", "Entitas pembayaran?", "L_Sys", 3, -100),
+            ("T4", "task", "Mencatat audit tanpa nilai lama", "L_Sys", 4, -100),
+            ("T5", "task", "Mengirim ulang notifikasi bila tahap atau persentase berubah", "L_Sys", 5, 0),
+            ("T6", "task", "Menghapus baris secara permanen", "L_Sys", 6, 100),
+            ("G3", "xor", "Entitas pembayaran?", "L_Sys", 7, 100),
+            ("T7", "task", "Mencatat audit tanpa nominal", "L_Sys", 8, 10),
+            ("E1", "end", "Data berubah; nilai lama hilang", "L_Sys", 9, -100),
+            ("E2", "end", "Data terhapus; tidak dapat dipulihkan", "L_Sys", 9, 100),
+            ("B1", "task", "Menerima notifikasi ulang", "L_Beli", 5),
+        ],
+        flows=[("S1", "G1", ""), ("G1", "T1", "ubah"), ("G1", "T2", "hapus"), ("T1", "T3", ""), ("T3", "G2", ""),
+               ("G2", "T4", "ya"), ("G2", "T5", "tidak (progres)"), ("T4", "E1", ""), ("T5", "E1", ""),
+               ("T2", "T6", ""), ("T6", "G3", ""), ("G3", "T7", "ya"), ("G3", "E2", "tidak"), ("T7", "E2", "")],
+        msgs=[("T5", "B1", "notifikasi ulang")],
+        notes=[
+            ("N1", "M1: hak ubah dan hapus sama untuk semua staf, semua modul operasional", "T1", "right"),
+            ("N2", "M3: progres dan foto tidak diaudit sama sekali", "T3", "left"),
+        ],
+        label_below=("G3",),
+    )
+
+
+if __name__ == "__main__":
+    main()
