@@ -64,6 +64,8 @@ Tidak diubah: angka (harga, pembayaran, progres), tanggal, status, foto progres 
 
 Dump asli di `../Analisis/` tetap berisi data pelanggan asli: jangan dibagikan, jangan di-commit.
 
+Dump teranonimkan: `../Analisis/podorukuntrack_20261012_anonim.sql` (pg_dump 18 dari snapshot, 27 Oktober 2026, SHA-256 `0ee1afbf…66d0d05`, tanpa owner/privilege). Teruji dipulihkan ke basis data kosong dengan hasil `cek-anonim.sql` bersih. Pulihkan dengan `createdb` lalu `psql -f`; butuh PostgreSQL 18 (pg_dump 18 bisa memuat sintaks yang belum dikenal versi lama). Tetap tidak di-commit (`*.sql`).
+
 ## Pengaman data pelanggan
 
 Basis data lokal sudah dianonimkan, tetapi konfigurasi lokal tetap mematikan semua jalur keluar:
