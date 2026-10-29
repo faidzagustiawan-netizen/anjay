@@ -26,7 +26,7 @@ LEMBAR = os.path.join(ROOT, 'Proposal', 'Hasil Wawancara Kunjungan 1.md')
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
 GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
 
-JUDUL = 'PENGEMBANGAN LANJUT FITUR PENGENDALIAN AKSES DAN JEJAK AUDIT PADA SISTEM INFORMASI PT PODORUKUN'
+JUDUL = 'PENGEMBANGAN LANJUT PENGENDALIAN AKSES DAN JEJAK AUDIT SISTEM INFORMASI PROGRES KONSTRUKSI PT PODORUKUN MENGGUNAKAN METODE INCREMENTAL'
 TEXT_WIDTH = 8153  # dxa, lebar teks template (A4, margin kiri 4 cm, kanan 3 cm)
 LAMPIRAN_B = os.path.join(ROOT, 'Proposal', 'Lampiran B Ringkasan Temuan Awal.md')
 
@@ -459,7 +459,12 @@ def main():
 
     # Sampul
     p = doc.paragraphs
-    set_text(p[0], JUDUL)
+    # Istilah asing pada judul sampul dicetak miring
+    set_text(p[0], JUDUL.replace(' INCREMENTAL', ' '))
+    miring = copy.deepcopy(p[0].runs[0]._r)
+    p[0]._p.append(miring)
+    p[0].runs[-1].text = 'INCREMENTAL'
+    p[0].runs[-1].italic = True
     set_text(p[6], 'Muhammad Faidz Agustiawan')
     set_text(p[7], 'NIM: 235150400111013')
     set_text(p[18], 'PROGRAM STUDI SISTEM INFORMASI')

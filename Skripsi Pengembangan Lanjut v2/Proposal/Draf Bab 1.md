@@ -36,17 +36,17 @@ Tabel 1.1 menunjukkan bahwa setiap masalah diselesaikan oleh satu inkremen. Inkr
 
 ## 1.2 Rumusan Masalah
 
-1. Bagaimana hasil analisis proses bisnis dan kebutuhan pengembangan lanjut fitur pengendalian akses dan jejak audit pada Sistem Informasi PT PodoRukun agar setiap tindakan pengguna terkendali sesuai perannya dan dapat ditelusuri?
-2. Bagaimana rancangan dan implementasi fitur pengendalian akses dan jejak audit yang terintegrasi dengan Sistem Informasi PT PodoRukun yang sedang berjalan?
+1. Bagaimana hasil analisis proses bisnis dan kebutuhan pengembangan lanjut fitur pengendalian akses dan jejak audit pada Sistem Informasi Progres Konstruksi PT PodoRukun agar setiap tindakan pengguna terkendali sesuai perannya dan dapat ditelusuri?
+2. Bagaimana rancangan dan implementasi fitur pengendalian akses dan jejak audit yang terintegrasi dengan Sistem Informasi Progres Konstruksi PT PodoRukun yang sedang berjalan?
 3. Bagaimana hasil pengujian *white box*, pengujian *black box*, dan uji terima atas fitur pengendalian akses dan jejak audit hasil pengembangan lanjut?
-4. Bagaimana perbandingan kemampuan pengendalian akses dan jejak audit Sistem Informasi PT PodoRukun sebelum dan sesudah pengembangan lanjut?
+4. Bagaimana perbandingan kemampuan pengendalian akses dan jejak audit Sistem Informasi Progres Konstruksi PT PodoRukun sebelum dan sesudah pengembangan lanjut?
 
 ## 1.3 Tujuan
 
-1. Menganalisis proses bisnis dan menyusun kebutuhan pengembangan lanjut fitur pengendalian akses dan jejak audit pada Sistem Informasi PT PodoRukun.
-2. Merancang dan mengimplementasikan fitur pengendalian akses dan jejak audit secara terintegrasi dengan Sistem Informasi PT PodoRukun yang sedang berjalan.
+1. Menganalisis proses bisnis dan menyusun kebutuhan pengembangan lanjut fitur pengendalian akses dan jejak audit pada Sistem Informasi Progres Konstruksi PT PodoRukun.
+2. Merancang dan mengimplementasikan fitur pengendalian akses dan jejak audit secara terintegrasi dengan Sistem Informasi Progres Konstruksi PT PodoRukun yang sedang berjalan.
 3. Menguji fitur pengendalian akses dan jejak audit hasil pengembangan lanjut dengan pengujian *white box*, pengujian *black box*, dan uji terima.
-4. Membandingkan kemampuan pengendalian akses dan jejak audit Sistem Informasi PT PodoRukun sebelum dan sesudah pengembangan lanjut berdasarkan ukuran keterlacakan tindakan ke orang, penolakan aksi di luar hak, cakupan audit, dan pemulihan penghapusan.
+4. Membandingkan kemampuan pengendalian akses dan jejak audit Sistem Informasi Progres Konstruksi PT PodoRukun sebelum dan sesudah pengembangan lanjut berdasarkan ukuran keterlacakan tindakan ke orang, penolakan aksi di luar hak, cakupan audit, dan pemulihan penghapusan.
 
 ## 1.4 Manfaat
 

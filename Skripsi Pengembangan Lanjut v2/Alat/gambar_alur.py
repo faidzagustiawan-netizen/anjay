@@ -50,10 +50,10 @@ def panah(*titik):
                 arrowprops=dict(arrowstyle='-|>', lw=0.8, color='black', shrinkA=0, shrinkB=0, mutation_scale=7))
 
 
-simpul = [('t', 'Mulai'), ('k', 'Identifikasi Masalah'), ('k', 'Studi Pustaka'), ('k', 'Pengumpulan Data'),
+simpul = [('t', 'Mulai'), ('k', 'Identifikasi Masalah'), ('k', 'Studi Literatur'), ('k', 'Pengumpulan Data'),
           ('k', 'Analisis Kebutuhan'), ('k', 'Perancangan'), ('k', 'Implementasi'), ('k', 'Pengujian'),
           ('k', 'Evaluasi Inkremen'), ('d', 'Inkremen terakhir?'), ('k', 'Uji Terima'),
-          ('k', 'Analisis Perbandingan'), ('k', 'Kesimpulan dan Saran'), ('t', 'Selesai')]
+          ('k', 'Analisis Perbandingan'), ('k', 'Penarikan Kesimpulan'), ('t', 'Selesai')]
 tinggi = {'t': TH, 'k': BH, 'd': DH}
 jarak = [P] * (len(simpul) - 1)
 jarak[4] = P + 2.5                  # ruang bingkai di atas Perancangan

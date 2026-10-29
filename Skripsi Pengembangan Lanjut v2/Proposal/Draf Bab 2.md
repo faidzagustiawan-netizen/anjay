@@ -38,7 +38,7 @@ Penelitian terdahulu yang dibandingkan berjumlah delapan dan dibagi dalam dua ke
 | Asrofi, Kasmawi dan Ristra (2026) | *Implementation of Role-Based Access Control (RBAC) in a Web-Based Mosque Information System* | Empat peran, diuji per peran | - | Baru |
 | Wantah, et al. (2026) | Rancang Bangun Aplikasi Pengadaan Barang Berbasis Web dengan Fitur *Approval Workflow* pada Unit Karya YPAC Jakarta | Tiga peran | Riwayat persetujuan | Baru |
 | Dewi dan Asmunin (2026) | Perancangan dan Implementasi Sistem Pencatatan Transaksi Berbasis Web untuk Transparansi Keuangan Agen Brilink dengan Pendekatan *Prototype* | Dua peran | *Log* aktivitas dan detail perubahan | Baru |
-| **Penelitian ini** | **Pengembangan Lanjut Fitur Pengendalian Akses dan Jejak Audit pada Sistem Informasi PT PodoRukun** | **Akun per staf; hak per peran dan proyek** | **Nilai lama dan nilai baru** | **Berjalan** |
+| **Penelitian ini** | **Pengembangan Lanjut Pengendalian Akses dan Jejak Audit Sistem Informasi Progres Konstruksi PT PodoRukun Menggunakan Metode *Incremental*** | **Akun per staf; hak per peran dan proyek** | **Nilai lama dan nilai baru** | **Berjalan** |
 
 Pada Tabel 2.1, tanda "-" berarti hal tersebut tidak dibahas dalam artikelnya, sedangkan kolom jenis sistem membedakan sistem yang dibangun baru dan sistem yang sudah berjalan. Pada kelompok A, kendali akses sudah diterapkan dengan jumlah peran yang beragam, tetapi riwayat perubahan hanya ditemukan pada penelitian Majid, Santoso dan Siswanto (2026) dalam bentuk riwayat laporan. Keempat penelitian kelompok A merancang atau membangun sistem baru dan belum menjelaskan pencatatan nilai lama dan nilai baru pada setiap perubahan.
 

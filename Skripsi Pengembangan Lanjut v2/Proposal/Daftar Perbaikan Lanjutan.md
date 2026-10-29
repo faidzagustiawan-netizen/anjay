@@ -4,9 +4,9 @@ Status: selesai dikerjakan 29 Oktober 2026 (Draf Bab 2 dan 3 versi Draf 4, Gamba
 
 ## 1. Gambar 3.1 Alur penelitian
 - Label tahap dibuat umum, satu kolom, satu putaran inkremen:
-  Mulai, Identifikasi Masalah, Studi Pustaka, Pengumpulan Data (penelaahan sistem dan wawancara), Analisis Kebutuhan,
+  Mulai, Identifikasi Masalah, Studi Literatur, Pengumpulan Data (penelaahan sistem dan wawancara), Analisis Kebutuhan,
   [Perancangan, Implementasi, Pengujian, Evaluasi Inkremen, belah ketupat "Inkremen terakhir?" (Belum: kembali ke Perancangan)],
-  Uji Terima, Analisis Perbandingan, Kesimpulan dan Saran, Selesai.
+  Uji Terima, Analisis Perbandingan, Penarikan Kesimpulan, Selesai.
 - Hapus kotak "Perbaikan" dan cabang "Seluruh kasus uji lulus?"; perbaikan ditulis di subbab Pengujian.
 - Hapus rincian dalam kurung; rincian pindah ke subbab.
 - Subbab Bab 3 disusun ulang satu subbab per kotak.
@@ -47,7 +47,7 @@ Status: selesai dikerjakan 29 Oktober 2026 (Draf Bab 2 dan 3 versi Draf 4, Gamba
 - 3.2 Alur Penelitian
 - 3.3 Subjek, Lokasi, dan Lingkungan Penelitian
 - 3.4 Identifikasi Masalah (baru: penelaahan awal salinan basis data dan kode, hasil Lampiran B)
-- 3.5 Studi Pustaka
+- 3.5 Studi Literatur
 - 3.6 Pengumpulan Data (draf BPMN *as-is*, matriks hak akses saat ini, wawancara kunjungan 1, Tabel 3.1)
 - 3.7 Analisis Kebutuhan
 - 3.8 Pengembangan Inkremen (pengantar: dua inkremen sesuai Tabel 1.1)
@@ -57,7 +57,7 @@ Status: selesai dikerjakan 29 Oktober 2026 (Draf Bab 2 dan 3 versi Draf 4, Gamba
   - 3.8.4 Evaluasi Inkremen
 - 3.9 Uji Terima
 - 3.10 Analisis Perbandingan
-- 3.11 Kesimpulan dan Saran
+- 3.11 Penarikan Kesimpulan
 - 3.12 Peralatan Penelitian
 - 3.13 Jadwal Penelitian
 - Etika dan perlindungan data (3.12 lama) dilebur ke 3.6 Pengumpulan Data.

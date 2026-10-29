@@ -2,9 +2,9 @@
 
 <!--
 Draf 4, 29 Oktober 2026. Subbab disusun ulang satu subbab per kotak Gambar 3.1 baru (satu kolom, label umum):
-Identifikasi Masalah = 3.4; Studi Pustaka = 3.5; Pengumpulan Data = 3.6; Analisis Kebutuhan = 3.7;
+Identifikasi Masalah = 3.4; Studi Literatur = 3.5; Pengumpulan Data = 3.6; Analisis Kebutuhan = 3.7;
 Perancangan, Implementasi, Pengujian, Evaluasi Inkremen = 3.8.1-3.8.4; Uji Terima = 3.9;
-Analisis Perbandingan = 3.10; Kesimpulan dan Saran = 3.11. Etika dilebur ke 3.6. Rujukan Bab 2 memakai nomor 2.2.x.
+Analisis Perbandingan = 3.10; Penarikan Kesimpulan = 3.11. Etika dilebur ke 3.6. Rujukan Bab 2 memakai nomor 2.2.x.
 Draf 3: revisi teori Bu Faiz no. 4, 7-12; lingkup dua masalah dan dua inkremen sesuai hasil kunjungan 1.
 -->
 
@@ -14,13 +14,13 @@ Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada 
 
 ## 3.2 Alur Penelitian
 
-Penelitian dilaksanakan dalam sebelas tahap, mulai dari identifikasi masalah sampai penarikan kesimpulan dan saran. Tahap perancangan, implementasi, pengujian, dan evaluasi inkremen diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.6. Urutan seluruh tahap ditunjukkan pada Gambar 3.1.
+Penelitian dilaksanakan dalam sebelas tahap, mulai dari identifikasi masalah sampai penarikan kesimpulan. Tahap perancangan, implementasi, pengujian, dan evaluasi inkremen diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.6. Urutan seluruh tahap ditunjukkan pada Gambar 3.1.
 
 **Gambar 3.1 Alur penelitian**
 
 ![Alur penelitian](Gambar/Gambar 3.1 Alur penelitian.png)
 
-Pada Gambar 3.1, empat tahap pertama dikerjakan satu kali untuk seluruh fitur. Empat tahap di dalam bingkai putus-putus diulang dua kali sesuai pembagian inkremen pada Tabel 1.1. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima, analisis perbandingan, serta kesimpulan dan saran. Setiap tahap diuraikan pada subbab 3.4 sampai 3.11.
+Pada Gambar 3.1, empat tahap pertama dikerjakan satu kali untuk seluruh fitur. Empat tahap di dalam bingkai putus-putus diulang dua kali sesuai pembagian inkremen pada Tabel 1.1. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.4 sampai 3.11.
 
 ## 3.3 Subjek, Lokasi, dan Lingkungan Penelitian
 
@@ -37,9 +37,9 @@ Masalah diidentifikasi dengan menelaah sistem yang sedang dipakai perusahaan mel
 
 Setiap temuan dibedakan menjadi fakta, yaitu yang langsung terbaca dari data atau kode, dan indikasi, yaitu pola yang mengarah pada kesalahan tetapi belum membuktikannya. Keluaran tahap ini berupa temuan awal masalah dan daftar titik integrasi pada sistem yang berjalan.
 
-## 3.5 Studi Pustaka
+## 3.5 Studi Literatur
 
-Studi pustaka menelusuri buku, standar, dan artikel jurnal yang berkaitan dengan temuan awal masalah. Buku dipakai untuk model proses, penemuan proses, pemodelan, dan pengujian. Standar dipakai untuk kontrol identitas, hak akses, dan catatan audit, sedangkan artikel jurnal dipakai sebagai penelitian terdahulu pembanding. Keluaran tahap ini berupa penelitian terdahulu dan landasan teori pada Bab 2.
+Studi literatur menelusuri buku, standar, dan artikel jurnal yang berkaitan dengan temuan awal masalah. Buku dipakai untuk model proses, penemuan proses, pemodelan, dan pengujian. Standar dipakai untuk kontrol identitas, hak akses, dan catatan audit, sedangkan artikel jurnal dipakai sebagai penelitian terdahulu pembanding. Keluaran tahap ini berupa penelitian terdahulu dan landasan teori pada Bab 2.
 
 ## 3.6 Pengumpulan Data
 
@@ -142,7 +142,7 @@ Tabel 3.3 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan 
 
 Untuk setiap skenario dicatat tiga hal, yaitu sampai tidaknya kesalahan kepada pembeli, keterlacakan tindakan ke orang beserta nilai lama dan nilai barunya, serta keberhasilan pemulihan data. Data historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan langsung dengan hasil skenario. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji dan tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan. Model BPMN *as-is* dan *to-be* juga dibandingkan untuk menunjukkan perubahan pembagian tugas.
 
-## 3.11 Kesimpulan dan Saran
+## 3.11 Penarikan Kesimpulan
 
 Kesimpulan disusun dengan menjawab keempat rumusan masalah secara berurutan. Rumusan masalah pertama dijawab oleh hasil analisis kebutuhan pada Bab 4, rumusan masalah kedua oleh hasil perancangan dan implementasi pada Bab 5, rumusan masalah ketiga oleh hasil pengujian dan uji terima pada Bab 6, dan rumusan masalah keempat oleh hasil analisis perbandingan pada Bab 6. Saran disusun dari keterbatasan yang ditemui selama penelitian dan fitur yang berada di luar lingkup penelitian.
 
@@ -177,7 +177,7 @@ Penelitian dijadwalkan dari awal Oktober sampai akhir November 2026 dengan satu 
 
 | Kegiatan | Waktu |
 |---|---|
-| Identifikasi masalah, studi pustaka, penyusunan Bab 1-3, draf BPMN *as-is* dan matriks hak akses saat ini | 6-16 Oktober 2026 |
+| Identifikasi masalah, studi literatur, penyusunan Bab 1-3, draf BPMN *as-is* dan matriks hak akses saat ini | 6-16 Oktober 2026 |
 | Bimbingan proposal dan revisi | 13 Oktober - 2 November 2026 |
 | Pengumpulan data: wawancara konfirmasi proses bisnis dan kebutuhan (kunjungan 1) | 21-23 Oktober 2026 |
 | Analisis kebutuhan (Bab 4), termasuk tinjauan daring rancangan usulan oleh pengawas | 23-27 Oktober 2026 |

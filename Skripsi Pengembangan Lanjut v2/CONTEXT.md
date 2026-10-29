@@ -15,7 +15,7 @@ Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi kepu
 
 ## Judul kerja (7 Oktober 2026)
 
-**Pengembangan Lanjut Fitur Pengendalian Akses dan Jejak Audit pada Sistem Informasi PT PodoRukun** (13 kata). Lingkup seluruh sistem, karena pembatasan akses dan jejak audit berlaku di semua modul. F3 verifikasi progres diposisikan sebagai pemisahan tugas dinamis di dalam pengendalian akses. Berbeda dari judul bahan bimbingan; sampaikan ke Pak Mahrus.
+**Pengembangan Lanjut Pengendalian Akses dan Jejak Audit Sistem Informasi Progres Konstruksi PT PodoRukun Menggunakan Metode Incremental** (16 kata; diganti 29 Oktober 2026, sebelumnya "Pengembangan Lanjut Fitur Pengendalian Akses dan Jejak Audit pada Sistem Informasi PT PodoRukun"). Lingkup seluruh sistem, karena pembatasan akses dan jejak audit berlaku di semua modul. F3 verifikasi progres diposisikan sebagai pemisahan tugas dinamis di dalam pengendalian akses. Berbeda dari judul bahan bimbingan; sampaikan ke Pak Mahrus.
 
 ## Tenggat
 
