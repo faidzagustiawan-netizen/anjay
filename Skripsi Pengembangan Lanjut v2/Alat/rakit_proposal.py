@@ -13,10 +13,13 @@ import re
 import sys
 
 import docx
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
+
+from persamaan import omath, omath_para
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
@@ -85,10 +88,13 @@ def hyperlink(p, url):
 
 
 def add_inline(p, text, base_bold=False):
-    """Tambahkan teks berformat Markdown sederhana: ***x***, **x**, *x*, dan penanda draf."""
-    token = re.compile(r'(\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*|' + PENANDA.pattern + ')')
+    """Tambahkan teks berformat Markdown sederhana: ***x***, **x**, *x*, $rumus$, dan penanda draf."""
+    token = re.compile(r'(\$[^$]+\$|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*|' + PENANDA.pattern + ')')
     for part in token.split(text):
         if not part:
+            continue
+        if part.startswith('$') and part.endswith('$') and len(part) > 2:
+            p._p.append(omath(part[1:-1]))
             continue
         bold, italic, mark = base_bold, False, False
         if part.startswith('***') and part.endswith('***'):
@@ -212,6 +218,8 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
     tunda_tabel = tunda_gambar = None
     daftar_num = None
     daftar_jenis = None
+    no_persamaan = 0
+    lebar_cm = TEXT_WIDTH / 1440 * 2.54
     while i < len(baris):
         b = baris[i].rstrip()
         s = b.strip()
@@ -227,6 +235,51 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             level = len(s.split(' ', 1)[0])
             judul = re.sub(r'^#+\s+\d+(\.\d+)*\s+', '', s)
             add_inline(doc.add_paragraph(style='Heading %d' % level), judul)
+        elif s.startswith('$$') and s.endswith('$$'):
+            # Persamaan bernomor (Panduan 3.6.3.1): mulai 10 ketikan dari batas kiri, nomor (bab.urut) di batas kanan.
+            # Dipasang dalam tabel tanpa garis dua kolom agar rumus tampil penuh (pecahan tidak diperkecil)
+            # dan nomornya tetap sebaris di batas kanan.
+            no_persamaan += 1
+            lebar_no = Cm(1.8)
+            t = doc.add_table(rows=1, cols=2)
+            t.autofit = False
+            kiri, kanan = t.rows[0].cells
+            kiri.width = Cm(lebar_cm) - lebar_no
+            kanan.width = lebar_no
+            for c in (kiri, kanan):
+                c.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            pk = kiri.paragraphs[0]
+            pk.style = doc.styles['Body Text']
+            f = pk.paragraph_format
+            f.left_indent, f.first_line_indent = Cm(2.54), Cm(0)
+            f.space_before = f.space_after = Pt(3)
+            pk._p.append(omath_para(s[2:-2]))
+            pn = kanan.paragraphs[0]
+            pn.style = doc.styles['Body Text']
+            pn.paragraph_format.first_line_indent = Cm(0)
+            pn.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+            pn.add_run('(%d.%d)' % (nomor, no_persamaan))
+            trPr = t.rows[0]._tr.get_or_add_trPr()
+            cs = OxmlElement('w:cantSplit'); trPr.append(cs)
+        elif s == 'Keterangan:':
+            p = doc.add_paragraph(s, style='Body Text')
+            p.paragraph_format.first_line_indent = Cm(0)
+            p.paragraph_format.keep_with_next = True
+        elif re.match(r'^\$[^$]+\$ = ', s):
+            # Baris keterangan simbol: simbol, tanda sama dengan, lalu uraian menggantung
+            p = doc.add_paragraph(style='Body Text')
+            f = p.paragraph_format
+            f.left_indent, f.first_line_indent = Cm(3.6), Cm(-2.33)
+            f.space_after = Pt(2)
+            f.tab_stops.add_tab_stop(Cm(3.0))
+            f.tab_stops.add_tab_stop(Cm(3.6))
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            simbol, uraian = s.split(' = ', 1)
+            p._p.append(omath(simbol[1:-1]))
+            p.add_run('\t=\t')
+            add_inline(p, uraian)
+            if i + 1 < len(baris) and re.match(r'^\$[^$]+\$ = ', baris[i + 1].strip()):
+                f.keep_with_next = True
         elif re.match(r'^\*\*Tabel \d+\.\d+ ', s):
             tunda_tabel = re.sub(r'^\*\*Tabel \d+\.\d+ (.*?)\*\*.*$', r'\1', s)
         elif re.match(r'^\*\*Gambar \d+\.\d+ ', s):

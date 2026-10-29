@@ -16,7 +16,7 @@ PERLU DICEK KE PDF sebelum dikirim: (a) definisi SDLC di McLeod dan Schell; (b) 
 umum di Pressman bab 2; (c) uraian wawancara Dumas (peran domain expert dan process analyst, daur wawancara,
 arah maju dan mundur, bagian terstruktur dan bebas) di bab 5; (d) pertanyaan bebas konteks Gause dan Weinberg
 di Pressman bab 5; (e) white box dan basis path testing di Pressman bab 18; (f) isi white box pada Fedianto (2024);
-(i) Dumas bab 8.2.3 hlm. 315-316 dan Lampiran A hlm. 501-507 untuk 2.2.9 sudah dicek 30 Oktober 2026; (g) templat use case (Cockburn) di Pressman bab 5 untuk 2.2.9.2; (h) kode kontrol AC-5 pemisahan tugas di Joint Task Force (2020).
+(j) Persamaan 2.2 V(G) = P + 1, definisi simpul predikat dan jalur independen di Pressman bab 18; (i) Dumas bab 8.2.3 hlm. 315-316 dan Lampiran A hlm. 501-507 untuk 2.2.9 sudah dicek 30 Oktober 2026; (g) templat use case (Cockburn) di Pressman bab 5 untuk 2.2.9.2; (h) kode kontrol AC-5 pemisahan tugas di Joint Task Force (2020).
 Fakta 2.2.1 berasal dari kode sistem (schema.js, folder modules) dan Bab 1, bukan dari pustaka.
 -->
 
@@ -176,7 +176,23 @@ Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi obj
 
 Pressman (2010) membagi kegiatan pengujian menjadi verifikasi dan validasi. Verifikasi memastikan perangkat lunak menjalankan fungsinya dengan benar, sedangkan validasi memastikan perangkat lunak dapat ditelusuri ke kebutuhan pelanggan. Penelitian ini memakai pengujian *white box* dan pengujian *black box* untuk verifikasi, serta uji terima untuk validasi.
 
-Pengujian *white box* menurunkan kasus uji dari struktur kendali kode program (Pressman, 2010). Kasus uji disusun agar setiap jalur independen dalam suatu modul dijalankan sedikitnya satu kali, setiap keputusan logis diuji pada sisi benar dan salah, dan setiap perulangan diuji pada batasnya. Teknik yang umum dipakai adalah pengujian jalur dasar (*basis path testing*). Pada teknik ini, kode digambarkan sebagai graf alir, lalu kompleksitas siklomatis dihitung dengan rumus V(G) = E - N + 2, dengan E sebagai jumlah sisi dan N sebagai jumlah simpul. Nilai V(G) menunjukkan jumlah jalur independen yang masing-masing membutuhkan satu kasus uji. Fedianto, Aditiawan dan Al Haromainy (2024) memakai pengujian *white box* bersama pengujian *black box* untuk menguji sistem jaringan dokumentasi dan informasi.
+Pengujian *white box* menurunkan kasus uji dari struktur kendali kode program (Pressman, 2010). Kasus uji disusun agar setiap jalur independen dalam suatu modul dijalankan sedikitnya satu kali, setiap keputusan logis diuji pada sisi benar dan salah, dan setiap perulangan diuji pada batasnya. Teknik yang umum dipakai adalah pengujian jalur dasar (*basis path testing*). Pada teknik ini, kode digambarkan sebagai graf alir yang terdiri atas simpul dan sisi, lalu kompleksitas siklomatisnya dihitung dengan Persamaan 2.1 atau Persamaan 2.2 (Pressman, 2010). Fedianto, Aditiawan dan Al Haromainy (2024) memakai pengujian *white box* bersama pengujian *black box* untuk menguji sistem jaringan dokumentasi dan informasi.
+
+$$V(G) = E - N + 2$$
+
+$$V(G) = P + 1$$
+
+Keterangan:
+
+$V(G)$ = kompleksitas siklomatis graf alir $G$
+
+$E$ = jumlah sisi (*edge*), yaitu garis alir yang menghubungkan dua simpul
+
+$N$ = jumlah simpul (*node*), yaitu satu atau beberapa pernyataan program yang dijalankan berurutan
+
+$P$ = jumlah simpul predikat, yaitu simpul yang memuat kondisi dan memiliki dua sisi keluar
+
+Nilai $V(G)$ menunjukkan jumlah jalur independen, yaitu jalur yang melewati sedikitnya satu sisi yang belum dilewati jalur lain. Setiap jalur independen membutuhkan satu kasus uji, dan kedua persamaan menghasilkan nilai yang sama sehingga salah satunya dapat dipakai untuk memeriksa hasil yang lain (Pressman, 2010).
 
 ### 2.2.12 *Black Box Testing*
 

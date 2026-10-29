@@ -95,6 +95,14 @@ Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *blac
 1. Pengujian *white box* (subbab 2.2.11) dilakukan dengan teknik jalur dasar pada sedikitnya tiga bagian program yang mengolah data menjadi informasi, yaitu fungsi pemeriksaan hak akses berdasarkan peran, aksi, proyek, dan pemilik data pada inkremen pertama, serta fungsi pembentukan catatan audit dan fungsi pemulihan data terhapus pada inkremen kedua. Untuk setiap fungsi, peneliti menggambar graf alir, menghitung kompleksitas siklomatis, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
 2. Pengujian *black box* (subbab 2.2.12) dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional. Kasus ujinya disusun untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran, aksi, dan proyek, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, akses ke proyek yang tidak ditugaskan, penghapusan data milik staf lain, upaya mengubah atau menghapus catatan audit, dan pemulihan data. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
 
+Sebagai contoh penerapan pengujian *white box*, rancangan awal fungsi pemeriksaan hak akses digambarkan sebagai graf alir pada Gambar 3.2.
+
+**Gambar 3.2 Contoh graf alir fungsi pemeriksaan hak akses**
+
+![Contoh graf alir](Gambar/Gambar 3.2 Contoh graf alir fungsi pemeriksaan hak akses.png)
+
+Graf pada Gambar 3.2 memiliki sembilan sisi, tujuh simpul, dan tiga simpul predikat, yaitu simpul 2, 3, dan 4. Dengan Persamaan 2.1 diperoleh $V(G) = 9 - 7 + 2 = 4$, dan dengan Persamaan 2.2 diperoleh $V(G) = 3 + 1 = 4$. Fungsi tersebut memiliki empat jalur independen, yaitu 1-2-6-7, 1-2-3-6-7, 1-2-3-4-6-7, dan 1-2-3-4-5-7, sehingga dibutuhkan empat kasus uji. Graf alir yang dipakai pada pengujian disusun ulang dari kode hasil implementasi.
+
 Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti. Inkremen dinyatakan lulus bila seluruh kasus uji *white box* dan *black box* lulus. Kasus uji yang gagal diperbaiki lalu dijalankan ulang sampai lulus. Keluaran tahap ini berupa tabel hasil pengujian.
 
 ### 3.8.4 Evaluasi Inkremen
@@ -115,14 +123,62 @@ Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan b
 
 **Tabel 3.2 Definisi ukuran perbandingan**
 
-| Ukuran | Unit pengamatan | Cara menghitung | Bukti | Target sistem baru |
+| Ukuran | Unit pengamatan | Rumus | Bukti | Target sistem baru |
 |---|---|---|---|---|
-| Keterlacakan tindakan ke orang | Setiap aksi tulis, hapus, dan pulihkan dalam skenario | Aksi yang tercatat atas identitas perorangan dibagi seluruh aksi | Catatan audit | 100% |
-| Penolakan aksi di luar hak | Kombinasi peran, aksi, proyek, dan pemilik data yang dilarang matriks hak akses dan penugasan | Aksi yang ditolak dibagi seluruh aksi terlarang yang dicoba | Respons sistem, catatan audit | 100% |
-| Cakupan audit | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Pasangan yang menghasilkan catatan lengkap dibagi seluruh pasangan. Catatan lengkap berisi pelaku dan waktu, ditambah nilai baru untuk pembuatan, nilai lama dan nilai baru untuk perubahan, nilai lama untuk penghapusan, serta identitas data untuk pemulihan | Catatan audit | 100% |
-| Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Penghapusan yang dapat dipulihkan dengan isi dan relasi utuh dibagi seluruh penghapusan | Data sebelum dan sesudah pemulihan | 100% |
+| Keterlacakan tindakan ke orang | Setiap aksi tulis, hapus, dan pulihkan dalam skenario | Persamaan 3.1 | Catatan audit | 100% |
+| Penolakan aksi di luar hak | Kombinasi peran, aksi, proyek, dan pemilik data yang dilarang matriks hak akses dan penugasan | Persamaan 3.2 | Respons sistem, catatan audit | 100% |
+| Cakupan audit | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Persamaan 3.3 | Catatan audit | 100% |
+| Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Persamaan 3.4 | Data sebelum dan sesudah pemulihan | 100% |
 
-Definisi, rumus, dan target pada Tabel 3.2 merupakan operasionalisasi peneliti untuk kasus ini. Target sistem baru ditetapkan sebagai kriteria keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.3.
+Setiap ukuran pada Tabel 3.2 dinyatakan dalam persen dan dihitung pada setiap versi sistem. Keterlacakan tindakan ke orang dihitung dengan Persamaan 3.1.
+
+$$K_T = \frac{A_P}{A} \times 100\%$$
+
+Keterangan:
+
+$K_T$ = keterlacakan tindakan ke orang
+
+$A_P$ = jumlah aksi tulis, hapus, dan pulihkan yang tercatat atas identitas perorangan
+
+$A$ = jumlah seluruh aksi tulis, hapus, dan pulihkan dalam skenario
+
+Penolakan aksi di luar hak dihitung dengan Persamaan 3.2.
+
+$$P_A = \frac{T_D}{T} \times 100\%$$
+
+Keterangan:
+
+$P_A$ = penolakan aksi di luar hak
+
+$T_D$ = jumlah aksi terlarang yang ditolak sistem
+
+$T$ = jumlah seluruh aksi terlarang yang dicoba menurut matriks hak akses dan penugasan
+
+Cakupan audit dihitung dengan Persamaan 3.3.
+
+$$C_A = \frac{O_L}{O} \times 100\%$$
+
+Keterangan:
+
+$C_A$ = cakupan audit
+
+$O_L$ = jumlah pasangan entitas dan operasi yang menghasilkan catatan audit lengkap
+
+$O$ = jumlah seluruh pasangan entitas dan operasi yang ditetapkan pada Bab 4
+
+Catatan audit dinyatakan lengkap bila berisi pelaku dan waktu, ditambah nilai baru untuk pembuatan, nilai lama dan nilai baru untuk perubahan, nilai lama untuk penghapusan, serta identitas data untuk pemulihan. Pemulihan penghapusan dihitung dengan Persamaan 3.4.
+
+$$P_H = \frac{H_P}{H} \times 100\%$$
+
+Keterangan:
+
+$P_H$ = pemulihan penghapusan
+
+$H_P$ = jumlah penghapusan yang dapat dipulihkan dengan isi dan relasi utuh
+
+$H$ = jumlah seluruh penghapusan dalam skenario yang masih dalam masa simpan
+
+Definisi, rumus, dan target pada Tabel 3.2 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Target sistem baru ditetapkan sebagai kriteria keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.3.
 
 **Tabel 3.3 Dasar penurunan ukuran perbandingan**
 
