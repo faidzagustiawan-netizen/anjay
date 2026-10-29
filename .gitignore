@@ -44,3 +44,9 @@ Skripsi Pengembangan Lanjut v2/Arsip/
 Skripsi Pengembangan Lanjut v2/Sistem/backend/
 Skripsi Pengembangan Lanjut v2/Sistem/frontend/
 Skripsi Pengembangan Lanjut v2/Sistem/.local/
+
+# Distribusi PlantUML hasil ekstrak (74 MB, unduh ulang bila perlu)
+Skripsi Pengembangan Lanjut v2/Alat/plantuml/
+
+# Paket skill hasil package_skill (salinan folder skill yang sudah dilacak)
+*.skill
