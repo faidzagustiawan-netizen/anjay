@@ -12,11 +12,14 @@ Halaman sumber (untuk pengecekan, tidak ditulis di naskah): Pressman (2010) 39-4
 76 dan 83 XP dan Scrum, 450-451 V&V, 468 uji terima, 498 EP dan BVA, 762-763 evolusi;
 McLeod dan Schell (2008) 203-208 RAD; Dumas, et al. (2018) 17, 21, 165-172, 229, 297; OMG (2013) 25-26;
 OMG (2017) 639-640; Joint Task Force (2020) 22, 36, 67, 132; Joint Task Force (2022) 11-12, 31; ISTQB (2019) 15-16, 20.
+30 Oktober 2026: tabel notasi BPMN (OMG 2013 Tabel 7.1 hlm. 26-27), use case (OMG 2017 hlm. 681-686),
+class (hlm. 144, 237, 242-244, 81), sequence (hlm. 614, 619, 625, 637), tujuan UML (hlm. 43), hukum Lehman
+(Pressman pdf hlm. 791) sudah dicek ke PDF.
 PERLU DICEK KE PDF sebelum dikirim: (a) definisi SDLC di McLeod dan Schell; (b) lima aktivitas kerangka proses
 umum di Pressman bab 2; (c) uraian wawancara Dumas (peran domain expert dan process analyst, daur wawancara,
 arah maju dan mundur, bagian terstruktur dan bebas) di bab 5; (d) pertanyaan bebas konteks Gause dan Weinberg
 di Pressman bab 5; (e) white box dan basis path testing di Pressman bab 18; (f) isi white box pada Fedianto (2024);
-(j) Persamaan 2.2 V(G) = P + 1, definisi simpul predikat dan jalur independen di Pressman bab 18; (i) Dumas bab 8.2.3 hlm. 315-316 dan Lampiran A hlm. 501-507 untuk 2.2.9 sudah dicek 30 Oktober 2026; (g) templat use case (Cockburn) di Pressman bab 5 untuk 2.2.9.2; (h) kode kontrol AC-5 pemisahan tugas di Joint Task Force (2020).
+(j) Persamaan 2.2 V(G) = P + 1, definisi simpul predikat dan jalur independen di Pressman bab 18; (i) Dumas bab 8.2.3 hlm. 315-316 dan Lampiran A hlm. 501-507 untuk 2.2.9 sudah dicek 30 Oktober 2026; (g) templat use case Cockburn sudah dicek di Pressman (pdf hlm. 165); (h) kode kontrol AC-5 pemisahan tugas di Joint Task Force (2020).
 Fakta 2.2.1 berasal dari kode sistem (schema.js, folder modules) dan Bab 1, bukan dari pustaka.
 -->
 
@@ -40,7 +43,7 @@ Penelitian terdahulu yang dibandingkan berjumlah delapan dan dibagi dalam dua ke
 | Asrofi, Kasmawi dan Ristra (2026) | *Implementation of Role-Based Access Control (RBAC) in a Web-Based Mosque Information System* | Empat peran, diuji per peran | - | Baru |
 | Wantah, et al. (2026) | Rancang Bangun Aplikasi Pengadaan Barang Berbasis Web dengan Fitur *Approval Workflow* pada Unit Karya YPAC Jakarta | Tiga peran | Riwayat persetujuan | Baru |
 | Dewi dan Asmunin (2026) | Perancangan dan Implementasi Sistem Pencatatan Transaksi Berbasis Web untuk Transparansi Keuangan Agen Brilink dengan Pendekatan *Prototype* | Dua peran | *Log* aktivitas dan detail perubahan | Baru |
-| **Penelitian ini** | **Pengembangan Lanjut Pengendalian Akses dan Jejak Audit Sistem Informasi Progres Konstruksi PT PodoRukun Menggunakan Metode *Incremental*** | **Akun per staf; hak per peran dan proyek** | **Nilai lama dan nilai baru** | **Berjalan** |
+| **Penelitian ini** | **Pengembangan Lanjut Pengendalian Akses dan Jejak Audit Sistem Informasi Progres Konstruksi PT PodoRukun Menggunakan Metode** ***Incremental*** | **Akun per staf; hak per peran dan proyek** | **Nilai lama dan nilai baru** | **Berjalan** |
 
 Pada Tabel 2.1, tanda "-" berarti hal tersebut tidak dibahas dalam artikelnya, sedangkan kolom jenis sistem membedakan sistem yang dibangun baru dan sistem yang sudah berjalan. Pada kelompok A, kendali akses sudah diterapkan dengan jumlah peran yang beragam, tetapi riwayat perubahan hanya ditemukan pada penelitian Majid, Santoso dan Siswanto (2026) dalam bentuk riwayat laporan. Keempat penelitian kelompok A merancang atau membangun sistem baru dan belum menjelaskan pencatatan nilai lama dan nilai baru pada setiap perubahan.
 
@@ -62,7 +65,16 @@ PodoRukun Track adalah sistem informasi yang dipakai ketiga anak perusahaan untu
 
 Perangkat lunak yang dipakai dalam lingkungan nyata harus terus diadaptasi, dan fungsinya harus terus bertambah agar pengguna tetap puas (Lehman, 1997 disitasi dalam Pressman, 2010). Perubahan perangkat lunak dapat mencakup pemindahan ke platform baru, penyesuaian terhadap perubahan teknologi, dan peningkatan untuk memenuhi kebutuhan baru pengguna (Osborne dan Chikofsky, 1990 disitasi dalam Pressman, 2010). Peningkatan semacam ini adalah pengembangan lanjut.
 
-Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi yang sudah berjalan. Pengujian yang pernah dilakukan atas fungsi lama perlu dijalankan ulang untuk memastikan perubahan tidak menimbulkan efek samping (Pressman, 2010).
+Lehman dan rekan-rekannya merumuskan hukum evolusi perangkat lunak dari pengamatan terhadap sistem tipe E, yaitu perangkat lunak yang diterapkan dalam konteks komputasi dunia nyata sehingga terus berevolusi (Lehman, 1997 disitasi dalam Pressman, 2010). Empat hukum berikut berkaitan langsung dengan pengembangan lanjut.
+
+1. Hukum perubahan berkelanjutan (*continuing change*), yaitu sistem tipe E harus terus diadaptasi agar tidak makin kurang memuaskan.
+2. Hukum pertumbuhan berkelanjutan (*continuing growth*), yaitu isi fungsional sistem harus terus bertambah untuk menjaga kepuasan pengguna selama masa pakainya.
+3. Hukum kompleksitas yang meningkat (*increasing complexity*), yaitu kompleksitas sistem bertambah selama berevolusi kecuali ada upaya untuk menjaga atau menguranginya.
+4. Hukum kualitas yang menurun (*declining quality*), yaitu kualitas sistem akan tampak menurun kecuali sistem dipelihara dengan cermat dan disesuaikan dengan perubahan lingkungan operasionalnya.
+
+Pressman (2010) menggambarkan bahwa setelah perangkat lunak diserahkan, pengembang segera menerima laporan kesalahan, permintaan penyesuaian dengan kebutuhan lingkungan pengguna, dan permintaan peningkatan dari kelompok pengguna yang baru melihat manfaat sistem. PodoRukun Track termasuk sistem tipe E karena dipakai dalam proses bisnis perusahaan, dan kebutuhan pengendalian akses serta jejak audit baru tampak setelah sistem dipakai oleh beberapa bidang. Karena itu, penelitian ini termasuk peningkatan fungsi pada sistem yang sedang berjalan.
+
+Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi yang sudah berjalan. Pengujian yang pernah dilakukan atas fungsi lama perlu dijalankan ulang untuk memastikan perubahan tidak menimbulkan efek samping (Pressman, 2010). Hukum kompleksitas yang meningkat juga menuntut agar fitur baru dirancang terintegrasi dengan struktur yang ada, bukan ditambahkan secara terpisah.
 
 ### 2.2.3 *Role-Based Access Control* (RBAC)
 
@@ -113,7 +125,7 @@ Tabel 2.2 menunjukkan bahwa *waterfall* adalah pembanding terdekat karena kebutu
 
 ### 2.2.6 Model *Incremental*
 
-Model *incremental* dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup pekerjaan tidak memungkinkan proses yang sepenuhnya linear. Setiap inkremen menjalankan urutan komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan sehingga fungsi bertambah dari satu inkremen ke inkremen berikutnya (Pressman, 2010). Inkremen pertama biasanya berupa produk inti yang dipakai pelanggan atau dievaluasi secara rinci, dan hasil pemakaian atau evaluasi tersebut menjadi dasar rencana inkremen berikutnya (Pressman, 2010). Susunan inkremen beserta aktivitasnya ditunjukkan pada Gambar 2.1.
+Model *incremental* dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup pekerjaan tidak memungkinkan proses yang sepenuhnya linear. Model ini memadukan alur proses linear dan paralel, yaitu rangkaian linear dijalankan secara bertingkat seiring berjalannya waktu, dan setiap rangkaian menghasilkan inkremen perangkat lunak yang dapat diserahkan (Pressman, 2010). Setiap inkremen menjalankan urutan komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan sehingga fungsi bertambah dari satu inkremen ke inkremen berikutnya. Susunan inkremen beserta aktivitasnya ditunjukkan pada Gambar 2.1.
 
 **Gambar 2.1 Model *incremental***
 
@@ -122,6 +134,8 @@ Model *incremental* dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup pe
 Sumber: Pressman (2010)
 
 Pada Gambar 2.1, setiap inkremen digambarkan sebagai satu rangkaian komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan yang dimulai setelah inkremen sebelumnya berjalan. Fungsionalitas perangkat lunak yang diserahkan bertambah dari satu inkremen ke inkremen berikutnya sampai seluruh kebutuhan terpenuhi.
+
+Inkremen pertama biasanya berupa produk inti, yaitu inkremen yang memenuhi kebutuhan dasar, sedangkan fitur pelengkap belum diserahkan. Produk inti dipakai pelanggan atau dievaluasi secara rinci, dan hasil pemakaian atau evaluasi tersebut menjadi dasar rencana inkremen berikutnya, termasuk perubahan pada produk inti dan tambahan fitur. Proses ini diulang setelah setiap inkremen diserahkan sampai produk lengkap dihasilkan (Pressman, 2010). Alur proses setiap inkremen juga dapat memakai paradigma prototipe. Dengan sifat tersebut, model *incremental* memberi dua keuntungan bagi pengembangan lanjut, yaitu setiap inkremen yang selesai sudah terintegrasi dan teruji pada sistem yang berjalan, serta masukan pengguna atas produk inti masih dapat mengubah rencana inkremen berikutnya.
 
 ### 2.2.7 *Interview-Based Discovery*
 
@@ -135,7 +149,29 @@ Untuk menggali kebutuhan, Gause dan Weinberg menyusun pertanyaan bebas konteks (
 
 Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Penemuan proses menghasilkan model proses saat ini atau *as-is* (Dumas, et al., 2018). Masalah yang ditemukan pada model tersebut dicatat dalam *issue register*, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah. Rancangan ulang proses kemudian menghasilkan model proses usulan atau *to-be* secara sistematis (Dumas, et al., 2018) dengan metode pada subbab 2.2.9. Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model *as-is* dan *to-be* untuk menunjukkan perbaikan alur kerja.
 
-Model proses digambar dengan *Business Process Model and Notation* (BPMN). Perilaku proses dinyatakan dengan tiga objek alir, yaitu *event*, *activity*, dan *gateway*, sedangkan pembagian tanggung jawab antarpelaku digambarkan dengan *pool* dan *lane* (Object Management Group, 2013). Pembagian *lane* per bidang memperlihatkan pembagian tugas setiap pelaku sehingga masalah pemisahan tugas, yaitu akun admin yang dipakai bersama oleh tim teknis dan CS, dapat ditunjukkan pada model *as-is*.
+Model proses digambar dengan *Business Process Model and Notation* (BPMN). BPMN mengelompokkan unsur pemodelannya ke dalam lima kategori, yaitu objek alir, data, objek penghubung, *swimlane*, dan artefak (Object Management Group, 2013). Objek alir terdiri atas *event*, *activity*, dan *gateway* yang menyatakan perilaku proses. Objek penghubung menghubungkan objek alir satu sama lain atau dengan informasi, sedangkan *swimlane* berupa *pool* dan *lane* mengelompokkan aktivitas menurut pelakunya. Notasi dasar yang dipakai pada penelitian ini ditunjukkan pada Tabel 2.3.
+
+**Tabel 2.3 Notasi dasar BPMN**
+
+| Simbol | Nama | Keterangan |
+|---|---|---|
+| ![](Gambar/Notasi/bpmn_start.png) | *Start event* | Menandai awal proses. *Event* adalah sesuatu yang terjadi selama proses berlangsung dan digambarkan sebagai lingkaran |
+| ![](Gambar/Notasi/bpmn_intermediate.png) | *Intermediate event* | Menandai kejadian di antara awal dan akhir proses, misalnya menunggu pesan atau waktu tertentu |
+| ![](Gambar/Notasi/bpmn_end.png) | *End event* | Menandai akhir proses dan digambarkan dengan garis lingkaran tebal |
+| ![](Gambar/Notasi/bpmn_task.png) | *Task* | Aktivitas atomik, yaitu pekerjaan yang dilakukan dalam proses dan tidak dipecah lagi |
+| ![](Gambar/Notasi/bpmn_xor.png) | *Exclusive gateway* | Mengendalikan percabangan alur sehingga hanya satu jalur keluar yang dipilih sesuai kondisinya |
+| ![](Gambar/Notasi/bpmn_and.png) | *Parallel gateway* | Membuka atau menggabungkan beberapa jalur yang berjalan bersamaan |
+| ![](Gambar/Notasi/bpmn_sequence.png) | *Sequence flow* | Menunjukkan urutan pelaksanaan aktivitas dalam proses |
+| ![](Gambar/Notasi/bpmn_message.png) | *Message flow* | Menunjukkan aliran pesan antara dua peserta yang digambarkan sebagai dua *pool* berbeda |
+| ![](Gambar/Notasi/bpmn_association.png) | *Association* | Menghubungkan informasi atau artefak, misalnya anotasi teks, dengan unsur BPMN |
+| ![](Gambar/Notasi/bpmn_pool.png) | *Pool* | Representasi grafis seorang peserta dalam kolaborasi dan wadah aktivitas peserta tersebut |
+| ![](Gambar/Notasi/bpmn_lane.png) | *Lane* | Subbagian di dalam *pool* untuk mengelompokkan aktivitas menurut pelaku atau bidang |
+| ![](Gambar/Notasi/bpmn_data_object.png) | *Data object* | Informasi yang dibutuhkan atau dihasilkan aktivitas |
+| ![](Gambar/Notasi/bpmn_data_store.png) | *Data store* | Tempat aktivitas membaca atau menyimpan data yang tetap ada di luar proses, misalnya basis data |
+
+Sumber: Object Management Group (2013)
+
+Tabel 2.3 menunjukkan bahwa setiap unsur BPMN memiliki bentuk yang berbeda sehingga peran unsur dapat dikenali dari simbolnya. Pada penelitian ini, pembagian *lane* per bidang memperlihatkan pembagian tugas setiap pelaku sehingga masalah pemisahan tugas, yaitu akun admin yang dipakai bersama oleh tim teknis dan CS, dapat ditunjukkan pada model *as-is*. *Exclusive gateway* dipakai untuk keputusan seperti diterima atau ditolaknya suatu aksi, sedangkan *data store* menggambarkan basis data PodoRukun Track.
 
 ### 2.2.9 *Heuristic Process Redesign*
 
@@ -154,23 +190,87 @@ Heuristik hanya menentukan arah perubahan proses, sedangkan bentuk kendali yang 
 
 ### 2.2.10 *Unified Modeling Language* (UML)
 
-Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Penelitian ini memakai pendekatan berorientasi objek dengan *Unified Modeling Language* (UML) melalui empat model berikut.
+*Unified Modeling Language* (UML) adalah bahasa pemodelan standar dari Object Management Group yang bertujuan menyediakan alat bagi arsitek sistem, perekayasa perangkat lunak, dan pengembang untuk analisis, perancangan, dan implementasi sistem berbasis perangkat lunak, serta untuk pemodelan proses bisnis (Object Management Group, 2017). Diagram UML dibedakan menjadi diagram struktur, yang menggambarkan bagian statis sistem, dan diagram perilaku, yang menggambarkan perilaku dinamis sistem.
+
+Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Penelitian ini memakai pendekatan berorientasi objek dengan UML melalui empat model berikut. *Use case diagram* dan *use case scenario* dipakai pada analisis kebutuhan, sedangkan *class diagram* dan *sequence diagram* dipakai pada perancangan.
 
 #### 2.2.10.1 *Use Case Diagram*
 
-*Use case diagram* menyatakan perilaku sistem dari sudut pandang aktor, yaitu peran yang dimainkan pengguna atau sistem lain ketika berinteraksi dengan sistem (Object Management Group, 2017). Setiap *use case* menggambarkan satu tujuan yang dicapai aktor melalui sistem. Aktor pada penelitian ini adalah peran pada matriks hak akses.
+*Use case diagram* menyatakan perilaku sistem dari sudut pandang penggunanya. Setiap *use case* merupakan spesifikasi perilaku, yaitu satu unit fungsi bermanfaat yang disediakan subjek kepada penggunanya. Subjek adalah sistem yang sedang dibahas, sedangkan pengguna dan sistem lain yang berinteraksi dengan subjek digambarkan sebagai aktor. Aktor memodelkan peran yang dimainkan oleh suatu entitas, baik pengguna manusia, perangkat keras, maupun sistem lain (Object Management Group, 2017). Hubungan antar-*use case* dinyatakan dengan *include*, yaitu perilaku *use case* lain yang selalu disisipkan, dan *extend*, yaitu perilaku tambahan yang hanya disisipkan pada kondisi tertentu. Simbol pada *use case diagram* ditunjukkan pada Tabel 2.4.
+
+**Tabel 2.4 Simbol pada *use case diagram***
+
+| Simbol | Nama | Keterangan |
+|---|---|---|
+| ![](Gambar/Notasi/uc_actor.png) | Aktor | Peran yang dimainkan pengguna atau sistem lain ketika berinteraksi dengan subjek |
+| ![](Gambar/Notasi/uc_usecase.png) | *Use case* | Satu unit fungsi bermanfaat yang disediakan sistem kepada aktor, digambarkan sebagai elips |
+| ![](Gambar/Notasi/uc_association.png) | Asosiasi | Hubungan antara aktor dan *use case* yang menunjukkan aktor terlibat dalam *use case* tersebut |
+| ![](Gambar/Notasi/uc_include.png) | *Include* | Perilaku *use case* yang dituju selalu disisipkan ke dalam *use case* asal |
+| ![](Gambar/Notasi/uc_extend.png) | *Extend* | Perilaku *use case* asal disisipkan ke dalam *use case* yang dituju hanya pada kondisi tertentu |
+| ![](Gambar/Notasi/uc_generalization.png) | Generalisasi | Hubungan antara aktor atau *use case* khusus dan yang lebih umum; panah menunjuk ke yang umum |
+| ![](Gambar/Notasi/uc_boundary.png) | Batas sistem | Persegi panjang yang menandai subjek; *use case* di dalamnya berlaku bagi subjek tersebut |
+
+Sumber: Object Management Group (2017)
+
+Tabel 2.4 menunjukkan bahwa *use case diagram* hanya memakai sedikit simbol sehingga mudah dibaca oleh pengguna nonteknis. Pada penelitian ini, aktor adalah peran pada matriks hak akses, seperti tim teknis, CS, dan pengelola sistem, sehingga *use case diagram* sekaligus memperlihatkan fungsi yang boleh dijalankan setiap peran.
 
 #### 2.2.10.2 *Use Case Scenario*
 
-*Use case scenario* menguraikan satu *use case* dalam bentuk naratif berupa urutan langkah interaksi antara aktor dan sistem (Pressman, 2010). Uraian tersebut memuat aktor, prasyarat, pemicu, alur utama, dan alur alternatif atau pengecualian (Cockburn, 2001 disitasi dalam Pressman, 2010). Alur alternatif dipakai untuk mencatat aksi yang harus ditolak sistem, misalnya aksi di luar hak suatu peran.
+*Use case diagram* belum menjelaskan langkah interaksi di dalam setiap *use case*. Karena itu, setiap *use case* diuraikan dalam bentuk naratif berupa urutan langkah interaksi antara aktor dan sistem, yang disebut *use case scenario* (Pressman, 2010). Cockburn menyarankan templat uraian rinci yang memuat tujuan, aktor, prasyarat, pemicu, skenario, dan pengecualian (Cockburn, 2001 disitasi dalam Pressman, 2010). Unsur templat yang dipakai pada penelitian ini ditunjukkan pada Tabel 2.5.
+
+**Tabel 2.5 Unsur *use case scenario***
+
+| Unsur | Keterangan |
+|---|---|
+| Nama *use case* | Nama fungsi yang diuraikan, sama dengan nama pada *use case diagram* |
+| Aktor utama | Peran yang berinteraksi langsung dengan sistem untuk mencapai tujuan *use case* |
+| Tujuan | Hasil yang ingin dicapai aktor melalui *use case* |
+| Prasyarat | Keadaan yang harus terpenuhi sebelum *use case* dapat dijalankan |
+| Pemicu | Kejadian yang membuat aktor memulai *use case* |
+| Skenario utama | Urutan langkah interaksi aktor dan sistem pada keadaan normal |
+| Pengecualian | Langkah alternatif ketika terjadi keadaan di luar skenario utama, misalnya aksi ditolak karena di luar hak |
+
+Sumber: Pressman (2010)
+
+Tabel 2.5 menunjukkan bahwa pengecualian menjadi bagian tetap dari setiap *use case scenario*. Bagian ini penting bagi penelitian ini karena aksi yang harus ditolak sistem, seperti penghapusan data milik staf lain, dicatat sebagai pengecualian dan kemudian menjadi sumber kasus uji.
 
 #### 2.2.10.3 *Class Diagram*
 
-*Class diagram* menggambarkan struktur data beserta atribut, operasi, dan hubungan antarkelas pada rancangan (Pressman, 2010). Pada penelitian ini, *class diagram* dipakai untuk menggambarkan kelas baru, seperti peran, izin, penugasan, dan catatan audit, beserta hubungannya dengan kelas yang sudah ada.
+*Class diagram* termasuk diagram struktur yang menggambarkan kelas beserta atribut, operasi, dan hubungan antarkelas (Pressman, 2010). Kelas digambarkan sebagai persegi panjang dengan bagian nama, atribut, dan operasi (Object Management Group, 2017). Hubungan antarkelas dapat berupa asosiasi yang dilengkapi multiplisitas, agregasi dan komposisi untuk hubungan keseluruhan dan bagian, generalisasi untuk pewarisan, serta dependensi. Simbol pada *class diagram* ditunjukkan pada Tabel 2.6.
+
+**Tabel 2.6 Simbol pada *class diagram***
+
+| Simbol | Nama | Keterangan |
+|---|---|---|
+| ![](Gambar/Notasi/cl_class.png) | Kelas | Persegi panjang dengan bagian nama, atribut, dan operasi; tanda - berarti privat dan + berarti publik |
+| ![](Gambar/Notasi/cl_association.png) | Asosiasi dan multiplisitas | Hubungan struktural antarkelas; angka di ujung garis menyatakan jumlah objek yang terhubung, misalnya 1 dan 0..* |
+| ![](Gambar/Notasi/cl_aggregation.png) | Agregasi | Hubungan keseluruhan dan bagian dengan belah ketupat kosong di sisi keseluruhan; bagian dapat berdiri sendiri |
+| ![](Gambar/Notasi/cl_composition.png) | Komposisi | Hubungan keseluruhan dan bagian dengan belah ketupat penuh; bagian ikut terhapus bila keseluruhannya dihapus |
+| ![](Gambar/Notasi/cl_generalization.png) | Generalisasi | Garis dengan segitiga kosong yang menunjuk ke kelas umum; kelas khusus mewarisi sifat kelas umum |
+| ![](Gambar/Notasi/cl_dependency.png) | Dependensi | Panah putus-putus dari elemen yang bergantung ke elemen yang menjadi sandarannya |
+
+Sumber: Object Management Group (2017)
+
+Tabel 2.6 menunjukkan bahwa perbedaan jenis hubungan antarkelas dinyatakan melalui bentuk ujung garis. Pada penelitian ini, *class diagram* dipakai untuk menggambarkan kelas baru, seperti peran, izin, penugasan, dan catatan audit, beserta hubungannya dengan kelas yang sudah ada, misalnya hubungan satu pengguna dengan banyak catatan audit.
 
 #### 2.2.10.4 *Sequence Diagram*
 
-*Sequence diagram* menggambarkan urutan pemanggilan antarobjek untuk satu alur penggunaan (Pressman, 2010). Diagram ini dipakai untuk menunjukkan titik pemeriksaan hak akses dan titik pembentukan catatan audit pada alur utama.
+*Sequence diagram* termasuk diagram perilaku yang menggambarkan interaksi dengan menitikberatkan pada urutan pesan yang dipertukarkan antarpeserta (Object Management Group, 2017). Setiap peserta digambarkan sebagai *lifeline*, yaitu persegi panjang sebagai kepala yang diikuti garis vertikal putus-putus yang menyatakan masa hidup peserta. Pesan sinkron digambarkan dengan panah berkepala penuh, sedangkan pesan balasan digambarkan dengan garis putus-putus. Pilihan perilaku digambarkan dengan *combined fragment* bertanda alt, yang hanya menjalankan satu operan yang kondisinya bernilai benar (Object Management Group, 2017). Simbol pada *sequence diagram* ditunjukkan pada Tabel 2.7.
+
+**Tabel 2.7 Simbol pada *sequence diagram***
+
+| Simbol | Nama | Keterangan |
+|---|---|---|
+| ![](Gambar/Notasi/sq_actor.png) | Aktor | Pengguna yang memulai interaksi beserta garis hidupnya |
+| ![](Gambar/Notasi/sq_lifeline.png) | *Lifeline* | Peserta interaksi, misalnya objek atau komponen sistem, beserta garis masa hidupnya |
+| ![](Gambar/Notasi/sq_activation.png) | Aktivasi | Persegi panjang sempit pada *lifeline* yang menandai rentang waktu peserta menjalankan suatu perilaku |
+| ![](Gambar/Notasi/sq_sync.png) | Pesan sinkron | Panah berkepala penuh; pengirim menunggu sampai penerima selesai memproses pesan |
+| ![](Gambar/Notasi/sq_reply.png) | Pesan balasan | Garis putus-putus yang membawa hasil kembali kepada pengirim pesan |
+| ![](Gambar/Notasi/sq_alt.png) | *Combined fragment* alt | Pilihan perilaku; hanya operan dengan kondisi bernilai benar yang dijalankan |
+
+Sumber: Object Management Group (2017)
+
+Tabel 2.7 menunjukkan bahwa *sequence diagram* menggambarkan urutan pesan dari atas ke bawah sesuai waktu. Pada penelitian ini, diagram ini dipakai untuk menunjukkan titik pemeriksaan hak akses dan titik pembentukan catatan audit pada alur utama. *Combined fragment* alt dipakai untuk menggambarkan cabang aksi yang diizinkan dan aksi yang ditolak.
 
 ### 2.2.11 *White Box Testing*
 

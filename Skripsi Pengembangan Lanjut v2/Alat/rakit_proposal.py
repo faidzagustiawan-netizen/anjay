@@ -156,7 +156,13 @@ def caption(doc, jenis, judul, posisi_atas=True):
     return p
 
 
+GAMBAR_SEL = re.compile(r'^!\[[^\]]*\]\(([^)]+)\)$')
+
+
 def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
+    """Tabel bergaris. Sel berisi ![](berkas.png) diisi gambar (misalnya simbol notasi) rata tengah."""
+    asli = rows
+    rows = [[('x' * 12 if GAMBAR_SEL.match(c) else c) for c in r] for r in rows]  # lebar kolom gambar tetap
     widths = []
     for i in range(len(header)):
         isi = [len(r[i]) for r in rows if i < len(r)] or [0]
@@ -186,9 +192,17 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
             p.style = doc.styles['Table Column Title' if ri == 0 else 'Table Content']
             if ri:
                 p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            add_inline(p, (data[ci] if ci < len(data) else '').replace('<br>', '\n'))
+            gbr = GAMBAR_SEL.match(asli[ri - 1][ci]) if ri and ci < len(asli[ri - 1]) else None
+            if gbr:
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                berkas = os.path.join(ROOT, 'Proposal', gbr.group(1))
+                p.add_run().add_picture(berkas, width=Cm(min(2.6, widths[ci] / 567 - 0.3)))
+                cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            else:
+                add_inline(p, (data[ci] if ci < len(data) else '').replace('<br>', '\n'))
             # Judul kolom tidak boleh tertinggal sendirian di dasar halaman; tabel pendek dijaga utuh satu halaman.
-            pendek = len(rows) <= 10 and sum(len(c) for r in rows for c in r) < 1300
+            pendek = len(rows) <= 10 and sum(len(c) for r in rows for c in r) < 1300 and not any(
+                GAMBAR_SEL.match(c) for r in asli for c in r)
             if ri == 0 or (pendek and ri < len(rows)):
                 p.paragraph_format.keep_with_next = True
             if len(header) >= 6:  # tabel lebar tetap tegak (Panduan 3.6.3.2): huruf diperkecil agar muat
@@ -281,7 +295,7 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             if i + 1 < len(baris) and re.match(r'^\$[^$]+\$ = ', baris[i + 1].strip()):
                 f.keep_with_next = True
         elif re.match(r'^\*\*Tabel \d+\.\d+ ', s):
-            tunda_tabel = re.sub(r'^\*\*Tabel \d+\.\d+ (.*?)\*\*.*$', r'\1', s)
+            tunda_tabel = re.sub(r'^\*\*Tabel \d+\.\d+ (.*)\*\*\s*$', r'\1', s)
         elif re.match(r'^\*\*Gambar \d+\.\d+ ', s):
             tunda_gambar = re.sub(r'^\*\*Gambar (\d+\.\d+) (.*)\*\*$', r'\1|\2', s)
         elif s.startswith('![') and tunda_gambar:
@@ -334,6 +348,10 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
         elif s.startswith('- '):
             daftar_jenis = 'butir'
             add_inline(doc.add_paragraph(style='List Bullet'), s[2:])
+        elif s.startswith('Sumber: '):
+            p = doc.add_paragraph(style='Body Text')
+            p.paragraph_format.first_line_indent = Cm(0)
+            add_inline(p, s)
         else:
             daftar_num = daftar_jenis = None
             add_inline(doc.add_paragraph(style='Body Text First Indent'), s)
