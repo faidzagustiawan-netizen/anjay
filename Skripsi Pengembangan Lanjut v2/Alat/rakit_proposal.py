@@ -20,7 +20,7 @@ from docx.shared import Cm, Pt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
-OUT = os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v3.docx')
+OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v3.docx')
 BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3)]
 LEMBAR = os.path.join(ROOT, 'Proposal', 'Hasil Wawancara Kunjungan 1.md')
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
@@ -222,9 +222,11 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
         if s.startswith('# '):
             judul = re.sub(r'^#\s+BAB\s+\d+\s+', '', s)
             doc.add_paragraph(judul, style='Heading 1')
-        elif s.startswith('## '):
-            judul = re.sub(r'^##\s+\d+(\.\d+)*\s+', '', s)
-            add_inline(doc.add_paragraph(style='Heading 2'), judul)
+        elif re.match(r'^#{2,4} ', s):
+            # ## = Heading 2 (x.y), ### = Heading 3 (x.y.z), #### = Heading 4 (x.y.z.w); nomor dari multilevel list template
+            level = len(s.split(' ', 1)[0])
+            judul = re.sub(r'^#+\s+\d+(\.\d+)*\s+', '', s)
+            add_inline(doc.add_paragraph(style='Heading %d' % level), judul)
         elif re.match(r'^\*\*Tabel \d+\.\d+ ', s):
             tunda_tabel = re.sub(r'^\*\*Tabel \d+\.\d+ (.*?)\*\*.*$', r'\1', s)
         elif re.match(r'^\*\*Gambar \d+\.\d+ ', s):
@@ -235,7 +237,11 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             p = doc.add_paragraph(style='Body Text')
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.keep_with_next = True
-            p.add_run().add_picture(berkas, width=Cm(TEXT_WIDTH / 1440 * 2.54))
+            # Gambar dipasang pada ukuran aslinya (dpi berkas) bila lebih sempit dari lebar teks
+            from PIL import Image
+            with Image.open(berkas) as im:
+                lebar_asli = im.width / im.info.get('dpi', (96, 96))[0] * 2.54
+            p.add_run().add_picture(berkas, width=Cm(min(lebar_asli, TEXT_WIDTH / 1440 * 2.54)))
             caption(doc, 'Gambar', judul, posisi_atas=False)
             laporan['gambar'] += 1
             tunda_gambar = None

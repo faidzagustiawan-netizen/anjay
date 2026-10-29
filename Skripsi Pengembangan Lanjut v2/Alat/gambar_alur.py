@@ -1,5 +1,6 @@
-"""Gambar 3.1 Alur penelitian dalam dua kolom agar muat satu halaman bersama teksnya (revisi Bu Faiz no. 14).
+"""Gambar 3.1 Alur penelitian: satu kolom, label tahap umum, satu putaran inkremen.
 
+Setiap kotak punya subbab sendiri di Bab 3 (3.4 sampai 3.11).
 Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
     python Alat/gambar_alur.py
 Keluaran: Proposal/Gambar/Gambar 3.1 Alur penelitian.png
@@ -9,86 +10,74 @@ import os
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Polygon, Circle
+from matplotlib.patches import Ellipse, FancyBboxPatch, Polygon, Rectangle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'Proposal', 'Gambar', 'Gambar 3.1 Alur penelitian.png')
 
-plt.rcParams.update({'font.family': 'Calibri', 'mathtext.fontset': 'custom', 'mathtext.rm': 'Calibri',
-                     'mathtext.it': 'Calibri:italic', 'font.size': 8.5})
-W, H = 112, 92
-fig = plt.figure(figsize=(14.4 / 2.54, 14.4 / 2.54 * H / W))
+plt.rcParams.update({'font.family': 'Calibri', 'font.size': 9})
+W, H = 100, 117                     # satuan milimeter
+fig = plt.figure(figsize=(W / 25.4, H / 25.4))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis('off')
-BW, BH = 42, 7.4      # ukuran kotak aktivitas
-DW, DH = 30, 6.0      # ukuran belah ketupat
-L, R = 24, 76         # pusat kolom kiri dan kanan
+X, BW, BH = 48, 46, 5.4             # pusat kolom dan ukuran kotak
+DW, DH = 46, 7.4                    # ukuran belah ketupat
+TW, TH = 22, 5.4                    # ukuran terminator Mulai/Selesai
+P = 7.6                             # jarak antarpusat simpul
 KW = dict(color='black', lw=0.8)
 
 
-def kotak(x, y, teks, w=BW, h=BH):
-    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle='round,pad=0,rounding_size=1.6',
+def kotak(y, teks):
+    ax.add_patch(FancyBboxPatch((X - BW / 2, y - BH / 2), BW, BH, boxstyle='round,pad=0,rounding_size=1.2',
                                 fc='#f1f1f1', ec='black', lw=0.8))
-    ax.text(x, y, teks, ha='center', va='center', linespacing=1.15)
+    ax.text(X, y, teks, ha='center', va='center')
 
 
-def ketupat(x, y, teks):
-    ax.add_patch(Polygon([(x - DW / 2, y), (x - DW / 2 + 2.5, y + DH / 2), (x + DW / 2 - 2.5, y + DH / 2),
-                          (x + DW / 2, y), (x + DW / 2 - 2.5, y - DH / 2), (x - DW / 2 + 2.5, y - DH / 2)],
+def terminator(y, teks):
+    ax.add_patch(Ellipse((X, y), TW, TH, fc='white', ec='black', lw=0.8))
+    ax.text(X, y, teks, ha='center', va='center')
+
+
+def ketupat(y, teks):
+    ax.add_patch(Polygon([(X - DW / 2, y), (X, y + DH / 2), (X + DW / 2, y), (X, y - DH / 2)],
                          closed=True, fc='#f1f1f1', ec='black', lw=0.8))
-    ax.text(x, y, teks, ha='center', va='center')
+    ax.text(X, y, teks, ha='center', va='center')
 
 
-def garis(*titik, panah=True, label=None, pos=None):
+def panah(*titik):
     xs, ys = zip(*titik)
-    ax.plot(xs[:-1] + (xs[-1],), ys, **KW) if not panah else ax.plot(xs[:-1], ys[:-1], **KW)
-    if panah:
-        ax.annotate('', xy=titik[-1], xytext=titik[-2], arrowprops=dict(arrowstyle='-|>', lw=0.8, color='black',
-                                                                         shrinkA=0, shrinkB=0, mutation_scale=7))
-    if label:
-        ax.text(*pos, label, ha='left', va='center', fontsize=8)
+    ax.plot(xs[:-1], ys[:-1], **KW)
+    ax.annotate('', xy=titik[-1], xytext=titik[-2],
+                arrowprops=dict(arrowstyle='-|>', lw=0.8, color='black', shrinkA=0, shrinkB=0, mutation_scale=7))
 
 
-# Kolom kiri: tahap yang dikerjakan satu kali, lalu inkremen
-yk = [86, 76.5, 66, 55.5, 44.5, 33.5, 23, 11.5]
-ax.add_patch(Circle((L, 90), 1.4, color='black'))
-kotak(L, yk[1], 'Studi pustaka dan penelaahan sistem\nberjalan (basis data, dokumen, kode)')
-kotak(L, yk[2], 'Draf BPMN $\\mathit{as}$-$\\mathit{is}$ dan matriks\nhak akses saat ini')
-kotak(L, yk[3], 'Kunjungan 1: wawancara konfirmasi\nproses bisnis dan kebutuhan')
-kotak(L, yk[4], 'Analisis kebutuhan: BPMN $\\mathit{to}$-$\\mathit{be}$, matriks\nhak akses, kebutuhan, $\\mathit{use\\ case}$\n(tinjauan daring oleh pengawas)', h=9.4)
-kotak(L, yk[5], 'Inkremen $\\mathit{n}$: perancangan, implementasi,\npengujian $\\mathit{white\\ box}$ dan $\\mathit{black\\ box}$')
-ketupat(L, yk[6], 'Seluruh kasus uji lulus?')
-kotak(L, yk[7], 'Perbaikan', w=20, h=5.6)
+simpul = [('t', 'Mulai'), ('k', 'Identifikasi Masalah'), ('k', 'Studi Pustaka'), ('k', 'Pengumpulan Data'),
+          ('k', 'Analisis Kebutuhan'), ('k', 'Perancangan'), ('k', 'Implementasi'), ('k', 'Pengujian'),
+          ('k', 'Evaluasi Inkremen'), ('d', 'Inkremen terakhir?'), ('k', 'Uji Terima'),
+          ('k', 'Analisis Perbandingan'), ('k', 'Kesimpulan dan Saran'), ('t', 'Selesai')]
+tinggi = {'t': TH, 'k': BH, 'd': DH}
+jarak = [P] * (len(simpul) - 1)
+jarak[4] = P + 2.5                  # ruang bingkai di atas Perancangan
+jarak[8] = P + 0.8                  # belah ketupat lebih tinggi
+jarak[9] = P + 3.5                  # ruang bingkai dan label Ya di bawah keputusan
+ys = [H - 4]
+for j in jarak:
+    ys.append(ys[-1] - j)
 
-garis((L, 88.6), (L, yk[1] + BH / 2))
-garis((L, yk[1] - BH / 2), (L, yk[2] + BH / 2))
-garis((L, yk[2] - BH / 2), (L, yk[3] + BH / 2))
-garis((L, yk[3] - BH / 2), (L, yk[4] + 4.7))
-garis((L, yk[4] - 4.7), (L, yk[5] + BH / 2))
-garis((L, yk[5] - BH / 2), (L, yk[6] + DH / 2))
-garis((L, yk[6] - DH / 2), (L, yk[7] + 2.8), label='Tidak', pos=(L + 1, yk[6] - DH / 2 - 2))
-garis((L - 10, yk[7]), (1.5, yk[7]), (1.5, yk[6]), (L - DW / 2, yk[6]))
+for (jenis, teks), y in zip(simpul, ys):
+    {'t': terminator, 'k': kotak, 'd': ketupat}[jenis](y, teks)
+for i in range(len(simpul) - 1):
+    panah((X, ys[i] - tinggi[simpul[i][0]] / 2), (X, ys[i + 1] + tinggi[simpul[i + 1][0]] / 2))
 
-# Kolom kanan: evaluasi, uji terima, perbandingan, kesimpulan
-yr = [76.5, 65, 54, 44, 35, 28]
-kotak(R, yr[0], 'Evaluasi inkremen oleh pembimbing\n(inkremen 1 juga oleh pengawas\npada kunjungan 2)', h=9.4)
-ketupat(R, yr[1], 'Inkremen terakhir?')
-kotak(R, yr[2], 'Kunjungan 3: uji terima per peran', h=6)
-kotak(R, yr[3], 'Analisis perbandingan sebelum\ndan sesudah', h=6.6)
-kotak(R, yr[4], 'Kesimpulan dan saran', h=6)
-ax.add_patch(Circle((R, yr[5]), 1.9, fc='white', ec='black', lw=0.8))
-ax.add_patch(Circle((R, yr[5]), 1.2, color='black'))
+# Bingkai putus-putus untuk tahap yang diulang setiap inkremen (Perancangan sampai keputusan)
+atas, bawah = ys[5] + BH / 2 + 2.6, ys[9] - DH / 2 - 2.0
+ax.add_patch(Rectangle((X - DW / 2 - 13, bawah), DW + 13 + 19, atas - bawah, fill=False, ec='black', lw=0.7, ls=(0, (4, 2))))
+ax.text(X + DW / 2 + 9.5, (atas + bawah) / 2, 'Diulang\nsetiap\ninkremen', ha='center', va='center', fontsize=8)
 
-# "Ya" dari kolom kiri melingkar lewat tepi kanan ke puncak kolom kanan
-garis((L + DW / 2, yk[6]), (W - 2, yk[6]), (W - 2, 86), (R, 86), (R, yr[0] + 4.7),
-      label='Ya', pos=(L + DW / 2 + 1, yk[6] + 1.6))
-# "Belum" kembali ke kotak inkremen
-garis((R - DW / 2, yr[1]), (50.5, yr[1]), (50.5, yk[5]), (L + BW / 2, yk[5]),
-      label='Belum', pos=(R - DW / 2 - 9.5, yr[1] + 1.6))
-garis((R, yr[0] - 4.7), (R, yr[1] + DH / 2))
-garis((R, yr[1] - DH / 2), (R, yr[2] + 3), label='Ya', pos=(R + 1, yr[1] - DH / 2 - 1.8))
-garis((R, yr[2] - 3), (R, yr[3] + 3.3))
-garis((R, yr[3] - 3.3), (R, yr[4] + 3))
-garis((R, yr[4] - 3), (R, yr[5] + 1.9))
+# "Belum": kembali ke Perancangan lewat sisi kiri
+xb = X - DW / 2 - 10
+panah((X - DW / 2, ys[9]), (xb, ys[9]), (xb, ys[5]), (X - BW / 2, ys[5]))
+ax.text(xb + 1, ys[9] + 1.6, 'Belum', ha='left', va='center', fontsize=8)
+ax.text(X + 1.2, bawah - 0.5, 'Ya', ha='left', va='top', fontsize=8)
 
 fig.savefig(OUT, dpi=300, facecolor='white')
 print('tersimpan:', OUT)
