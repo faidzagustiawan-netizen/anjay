@@ -64,16 +64,17 @@ Pengumpulan data dilakukan dengan izin perusahaan. Salinan basis data hanya dipa
 
 ## 3.7 Analisis Kebutuhan
 
-Analisis kebutuhan disusun dari hasil penelaahan dan wawancara melalui enam langkah berikut.
+Analisis kebutuhan disusun dari hasil penelaahan dan wawancara melalui tujuh langkah berikut.
 
 1. Menetapkan model BPMN *as-is* berdasarkan konfirmasi pengawas.
 2. Menganalisis masalah dan mencatatnya dalam *issue register* beserta bukti dan dampaknya.
-3. Memodelkan proses bisnis usulan (*to-be*).
-4. Mengidentifikasi aktor dan peran, yaitu tim teknis, CS, dan pengelola sistem, lalu menyusun matriks hak akses.
-5. Menyusun kebutuhan fungsional dan nonfungsional, termasuk perlakuan data lama seperti pemetaan akun admin ke peran baru.
-6. Memodelkan kebutuhan dengan *use case diagram* dan *use case scenario* (subbab 2.2.9).
+3. Merumuskan solusi dengan *Heuristic Process Redesign* (subbab 2.2.9). Tujuan kinerja ditetapkan pada dimensi kualitas, lalu setiap isu dipasangkan dengan heuristik *split responsibilities* atau *control addition* dan dengan kontrol pada subbab 2.2.3 dan 2.2.4 yang belum terpenuhi.
+4. Memodelkan proses bisnis usulan (*to-be*) dari solusi yang dirumuskan.
+5. Mengidentifikasi aktor dan peran, yaitu tim teknis, CS, dan pengelola sistem, lalu menyusun matriks hak akses.
+6. Menyusun kebutuhan fungsional dan nonfungsional, termasuk perlakuan data lama seperti pemetaan akun admin ke peran baru.
+7. Memodelkan kebutuhan dengan *use case diagram* dan *use case scenario* (subbab 2.2.10).
 
-Model *to-be*, matriks hak akses, dan sketsa layar ditinjau pengawas secara daring sebelum analisis kebutuhan ditutup. Keluaran tahap ini disajikan pada Bab 4 dan menjadi masukan bagi seluruh inkremen.
+Model *to-be*, matriks hak akses, dan sketsa layar ditinjau pengawas secara daring sebelum analisis kebutuhan ditutup. Tinjauan ini menjadi tahap *evaluate* atas skenario rancangan ulang. Keluaran tahap ini disajikan pada Bab 4 dan menjadi masukan bagi seluruh inkremen.
 
 ## 3.8 Pengembangan Inkremen
 
@@ -81,7 +82,7 @@ Pengembangan dibagi menjadi dua inkremen sesuai Tabel 1.1. Inkremen pertama meng
 
 ### 3.8.1 Perancangan
 
-Rancangan disusun dengan pendekatan berorientasi objek, yaitu *class diagram* dan *sequence diagram* untuk alur utama (subbab 2.2.9), serta rancangan skema data beserta migrasinya. Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada. Keluaran tahap ini berupa dokumen rancangan inkremen.
+Rancangan disusun dengan pendekatan berorientasi objek, yaitu *class diagram* dan *sequence diagram* untuk alur utama (subbab 2.2.10), serta rancangan skema data beserta migrasinya. Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada. Keluaran tahap ini berupa dokumen rancangan inkremen.
 
 ### 3.8.2 Implementasi
 
@@ -91,8 +92,8 @@ Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizz
 
 Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *black box*.
 
-1. Pengujian *white box* (subbab 2.2.10) dilakukan dengan teknik jalur dasar pada sedikitnya tiga bagian program yang mengolah data menjadi informasi, yaitu fungsi pemeriksaan hak akses berdasarkan peran, aksi, proyek, dan pemilik data pada inkremen pertama, serta fungsi pembentukan catatan audit dan fungsi pemulihan data terhapus pada inkremen kedua. Untuk setiap fungsi, peneliti menggambar graf alir, menghitung kompleksitas siklomatis, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
-2. Pengujian *black box* (subbab 2.2.11) menyusun kasus uji untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran, aksi, dan proyek, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, akses ke proyek yang tidak ditugaskan, penghapusan data milik staf lain, upaya mengubah atau menghapus catatan audit, dan pemulihan data. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
+1. Pengujian *white box* (subbab 2.2.11) dilakukan dengan teknik jalur dasar pada sedikitnya tiga bagian program yang mengolah data menjadi informasi, yaitu fungsi pemeriksaan hak akses berdasarkan peran, aksi, proyek, dan pemilik data pada inkremen pertama, serta fungsi pembentukan catatan audit dan fungsi pemulihan data terhapus pada inkremen kedua. Untuk setiap fungsi, peneliti menggambar graf alir, menghitung kompleksitas siklomatis, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
+2. Pengujian *black box* (subbab 2.2.12) dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional. Kasus ujinya disusun untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran, aksi, dan proyek, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, akses ke proyek yang tidak ditugaskan, penghapusan data milik staf lain, upaya mengubah atau menghapus catatan audit, dan pemulihan data. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
 
 Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti. Inkremen dinyatakan lulus bila seluruh kasus uji *white box* dan *black box* lulus. Kasus uji yang gagal diperbaiki lalu dijalankan ulang sampai lulus. Keluaran tahap ini berupa tabel hasil pengujian.
 
@@ -104,7 +105,7 @@ Setiap inkremen yang lulus pengujian ditelaah pembimbing, dan masukannya dicatat
 
 Uji terima dilaksanakan pada kunjungan ketiga. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menilai kesesuaian perilaku sistem dengan kebutuhan. Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak.
 
-Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.12). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing.
+Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.13). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing.
 
 Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji, sehingga untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
 

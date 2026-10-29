@@ -4,7 +4,9 @@
 Draf 4, 29 Oktober 2026. Struktur 2.1 Penelitian Terdahulu dan 2.2 Landasan Teori (2.2.1-2.2.12); judul subbab
 menyebut nama teori. Subbab Penilaian Kemampuan Pengendalian (NIST SP 800-53A) dilebur ke 2.2.3 dan 2.2.4.
 Kolom pemulihan pada Tabel 2.1 dihapus; penghapusan sementara dibahas di dalam 2.2.4. Tambah 2.2.1 profil objek
-(Panduan Tabel 3.1: Bab 2 memuat konteks masalah) dan 2.2.9.2 Use Case Scenario.
+(Panduan Tabel 3.1: Bab 2 memuat konteks masalah) dan 2.2.10.2 Use Case Scenario.
+30 Oktober 2026: tambah 2.2.9 Heuristic Process Redesign sebagai metode perumusan solusi (setara BPI pada proposal
+Nabil); UML dan pengujian bergeser ke 2.2.10-2.2.13; black box ditegaskan satu pengujian dengan dua teknik.
 Draf 3: revisi teori Bu Faiz no. 2-6, 10, 11; sitasi tanpa nomor halaman (revisi penulisan no. 10).
 Halaman sumber (untuk pengecekan, tidak ditulis di naskah): Pressman (2010) 39-45 model proses, 41-42 incremental,
 76 dan 83 XP dan Scrum, 450-451 V&V, 468 uji terima, 498 EP dan BVA, 762-763 evolusi;
@@ -14,7 +16,7 @@ PERLU DICEK KE PDF sebelum dikirim: (a) definisi SDLC di McLeod dan Schell; (b) 
 umum di Pressman bab 2; (c) uraian wawancara Dumas (peran domain expert dan process analyst, daur wawancara,
 arah maju dan mundur, bagian terstruktur dan bebas) di bab 5; (d) pertanyaan bebas konteks Gause dan Weinberg
 di Pressman bab 5; (e) white box dan basis path testing di Pressman bab 18; (f) isi white box pada Fedianto (2024);
-(g) templat use case (Cockburn) di Pressman bab 5 untuk 2.2.9.2; (h) kode kontrol AC-5 pemisahan tugas di Joint Task Force (2020).
+(i) Dumas bab 8.2.3 hlm. 315-316 dan Lampiran A hlm. 501-507 untuk 2.2.9 sudah dicek 30 Oktober 2026; (g) templat use case (Cockburn) di Pressman bab 5 untuk 2.2.9.2; (h) kode kontrol AC-5 pemisahan tugas di Joint Task Force (2020).
 Fakta 2.2.1 berasal dari kode sistem (schema.js, folder modules) dan Bab 1, bukan dari pustaka.
 -->
 
@@ -131,46 +133,61 @@ Untuk menggali kebutuhan, Gause dan Weinberg menyusun pertanyaan bebas konteks (
 
 ### 2.2.8 *Business Process Model and Notation* (BPMN)
 
-Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Penemuan proses menghasilkan model proses saat ini atau *as-is* (Dumas, et al., 2018). Masalah yang ditemukan pada model tersebut dicatat dalam *issue register*, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah. Rancangan ulang proses kemudian menghasilkan model proses usulan atau *to-be* secara sistematis (Dumas, et al., 2018). Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model *as-is* dan *to-be* untuk menunjukkan perbaikan alur kerja.
+Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Penemuan proses menghasilkan model proses saat ini atau *as-is* (Dumas, et al., 2018). Masalah yang ditemukan pada model tersebut dicatat dalam *issue register*, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah. Rancangan ulang proses kemudian menghasilkan model proses usulan atau *to-be* secara sistematis (Dumas, et al., 2018) dengan metode pada subbab 2.2.9. Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model *as-is* dan *to-be* untuk menunjukkan perbaikan alur kerja.
 
 Model proses digambar dengan *Business Process Model and Notation* (BPMN). Perilaku proses dinyatakan dengan tiga objek alir, yaitu *event*, *activity*, dan *gateway*, sedangkan pembagian tanggung jawab antarpelaku digambarkan dengan *pool* dan *lane* (Object Management Group, 2013). Pembagian *lane* per bidang memperlihatkan pembagian tugas setiap pelaku sehingga masalah pemisahan tugas, yaitu akun admin yang dipakai bersama oleh tim teknis dan CS, dapat ditunjukkan pada model *as-is*.
 
-### 2.2.9 *Unified Modeling Language* (UML)
+### 2.2.9 *Heuristic Process Redesign*
+
+*Heuristic Process Redesign* adalah metode rancangan ulang proses yang menelaah secara sistematis sekumpulan prinsip rancangan ulang sehingga bersifat analitis, bukan kreatif (Dumas, et al., 2018). Metode ini terdiri atas tiga tahap berikut.
+
+1. *Initiate*, yaitu memahami keadaan proses yang berjalan melalui model dan analisis proses, lalu menetapkan tujuan kinerja rancangan ulang. Tujuan kinerja dinyatakan pada empat dimensi *Devil's Quadrangle*, yaitu waktu, biaya, kualitas, dan fleksibilitas.
+2. *Design*, yaitu memilih heuristik rancangan ulang yang dikenal memperbaiki dimensi kinerja yang dituju, lalu menyusun skenario yang menjelaskan heuristik yang diterapkan dan cara penerapannya.
+3. *Evaluate*, yaitu menilai skenario rancangan ulang secara kualitatif, misalnya oleh panel pakar, atau secara kuantitatif dengan simulasi.
+
+Heuristik rancangan ulang adalah aturan praktis untuk menurunkan proses baru dari proses yang sudah ada. Dumas, et al. (2018) memuat 29 heuristik yang disusun dari proyek rancangan ulang yang berhasil, beserta dimensi kinerja yang umumnya diperbaiki oleh setiap heuristik. Dua heuristik berikut menargetkan dimensi kualitas dan sesuai dengan masalah pada penelitian ini.
+
+1. *Split responsibilities*, yaitu menghindari tanggung jawab atas suatu tugas yang dipegang bersama oleh orang dari bidang yang berbeda. Tanggung jawab bersama lebih mudah menjadi sumber kelalaian dan konflik, sehingga pengurangan tumpang tindih tanggung jawab memperbaiki kualitas pelaksanaan aktivitas (Dumas, et al., 2018).
+2. *Control addition*, yaitu menambahkan pemeriksaan pada proses untuk meningkatkan kualitas, misalnya memeriksa kelengkapan dan kebenaran masukan serta memeriksa keluaran sebelum diterima pelanggan (Dumas, et al., 2018).
+
+Heuristik hanya menentukan arah perubahan proses, sedangkan bentuk kendali yang dipasang diambil dari kontrol pada subbab 2.2.3 dan 2.2.4. Dumas, et al. (2018) juga mencatat bahwa aktivitas pemeriksaan dapat dipandang sebagai aktivitas tanpa nilai tambah bila tujuan kinerjanya adalah biaya. Karena itu, penambahan kendali hanya tepat bila tujuan kinerja yang ditetapkan adalah kualitas, dengan konsekuensi waktu atau biaya proses dapat bertambah.
+
+### 2.2.10 *Unified Modeling Language* (UML)
 
 Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Penelitian ini memakai pendekatan berorientasi objek dengan *Unified Modeling Language* (UML) melalui empat model berikut.
 
-#### 2.2.9.1 *Use Case Diagram*
+#### 2.2.10.1 *Use Case Diagram*
 
 *Use case diagram* menyatakan perilaku sistem dari sudut pandang aktor, yaitu peran yang dimainkan pengguna atau sistem lain ketika berinteraksi dengan sistem (Object Management Group, 2017). Setiap *use case* menggambarkan satu tujuan yang dicapai aktor melalui sistem. Aktor pada penelitian ini adalah peran pada matriks hak akses.
 
-#### 2.2.9.2 *Use Case Scenario*
+#### 2.2.10.2 *Use Case Scenario*
 
 *Use case scenario* menguraikan satu *use case* dalam bentuk naratif berupa urutan langkah interaksi antara aktor dan sistem (Pressman, 2010). Uraian tersebut memuat aktor, prasyarat, pemicu, alur utama, dan alur alternatif atau pengecualian (Cockburn, 2001 disitasi dalam Pressman, 2010). Alur alternatif dipakai untuk mencatat aksi yang harus ditolak sistem, misalnya aksi di luar hak suatu peran.
 
-#### 2.2.9.3 *Class Diagram*
+#### 2.2.10.3 *Class Diagram*
 
 *Class diagram* menggambarkan struktur data beserta atribut, operasi, dan hubungan antarkelas pada rancangan (Pressman, 2010). Pada penelitian ini, *class diagram* dipakai untuk menggambarkan kelas baru, seperti peran, izin, penugasan, dan catatan audit, beserta hubungannya dengan kelas yang sudah ada.
 
-#### 2.2.9.4 *Sequence Diagram*
+#### 2.2.10.4 *Sequence Diagram*
 
 *Sequence diagram* menggambarkan urutan pemanggilan antarobjek untuk satu alur penggunaan (Pressman, 2010). Diagram ini dipakai untuk menunjukkan titik pemeriksaan hak akses dan titik pembentukan catatan audit pada alur utama.
 
-### 2.2.10 *White Box Testing*
+### 2.2.11 *White Box Testing*
 
 Pressman (2010) membagi kegiatan pengujian menjadi verifikasi dan validasi. Verifikasi memastikan perangkat lunak menjalankan fungsinya dengan benar, sedangkan validasi memastikan perangkat lunak dapat ditelusuri ke kebutuhan pelanggan. Penelitian ini memakai pengujian *white box* dan pengujian *black box* untuk verifikasi, serta uji terima untuk validasi.
 
 Pengujian *white box* menurunkan kasus uji dari struktur kendali kode program (Pressman, 2010). Kasus uji disusun agar setiap jalur independen dalam suatu modul dijalankan sedikitnya satu kali, setiap keputusan logis diuji pada sisi benar dan salah, dan setiap perulangan diuji pada batasnya. Teknik yang umum dipakai adalah pengujian jalur dasar (*basis path testing*). Pada teknik ini, kode digambarkan sebagai graf alir, lalu kompleksitas siklomatis dihitung dengan rumus V(G) = E - N + 2, dengan E sebagai jumlah sisi dan N sebagai jumlah simpul. Nilai V(G) menunjukkan jumlah jalur independen yang masing-masing membutuhkan satu kasus uji. Fedianto, Aditiawan dan Al Haromainy (2024) memakai pengujian *white box* bersama pengujian *black box* untuk menguji sistem jaringan dokumentasi dan informasi.
 
-### 2.2.11 *Black Box Testing*
+### 2.2.12 *Black Box Testing*
 
-Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melihat struktur kode program (Pressman, 2010). Kasus uji pada penelitian ini diturunkan dengan dua teknik:
+Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melihat struktur kode program (Pressman, 2010). Pada penelitian ini, pengujian *black box* dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional, sedangkan kasus ujinya disusun dengan dua teknik yang saling melengkapi:
 
 1. *Equivalence partitioning* membagi masukan ke dalam kelas sah dan tidak sah, misalnya kondisi boolean yang menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010). Fedianto, Aditiawan dan Al Haromainy (2024) memakai teknik ini untuk menguji formulir dan menemukan masukan kosong yang tidak ditangani.
 2. *Boundary value analysis* memilih nilai di tepi kelas karena kesalahan lebih sering terjadi di batas masukan (Pressman, 2010).
 
 Kasus uji *black box* dapat dijalankan secara otomatis, seperti yang dilakukan Ayu, et al. (2024) dengan alat pengujian otomatis, sehingga status lulus atau gagal tidak bergantung pada penilaian penguji.
 
-### 2.2.12 *User Acceptance Testing* (UAT)
+### 2.2.13 *User Acceptance Testing* (UAT)
 
 Uji terima pengguna (*user acceptance testing*, UAT) dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010). Putri, Afriansyah dan Prayesy (2026) memakai kuesioner untuk uji terima. Pada penelitian ini, uji terima memakai skenario per peran karena yang diuji adalah aksi yang boleh dan tidak boleh dilakukan setiap peran.
 
