@@ -20,9 +20,9 @@ from docx.shared import Cm, Pt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
-OUT = os.path.join(ROOT, 'Proposal', 'Proposal Skripsi v2.docx')
+OUT = os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v3.docx')
 BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3)]
-LEMBAR = os.path.join(ROOT, 'Proposal', 'Lembar Konfirmasi Perusahaan.md')
+LEMBAR = os.path.join(ROOT, 'Proposal', 'Hasil Wawancara Kunjungan 1.md')
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
 GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
 
@@ -39,9 +39,8 @@ DISITASI = {
     'kim2020': 'Kim, et al., 2020', 'moh2024': 'Moh, et al.', 'anas2024': 'Anas', 'nist2020': 'Joint Task Force',
     'owasp2021': 'OWASP Foundation', 'kuhrmann2019': 'Kuhrmann', 'pressman2010': 'Pressman', 'mcleod2008': 'McLeod',
     'dumas2018': 'Dumas', 'omg2013': 'Object Management Group, 2013', 'omg2017': 'Object Management Group, 2017',
-    'rehman2022': 'Rehman', 'shabrina2022': 'Shabrina',
     'istqb2019': 'ISTQB', 'nist53a2022': 'SP 800-53A',
-    'uu8-1999': 'Nomor 8 Tahun 1999', 'uu27-2022': 'Nomor 27 Tahun 2022',
+    'uu27-2022': 'Nomor 27 Tahun 2022',
 }
 
 PENANDA = re.compile(r'\[(?:KONFIRMASI|VERIFIKASI|TAMBAH|CEK)[^\]]*\]')
@@ -71,6 +70,18 @@ def field_runs(p, instr, shown):
     s = OxmlElement('w:fldChar'); s.set(qn('w:fldCharType'), 'separate'); r_with(s)
     t = OxmlElement('w:t'); t.text = shown; r_with(t)
     e = OxmlElement('w:fldChar'); e.set(qn('w:fldCharType'), 'end'); r_with(e)
+
+
+def hyperlink(p, url):
+    """Sisipkan tautan yang dapat diklik (relasi eksternal + gaya Hyperlink)."""
+    rid = p.part.relate_to(url, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',
+                           is_external=True)
+    h = OxmlElement('w:hyperlink'); h.set(qn('r:id'), rid)
+    r = OxmlElement('w:r'); rpr = OxmlElement('w:rPr')
+    st = OxmlElement('w:rStyle'); st.set(qn('w:val'), 'Hyperlink'); rpr.append(st); r.append(rpr)
+    t = OxmlElement('w:t'); t.text = url; r.append(t)
+    h.append(r)
+    p._p.append(h)
 
 
 def add_inline(p, text, base_bold=False):
@@ -170,9 +181,16 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
             if ri:
                 p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             add_inline(p, (data[ci] if ci < len(data) else '').replace('<br>', '\n'))
+            # Judul kolom tidak boleh tertinggal sendirian di dasar halaman; tabel pendek dijaga utuh satu halaman.
+            pendek = len(rows) <= 10 and sum(len(c) for r in rows for c in r) < 1300
+            if ri == 0 or (pendek and ri < len(rows)):
+                p.paragraph_format.keep_with_next = True
             if len(header) >= 6:  # tabel lebar tetap tegak (Panduan 3.6.3.2): huruf diperkecil agar muat
                 for r in p.runs:
                     r.font.size = Pt(8)
+    for ri, data in enumerate(rows, 1):  # baris kelompok (hanya sel pertama terisi) dibentangkan selebar tabel
+        if len(header) > 2 and data[0] and not any(c.strip() for c in data[1:]):
+            t.rows[ri].cells[0].merge(t.rows[ri].cells[-1])
     doc.add_paragraph(style='Body Text')  # jarak setelah tabel
     return t
 
@@ -210,10 +228,10 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
         elif re.match(r'^\*\*Tabel \d+\.\d+ ', s):
             tunda_tabel = re.sub(r'^\*\*Tabel \d+\.\d+ (.*?)\*\*.*$', r'\1', s)
         elif re.match(r'^\*\*Gambar \d+\.\d+ ', s):
-            tunda_gambar = re.sub(r'^\*\*Gambar (\d+\.\d+) (.*?)\*\*.*$', r'\1|\2', s)
+            tunda_gambar = re.sub(r'^\*\*Gambar (\d+\.\d+) (.*)\*\*$', r'\1|\2', s)
         elif s.startswith('![') and tunda_gambar:
             no, judul = tunda_gambar.split('|')
-            berkas = os.path.join(GAMBAR, f'Gambar {no} {judul}.png')
+            berkas = os.path.join(GAMBAR, 'Gambar ' + no + ' ' + judul.replace('*', '') + '.png')
             p = doc.add_paragraph(style='Body Text')
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.keep_with_next = True
@@ -227,11 +245,11 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
                 j += 1
             if tunda_gambar:
                 no, judul = tunda_gambar.split('|')
-                berkas = os.path.join(GAMBAR, f'Gambar {no} {judul}.png')
+                berkas = os.path.join(GAMBAR, 'Gambar ' + no + ' ' + judul.replace('*', '') + '.png')
                 p = doc.add_paragraph(style='Body Text')
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.keep_with_next = True
-                p.add_run().add_picture(berkas, height=Cm(17))
+                p.add_run().add_picture(berkas, height=Cm(15.5))
                 caption(doc, 'Gambar', judul, posisi_atas=False)
                 laporan['gambar'] += 1
                 tunda_gambar = None
@@ -351,7 +369,7 @@ def format_ref(k, f):
                 (f".{ed} {f.get('address', '')}: {f.get('publisher', '')}.", False)]
     if j in ('techreport', 'manual'):
         org = re.sub(r'[{}]', '', f.get('author', f.get('organization', '')))
-        nomor = f" {f['type']} {f['number']}." if j == 'techreport' else ''
+        nomor = (' ' + ' '.join(x for x in (f.get('type', ''), f.get('number', '')) if x) + '.') if j == 'techreport' and f.get('number') else ''
         tempat = f.get('address', '')
         penerbit = f.get('institution') or f.get('organization', '')
         lok = f" {tempat}: {penerbit}." if tempat else f" {penerbit}."
@@ -363,17 +381,20 @@ def format_ref(k, f):
 
 def tulis_lampiran(doc, penomoran):
     teks = baca_md(LEMBAR)
-    doc.add_paragraph('LEMBAR KONFIRMASI PROSES BISNIS DAN KEBUTUHAN', style='Appendix Heading 1')
+    doc.add_paragraph('HASIL WAWANCARA KUNJUNGAN 1', style='Appendix Heading 1')
     p = doc.add_paragraph(style='Body Text First Indent')
-    add_inline(p, 'Lembar ini dipakai pada kunjungan pertama ke perusahaan utama. Narasumber adalah pengawas yang '
-                  'mewakili Perusahaan A, B, dan C. Hasil pengembangan dipakai untuk keperluan skripsi dan diuji di '
-                  'lingkungan uji; sistem yang sedang dipakai perusahaan tidak diubah.')
+    add_inline(p, 'Wawancara dilaksanakan pada kunjungan pertama ke PT PodoRukun dengan lembar konfirmasi proses '
+                  'bisnis dan kebutuhan sebagai instrumen. Narasumber adalah pengawas yang mewakili Perusahaan A, B, '
+                  'dan C. Jawaban ditulis sesuai isian narasumber pada lembar konfirmasi.')
+    for b in teks.split('\n'):
+        if b.startswith('**Narasumber'):
+            add_inline(doc.add_paragraph(style='Body Text'), b.strip())
     baris = teks.split('\n')
     i = 0
     while i < len(baris):
         s = baris[i].strip()
         if s.startswith('## ') and not s.startswith('## Persetujuan'):
-            doc.add_paragraph(re.sub(r'^##\s+[A-Z]\.\s+', '', s), style='Appendix Heading 2')
+            doc.add_paragraph(re.sub(r'^##\s+[A-Z]\.\d*\s+', '', s), style='Appendix Heading 2')
         elif s.startswith('|') and i + 1 < len(baris) and set(baris[i + 1].strip()) <= set('|-: '):
             rows = []
             while i < len(baris) and baris[i].strip().startswith('|'):
@@ -467,6 +488,12 @@ def main():
         for teks, miring in format_ref(k, bib[k]):
             r = rp.add_run(teks)
             r.italic = miring or None
+        tautan = bib[k].get('doi')
+        tautan = f'https://doi.org/{tautan}' if tautan else bib[k].get('url')
+        if tautan:  # revisi Bu Faiz: DOI ditulis lengkap dengan https agar dapat diklik
+            rp.add_run(' Tersedia di: <')
+            hyperlink(rp, tautan)
+            rp.add_run('>.')
 
     tulis_lampiran(doc, penomoran)
     tulis_lampiran_b(doc)
@@ -504,11 +531,62 @@ def perbarui_field(path):
         for i in range(1, d.TablesOfFigures.Count + 1):
             d.TablesOfFigures(i).Update()
         d.Repaginate()
+        n = tabel_lanjutan(d)
+        d.Fields.Update()
+        for i in range(1, d.TablesOfContents.Count + 1):
+            d.TablesOfContents(i).Update()
+        for i in range(1, d.TablesOfFigures.Count + 1):
+            d.TablesOfFigures(i).Update()
+        d.Repaginate()
+        print('tabel dipenggal diberi label lanjutan:', n)
         print('halaman:', d.ComputeStatistics(2))
         d.Save()
+        d.ExportAsFixedFormat(os.path.splitext(os.path.abspath(path))[0] + '.pdf', 17)
         d.Close(False)
     finally:
         w.Quit()
+
+
+def tabel_lanjutan(d):
+    """Panduan hlm. 49: tabel yang terpenggal diberi identitas "Tabel x.y (lanjutan)" di halaman berikutnya.
+
+    Tabel dipecah pada baris pertama yang pindah halaman, lalu label dan salinan baris judul kolom
+    disisipkan di atas potongan kedua. Diulang sampai tidak ada lagi tabel bernomor yang terpenggal.
+    """
+    WD_PAGE, WD_PARA, WD_CHAR = 3, 4, 1
+    jumlah = 0
+    for _ in range(40):
+        pecah = False
+        for ti in range(1, d.Tables.Count + 1):
+            t = d.Tables(ti)
+            sebelum = t.Range.Previous(WD_PARA, 1)
+            m = re.match(r'(Tabel \d+\.\d+)', sebelum.Text.strip()) if sebelum is not None else None
+            if not m or t.Rows.Count < 3:
+                continue
+            hal1 = t.Rows(1).Range.Information(WD_PAGE)
+            r = next((i for i in range(2, t.Rows.Count + 1) if t.Rows(i).Range.Information(WD_PAGE) != hal1), None)
+            if r is None:
+                continue
+            baru = t.Split(r)
+            label = d.Range(t.Range.End, t.Range.End).Paragraphs(1)
+            label.Range.InsertBefore(f'{m.group(1)} (lanjutan)')
+            label.Style = 'Caption'
+            label.KeepWithNext = True
+            baru.Rows.Add(baru.Rows(1))
+            for c in range(1, t.Columns.Count + 1):
+                asal = t.Cell(1, c).Range; asal.MoveEnd(WD_CHAR, -1)
+                tuju = baru.Cell(1, c).Range; tuju.MoveEnd(WD_CHAR, -1)
+                tuju.FormattedText = asal.FormattedText
+                baru.Cell(1, c).Range.Paragraphs(1).Style = t.Cell(1, c).Range.Paragraphs(1).Style
+            baru.Rows(1).HeadingFormat = True
+            baru.Rows(1).Range.ParagraphFormat.KeepWithNext = True
+            d.Repaginate()
+            jumlah += 1
+            pecah = True
+            break
+        if not pecah:
+            break
+    return jumlah
 
 
 if __name__ == '__main__':
