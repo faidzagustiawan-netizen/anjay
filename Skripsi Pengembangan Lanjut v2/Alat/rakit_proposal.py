@@ -2,6 +2,7 @@
 
 Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
     python Alat/rakit_proposal.py
+    RAKIT_TANPA_PDF=1 python Alat/rakit_proposal.py   (hanya Word, tanpa ekspor PDF)
 
 Masukan : Proposal/Draf Bab 1-3.md, Kunjungan Perusahaan/Hasil Wawancara Kunjungan 1.md,
           Referensi/referensi-v2.bib, Proposal/Gambar/*.png, Template/Template-ProposalSkripsi-v3.0.docx
@@ -36,7 +37,7 @@ LAMPIRAN_B = os.path.join(ROOT, 'Proposal', 'Lampiran B Ringkasan Temuan Awal.md
 # Kunci .bib yang disitasi di Bab 1-3 beserta penanda teksnya, untuk memeriksa bahwa semuanya memang muncul.
 DISITASI = {
     'majid2026': 'Majid', 'herdiansah2025': 'Herdiansah', 'wanita2023': 'Wanita', 'suharso2026': 'Suharso',
-    'ginting2024': 'Ginting', 'mary2025': 'Mary dan Febriyani', 'asrofi2026': 'Asrofi', 'yuricha2023': 'Yuricha',
+    'mary2025': 'Mary dan Febriyani', 'asrofi2026': 'Asrofi', 'yuricha2023': 'Yuricha',
     'wantah2026': 'Wantah', 'dewi2026': 'Dewi dan Asmunin', 'regueiro2021': 'Regueiro', 'fedianto2024': 'Fedianto',
     'ayu2024': 'Ayu, et al.', 'putri2025': 'Putri, Afriansyah', 'sulaiman2025': 'Sulaiman', 'aprilisa2024': 'Aprilisa',
     'kim2020': 'Kim, et al., 2020', 'moh2024': 'Moh, et al.', 'anas2024': 'Anas', 'nist2020': 'Joint Task Force',
@@ -623,6 +624,9 @@ def perbarui_field(path):
         print('tabel dipenggal diberi label lanjutan:', n)
         print('halaman:', d.ComputeStatistics(2))
         d.Save()
+        if os.environ.get('RAKIT_TANPA_PDF'):  # PDF dibuat nanti setelah naskah final
+            d.Close(False)
+            return
         d.ExportAsFixedFormat(os.path.splitext(os.path.abspath(path))[0] + '.pdf', 17)
         d.Close(False)
     finally:
