@@ -1,0 +1,36 @@
+@startuml
+skinparam dpi 200
+left to right direction
+actor "Tim teknis" as TT
+actor "Keuangan" as KU
+actor "Pemasaran" as PM
+actor "Pemeriksa" as PR
+actor "Direksi/owner" as DO
+actor "Admin sistem" as AS
+rectangle "PodoRukun Track (pengembangan lanjut)" {
+  usecase "Kelola akun staf dan peran" as UC01
+  usecase "Kelola penugasan proyek" as UC02
+  usecase "Ajukan progres" as UC03
+  usecase "Ajukan revisi progres" as UC04
+  usecase "Periksa ajuan progres" as UC05
+  usecase "Catat dan ubah pembayaran" as UC06
+  usecase "Ajukan penghapusan" as UC07
+  usecase "Periksa ajuan penghapusan" as UC08
+  usecase "Pulihkan data terhapus" as UC09
+  usecase "Lihat jejak audit" as UC10
+}
+AS -- UC01
+AS -- UC02
+AS -- UC09
+AS -- UC10
+TT -- UC03
+TT -- UC04
+TT -- UC07
+KU -- UC06
+KU -- UC07
+PR -- UC05
+PR -- UC08
+PR -- UC09
+PR -- UC10
+DO -- UC10
+@enduml

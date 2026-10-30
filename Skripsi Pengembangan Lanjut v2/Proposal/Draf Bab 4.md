@@ -246,45 +246,11 @@ Masa simpan data terhapus sebelum dimusnahkan [MENUNGGU A3.3] ditetapkan dengan 
 
 Aktor pada diagram *use case* adalah peran pada Tabel 4.4. Pembeli tidak digambarkan sebagai aktor karena aplikasi pembeli berada di luar lingkup (1.5); pembeli hanya menerima progres terbit dan notifikasinya.
 
-**Gambar 4.7 Diagram *use case* pengembangan lanjut** [GAMBAR: render dari PlantUML di bawah]
+**Gambar 4.7 Diagram *use case* pengembangan lanjut**
 
-```plantuml
-@startuml
-left to right direction
-actor "Tim teknis" as TT
-actor "Keuangan" as KU
-actor "Pemasaran" as PM
-actor "Pemeriksa" as PR
-actor "Direksi/owner" as DO
-actor "Admin sistem" as AS
-rectangle "PodoRukun Track (pengembangan lanjut)" {
-  usecase "Kelola akun staf dan peran" as UC01
-  usecase "Kelola penugasan proyek" as UC02
-  usecase "Ajukan progres" as UC03
-  usecase "Ajukan revisi progres" as UC04
-  usecase "Periksa ajuan progres" as UC05
-  usecase "Catat dan ubah pembayaran" as UC06
-  usecase "Ajukan penghapusan" as UC07
-  usecase "Periksa ajuan penghapusan" as UC08
-  usecase "Pulihkan data terhapus" as UC09
-  usecase "Lihat jejak audit" as UC10
-}
-AS --> UC01
-AS --> UC02
-AS --> UC09
-AS --> UC10
-TT --> UC03
-TT --> UC04
-TT --> UC07
-KU --> UC06
-KU --> UC07
-PR --> UC05
-PR --> UC08
-PR --> UC09
-PR --> UC10
-DO --> UC10
-@enduml
-```
+![Use case](Gambar/UML/Gambar 4.7 Diagram use case.png)
+
+<!-- Sumber: Gambar/UML/Gambar 4.7 Diagram use case.puml. Render ulang: java -jar ../Alat/plantuml.jar -tpng "Gambar/UML/Gambar 4.7 Diagram use case.puml" -->
 
 Pemasaran tidak memiliki *use case* baru; haknya atas kepemilikan unit, serah terima, dan retensi tetap seperti fungsi lama, tetapi dibatasi peran dan penugasan (KF-03, KF-05).
 
@@ -373,6 +339,5 @@ DAFTAR PENANDA (hapus setelah ditutup)
 [MENUNGGU A5.6] 4.3, 4.4, KF-17, Tabel 4.12
 [MENUNGGU A5.7] Tabel 4.4
 [MENUNGGU A6.1] 4.3
-[GAMBAR] Gambar 4.7 (render PlantUML)
 Hal yang perlu dicek: jumlah 24 pasangan pada Tabel 4.7 dihitung ulang bila entitas berubah; nomor lampiran skenario use case lainnya.
 -->
