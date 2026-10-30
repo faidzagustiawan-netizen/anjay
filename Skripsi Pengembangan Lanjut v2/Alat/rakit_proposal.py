@@ -3,7 +3,7 @@
 Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
     python Alat/rakit_proposal.py
 
-Masukan : Proposal/Draf Bab 1-3.md, Proposal/Lembar Konfirmasi Perusahaan.md,
+Masukan : Proposal/Draf Bab 1-3.md, Kunjungan Perusahaan/Hasil Wawancara Kunjungan 1.md,
           Referensi/referensi-v2.bib, Proposal/Gambar/*.png, Template/Template-ProposalSkripsi-v3.0.docx
 Keluaran: Proposal/Proposal Skripsi v2.docx (field daftar isi/tabel/gambar diperbarui lewat Word)
 """
@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
 OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v3.docx')
 BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3)]
-LEMBAR = os.path.join(ROOT, 'Proposal', 'Hasil Wawancara Kunjungan 1.md')
+LEMBAR = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Kunjungan 1.md')
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
 GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
 

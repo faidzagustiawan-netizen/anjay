@@ -13,8 +13,8 @@ import re
 import docx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MD = os.path.join(ROOT, "Proposal", "Lembar Konfirmasi Perusahaan.md")
-DOCX = os.path.join(ROOT, "Proposal", "Lembar Konfirmasi Perusahaan.docx")
+MD = os.path.join(ROOT, "Kunjungan Perusahaan", "Lembar Konfirmasi Perusahaan.md")
+DOCX = os.path.join(ROOT, "Kunjungan Perusahaan", "Lembar Konfirmasi Perusahaan.docx")
 
 
 def bersih(t):

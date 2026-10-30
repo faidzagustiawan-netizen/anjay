@@ -2,7 +2,7 @@
 
 Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
     python Alat/cetak_panduan_wawancara.py
-Keluaran: Proposal/Panduan Wawancara Kunjungan 1.pdf
+Keluaran: Kunjungan Perusahaan/Panduan Wawancara Kunjungan 1.pdf
 
 Pengurai Markdown sederhana (judul, paragraf, daftar, tabel, tebal, miring).
 Butir pendalaman diberi kotak centang agar mudah dicoret saat sudah terjawab.
@@ -15,8 +15,8 @@ import re
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "Proposal", "Panduan Wawancara Kunjungan 1.md")
-OUT = os.path.join(ROOT, "Proposal", "Panduan Wawancara Kunjungan 1.pdf")
+SRC = os.path.join(ROOT, "Kunjungan Perusahaan", "Panduan Wawancara Kunjungan 1.md")
+OUT = os.path.join(ROOT, "Kunjungan Perusahaan", "Panduan Wawancara Kunjungan 1.pdf")
 
 
 def inline(t):

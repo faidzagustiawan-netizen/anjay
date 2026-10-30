@@ -1,6 +1,6 @@
 # Hasil Wawancara Kunjungan 1
 
-<!-- Disalin dari Proposal/Lembar Konfirmasi Perusahaan.docx (isian kunjungan 1). Jawaban dipertahankan seperti tulisan narasumber;
+<!-- Disalin dari Kunjungan Perusahaan/Lembar Konfirmasi Perusahaan.docx (isian kunjungan 1). Jawaban dipertahankan seperti tulisan narasumber;
 yang dirapikan hanya tanda kutip pengganti tanda hubung ("masing”" menjadi "masing-masing") dan isian A1.2 serta A4.1 yang menempel.
 Nama narasumber, jabatan, tanggal, dan kewenangan mewakili masih kosong di lembar asli. -->
 

@@ -2,7 +2,7 @@
 
 Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
     python Alat/cetak_bahan_kunjungan.py
-Keluaran: Proposal/Bahan Cetak Kunjungan 1 - Kondisi Saat Ini.pdf
+Keluaran: Kunjungan Perusahaan/Bahan Cetak Kunjungan 1 - Kondisi Saat Ini.pdf
           dengan argumen --png <folder>: PNG tiap BPMN (dirender dengan bpmn-js) ke folder itu
 
 Hanya memuat kondisi saat ini (Draf Matriks Hak Akses bagian A, butir A5.1-A5.2).
@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BPMN_DIR = os.path.join(ROOT, "Proposal", "Gambar", "BPMN")
-OUT = os.path.join(ROOT, "Proposal", "Bahan Cetak Kunjungan 1 - Kondisi Saat Ini.pdf")
+OUT = os.path.join(ROOT, "Kunjungan Perusahaan", "Bahan Cetak Kunjungan 1 - Kondisi Saat Ini.pdf")
 BPMN_JS = "https://unpkg.com/bpmn-js@17.11.1/dist/bpmn-viewer.production.min.js"
 
 PROSES = [

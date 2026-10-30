@@ -2,16 +2,32 @@
 
 Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi keputusan. Arsip lengkap v1 ada di `../Skripsi Pengembangan SI v1/CONTEXT.md` (dibaca hanya bila perlu).
 
+## Peta folder (dirapikan 30 Oktober 2026)
+
+| Folder | Isi |
+|---|---|
+| `Proposal/` | Naskah aktif saja: Draf Bab 1-4, Lampiran B, Kerangka, Matriks Hak Akses, `Proposal Skripsi Pengembangan Lanjut v3` (.docx/.pdf hasil `Alat/rakit_proposal.py`) |
+| `Proposal/Gambar/` | Gambar yang dipakai naskah; `BPMN/` (AS-IS dan TO-BE), `Notasi/`, `Lama/` (gambar yang sudah tidak dipakai) |
+| `Proposal/Versi Lama/` | Proposal versi sebelumnya (16 Okt, sitasi Mendeley 14 Okt) dan QA Mendeley |
+| `Bimbingan/` | Bahan dan catatan bimbingan dengan Pak Mahrus dan Bu Faiz |
+| `Kunjungan Perusahaan/` | Panduan wawancara, lembar konfirmasi, bahan cetak, hasil wawancara kunjungan 1 |
+| `Analisis/` | Temuan basis data, audit sitasi, salinan basis data (lokal, tidak di-commit) |
+| `Referensi/` | Daftar referensi, BibTeX, PDF sumber, gaya sitasi Filkom |
+| `Sistem/` | Lingkungan uji PodoRukun Track (backend/frontend lokal, tidak di-commit) |
+| `Alat/` | Skrip perakit naskah dan gambar; `Riwayat Proposal/` berisi skrip sekali pakai yang sudah selesai |
+| `Dokumen/`, `Template/`, `Panduan/` | Formulir dospem, templat Filkom, pedoman kampus |
+| `Arsip/` | Cadangan lokal (tidak di-commit) |
+
 ## Identitas dan arah
 
 - Muhammad Faidz Agustiawan, NIM 235150400111013. Pembimbing 1: Pak Mahrus. Pembimbing 2: Bu Faiz.
 - Bidang: PSI, **Implementatif-Pengembangan Lanjut** (Panduan Filkom v3.0, B.1.1.4 hlm. 135-136; kriteria umum 2.5.1.2 hlm. 22-23).
 - Objek: PodoRukun Track (panel admin, sistem yang sudah berjalan di tiga perusahaan).
-- Arah disetujui Pak Mahrus 6 Oktober 2026, boleh dikembangkan lagi. Dasar: `Proposal/Bahan Bimbingan - Usulan Pengembangan Lanjut (Pak Mahrus).docx`.
+- Arah disetujui Pak Mahrus 6 Oktober 2026, boleh dikembangkan lagi. Dasar: `Bimbingan/Bahan Bimbingan - Usulan Pengembangan Lanjut (Pak Mahrus).docx`.
   - M1 akun admin dipakai bersama, pembagian tugas tidak tercermin; M2 progres terbit ke pembeli tanpa pemeriksaan; M3 hapus permanen dan audit belum mencakup fitur inti.
   - F1 akun per staf + matriks hak akses; F2 penugasan staf per proyek; F3 alur verifikasi progres; F4 hapus aman; F5 jejak audit seluruh entitas; F6 (opsional) pengingat.
   - **Hasil pengembangan hanya untuk skripsi, tidak dipakai perusahaan di produksi** (7 Oktober 2026). Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (staging) dengan salinan basis data teranonimkan. Keputusan penerapan ke produksi di luar lingkup.
-  - Keterangan awal penulis (7 Oktober 2026, belum resmi): satu akun admin bisa dipakai lebih dari 5 orang lintas bidang; tidak ada pemeriksaan progres sebelum terbit; tidak ada laporan data terhapus/salah ubah (M3 ditulis sebagai risiko pengendalian, bukan keluhan); uji terima dan demo per inkremen "perlu diusahakan"; salinan basis data boleh dipakai. Dikonfirmasi resmi lewat `Proposal/Lembar Konfirmasi Perusahaan.md`. Bila F3 tidak dikehendaki perusahaan (B2), F3 dikeluarkan.
+  - Keterangan awal penulis (7 Oktober 2026, belum resmi): satu akun admin bisa dipakai lebih dari 5 orang lintas bidang; tidak ada pemeriksaan progres sebelum terbit; tidak ada laporan data terhapus/salah ubah (M3 ditulis sebagai risiko pengendalian, bukan keluhan); uji terima dan demo per inkremen "perlu diusahakan"; salinan basis data boleh dipakai. Dikonfirmasi resmi lewat `Kunjungan Perusahaan/Lembar Konfirmasi Perusahaan.md`. Bila F3 tidak dikehendaki perusahaan (B2), F3 dikeluarkan.
 
 ## Judul kerja (7 Oktober 2026)
 
@@ -97,7 +113,7 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - [x] Tahap 1: peta kebutuhan referensi (K1-K4 disetujui 7 Oktober; peraturan di luar hitungan)
 - [x] Tahap 2: 36 referensi + 5 peraturan, `Referensi/Daftar Referensi v2.md` + `referensi-v2.bib` (7 Oktober). Sisa: cek SINTA dan butir di bagian "Hal yang masih harus dicek"; seluruhnya belum dibaca
 - [x] Bimbingan proposal dengan Bu Faiz (selesai, dicatat 18 Oktober): Bu Faiz memeriksa proposal secara rinci, catatan revisi menyusul. Sudah diizinkan mulai Bab 4, terutama pengambilan data.
-- [ ] Kunjungan 1 perusahaan (21-23 Oktober); bahan: lembar konfirmasi (A1.5 dan A5.7 ditambah 18 Oktober; Lampiran A proposal belum disamakan), `Proposal/Bahan Cetak Kunjungan 1 - Kondisi Saat Ini.pdf` (matriks bagian A bahasa awam + BPMN AS-IS 1-3, dari `Alat/cetak_bahan_kunjungan.py`)
+- [ ] Kunjungan 1 perusahaan (21-23 Oktober); bahan: lembar konfirmasi (A1.5 dan A5.7 ditambah 18 Oktober; Lampiran A proposal belum disamakan), `Kunjungan Perusahaan/Bahan Cetak Kunjungan 1 - Kondisi Saat Ini.pdf` (matriks bagian A bahasa awam + BPMN AS-IS 1-3, dari `Alat/cetak_bahan_kunjungan.py`)
 - [x] Tahap 3: pemilihan SDLC (Incremental, 7 Oktober)
 - [x] Tahap 4: kerangka bab (`Proposal/Kerangka Bab 1-4.md`, 4 rumusan masalah) + lembar konfirmasi md/docx (7 Oktober)
 - [ ] Tahap 5: penulisan Bab 1-4

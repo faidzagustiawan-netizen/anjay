@@ -2,7 +2,7 @@
 
 Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
     python Alat/word_panduan_wawancara.py
-Keluaran: Proposal/Panduan Wawancara Kunjungan 1.docx
+Keluaran: Kunjungan Perusahaan/Panduan Wawancara Kunjungan 1.docx
 
 Tampilan mengikuti versi PDF (cetak_panduan_wawancara.py): judul bagian berlatar,
 butir pendalaman berkotak centang, kode lembar kecil abu-abu.
@@ -18,8 +18,8 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "Proposal", "Panduan Wawancara Kunjungan 1.md")
-OUT = os.path.join(ROOT, "Proposal", "Panduan Wawancara Kunjungan 1.docx")
+SRC = os.path.join(ROOT, "Kunjungan Perusahaan", "Panduan Wawancara Kunjungan 1.md")
+OUT = os.path.join(ROOT, "Kunjungan Perusahaan", "Panduan Wawancara Kunjungan 1.docx")
 LATAR = "E6EAF2"
 KODE = re.compile(r"(\((?:A\d\.\d(?:–A\d\.\d)?|A\.\d)(?:, ?A\d\.\d)*\))")
 
