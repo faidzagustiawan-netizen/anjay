@@ -4,9 +4,9 @@
     <bpmn:participant id="P_Peng" name="Perusahaan pengembang" processRef="Proc_P_Peng" />
     <bpmn:participant id="P_Beli" name="Pembeli" processRef="Proc_P_Beli" />
     <bpmn:messageFlow id="Msg_0" name="notifikasi progres" sourceRef="T5" targetRef="B1" />
-    <bpmn:textAnnotation id="N1"><bpmn:text>M2: tidak ada pemeriksaan orang kedua; simpan = terbit</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N1"><bpmn:text>Pembaruan rutin dilakukan dengan mengubah catatan progres yang sama</bpmn:text></bpmn:textAnnotation>
     <bpmn:textAnnotation id="N2"><bpmn:text>Tahap diisi bebas (19 variasi penulisan untuk ±4 tahap)</bpmn:text></bpmn:textAnnotation>
-    <bpmn:textAnnotation id="N3"><bpmn:text>M3: perubahan progres dan foto tidak diaudit</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N3"><bpmn:text>M2: perubahan progres dan foto tidak diaudit</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="As_N1" sourceRef="N1" targetRef="T4" />
     <bpmn:association id="As_N2" sourceRef="N2" targetRef="T3" />
     <bpmn:association id="As_N3" sourceRef="N3" targetRef="T7" />

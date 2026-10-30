@@ -70,7 +70,7 @@ Analisis kebutuhan disusun dari hasil penelaahan dan wawancara melalui tujuh lan
 2. Menganalisis masalah dan mencatatnya dalam *issue register* beserta bukti dan dampaknya.
 3. Merumuskan solusi dengan *Heuristic Process Redesign* (subbab 2.2.9). Tujuan kinerja ditetapkan pada dimensi kualitas, lalu setiap isu dipasangkan dengan heuristik *split responsibilities* atau *control addition* dan dengan kontrol pada subbab 2.2.3 dan 2.2.4 yang belum terpenuhi.
 4. Memodelkan proses bisnis usulan (*to-be*) dari solusi yang dirumuskan.
-5. Mengidentifikasi aktor dan peran, yaitu tim teknis, CS, dan pengelola sistem, lalu menyusun matriks hak akses.
+5. Mengidentifikasi aktor dan peran, yaitu tim teknis, CS, pengawas, dan admin sistem, lalu menyusun matriks hak akses.
 6. Menyusun kebutuhan fungsional dan nonfungsional, termasuk perlakuan data lama seperti pemetaan akun admin ke peran baru.
 7. Memodelkan kebutuhan dengan *use case diagram* dan *use case scenario* (subbab 2.2.10).
 
@@ -92,16 +92,18 @@ Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizz
 
 Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *black box*.
 
-1. Pengujian *white box* (subbab 2.2.11) dilakukan dengan teknik jalur dasar pada sedikitnya tiga bagian program yang mengolah data menjadi informasi, yaitu fungsi pemeriksaan hak akses berdasarkan peran, aksi, proyek, dan pemilik data pada inkremen pertama, serta fungsi pembentukan catatan audit dan fungsi pemulihan data terhapus pada inkremen kedua. Untuk setiap fungsi, peneliti menggambar graf alir, menghitung kompleksitas siklomatis, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
+1. Pengujian *white box* (subbab 2.2.11) dilakukan dengan teknik jalur dasar pada tiga fungsi yang menentukan boleh tidaknya suatu tindakan dan terekam tidaknya tindakan tersebut. Ketiga fungsi tersebut beserta keputusan yang diuji ditunjukkan pada Tabel 3.2. Untuk setiap fungsi, peneliti menggambar graf alir dari kode hasil implementasi, menghitung kompleksitas siklomatis dengan Persamaan 2.1 dan memeriksanya dengan Persamaan 2.2, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
 2. Pengujian *black box* (subbab 2.2.12) dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional. Kasus ujinya disusun untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran, aksi, dan proyek, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, akses ke proyek yang tidak ditugaskan, penghapusan data milik staf lain, upaya mengubah atau menghapus catatan audit, dan pemulihan data. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
 
-Sebagai contoh penerapan pengujian *white box*, rancangan awal fungsi pemeriksaan hak akses digambarkan sebagai graf alir pada Gambar 3.2.
+**Tabel 3.2 Fungsi yang diuji dengan pengujian *white box***
 
-**Gambar 3.2 Contoh graf alir fungsi pemeriksaan hak akses**
+| Fungsi | Inkremen | Keputusan yang diuji | Akibat bila keputusan keliru |
+|---|---|---|---|
+| Pemeriksaan hak akses | 1 | Peran pengguna memiliki hak atas aksi; staf ditugaskan pada proyek data; data yang dihapus milik staf sendiri | Staf menjalankan aksi di luar haknya atau mengakses proyek yang tidak ditugaskan |
+| Pembentukan catatan audit | 2 | Jenis operasi; entitas termasuk yang diaudit; terdapat nilai yang berubah | Perubahan tidak tercatat atau nilai lama hilang |
+| Pemulihan data terhapus | 2 | Data terhapus ditemukan; data masih dalam masa simpan; pengguna berhak memulihkan | Data hilang permanen atau dipulihkan oleh pengguna yang tidak berhak |
 
-![Contoh graf alir](Gambar/Gambar 3.2 Contoh graf alir fungsi pemeriksaan hak akses.png)
-
-Graf pada Gambar 3.2 memiliki sembilan sisi, tujuh simpul, dan tiga simpul predikat, yaitu simpul 2, 3, dan 4. Dengan Persamaan 2.1 diperoleh $V(G) = 9 - 7 + 2 = 4$, dan dengan Persamaan 2.2 diperoleh $V(G) = 3 + 1 = 4$. Fungsi tersebut memiliki empat jalur independen, yaitu 1-2-6-7, 1-2-3-6-7, 1-2-3-4-6-7, dan 1-2-3-4-5-7, sehingga dibutuhkan empat kasus uji. Graf alir yang dipakai pada pengujian disusun ulang dari kode hasil implementasi.
+Ketiga fungsi tersebut dipilih karena keputusan di dalamnya, terutama cabang penolakan, jarang terpicu pada pemakaian biasa sehingga dapat lolos dari pengujian yang hanya melihat masukan dan keluaran. Pengujian jalur dasar memastikan setiap cabang tersebut dijalankan sedikitnya satu kali. Keputusan pada Tabel 3.2 diturunkan dari kriteria uji pada Tabel 1.1 dan dapat bertambah sesuai kebutuhan yang ditetapkan pada analisis kebutuhan. Graf alir dan perhitungannya disajikan pada bab hasil pengujian.
 
 Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti. Inkremen dinyatakan lulus bila seluruh kasus uji *white box* dan *black box* lulus. Kasus uji yang gagal diperbaiki lalu dijalankan ulang sampai lulus. Keluaran tahap ini berupa tabel hasil pengujian.
 
@@ -113,15 +115,24 @@ Setiap inkremen yang lulus pengujian ditelaah pembimbing, dan masukannya dicatat
 
 Uji terima dilaksanakan pada kunjungan ketiga. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menilai kesesuaian perilaku sistem dengan kebutuhan. Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak.
 
-Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.13). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing.
+Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.13). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing. Bentuk instrumen ditunjukkan pada Tabel 3.3 dengan contoh skenario yang masih akan disesuaikan dengan kebutuhan pada Bab 4.
 
-Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji, sehingga untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
+**Tabel 3.3 Bentuk instrumen uji terima**
+
+| Kode | Kebutuhan | Peran | Skenario | Hasil yang diharapkan | Hasil aktual | Status |
+|---|---|---|---|---|---|---|
+| UT-01 | Penghapusan hanya atas data milik sendiri | CS Perusahaan A | Menghapus pembayaran yang dicatat staf lain | Sistem menolak penghapusan dan menampilkan pesan tidak berhak | | Lulus/Gagal |
+| UT-02 | Penugasan staf per proyek | Tim teknis Perusahaan B | Membuka progres unit pada proyek yang tidak ditugaskan | Data proyek tidak ditampilkan | | Lulus/Gagal |
+| UT-03 | Jejak audit nilai lama dan nilai baru | Tim teknis Perusahaan B | Mengubah persentase progres unit pada proyek yang ditugaskan | Perubahan tersimpan dan catatan audit memuat pelaku, waktu, nilai lama, dan nilai baru | | Lulus/Gagal |
+| UT-04 | Pemulihan data terhapus | Pengawas | Memulihkan pembayaran yang terhapus dalam masa simpan | Pembayaran tampil kembali dengan nilai semula | | Lulus/Gagal |
+
+Hasil uji terima diringkas sebagai jumlah skenario yang lulus dibandingkan jumlah skenario pada setiap peran. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji, sehingga untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
 
 ## 3.10 Analisis Perbandingan
 
-Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan di lingkungan uji. Data awal, tujuan bisnis, dan kondisi penugasan staf disetarakan, dan data dikembalikan ke kondisi awal sebelum setiap skenario. Penilaian pada setiap versi memakai metode penelaahan dan pengujian (subbab 2.2.4). Penelaahan memeriksa matriks hak akses dan struktur catatan audit, sedangkan pengujian menjalankan skenario dan mencocokkan respons, perubahan data, serta catatan audit dengan kriteria yang ditetapkan. Hasil setiap skenario diukur dengan empat ukuran seperti yang ditunjukkan pada Tabel 3.2.
+Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan di lingkungan uji. Data awal, tujuan bisnis, dan kondisi penugasan staf disetarakan, dan data dikembalikan ke kondisi awal sebelum setiap skenario. Penilaian pada setiap versi memakai metode penelaahan dan pengujian (subbab 2.2.4). Penelaahan memeriksa matriks hak akses dan struktur catatan audit, sedangkan pengujian menjalankan skenario dan mencocokkan respons, perubahan data, serta catatan audit dengan kriteria yang ditetapkan. Hasil setiap skenario diukur dengan empat ukuran seperti yang ditunjukkan pada Tabel 3.4.
 
-**Tabel 3.2 Definisi ukuran perbandingan**
+**Tabel 3.4 Definisi ukuran perbandingan**
 
 | Ukuran | Unit pengamatan | Rumus | Bukti | Target sistem baru |
 |---|---|---|---|---|
@@ -130,7 +141,7 @@ Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan b
 | Cakupan audit | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Persamaan 3.3 | Catatan audit | 100% |
 | Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Persamaan 3.4 | Data sebelum dan sesudah pemulihan | 100% |
 
-Setiap ukuran pada Tabel 3.2 dinyatakan dalam persen dan dihitung pada setiap versi sistem. Keterlacakan tindakan ke orang dihitung dengan Persamaan 3.1.
+Setiap ukuran pada Tabel 3.4 dinyatakan dalam persen dan dihitung pada setiap versi sistem. Keterlacakan tindakan ke orang dihitung dengan Persamaan 3.1.
 
 $$K_T = \frac{A_P}{A} \times 100\%$$
 
@@ -178,18 +189,18 @@ $H_P$ = jumlah penghapusan yang dapat dipulihkan dengan isi dan relasi utuh
 
 $H$ = jumlah seluruh penghapusan dalam skenario yang masih dalam masa simpan
 
-Definisi, rumus, dan target pada Tabel 3.2 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Target sistem baru ditetapkan sebagai kriteria keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.3.
+Definisi, rumus, dan target pada Tabel 3.4 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Target sistem baru ditetapkan sebagai kriteria keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.5.
 
-**Tabel 3.3 Dasar penurunan ukuran perbandingan**
+**Tabel 3.5 Dasar penurunan ukuran perbandingan**
 
 | Ukuran | Dasar | Penurunan menjadi kriteria |
 |---|---|---|
 | Keterlacakan tindakan ke orang | Identitas unik (NIST IA-2) dan identitas pelaku audit (AU-3) pada subbab 2.2.3 dan 2.2.4 | Aksi dapat dikaitkan dengan akun perorangan dan staf pemiliknya, bukan hanya akun bersama |
 | Penolakan aksi di luar hak | Hak minimum (NIST AC-6), OWASP ASVS 4.1.3 dan 4.2.1 pada subbab 2.2.3, serta kebutuhan penghapusan hanya atas data milik sendiri | Aksi terlarang menurut kombinasi peran, aksi, proyek, dan pemilik data ditolak |
-| Cakupan audit | Isi catatan audit (NIST AU-3) dan keterlacakan kejadian (OWASP ASVS 7.1.4) pada subbab 2.2.4 | Cakupan dihitung atas pasangan entitas dan operasi yang ditetapkan, dengan kelengkapan sesuai jenis operasi pada Tabel 3.2 |
+| Cakupan audit | Isi catatan audit (NIST AU-3) dan keterlacakan kejadian (OWASP ASVS 7.1.4) pada subbab 2.2.4 | Cakupan dihitung atas pasangan entitas dan operasi yang ditetapkan, dengan kelengkapan sesuai jenis operasi pada Tabel 3.4 |
 | Pemulihan penghapusan | Penghapusan sementara pada subbab 2.2.4 dan kebutuhan pemulihan yang disampaikan pengawas | Data yang dihapus dalam masa simpan dapat dipulihkan dengan isi dan relasi utuh |
 
-Tabel 3.3 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan kriteria yang dapat diperiksa dari bukti sistem. Untuk menguji kemampuan sistem dalam menahan kesalahan, perbandingan memakai lima skenario kesalahan yang disusun dari pola pada basis data dan keterangan pengawas. Setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara, sedangkan langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem. Kelima skenario tersebut adalah sebagai berikut.
+Tabel 3.5 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan kriteria yang dapat diperiksa dari bukti sistem. Untuk menguji kemampuan sistem dalam menahan kesalahan, perbandingan memakai lima skenario kesalahan yang disusun dari pola pada basis data dan keterangan pengawas. Setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara, sedangkan langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem. Kelima skenario tersebut adalah sebagai berikut.
 
 1. Staf tim teknis memperbarui progres dengan persentase atau foto yang keliru, lalu nilai sebelumnya ditelusuri dan dikembalikan.
 2. Staf mengubah atau menghapus data di luar bidangnya, misalnya staf tim teknis menghapus pembayaran.
@@ -207,9 +218,9 @@ Kesimpulan disusun dengan menjawab keempat rumusan masalah secara berurutan. Rum
 
 <!-- Diambil dari pengukuran 3 September 2026 di mesin yang sama; perbarui versi saat implementasi dimulai. -->
 
-Penelitian dikerjakan pada satu komputer pengembang dengan perangkat lunak yang sama dengan sistem yang berjalan agar hasil pengembangan dapat diintegrasikan tanpa mengganti teknologi. Perangkat keras dan perangkat lunak yang dipakai ditunjukkan pada Tabel 3.4.
+Penelitian dikerjakan pada satu komputer pengembang dengan perangkat lunak yang sama dengan sistem yang berjalan agar hasil pengembangan dapat diintegrasikan tanpa mengganti teknologi. Perangkat keras dan perangkat lunak yang dipakai ditunjukkan pada Tabel 3.6.
 
-**Tabel 3.4 Peralatan penelitian**
+**Tabel 3.6 Peralatan penelitian**
 
 | Jenis | Spesifikasi |
 |---|---|
@@ -222,15 +233,15 @@ Penelitian dikerjakan pada satu komputer pengembang dengan perangkat lunak yang 
 | Pemodelan | Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5) |
 | Pengelolaan kode | Git 2.52.0 |
 
-Versi perangkat lunak pada Tabel 3.4 mengikuti versi yang dipakai sistem saat penelitian dimulai dan akan diperbarui bila berubah ketika implementasi dilaksanakan. Camunda Modeler dipakai untuk BPMN, sedangkan PlantUML dipakai untuk diagram UML.
+Versi perangkat lunak pada Tabel 3.6 mengikuti versi yang dipakai sistem saat penelitian dimulai dan akan diperbarui bila berubah ketika implementasi dilaksanakan. Camunda Modeler dipakai untuk BPMN, sedangkan PlantUML dipakai untuk diagram UML.
 
 ## 3.13 Jadwal Penelitian
 
 <!-- Diperbarui 29 Oktober 2026: dua inkremen. Inkremen 2 dua minggu karena mencakup jejak audit seluruh entitas, riwayat progres, dan pemulihan. -->
 
-Penelitian dijadwalkan dari awal Oktober sampai akhir November 2026 dengan satu kunjungan perusahaan pada setiap tahap penting. Pembagian waktu setiap kegiatan ditunjukkan pada Tabel 3.5.
+Penelitian dijadwalkan dari awal Oktober sampai akhir November 2026 dengan satu kunjungan perusahaan pada setiap tahap penting. Pembagian waktu setiap kegiatan ditunjukkan pada Tabel 3.7.
 
-**Tabel 3.5 Jadwal penelitian**
+**Tabel 3.7 Jadwal penelitian**
 
 | Kegiatan | Waktu |
 |---|---|
@@ -245,4 +256,4 @@ Penelitian dijadwalkan dari awal Oktober sampai akhir November 2026 dengan satu 
 | Analisis perbandingan, penulisan Bab 5 dan Bab 6 | 21-27 November 2026 |
 | Penulisan Bab 7 dan perbaikan naskah | setelah 27 November 2026 |
 
-Tabel 3.5 menunjukkan bahwa inkremen kedua diberi waktu dua minggu karena mencakup jejak audit seluruh entitas yang ditetapkan, riwayat progres, dan pemulihan data. Kunjungan kedua dan ketiga mengikuti tanggal yang telah disetujui perusahaan pada lembar konfirmasi.
+Tabel 3.7 menunjukkan bahwa inkremen kedua diberi waktu dua minggu karena mencakup jejak audit seluruh entitas yang ditetapkan, riwayat progres, dan pemulihan data. Kunjungan kedua dan ketiga mengikuti tanggal yang telah disetujui perusahaan pada lembar konfirmasi.

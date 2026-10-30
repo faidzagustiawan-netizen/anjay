@@ -226,7 +226,7 @@ Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi obj
 
 Sumber: Object Management Group (2017)
 
-Tabel 2.4 menunjukkan bahwa *use case diagram* hanya memakai sedikit simbol sehingga mudah dibaca oleh pengguna nonteknis. Pada penelitian ini, aktor adalah peran pada matriks hak akses, seperti tim teknis, CS, dan pengelola sistem, sehingga *use case diagram* sekaligus memperlihatkan fungsi yang boleh dijalankan setiap peran.
+Tabel 2.4 menunjukkan bahwa *use case diagram* hanya memakai sedikit simbol sehingga mudah dibaca oleh pengguna nonteknis. Pada penelitian ini, aktor adalah peran pada matriks hak akses, seperti tim teknis, CS, pengawas, dan admin sistem, sehingga *use case diagram* sekaligus memperlihatkan fungsi yang boleh dijalankan setiap peran.
 
 #### 2.2.10.2 *Use Case Scenario*
 
@@ -319,6 +319,6 @@ Kasus uji *black box* dapat dijalankan secara otomatis, seperti yang dilakukan A
 
 ### 2.2.13 *User Acceptance Testing* (UAT)
 
-Uji terima pengguna (*user acceptance testing*, UAT) dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010). Putri, Afriansyah dan Prayesy (2026) memakai kuesioner untuk uji terima. Pada penelitian ini, uji terima memakai skenario per peran karena yang diuji adalah aksi yang boleh dan tidak boleh dilakukan setiap peran.
+Uji terima pengguna (*user acceptance testing*, UAT) dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010). Uji terima dapat dilaksanakan dengan kuesioner yang mengukur penilaian pengguna, seperti yang dilakukan Putri, Afriansyah dan Prayesy (2026), atau dengan skenario yang dijalankan pengguna dan dinilai lulus atau gagal terhadap hasil yang diharapkan. Penelitian ini memakai skenario per peran karena yang diuji adalah perilaku sistem yang dapat diamati, yaitu aksi yang harus berhasil dan aksi yang harus ditolak pada setiap peran. Penolakan aksi di luar hak tidak dapat dibuktikan melalui tingkat persetujuan pengguna, sedangkan skenario menunjukkan secara langsung apakah sistem menolaknya.
 
-Penyusunan uji terima mengacu pada *Certified Tester Foundation Level Syllabus – Acceptance Testing* dari International Software Testing Qualifications Board (ISTQB). Pendekatan berbasis kebutuhan menurunkan kasus uji dari kriteria penerimaan setiap kebutuhan dan menjaga keterlacakan antara kebutuhan dan kasus uji (ISTQB, 2019). Model proses bisnis dan aturan bisnis juga digunakan untuk memilih jalur serta keputusan yang menjadi cakupan skenario uji terima (ISTQB, 2019).
+Penyusunan uji terima mengacu pada *Certified Tester Foundation Level Syllabus – Acceptance Testing* dari International Software Testing Qualifications Board (ISTQB). Pendekatan berbasis kebutuhan menurunkan kasus uji dari kriteria penerimaan setiap kebutuhan dan menjaga keterlacakan antara kebutuhan dan kasus uji (ISTQB, 2019). Model proses bisnis dan aturan bisnis juga digunakan untuk memilih jalur serta keputusan yang menjadi cakupan skenario uji terima (ISTQB, 2019). Kriteria penerimaan adalah kondisi yang harus dipenuhi sistem agar suatu kebutuhan dinyatakan diterima (ISTQB, 2019). Pada penelitian ini, setiap kriteria penerimaan dituliskan sebagai hasil yang diharapkan pada skenario, sehingga hasil uji terima berupa status lulus atau gagal setiap skenario yang dapat ditelusuri ke kebutuhannya.

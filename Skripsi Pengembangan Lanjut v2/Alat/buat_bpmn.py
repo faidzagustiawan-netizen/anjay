@@ -206,9 +206,9 @@ def main():
                ("T5", "T6", ""), ("T6", "T7", ""), ("T7", "E1", "")],
         msgs=[("T5", "B1", "notifikasi progres")],
         notes=[
-            ("N1", "M2: tidak ada pemeriksaan orang kedua; simpan = terbit", "T4", "below"),
+            ("N1", "Pembaruan rutin dilakukan dengan mengubah catatan progres yang sama", "T4", "below"),
             ("N2", "Tahap diisi bebas (19 variasi penulisan untuk ±4 tahap)", "T3", "right"),
-            ("N3", "M3: perubahan progres dan foto tidak diaudit", "T7", "below"),
+            ("N3", "M2: perubahan progres dan foto tidak diaudit", "T7", "below"),
         ],
     )
 
@@ -218,28 +218,29 @@ def main():
         pools=[
             ("P_Beli", "Pembeli", [("L_Beli", "Pembeli")]),
             ("P_Peng", "Perusahaan pengembang", [
-                ("L_Keu", "Keuangan (memakai akun admin bersama)", 240),
-                ("L_Sys", "PodoRukun Track", 240),
+                ("L_CS", "CS (memakai akun admin bersama)", 200),
+                ("L_Keu", "Keuangan (di luar sistem)", 150),
+                ("L_Sys", "PodoRukun Track", 200),
             ]),
         ],
         nodes=[
             ("B1", "task", "Membayar dan mengirim bukti pembayaran", "L_Beli", 0),
-            ("B2", "task", "Melihat riwayat pembayaran", "L_Beli", 4),
-            ("S1", "start", "Bukti pembayaran diterima", "L_Keu", 0, -50),
-            ("T1", "task", "Mencocokkan bukti dengan rekening", "L_Keu", 1, -50),
-            ("T2", "task", "Masuk panel admin dengan akun admin bersama", "L_Keu", 2, -50),
-            ("T3", "task", "Mencatat nominal, tanggal, catatan, dan bukti", "L_Keu", 3, -50),
-            ("T4", "task", "Menyimpan pembayaran", "L_Sys", 4, -50),
-            ("T5", "task", "Menghitung ulang total dibayar", "L_Sys", 5, -50),
-            ("T6", "task", "Mencatat audit payment.created", "L_Sys", 6, -50),
-            ("E1", "end", "Pembayaran tercatat", "L_Sys", 7, -50),
+            ("B2", "task", "Melihat riwayat pembayaran", "L_Beli", 6),
+            ("S1", "start", "Bukti pembayaran diterima", "L_CS", 0, -30),
+            ("T1", "task", "Meneruskan bukti ke keuangan", "L_CS", 1, -30),
+            ("K1", "task", "Mencocokkan bukti dengan rekening", "L_Keu", 2),
+            ("T2", "task", "Masuk panel admin dengan akun admin bersama", "L_CS", 3, -30),
+            ("T3", "task", "Mencatat nominal, tanggal, catatan, dan bukti", "L_CS", 4, -30),
+            ("T4", "task", "Menyimpan pembayaran", "L_Sys", 5, -30),
+            ("T5", "task", "Menghitung ulang total dibayar", "L_Sys", 6, -30),
+            ("T6", "task", "Mencatat audit payment.created", "L_Sys", 7, -30),
+            ("E1", "end", "Pembayaran tercatat", "L_Sys", 8, -30),
         ],
-        flows=[("S1", "T1", ""), ("T1", "T2", ""), ("T2", "T3", ""), ("T3", "T4", ""), ("T4", "T5", ""),
-               ("T5", "T6", ""), ("T6", "E1", "")],
+        flows=[("S1", "T1", ""), ("T1", "K1", ""), ("K1", "T2", "cocok"), ("T2", "T3", ""), ("T3", "T4", ""),
+               ("T4", "T5", ""), ("T5", "T6", ""), ("T6", "E1", "")],
         msgs=[("B1", "S1", "bukti pembayaran"), ("T4", "B2", "riwayat pembayaran")],
         notes=[
             ("N1", "M1: pelaku tercatat sebagai akun admin, bukan orang", "T6", "below"),
-            ("N2", "Cara bukti diterima (WhatsApp, langsung, atau lainnya) [konfirmasi A1.5]", "S1", "below"),
         ],
     )
 
@@ -275,7 +276,7 @@ def main():
         msgs=[("T5", "B1", "notifikasi ulang")],
         notes=[
             ("N1", "M1: hak ubah dan hapus sama untuk semua staf, semua modul operasional", "T1", "right"),
-            ("N2", "M3: progres dan foto tidak diaudit sama sekali", "T3", "left"),
+            ("N2", "M2: progres dan foto tidak diaudit sama sekali", "T3", "left"),
         ],
         label_below=("G3",),
     )

@@ -5,7 +5,7 @@
     <bpmn:participant id="P_Beli" name="Pembeli" processRef="Proc_P_Beli" />
     <bpmn:messageFlow id="Msg_0" name="notifikasi ulang" sourceRef="T5" targetRef="B1" />
     <bpmn:textAnnotation id="N1"><bpmn:text>M1: hak ubah dan hapus sama untuk semua staf, semua modul operasional</bpmn:text></bpmn:textAnnotation>
-    <bpmn:textAnnotation id="N2"><bpmn:text>M3: progres dan foto tidak diaudit sama sekali</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N2"><bpmn:text>M2: progres dan foto tidak diaudit sama sekali</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="As_N1" sourceRef="N1" targetRef="T1" />
     <bpmn:association id="As_N2" sourceRef="N2" targetRef="T3" />
   </bpmn:collaboration>

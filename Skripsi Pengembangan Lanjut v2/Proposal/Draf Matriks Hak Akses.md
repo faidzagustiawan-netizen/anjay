@@ -1,6 +1,6 @@
 # Draf Matriks Hak Akses
 
-Draf 12 Oktober 2026 untuk validasi pada kunjungan 1 (butir A5.2), lalu menjadi bahan Bab 4.4. Bagian A diturunkan dari kode (salinan `D:\PodoRukun\Podorukuntrack\backend`, berkas terakhir diubah 5 Oktober 2026). Bagian B adalah **hipotesis peneliti** untuk mengarahkan pertanyaan, **tidak dibawa sebagai bahan validasi** pada kunjungan 1; matriks usulan yang sebenarnya disusun setelah kunjungan dan ditinjau pengawas secara daring (lembar konfirmasi A6.1).
+Draf 2, 30 Oktober 2026. Bagian A diturunkan dari kode (salinan `D:\PodoRukun\Podorukuntrack\backend`, berkas terakhir diubah 5 Oktober 2026) dan dikonfirmasi pengawas pada kunjungan 1 (A5.2: sesuai). Bagian B disusun ulang dari jawaban kunjungan 1 (Hasil Wawancara Kunjungan 1.md) dan menjadi Tabel 4.4–4.5 pada Bab 4. Sel bertanda [konfirmasi] ditanyakan pada tinjauan daring atau kunjungan 2.
 
 Singkatan aksi: **B** baca, **T** tulis (buat, ubah, hapus), **–** tidak boleh.
 
@@ -21,58 +21,59 @@ Singkatan aksi: **B** baca, **T** tulis (buat, ubah, hapus), **–** tidak boleh
 
 Cakupan data: `admin` dan `direksi` dibatasi per perusahaan; `super_admin` dan `owner` lintas perusahaan (`scopes.js`). Tidak ada pembatasan per proyek dan tidak ada pembatasan per bidang.
 
-Keterangan pemakaian (basis data 12 Oktober 2026): 5 akun `admin` dipakai bersama oleh staf teknis, keuangan, dan pemasaran [konfirmasi A1.1–A1.2]; 9 akun `direksi`, 3 `owner`, 1 `super_admin`; peran `customer_service` tersedia tetapi tidak dipakai. Komposisi akun sama dengan salinan 29 Agustus 2026.
+Keterangan pemakaian (basis data 12 Oktober 2026): 5 akun `admin`, 9 `direksi`, 3 `owner`, 1 `super_admin`. Menurut pengawas, setiap perusahaan memakai satu akun `admin` secara bersamaan oleh 1 CS dan 3 tim teknis (A1.1, A4.1). Aplikasi menerima lima peran (`user.routes.js`); `customer_service` hanya tersisa pada tipe enum basis data dan tidak dipakai.
 
-**Masalah yang tampak dari matriks:** satu kolom `admin` memegang hak tulis atas seluruh modul operasional. Membuat akun `admin` per orang tidak mengubah kolom ini, sehingga staf teknis tetap dapat menghapus pembayaran dan staf keuangan tetap dapat mengubah progres.
+**Masalah yang tampak dari matriks:** satu kolom `admin` memegang hak tulis atas seluruh modul operasional. Membuat akun `admin` per orang tidak mengubah kolom ini, sehingga tim teknis tetap dapat menghapus pembayaran dan CS tetap dapat mengubah progres.
 
 ## B. Usulan matriks (to-be)
 
+Dasar dari kunjungan 1: sistem hanya dipakai tim teknis dan CS (A5.3); progres dan foto diisi tim teknis, pembayaran dan data penjualan diisi CS (A1.2); proyek, klaster, unit, dan jadwal dikelola tim teknis dan CS (A5.4); tidak ada pemeriksa progres (A2.2, A5.5); staf hanya boleh menghapus data yang diinputnya sendiri (A3.2, A5.6); catatan audit hanya dibaca atasan yang mewakili ketiga perusahaan (A3.4); akun pengelola sistem dipegang kepala (A5.7).
+
 ### Peran usulan
 
-| Peran | Dipegang oleh | Status |
+| Peran | Dipegang oleh | Asal |
 |---|---|---|
-| Tim teknis | staf lapangan/teknik | [konfirmasi A1.2] |
-| Keuangan | staf keuangan | [konfirmasi A1.2] |
-| Pemasaran | staf pemasaran/penjualan | [konfirmasi A1.2] |
-| Pemeriksa | pengawas perusahaan utama | [konfirmasi A2.2] |
-| Direksi/owner | peran `direksi` dan `owner` yang ada | tetap, hanya baca |
-| Admin sistem | peran `super_admin` yang ada | tetap; mengelola akun, peran, dan penugasan |
-| Pembeli | peran `customer` yang ada | tetap |
+| Tim teknis | Staf lapangan, 3 orang per perusahaan | Baru, menggantikan `admin` (A1.1, A1.2) |
+| CS | Staf layanan pelanggan, 1 orang per perusahaan | Baru, menggantikan `admin` (A1.1, A1.2) |
+| Pengawas | Atasan yang mewakili ketiga perusahaan | Peran `owner` yang ada, ditambah hak baca audit dan pemulihan (A3.4) [konfirmasi pemulih] |
+| Direksi | Pemegang peran `direksi` | Tetap, hanya baca data operasional; tidak membaca audit (A3.4) |
+| Admin sistem | Kepala, pemegang `super_admin` | Tetap; mengelola akun, peran, dan penugasan (A5.7) |
+| Pembeli | Pemegang peran `customer` | Tetap |
 
-Selain **B** dan **T**, isi sel memakai lambang aksi: **A** ajukan, **S** setujui atau kembalikan, **P** pulihkan.
+Lambang: **B** baca, **T** buat dan ubah, **H** hapus (hapus sementara), **P** pulihkan, **–** tidak boleh.
 
 ### Matriks
 
-| Modul dan aksi | Tim teknis | Keuangan | Pemasaran | Pemeriksa | Direksi/owner | Admin sistem | Pembeli | Fitur |
-|---|---|---|---|---|---|---|---|---|
-| Progres: ajukan baru atau revisi | A¹ | – | – | – | – | – | – | Alur verifikasi progres |
-| Progres: setujui atau kembalikan (terbit saat disetujui) | – | – | – | S² | – | – | – | Alur verifikasi progres |
-| Progres: baca | B¹ | – | B¹ | B | B | B | B (terbit, unit miliknya) | Alur verifikasi progres |
-| Foto dokumentasi: unggah sebagai bagian ajuan progres | A¹ | – | – | – | – | – | – | Alur verifikasi progres |
-| Pembayaran: catat dan ubah | – | T¹ | – | – | – | – | – | Akun per staf dan matriks hak akses; jejak audit |
-| Pembayaran, progres, foto: hapus (hapus sementara) | A¹ | A¹ | – | S | – | – | – | Penghapusan yang dapat dipulihkan [konfirmasi A3.2] |
-| Data terhapus: pulihkan | – | – | – | P | – | P | – | Penghapusan yang dapat dipulihkan [konfirmasi A3.3] |
-| Kepemilikan unit, serah terima, retensi | – | – | T¹ | – | B | – | B (miliknya) | Akun per staf dan matriks hak akses |
-| Akun pembeli | – | – | T | – | – | T | – | Akun per staf dan matriks hak akses |
-| Proyek, klaster, unit, jadwal pembangunan | T¹ | – | – | – | B | T | – | Akun per staf dan matriks hak akses [konfirmasi A1.2] |
-| Akun staf, peran, penugasan proyek | – | – | – | – | – | T³ | – | Akun per staf dan matriks hak akses; penugasan staf per proyek |
-| Catatan audit: baca | – | – | – | B | B | B | – | Jejak audit [konfirmasi A3.4] |
-| Catatan audit: ubah atau hapus | – | – | – | – | – | – | – | Jejak audit |
+| Modul dan aksi | Tim teknis | CS | Pengawas | Direksi | Admin sistem | Pembeli |
+|---|---|---|---|---|---|---|
+| Progres dan foto dokumentasi | B, T¹ | B¹ | B | B | – | B (unit miliknya) |
+| Pembayaran | B¹ | B, T¹ | B | B | – | B (miliknya) |
+| Kepemilikan unit, serah terima, retensi | B¹ | B, T¹ | B | B | – | B (miliknya) |
+| Unit dan jadwal pembangunan | B, T¹ | B, T¹ | B | B | – | B (unit miliknya) |
+| Proyek dan klaster: ubah | T¹ | T¹ | B | B | T | – |
+| Proyek baru | – | – | – | – | T⁴ | – |
+| Progres, foto, pembayaran: hapus | H¹ ² | H¹ ² | – | – | – | – |
+| Data terhapus: pulihkan | – | – | P [konfirmasi] | – | – | – |
+| Akun pembeli | – | T | – | – | T | – |
+| Akun staf, peran, penugasan proyek | – | – | – | – | T³ | – |
+| Catatan audit: baca | – | – | B | – | – | – |
+| Catatan audit: ubah atau hapus | – | – | – | – | – | – |
 
-¹ Hanya untuk proyek yang ditugaskan kepada staf tersebut (penugasan staf per proyek).
-² Ditolak bila pemeriksa adalah pengaju ajuan yang sama (pemisahan tugas dinamis, 2.3). Seseorang boleh memegang peran tim teknis dan pemeriksa sekaligus, tetapi tidak dapat menyetujui ajuannya sendiri.
-³ Admin sistem tidak boleh merangkap peran operasional (pemisahan tugas statis, 2.3), agar pengelola akun tidak dapat memberi dirinya hak mengubah data.
+¹ Hanya pada proyek yang ditugaskan kepada staf tersebut.
+² Hanya data yang dibuat staf itu sendiri. Data lama dibuat melalui akun `admin` bersama sehingga tidak memiliki pemilik perorangan; perlakuannya [konfirmasi kunjungan 2].
+³ Admin sistem tidak boleh merangkap peran operasional (pemisahan tugas statis, subbab 2.2.3).
+⁴ Proyek baru dibuat admin sistem karena penugasan staf melekat pada proyek; pengisian datanya dilanjutkan staf yang ditugaskan [konfirmasi].
 
 ### Aturan yang menyertai
 
-1. Setiap aksi tulis, hapus, setujui, kembalikan, dan pulihkan dicatat di jejak audit beserta pelaku, waktu, nilai lama, dan nilai baru (jejak audit).
-2. Progres yang sudah terbit tidak diubah langsung; perubahan diajukan sebagai revisi dan melewati pemeriksaan lagi. Notifikasi dikirim hanya saat ajuan disetujui.
-3. Lima akun `admin` bersama dinonaktifkan setelah akun per staf dibuat (keputusan data lama, Kerangka 4.5).
+1. Setiap aksi buat, ubah, hapus, dan pulihkan dicatat di jejak audit beserta pelaku, waktu, nilai lama, dan nilai baru. Aksi yang ditolak juga dicatat.
+2. Pembaruan progres tetap dilakukan dengan mengubah catatan progres (A2.4); nilai sebelumnya tersimpan di jejak audit sebagai riwayat progres.
+3. Lima akun `admin` bersama dinonaktifkan, bukan dihapus, setelah akun per staf dibuat, agar catatan lama tetap menunjuk akun tersebut.
 
-## C. Pertanyaan untuk kunjungan 1 (sudah dipindah ke lembar konfirmasi A5.3–A5.7)
+## C. Pertanyaan tersisa (tinjauan daring atau kunjungan 2)
 
-1. Apakah pembagian peran tim teknis, keuangan, pemasaran, dan pemeriksa sesuai bidang yang ada? Adakah bidang lain?
-2. Siapa yang mengelola data proyek, klaster, unit, dan jadwal pembangunan?
-3. Apakah pemeriksa memeriksa seluruh proyek di ketiga perusahaan, atau perlu pemeriksa per perusahaan?
-4. Apakah penghapusan oleh staf perlu disetujui pemeriksa, dan siapa yang boleh memulihkan?
-5. Siapa yang memegang akun admin sistem (`super_admin`) saat ini?
+1. Apakah pengawas yang memulihkan data terhapus, atau staf pembuat data juga boleh memulihkan datanya sendiri?
+2. Berapa masa simpan data terhapus? Usulan awal 90 hari (A3.3: "semakin lama semakin baik").
+3. Siapa yang boleh menghapus data lama yang dibuat melalui akun `admin` bersama?
+4. Apakah proyek baru dibuat admin sistem, atau tim teknis dan CS perlu dapat membuat proyek sendiri?
+5. Apakah serah terima dan retensi diisi CS atau tim teknis?
