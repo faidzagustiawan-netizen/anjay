@@ -113,11 +113,35 @@ def add_inline(p, text, base_bold=False):
             part, italic = part[1:-1], True
         elif PENANDA.fullmatch(part):
             mark = True
-        r = p.add_run(part)
-        r.bold = bold or None
-        r.italic = italic or None
-        if mark:
-            r.font.highlight_color = WD_COLOR_INDEX.YELLOW
+        # Angka superskrip Unicode (¹²³) dijadikan angka biasa berformat superskrip Word
+        # agar ukuran dan posisinya seragam di semua fon.
+        for i, bagian in enumerate(SUPERSKRIP_RE.split(part)):
+            if not bagian:
+                continue
+            sup = i % 2 == 1
+            r = p.add_run(bagian.translate(SUPERSKRIP) if sup else bagian)
+            r.bold = bold or None
+            r.italic = italic or None
+            r.font.superscript = sup or None
+            if mark:
+                r.font.highlight_color = WD_COLOR_INDEX.YELLOW
+
+
+SUPERSKRIP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹', '0123456789')
+SUPERSKRIP_RE = re.compile('([⁰¹²³⁴⁵⁶⁷⁸⁹]+)')
+
+
+def catatan_tabel(doc, s):
+    """Catatan di bawah tabel (¹ ...): ukuran isi tabel, rata kiri, baris lanjutan menjorok di bawah teks."""
+    p = doc.add_paragraph(style='Table Content')
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    pf = p.paragraph_format
+    pf.left_indent, pf.first_line_indent = Cm(0.4), Cm(-0.4)
+    pf.tab_stops.add_tab_stop(Cm(0.4))
+    m = re.match(r'^([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*(.*)$', s)
+    add_inline(p, m.group(1))
+    p.add_run('\t')
+    add_inline(p, m.group(2))
 
 
 class Penomoran:
@@ -362,7 +386,9 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
         elif s.startswith('- '):
             daftar_jenis = 'butir'
             add_inline(doc.add_paragraph(style='List Bullet'), s[2:])
-        elif s.startswith('Sumber: ') or s.startswith('Keterangan: ') or re.match(r'^[¹²³⁴⁵]', s):
+        elif re.match(r'^[⁰¹²³⁴⁵⁶⁷⁸⁹]', s):
+            catatan_tabel(doc, s)
+        elif s.startswith('Sumber: ') or s.startswith('Keterangan: '):
             p = doc.add_paragraph(style='Body Text')
             p.paragraph_format.first_line_indent = Cm(0)
             add_inline(p, s)
