@@ -127,7 +127,7 @@ Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke
 | UT-03 | Jejak audit nilai lama dan nilai baru | Tim teknis Perusahaan B | Mengubah persentase progres unit pada proyek yang ditugaskan | Perubahan tersimpan dan catatan audit memuat pelaku, waktu, nilai lama, dan nilai baru | | Lulus/Gagal |
 | UT-04 | Pemulihan data terhapus | Pengawas | Memulihkan pembayaran yang terhapus dalam masa simpan | Pembayaran tampil kembali dengan nilai semula | | Lulus/Gagal |
 
-Hasil uji terima diringkas sebagai jumlah skenario yang lulus dibandingkan jumlah skenario pada setiap peran. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji, sehingga untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
+Hasil uji terima diringkas sebagai jumlah skenario yang lulus dibandingkan dengan jumlah skenario pada setiap peran. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji, sehingga untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
 
 ## 3.10 Analisis Perbandingan
 
@@ -240,7 +240,7 @@ Versi perangkat lunak pada Tabel 3.6 mengikuti versi yang dipakai sistem saat pe
 
 <!-- Diperbarui 29 Oktober 2026: dua inkremen. Inkremen 2 dua minggu karena mencakup jejak audit seluruh entitas, riwayat progres, dan pemulihan. -->
 
-Penelitian dimulai awal Oktober 2026 dengan satu kunjungan perusahaan pada setiap tahap penting. Tanggal kunjungan kedua dan ketiga menyesuaikan ketersediaan perusahaan (A7.13), sehingga kegiatan setelah analisis kebutuhan dijadwalkan menurut lama pengerjaannya. Pembagian waktu setiap kegiatan ditunjukkan pada Tabel 3.7.
+Penelitian dimulai awal Oktober 2026 dengan satu kunjungan perusahaan pada setiap tahap penting. Tanggal kunjungan kedua dan ketiga disesuaikan dengan ketersediaan perusahaan (A7.13), sehingga kegiatan setelah analisis kebutuhan dijadwalkan menurut lama pengerjaannya. Pembagian waktu setiap kegiatan ditunjukkan pada Tabel 3.7.
 
 **Tabel 3.7 Jadwal penelitian**
 

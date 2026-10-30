@@ -18,7 +18,7 @@ Bab ini menyajikan hasil analisis kebutuhan sesuai langkah pada subbab 3.7, yait
 
 PodoRukun Track terdiri atas panel admin berbasis web, layanan *backend*, dan aplikasi bergerak untuk pembeli. Panel admin mengelola proyek, klaster, unit, jadwal pembangunan, progres dan foto dokumentasi, kepemilikan unit dan pembayaran, serah terima, retensi bangunan, serta akun pengguna. Sistem dipakai tiga perusahaan, dan data setiap perusahaan dipisahkan berdasarkan identitas perusahaan.
 
-Aplikasi menyediakan lima peran, yaitu `super_admin`, `owner`, `direksi`, `admin`, dan `customer` (pembeli). Pada salinan basis data 12 Oktober 2026 terdapat 5 akun `admin`, 9 akun `direksi`, 3 akun `owner`, dan 1 akun `super_admin`. Menurut pengawas, sistem hanya dipakai oleh tim teknis dan CS (A5.3). Setiap perusahaan memakai satu akun `admin` secara bersamaan oleh empat orang, yaitu satu CS dan tiga anggota tim teknis (A1.1, A4.1). Tim teknis mengisi progres dan foto, sedangkan CS mengisi pembayaran serta data penjualan dan unit (A1.2). Tabel 4.1 merangkum hak setiap peran yang diturunkan dari kode dan telah dinyatakan sesuai oleh pengawas (A5.2).
+Aplikasi menyediakan lima peran, yaitu `super_admin`, `owner`, `direksi`, `admin`, dan `customer` (pembeli). Pada salinan basis data 12 Oktober 2026 terdapat 5 akun `admin`, 9 akun `direksi`, 3 akun `owner`, dan 1 akun `super_admin`. Menurut pengawas, sistem hanya dipakai oleh tim teknis dan CS (A5.3). Di setiap perusahaan, satu akun `admin` dipakai bersamaan oleh empat orang, yaitu satu CS dan tiga anggota tim teknis (A1.1, A4.1). Tim teknis mengisi progres dan foto, sedangkan CS mengisi pembayaran serta data penjualan dan unit (A1.2). Tabel 4.1 merangkum hak setiap peran yang diturunkan dari kode dan telah dinyatakan sesuai oleh pengawas (A5.2).
 
 **Tabel 4.1 Hak akses saat ini**
 
@@ -78,7 +78,7 @@ Beberapa pola pada basis data mengarah pada koreksi atau uji coba, tetapi tidak 
 2. Sebanyak 53 progres bertanggal lebih dari sehari setelah tanggal input, dan 10 berkas foto identik dipakai pada unit di proyek berbeda. Menurut pengawas, tanggal yang maju berasal dari uji coba atau salah input, sedangkan foto yang sama memang dapat dipakai beberapa unit (A2.6).
 3. Nama tahap ditulis dalam 19 variasi untuk sekitar empat tahap karena diisi bebas tanpa validasi. Temuan ini adalah masalah kualitas data di luar kedua masalah utama dan tidak ditangani dalam penelitian ini.
 
-Perusahaan belum pernah menerima keluhan pembeli atas progres yang keliru karena kesalahan dapat langsung diubah (A2.5), dan tidak menemukan penghapusan yang disengaja (A3.1). Karena itu, urgensi perbaikan tidak bertumpu pada bukti kerugian, tetapi pada kemampuan pengendalian. Sistem belum menegakkan identitas unik, pemisahan tugas, dan hak minimum (subbab 2.2.3), serta belum memenuhi isi minimum catatan audit (subbab 2.2.4). Bukti untuk menelusuri kesalahan juga hilang setiap kali data diubah atau dihapus, sedangkan volumenya terus bertambah: antara 29 Agustus dan 12 Oktober 2026, penghapusan pembayaran permanen naik dari 43 menjadi 74 dan perubahan pembayaran tanpa nilai lama dari 141 menjadi 261. Pengawas menyatakan kedua masalah sesuai dengan kondisi perusahaan (A4.1, A4.3).
+Perusahaan belum pernah menerima keluhan pembeli atas progres yang keliru karena kesalahan dapat langsung diubah (A2.5). Perusahaan juga tidak menemukan penghapusan yang disengaja (A3.1). Karena itu, urgensi perbaikan tidak bertumpu pada bukti kerugian, tetapi pada kemampuan pengendalian. Sistem belum menegakkan identitas unik, pemisahan tugas, dan hak minimum (subbab 2.2.3), serta belum memenuhi isi minimum catatan audit (subbab 2.2.4). Bukti untuk menelusuri kesalahan juga hilang setiap kali data diubah atau dihapus, sedangkan volumenya terus bertambah: antara 29 Agustus dan 12 Oktober 2026, penghapusan pembayaran permanen naik dari 43 menjadi 74 dan perubahan pembayaran tanpa nilai lama dari 141 menjadi 261. Pengawas menyatakan kedua masalah sesuai dengan kondisi perusahaan (A4.1, A4.3).
 
 ## 4.3 Rancangan Ulang Proses
 
@@ -115,7 +115,7 @@ Model *to-be* diturunkan dari perubahan pada Tabel 4.3 tanpa mengubah urutan ker
 
 ![TO-BE 1](Gambar/BPMN/TO-BE-1-Pelaporan-Progres.png)
 
-Tim teknis masuk dengan akun perorangan, lalu mengisi atau memperbarui progres dan mengunggah foto. Sistem memeriksa bahwa pengguna berperan tim teknis dan ditugaskan pada proyek unit tersebut. Bila berhak, sistem menyimpan progres beserta catatan audit, lalu mengirim notifikasi kepada pembeli seperti sebelumnya. Bila tidak berhak, aksi ditolak dan penolakannya dicatat. Tidak ada pemeriksaan oleh orang kedua sesuai keterangan pengawas (A2.2, A5.5).
+Tim teknis masuk dengan akun perorangan, lalu mengisi atau memperbarui progres dan mengunggah foto. Sistem memeriksa bahwa pengguna berperan tim teknis dan ditugaskan pada proyek unit tersebut. Bila pengguna berhak, sistem menyimpan progres beserta catatan audit, lalu mengirim notifikasi kepada pembeli seperti sebelumnya. Bila pengguna tidak berhak, aksi ditolak dan penolakannya dicatat. Tidak ada pemeriksaan oleh orang kedua sesuai keterangan pengawas (A2.2, A5.5).
 
 **Gambar 4.5 BPMN *to-be* pencatatan pembayaran**
 
@@ -219,7 +219,7 @@ Kebutuhan nonfungsional (KNF) dibatasi pada kebutuhan yang diuji, seperti yang d
 | KNF-04 | Kompatibilitas aplikasi pembeli: antarmuka pemrograman yang dibaca aplikasi pembeli tetap kompatibel dan tidak mengembalikan data terhapus | Kasus uji antarmuka pemrograman |
 | KNF-05 | Kompatibilitas data lama sesuai Tabel 4.10; migrasi dinyatakan aman bila jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.8.2) |
 
-KNF-02 mengubah sifat audit yang ada. Saat ini kegagalan pencatatan audit diabaikan agar operasi tetap berjalan, sedangkan pada sistem usulan operasi dan catatan auditnya berhasil atau gagal bersama. Perlakuan data lama ditetapkan pada Tabel 4.10.
+KNF-02 mengubah sifat audit yang ada. Saat ini kegagalan pencatatan audit diabaikan agar operasi tetap berjalan, sedangkan pada sistem usulan, operasi dan catatan auditnya berhasil atau gagal bersama. Perlakuan data lama ditetapkan pada Tabel 4.10.
 
 **Tabel 4.10 Keputusan perlakuan data lama**
 

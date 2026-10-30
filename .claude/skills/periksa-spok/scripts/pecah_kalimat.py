@@ -14,13 +14,13 @@ import sys
 
 # Singkatan yang titiknya bukan akhir kalimat.
 SINGKATAN = ["et al.", "dkk.", "hlm.", "No.", "no.", "Tbk.", "dll.", "dsb.", "dst.",
-             "mis.", "yth.", "Bpk.", "Ibu.", "Dr.", "Ir.", "S.Kom.", "M.Kom.", "vs."]
+             "mis.", "yth.", "Bpk.", "Ibu.", "Dr.", "Ir.", "S.Kom.", "M.Kom.", "vs.", "Rev.", "Vol.", "Ed."]
 
 PREPOSISI_AWAL = r"(Dalam|Bagi|Untuk|Dengan|Dari|Pada|Di|Kepada|Melalui|Menurut|Berdasarkan|Oleh|Terhadap|Mengenai|Tentang)"
 SUBORDINATOR_AWAL = r"(Sehingga|Karena|Sebab|Agar|Supaya|Meskipun|Walaupun|Jika|Apabila|Kalau|Ketika|Sedangkan|Yang|Dan|Serta|Tetapi|Bahwa)"
 PERSONA_12 = r"(saya|aku|kami|kita|engkau|kamu|anda|Anda)"
 PENANDA_P = re.compile(
-    r"\b(adalah|merupakan|ialah|menjadi|ada|terdapat|me\w{3,}|mem\w+|ber\w{3,}|di[a-z]\w{3,}|ter\w{3,}|dapat|tidak|bukan)\b")
+    r"\b(bagaimana|apa|apakah|mengapa|siapa|berapa|adalah|merupakan|ialah|menjadi|ada|terdapat|me\w{3,}|mem\w+|ber\w{3,}|di[a-z]\w{2,}|ter\w{3,}|dapat|tidak|bukan)\b")
 # Kata ber-/di-/ter- yang bukan verba dan sering muncul.
 BUKAN_VERBA = {"berbagai", "beberapa", "bersama", "berikut", "diri", "dirinya", "terhadap",
                "tersebut", "terakhir", "terutama", "terlalu", "bersangkutan", "berbasis", "dimana"}
@@ -94,7 +94,9 @@ def baca_unit(path):
             if m and m.group(1):
                 subbab, np, nb = m.group(1), 0, 0
             continue
-        if not s or s.startswith("|") or re.match(r"^\**\s*(Tabel|Gambar)\s+\d", s) or s.startswith("!["):
+        # Bukan kalimat: tabel, judul tabel/gambar, gambar, sumber, rumus dan keterangannya.
+        if (not s or s.startswith(("|", "![", "$", "<", "¹", "²", "³", "*¹")) or re.match(r"^\**\s*(Tabel|Gambar)\s+\d", s)
+                or re.match(r"^\**\s*(Sumber|Keterangan)\s*:", s)):
             tutup()
             continue
         mb = re.match(r"^(\d+\.|[-*+])\s+(.*)", s)
