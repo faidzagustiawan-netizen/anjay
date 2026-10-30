@@ -41,7 +41,7 @@ DISITASI = {
     'wantah2026': 'Wantah', 'dewi2026': 'Dewi dan Asmunin', 'regueiro2021': 'Regueiro', 'fedianto2024': 'Fedianto',
     'ayu2024': 'Ayu, et al.', 'putri2025': 'Putri, Afriansyah', 'sulaiman2025': 'Sulaiman', 'aprilisa2024': 'Aprilisa',
     'kim2020': 'Kim, et al., 2020', 'moh2024': 'Moh, et al.', 'anas2024': 'Anas', 'nist2020': 'Joint Task Force',
-    'owasp2021': 'OWASP Foundation', 'kuhrmann2019': 'Kuhrmann', 'pressman2010': 'Pressman', 'mcleod2008': 'McLeod',
+    'owasp2021': 'OWASP Foundation', 'kuhrmann2019': 'Kuhrmann', 'pressman2010': 'Pressman', 'mcleod2007': 'McLeod',
     'dumas2018': 'Dumas', 'omg2013': 'Object Management Group, 2013', 'omg2017': 'Object Management Group, 2017',
     'istqb2019': 'ISTQB', 'nist53a2022': 'SP 800-53A',
     'uu27-2022': 'Nomor 27 Tahun 2022',
@@ -437,10 +437,11 @@ def format_ref(k, f):
         return [(f"{nama(f['author'])}, {th}. {kalimat(f['title'])}. Dalam: ", False), (f['booktitle'], True),
                 (f". {f.get('address', '')}: {f.get('publisher', '')}. pp.{hal}.", False)]
     if j == 'book':
-        if k == 'mcleod2008':
-            return [('McLeod, R. Jr. dan Schell, G.P., 2008. ', False), ('Sistem informasi manajemen', True),
+        if k == 'mcleod2007':
+            # Panduan Filkom, buku terjemahan: tahun karya asli lalu tahun terjemahan setelah penerjemah
+            return [('McLeod, R. Jr. dan Schell, G.P., 2007. ', False), ('Sistem informasi manajemen', True),
                     ('. Edisi 10. Diterjemahkan dari bahasa Inggris oleh A.A. Yulianto dan A.R. Fitriati. '
-                     'Jakarta: Salemba Empat.', False)]
+                     '2008. Jakarta: Salemba Empat.', False)]
         siapa = nama(f['author']) if f.get('author') else nama(f['editor']) + ' ed.'
         ed = f" {f['edition']} ed." if f.get('edition') else ''
         return [(f"{siapa}, {th}. ", False), (kalimat(f['title']), True),

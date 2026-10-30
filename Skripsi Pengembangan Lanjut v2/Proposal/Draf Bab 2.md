@@ -10,7 +10,7 @@ Nabil); UML dan pengujian bergeser ke 2.2.10-2.2.13; black box ditegaskan satu p
 Draf 3: revisi teori Bu Faiz no. 2-6, 10, 11; sitasi tanpa nomor halaman (revisi penulisan no. 10).
 Halaman sumber (untuk pengecekan, tidak ditulis di naskah): Pressman (2010) 39-45 model proses, 41-42 incremental,
 76 dan 83 XP dan Scrum, 450-451 V&V, 468 uji terima, 498 EP dan BVA, 762-763 evolusi;
-McLeod dan Schell (2008) 203-208 RAD; Dumas, et al. (2018) 17, 21, 165-172, 229, 297; OMG (2013) 25-26;
+McLeod dan Schell (2007; terjemahan 2008) 203-208 RAD; Dumas, et al. (2018) 17, 21, 165-172, 229, 297; OMG (2013) 25-26;
 OMG (2017) 639-640; Joint Task Force (2020) 22, 36, 67, 132; Joint Task Force (2022) 11-12, 31; ISTQB (2019) 15-16, 20.
 30 Oktober 2026: tabel notasi BPMN (OMG 2013 Tabel 7.1 hlm. 26-27), use case (OMG 2017 hlm. 681-686),
 class (hlm. 144, 237, 242-244, 81), sequence (hlm. 614, 619, 625, 637), tujuan UML (hlm. 43), hukum Lehman
