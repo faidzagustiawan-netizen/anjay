@@ -4,7 +4,7 @@ Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
     python Alat/rakit_proposal.py
     RAKIT_TANPA_PDF=1 python Alat/rakit_proposal.py   (hanya Word, tanpa ekspor PDF)
 
-Masukan : Proposal/Draf Bab 1-3.md, Kunjungan Perusahaan/Hasil Wawancara Kunjungan 1.md,
+Masukan : Proposal/Draf Bab 1-4.md, Kunjungan Perusahaan/Hasil Wawancara Kunjungan 1.md,
           Referensi/referensi-v2.bib, Proposal/Gambar/*.png, Template/Template-ProposalSkripsi-v3.0.docx
 Keluaran: Proposal/Proposal Skripsi v2.docx (field daftar isi/tabel/gambar diperbarui lewat Word)
 """
@@ -25,7 +25,7 @@ from persamaan import omath, omath_para
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
 OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v3.docx')
-BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3)]
+BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3, 4)]
 LEMBAR = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Kunjungan 1.md')
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
 GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
@@ -34,7 +34,7 @@ JUDUL = 'PENGEMBANGAN LANJUT PENGENDALIAN AKSES DAN JEJAK AUDIT SISTEM INFORMASI
 TEXT_WIDTH = 8153  # dxa, lebar teks template (A4, margin kiri 4 cm, kanan 3 cm)
 LAMPIRAN_B = os.path.join(ROOT, 'Proposal', 'Lampiran B Ringkasan Temuan Awal.md')
 
-# Kunci .bib yang disitasi di Bab 1-3 beserta penanda teksnya, untuk memeriksa bahwa semuanya memang muncul.
+# Kunci .bib yang disitasi di Bab 1-4 beserta penanda teksnya, untuk memeriksa bahwa semuanya memang muncul.
 DISITASI = {
     'majid2026': 'Majid', 'herdiansah2025': 'Herdiansah', 'wanita2023': 'Wanita', 'suharso2026': 'Suharso',
     'mary2025': 'Mary dan Febriyani', 'asrofi2026': 'Asrofi', 'yuricha2023': 'Yuricha',
@@ -47,7 +47,7 @@ DISITASI = {
     'uu27-2022': 'Nomor 27 Tahun 2022',
 }
 
-PENANDA = re.compile(r'\[(?:KONFIRMASI|VERIFIKASI|TAMBAH|CEK)[^\]]*\]')
+PENANDA = re.compile(r'\[(?:[Kk]onfirmasi|KONFIRMASI|VERIFIKASI|TAMBAH|CEK)[^\]]*\]')
 
 
 # ---------------------------------------------------------------- utilitas XML
@@ -90,12 +90,18 @@ def hyperlink(p, url):
 
 def add_inline(p, text, base_bold=False):
     """Tambahkan teks berformat Markdown sederhana: ***x***, **x**, *x*, $rumus$, dan penanda draf."""
-    token = re.compile(r'(\$[^$]+\$|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*|' + PENANDA.pattern + ')')
+    token = re.compile(r'(`[^`]+`|\$[^$]+\$|\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*|' + PENANDA.pattern + ')')
     for part in token.split(text):
         if not part:
             continue
         if part.startswith('$') and part.endswith('$') and len(part) > 2:
             p._p.append(omath(part[1:-1]))
+            continue
+        if part.startswith('`') and part.endswith('`') and len(part) > 2:
+            r = p.add_run(part[1:-1])
+            r.bold = base_bold or None
+            r.font.name = 'Courier New'
+            r._r.get_or_add_rPr().get_or_add_rFonts().set(qn('w:cs'), 'Courier New')
             continue
         bold, italic, mark = base_bold, False, False
         if part.startswith('***') and part.endswith('***'):
@@ -227,6 +233,42 @@ def sel(baris):
     return [c.strip() for c in baris.strip().strip('|').split('|')]
 
 
+def gambar_landscape(doc, berkas, judul):
+    """Gambar lebar disajikan landscape (Panduan 3.6.3.2): bagian atas gambar di kiri, nomor halaman tetap di
+    tengah bawah. Gambar diputar 90 derajat berlawanan arah jarum jam dan keterangannya ditulis dalam sel tabel
+    tanpa garis dengan arah teks bawah-ke-atas, di sebelah kanan gambar (= di bawah gambar bila halaman diputar)."""
+    import tempfile
+    from PIL import Image
+    putar = os.path.join(tempfile.gettempdir(), 'rakit_' + os.path.basename(berkas))
+    with Image.open(berkas) as im:
+        im.rotate(90, expand=True).save(putar)
+        rasio = im.width / im.height
+    panjang = 21.5  # cm, sisi panjang gambar sepanjang tinggi bidang teks (23,2 cm)
+    lebar_teks = TEXT_WIDTH / 1440 * 2.54
+    kol_ket = 1.4
+    pendek = min(panjang / rasio, lebar_teks - kol_ket - 0.4)
+    panjang = pendek * rasio
+    t = doc.add_table(rows=1, cols=2)
+    t.autofit = False
+    kiri, kanan = t.rows[0].cells
+    kiri.width, kanan.width = Cm(lebar_teks - kol_ket), Cm(kol_ket)
+    for c in (kiri, kanan):
+        c.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+    pg = kiri.paragraphs[0]
+    pg.style = doc.styles['Body Text']
+    pg.paragraph_format.first_line_indent = Cm(0)
+    pg.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pg.add_run().add_picture(putar, width=Cm(pendek), height=Cm(panjang))
+    arah = OxmlElement('w:textDirection'); arah.set(qn('w:val'), 'btLr')
+    kanan._tc.get_or_add_tcPr().append(arah)
+    pk = kanan.paragraphs[0]
+    pk._p.getparent().remove(pk._p)
+    pk = caption(kanan, 'Gambar', judul, posisi_atas=False)
+    pk.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    doc.add_paragraph(style='Body Text')
+
+
 def tulis_bab(doc, nomor, path, penomoran, laporan):
     baris = baca_md(path).split('\n')
     i = 0
@@ -301,16 +343,24 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             tunda_gambar = re.sub(r'^\*\*Gambar (\d+\.\d+) (.*)\*\*$', r'\1|\2', s)
         elif s.startswith('![') and tunda_gambar:
             no, judul = tunda_gambar.split('|')
-            berkas = os.path.join(GAMBAR, 'Gambar ' + no + ' ' + judul.replace('*', '') + '.png')
-            p = doc.add_paragraph(style='Body Text')
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.paragraph_format.keep_with_next = True
-            # Gambar dipasang pada ukuran aslinya (dpi berkas) bila lebih sempit dari lebar teks
+            # Berkas diambil dari tautan Markdown bila ada (mis. Gambar/BPMN/...), selain itu dari nama keterangan
+            tautan = re.match(r'^!\[[^\]]*\]\(([^)]+)\)', s)
+            berkas = os.path.join(ROOT, 'Proposal', tautan.group(1)) if tautan else ''
+            if not os.path.exists(berkas):
+                berkas = os.path.join(GAMBAR, 'Gambar ' + no + ' ' + judul.replace('*', '') + '.png')
             from PIL import Image
             with Image.open(berkas) as im:
                 lebar_asli = im.width / im.info.get('dpi', (96, 96))[0] * 2.54
-            p.add_run().add_picture(berkas, width=Cm(min(lebar_asli, TEXT_WIDTH / 1440 * 2.54)))
-            caption(doc, 'Gambar', judul, posisi_atas=False)
+                rasio = im.width / im.height
+            if rasio > 1.6 and lebar_asli > lebar_cm:
+                gambar_landscape(doc, berkas, judul)
+            else:
+                p = doc.add_paragraph(style='Body Text')
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.keep_with_next = True
+                # Gambar dipasang pada ukuran aslinya (dpi berkas) bila lebih sempit dari lebar teks
+                p.add_run().add_picture(berkas, width=Cm(min(lebar_asli, lebar_cm)))
+                caption(doc, 'Gambar', judul, posisi_atas=False)
             laporan['gambar'] += 1
             tunda_gambar = None
         elif s.startswith('```'):
@@ -349,7 +399,7 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
         elif s.startswith('- '):
             daftar_jenis = 'butir'
             add_inline(doc.add_paragraph(style='List Bullet'), s[2:])
-        elif s.startswith('Sumber: '):
+        elif s.startswith('Sumber: ') or s.startswith('Keterangan: ') or re.match(r'^[¹²³⁴⁵]', s):
             p = doc.add_paragraph(style='Body Text')
             p.paragraph_format.first_line_indent = Cm(0)
             add_inline(p, s)

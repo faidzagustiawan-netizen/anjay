@@ -70,7 +70,7 @@ Masalah dicatat dalam *issue register* (Dumas, et al., 2018) pada Tabel 4.2. Set
 | Kode | Masalah | Bukti (salinan 12 Oktober 2026, kode, dan wawancara) | Penyebab | Dampak pengendalian |
 |---|---|---|---|---|
 | M1 | Akun admin dipakai bersama sehingga pembagian tugas antarbidang tidak tercermin dan tindakan tidak tertelusur ke orang | 410 progres, 2.324 foto, dan 1.488 pembayaran diisi melalui 4 akun admin; 988 dari 1.001 catatan audit (99%) atas nama akun admin. Pengisi data yang keliru tidak dapat diketahui, dan data dapat diisi staf yang bukan bidangnya (A1.3) | Sistem: hanya satu peran operasional dengan hak tulis di semua modul; pembatasan hanya per perusahaan; tidak ada penugasan staf ke proyek. Prosedur: atasan tidak mewajibkan akun per orang (A1.4) | Tim teknis dapat mengubah atau menghapus pembayaran, CS dapat mengubah progres, dan staf dapat menghapus data staf lain. Akun per orang saja tidak menyelesaikan masalah selama haknya sama |
-| M2 | Perubahan dan penghapusan data tidak tertelusur dan tidak dapat dipulihkan | Progres dan dokumentasi: 0 catatan audit, padahal 236 dari 410 progres (58%) pernah diubah setelah dibuat. 261 perubahan pembayaran tercatat tanpa nilai lama. 74 penghapusan pembayaran bersifat permanen tanpa nominal yang dihapus. Pelaku perubahan dan penghapusan tidak pernah dapat diketahui (A3.1, A4.3) | Sistem: audit belum mencakup progres dan dokumentasi, tidak menyimpan nilai lama, bersifat upaya terbaik, dan tidak ada hapus sementara. Prosedur: pembaruan progres dilakukan dengan mengubah catatan yang sama (A2.4) | Nilai sebelum perubahan hilang; kesalahan ubah atau hapus tidak dapat ditelusuri maupun dikembalikan; kewajiban merekam pemrosesan data pribadi (UU 27/2022 Pasal 31) sulit dibuktikan |
+| M2 | Perubahan dan penghapusan data tidak tertelusur dan tidak dapat dipulihkan | Progres dan dokumentasi: 0 catatan audit, padahal 236 dari 410 progres (58%) pernah diubah setelah dibuat. 261 perubahan pembayaran tercatat tanpa nilai lama. 74 penghapusan pembayaran bersifat permanen tanpa nominal yang dihapus. Pelaku perubahan dan penghapusan tidak pernah dapat diketahui (A3.1, A4.3) | Sistem: audit belum mencakup progres dan dokumentasi, tidak menyimpan nilai lama, bersifat upaya terbaik, dan tidak ada hapus sementara. Prosedur: pembaruan progres dilakukan dengan mengubah catatan yang sama (A2.4) | Nilai sebelum perubahan hilang; kesalahan ubah atau hapus tidak dapat ditelusuri maupun dikembalikan; kewajiban merekam pemrosesan data pribadi (UU Nomor 27 Tahun 2022 Pasal 31) sulit dibuktikan |
 
 Beberapa pola pada basis data mengarah pada koreksi atau uji coba, tetapi tidak diperlakukan sebagai kesalahan karena penyebabnya tidak dapat dipastikan:
 
@@ -235,7 +235,7 @@ KNF-02 mengubah sifat audit yang ada. Saat ini kegagalan pencatatan audit diabai
 | 5 | Penghapusan permanen pada progres, dokumentasi, dan pembayaran | Diganti hapus sementara; *trigger* `update_total_dibayar` mengabaikan baris terhapus |
 | 6 | Notifikasi progres | Tetap dikirim saat progres disimpan atau tahap dan persentasenya diubah |
 
-Masa simpan data terhapus diusulkan 90 hari [konfirmasi kunjungan 2]. Pengawas menghendaki masa simpan yang panjang karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). Setelah masa simpan berakhir, data dimusnahkan sesuai ketentuan penghapusan dan pemusnahan data pribadi pada UU 27/2022 Pasal 43 dan 44 (subbab 2.2.4).
+Masa simpan data terhapus diusulkan 90 hari [konfirmasi kunjungan 2]. Pengawas menghendaki masa simpan yang panjang karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). Setelah masa simpan berakhir, data dimusnahkan sesuai ketentuan penghapusan dan pemusnahan data pribadi pada UU Nomor 27 Tahun 2022 Pasal 43 dan 44 (subbab 2.2.4).
 
 ## 4.7 Pemodelan Kebutuhan
 
@@ -253,7 +253,7 @@ Fungsi lama yang tidak tergambar, seperti pengelolaan unit, kepemilikan, serah t
 
 ### 4.7.2 Skenario *Use Case* Utama
 
-Skenario disajikan untuk tiga *use case* yang paling banyak mengubah proses. Skenario *use case* lainnya disajikan pada Lampiran [nomor menyusul].
+Skenario disajikan untuk tiga *use case* yang paling banyak mengubah proses. Skenario *use case* lainnya disusun pada tahap perancangan setiap inkremen.
 
 **Tabel 4.11 Skenario UC03 Catat dan perbarui progres**
 
@@ -302,9 +302,9 @@ KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.15 menghubungkan masalah
 
 | Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.4) | Kasus uji |
 |---|---|---|---|
-| M1 | KF-01 s.d. KF-06, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak | [diisi Bab 6] |
-| M2 | KF-07 s.d. KF-12, KNF-02 | Cakupan audit; pemulihan penghapusan | [diisi Bab 6] |
-| Integrasi | KNF-03 s.d. KNF-05 | – (kasus uji fungsi lama dan pembandingan migrasi) | [diisi Bab 6] |
+| M1 | KF-01 s.d. KF-06, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak | Diisi pada Bab 6 |
+| M2 | KF-07 s.d. KF-12, KNF-02 | Cakupan audit; pemulihan penghapusan | Diisi pada Bab 6 |
+| Integrasi | KNF-03 s.d. KNF-05 | – (kasus uji fungsi lama dan pembandingan migrasi) | Diisi pada Bab 6 |
 
 <!--
 DAFTAR PENANDA [konfirmasi] (hapus setelah ditutup)
@@ -314,6 +314,6 @@ DAFTAR PENANDA [konfirmasi] (hapus setelah ditutup)
 - Tabel 4.6 catatan 4: pembuat proyek baru
 - Tabel 4.10 butir 1: jumlah akun perorangan; butir 2: penghapus data lama
 - 4.6.2: masa simpan 90 hari
-Hal yang perlu dicek: jumlah 20 pasangan pada Tabel 4.8 bila entitas berubah; nomor lampiran skenario use case lainnya;
+Hal yang perlu dicek: jumlah 20 pasangan pada Tabel 4.8 bila entitas berubah;
 subbab 1.5 (batasan) memuat aplikasi pembeli di luar lingkup; nomor bab hasil pengujian (Bab 6).
 -->
