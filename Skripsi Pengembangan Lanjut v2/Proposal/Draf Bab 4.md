@@ -1,16 +1,16 @@
 # BAB 4 ANALISIS KEBUTUHAN
 
 <!--
-Draf 2, 30 Oktober 2026. Ditulis ulang dari draf 1 (24 Oktober) setelah kunjungan 1 (Kunjungan Perusahaan/Hasil Wawancara Kunjungan 1.md).
-Perubahan utama: perusahaan menolak pemeriksaan progres oleh orang kedua (A2.2, A2.3, A4.2, A5.5), sehingga masalah verifikasi,
-peran pemeriksa, dan inkremen verifikasi dikeluarkan. Dua masalah dan dua inkremen, selaras dengan Bab 1 draf 4 (Tabel 1.1).
-Peran mengikuti A1.1, A1.2, A5.3, A5.4 (tim teknis dan CS), A3.4 (audit dibaca atasan), A5.6 (hapus data milik sendiri), A5.7 (super admin dipegang kepala).
-Sumber lain: kode (salinan backend 5 Oktober), "Analisis/Temuan Basis Data.md" (salinan 12 Oktober), "Draf Matriks Hak Akses.md" draf 2, BPMN di "Gambar/BPMN/".
-Penanda [konfirmasi] = ditanyakan pada tinjauan daring atau kunjungan 2 (daftar di akhir berkas).
+Draf 3, 30 Oktober 2026. Hasil wawancara lanjutan 26 Oktober (Kunjungan Perusahaan/Hasil Wawancara Lanjutan 26 Oktober.md, kode A7.x):
+pengawas = pemegang super admin dan satu-satunya pembaca log serta pemulih (A7.1, A7.3, A7.9); direksi dan owner hanya melihat data (A7.2);
+CS mengisi semua data kecuali progres dan dokumentasi (A7.6, A7.7); proyek baru dibuat super admin (A7.5); penugasan banyak-ke-banyak (A7.8);
+masa simpan 30 hari (A7.10); staf boleh mengubah dan menghapus data staf lain dan data lama dalam bidang dan proyek yang sama (A7.11, A7.12),
+sehingga pembatasan "hapus hanya data milik sendiri" dari draf 2 dibatalkan. Tidak ada lagi penanda [konfirmasi].
+Draf 2 (30 Oktober) ditulis ulang setelah kunjungan 1: dua masalah dan dua inkremen tanpa verifikasi atasan.
 Tidak ada sitasi baru; yang dipakai sudah ada di Bab 2-3. Sitasi tanpa nomor halaman (revisi penulisan no. 10).
 -->
 
-Bab ini menyajikan hasil analisis kebutuhan sesuai langkah pada subbab 3.7, yaitu model proses bisnis yang berjalan, analisis masalah, rancangan ulang proses, model proses usulan, peran dan matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan kebutuhan, serta pembagian inkremen. Sumber datanya adalah kode sistem, salinan basis data per 12 Oktober 2026, dan wawancara dengan pengawas PT PodoRukun pada kunjungan pertama (Lampiran A). Kode jawaban wawancara, misalnya A1.2, merujuk butir pada Lampiran A.
+Bab ini menyajikan hasil analisis kebutuhan sesuai langkah pada subbab 3.7, yaitu model proses bisnis yang berjalan, analisis masalah, rancangan ulang proses, model proses usulan, peran dan matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan kebutuhan, serta pembagian inkremen. Sumber datanya adalah kode sistem, salinan basis data per 12 Oktober 2026, serta wawancara dengan pengawas PT PodoRukun pada kunjungan pertama dan wawancara lanjutan 26 Oktober 2026 (Lampiran A). Kode jawaban wawancara, misalnya A1.2, merujuk butir pada Lampiran A.
 
 ## 4.1 Sistem dan Proses Bisnis yang Berjalan
 
@@ -69,7 +69,7 @@ Masalah dicatat dalam *issue register* (Dumas, et al., 2018) pada Tabel 4.2. Set
 
 | Kode | Masalah | Bukti (salinan 12 Oktober 2026, kode, dan wawancara) | Penyebab | Dampak pengendalian |
 |---|---|---|---|---|
-| M1 | Akun admin dipakai bersama sehingga pembagian tugas antarbidang tidak tercermin dan tindakan tidak tertelusur ke orang | 410 progres, 2.324 foto, dan 1.488 pembayaran diisi melalui 4 akun admin; 988 dari 1.001 catatan audit (99%) atas nama akun admin. Pengisi data yang keliru tidak dapat diketahui, dan data dapat diisi staf yang bukan bidangnya (A1.3) | Sistem: hanya satu peran operasional dengan hak tulis di semua modul; pembatasan hanya per perusahaan; tidak ada penugasan staf ke proyek. Prosedur: atasan tidak mewajibkan akun per orang (A1.4) | Tim teknis dapat mengubah atau menghapus pembayaran, CS dapat mengubah progres, dan staf dapat menghapus data staf lain. Akun per orang saja tidak menyelesaikan masalah selama haknya sama |
+| M1 | Akun admin dipakai bersama sehingga pembagian tugas antarbidang tidak tercermin dan tindakan tidak tertelusur ke orang | 410 progres, 2.324 foto, dan 1.488 pembayaran diisi melalui 4 akun admin; 988 dari 1.001 catatan audit (99%) atas nama akun admin. Pengisi data yang keliru tidak dapat diketahui, dan data dapat diisi staf yang bukan bidangnya (A1.3) | Sistem: hanya satu peran operasional dengan hak tulis di semua modul; pembatasan hanya per perusahaan; tidak ada penugasan staf ke proyek. Prosedur: atasan tidak mewajibkan akun per orang (A1.4) | Tim teknis dapat mengubah atau menghapus pembayaran, CS dapat mengubah progres, dan setiap staf dapat membuka data seluruh proyek perusahaannya. Akun per orang saja tidak menyelesaikan masalah selama haknya sama |
 | M2 | Perubahan dan penghapusan data tidak tertelusur dan tidak dapat dipulihkan | Progres dan dokumentasi: 0 catatan audit, padahal 236 dari 410 progres (58%) pernah diubah setelah dibuat. 261 perubahan pembayaran tercatat tanpa nilai lama. 74 penghapusan pembayaran bersifat permanen tanpa nominal yang dihapus. Pelaku perubahan dan penghapusan tidak pernah dapat diketahui (A3.1, A4.3) | Sistem: audit belum mencakup progres dan dokumentasi, tidak menyimpan nilai lama, bersifat upaya terbaik, dan tidak ada hapus sementara. Prosedur: pembaruan progres dilakukan dengan mengubah catatan yang sama (A2.4) | Nilai sebelum perubahan hilang; kesalahan ubah atau hapus tidak dapat ditelusuri maupun dikembalikan; kewajiban merekam pemrosesan data pribadi (UU Nomor 27 Tahun 2022 Pasal 31) sulit dibuktikan |
 
 Beberapa pola pada basis data mengarah pada koreksi atau uji coba, tetapi tidak diperlakukan sebagai kesalahan karena penyebabnya tidak dapat dipastikan:
@@ -89,12 +89,14 @@ Proses usulan dirumuskan dengan *Heuristic Process Redesign* (subbab 2.2.9). Pad
 | Isu | Heuristik | Kontrol yang belum terpenuhi | Perubahan proses |
 |---|---|---|---|
 | M1: satu akun dan satu peran dipakai bersama oleh tim teknis dan CS | *Split responsibilities* | Identitas unik (IA-2); pemisahan tugas (AC-5); hak minimum (AC-6) | Setiap staf memakai akun perorangan dengan peran sesuai bidangnya dan hanya mengakses proyek yang ditugaskan |
-| M1: staf dapat menghapus data staf lain | *Split responsibilities* | Hak minimum (AC-6); perlindungan data milik pihak lain (ASVS 4.2.1) | Staf hanya dapat menghapus data yang dibuatnya sendiri (A3.2, A5.6) |
+| M1: setiap staf dapat membuka data seluruh proyek | *Split responsibilities* | Hak minimum (AC-6); perlindungan data di luar kewenangan (ASVS 4.2.1) | Staf hanya mengakses proyek yang ditugaskan kepadanya; satu staf dapat memegang banyak proyek (A7.8) |
 | M2: perubahan dan penghapusan tidak tercatat dan nilai lama hilang | *Control addition* | Isi catatan audit (AU-3); pencatatan kegagalan kendali akses dan keterlacakan kejadian (ASVS 7.1.3, 7.1.4) | Sistem mencatat setiap pembuatan, perubahan, penghapusan, pemulihan, dan penolakan aksi beserta pelaku, nilai lama, dan nilai baru |
-| M2: data yang terhapus tidak dapat dikembalikan | *Control addition* | Penghapusan sementara (subbab 2.2.4) | Penghapusan bersifat sementara; data terhapus dapat dipulihkan selama masa simpan (A3.3) |
-| M2: catatan audit dapat dibaca semua peran operasional | *Control addition* | Perlindungan catatan audit (ASVS 7.3.3) | Catatan audit hanya dibaca pengawas dan tidak dapat diubah atau dihapus melalui aplikasi (A3.4) |
+| M2: data yang terhapus tidak dapat dikembalikan | *Control addition* | Penghapusan sementara (subbab 2.2.4) | Penghapusan bersifat sementara; data terhapus dapat dipulihkan pengawas selama masa simpan 30 hari (A3.3, A7.9, A7.10) |
+| M2: catatan audit dapat dibaca semua peran operasional | *Control addition* | Perlindungan catatan audit (ASVS 7.3.3) | Catatan audit hanya dibaca pengawas dan tidak dapat diubah atau dihapus melalui aplikasi (A3.4, A7.1) |
 
-Kedua heuristik dipilih karena menargetkan dimensi kualitas. *Control addition* biasanya menambah waktu atau biaya proses (Dumas, et al., 2018). Pada rancangan ini, tambahan tersebut ditanggung sistem dalam bentuk pemeriksaan hak dan pencatatan otomatis, sehingga urutan kerja staf tidak bertambah panjang. Tahap *evaluate* dilakukan secara kualitatif melalui tinjauan daring oleh pengawas atas model *to-be*, matriks hak akses, dan sketsa layar (subbab 3.7) [konfirmasi tinjauan daring].
+Kedua heuristik dipilih karena menargetkan dimensi kualitas. *Control addition* biasanya menambah waktu atau biaya proses (Dumas, et al., 2018). Pada rancangan ini, tambahan tersebut ditanggung sistem dalam bentuk pemeriksaan hak dan pencatatan otomatis, sehingga urutan kerja staf tidak bertambah panjang.
+
+Tahap *evaluate* dilakukan secara kualitatif dalam wawancara lanjutan bersama pengawas pada 26 Oktober 2026 (subbab 3.7, Lampiran A bagian A.7). Pada tahap ini, perusahaan memilih fleksibilitas antarstaf dalam satu bidang. Staf boleh mengubah dan menghapus data yang dibuat staf lain maupun data lama, selama data tersebut berada dalam bidang dan proyek yang ditugaskan kepadanya (A7.11, A7.12). Pilihan ini memperbarui keterangan kunjungan pertama bahwa staf hanya menghapus data yang diinputnya sendiri (A3.2, A5.6). Karena itu, pembatasan menurut pembuat data tidak dipakai. Pencegahan tetap diberikan oleh pembatasan bidang dan penugasan proyek, sedangkan kesalahan antarstaf dalam satu bidang ditangani dengan jejak audit dan penghapusan yang dapat dipulihkan.
 
 ## 4.4 Proses Bisnis Usulan
 
@@ -107,7 +109,7 @@ Model *to-be* diturunkan dari perubahan pada Tabel 4.3 tanpa mengubah urutan ker
 | Semua proses | Staf masuk dengan akun admin bersama | Setiap staf masuk dengan akun perorangan; sistem memeriksa hak peran dan penugasan proyek pada setiap aksi, lalu menolak dan mencatat aksi di luar hak | M1 |
 | Pelaporan progres | Progres diperbarui dengan menimpa catatan yang sama tanpa audit | Progres tetap diperbarui dengan mengubah catatan yang sama, tetapi setiap perubahan tercatat dengan nilai lama dan nilai baru sebagai riwayat progres; progres tetap langsung terbit | M1, M2 |
 | Pencatatan pembayaran | Dicatat melalui akun admin bersama; audit atas nama akun tanpa nilai lama | Dicatat CS pada proyek yang ditugaskan setelah dicocokkan keuangan; audit mencatat orang, nilai lama, dan nilai baru | M1, M2 |
-| Koreksi dan penghapusan | Staf mana pun mengubah atau menghapus secara permanen | Perubahan tercatat dengan nilai lama dan baru; staf hanya menghapus data miliknya sendiri; penghapusan bersifat sementara dan dapat dipulihkan pengawas selama masa simpan | M1, M2 |
+| Koreksi dan penghapusan | Staf mana pun mengubah atau menghapus secara permanen | Staf mengubah atau menghapus data dalam bidang dan proyeknya, termasuk data staf lain; perubahan tercatat dengan nilai lama dan baru; penghapusan bersifat sementara dan dapat dipulihkan pengawas selama 30 hari | M1, M2 |
 
 **Gambar 4.4 BPMN *to-be* pelaporan progres**
 
@@ -125,48 +127,44 @@ Urutan kerja CS dan keuangan tidak berubah. Perbedaannya terletak pada akun pero
 
 ![TO-BE 3](Gambar/BPMN/TO-BE-3-Koreksi-Penghapusan.png)
 
-Koreksi dibedakan menurut jenisnya. Untuk perubahan, sistem memeriksa hak peran dan penugasan proyek, lalu menyimpan perubahan beserta nilai lama dan nilai baru. Untuk penghapusan, sistem juga memeriksa bahwa data dibuat oleh staf tersebut. Bila syarat terpenuhi, data dihapus sementara sehingga tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan. Bila kekeliruan penghapusan diketahui, pengawas memilih data terhapus dan memulihkannya [konfirmasi kunjungan 2]. Sistem mengembalikan data beserta relasinya dan mencatat pemulihan bila masa simpan belum berakhir.
+Koreksi dibedakan menurut jenisnya. Untuk perubahan, sistem memeriksa hak peran dan penugasan proyek, lalu menyimpan perubahan beserta nilai lama dan nilai baru. Untuk penghapusan, sistem memeriksa bahwa data berada dalam bidang dan proyek yang ditugaskan kepada staf, tanpa memandang siapa pembuat datanya (A7.12). Bila syarat terpenuhi, data dihapus sementara sehingga tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan. Bila kekeliruan penghapusan diketahui, pengawas memilih data terhapus dan memulihkannya (A7.9). Sistem mengembalikan data beserta relasinya dan mencatat pemulihan bila masa simpan belum berakhir.
 
 ## 4.5 Aktor, Peran, dan Matriks Hak Akses
 
-Peran operasional `admin` dipecah menurut bidang yang mengisi data, yaitu tim teknis dan CS (A1.2, A5.3). Peran lain dipertahankan dengan penyesuaian hak baca catatan audit. Tabel 4.5 memuat peran usulan.
+Peran operasional `admin` dipecah menurut bidang yang mengisi data, yaitu tim teknis dan CS (A1.2, A5.3). Tim teknis mengisi progres dan dokumentasinya, sedangkan CS mengisi data lainnya (A7.6, A7.7). Pengawas adalah atasan yang mewakili ketiga perusahaan dan memegang akun `super_admin` (A5.7, A7.3), sehingga pengelolaan akun, pembacaan log, dan pemulihan data berada pada satu peran. Tabel 4.5 memuat peran usulan.
 
 **Tabel 4.5 Peran usulan**
 
 | Peran | Dipegang oleh | Asal |
 |---|---|---|
-| Tim teknis | Staf lapangan, tiga orang per perusahaan (A1.1) | Baru, menggantikan `admin` |
-| CS | Staf layanan pelanggan, satu orang per perusahaan (A1.1) | Baru, menggantikan `admin` |
-| Pengawas | Atasan yang mewakili ketiga perusahaan (A3.4) | Peran `owner`, ditambah hak membaca audit dan memulihkan data [konfirmasi kunjungan 2] |
-| Direksi | Pemegang peran `direksi` | Tetap, hanya membaca data operasional |
-| Admin sistem | Kepala, pemegang `super_admin` (A5.7) | Tetap; mengelola akun, peran, dan penugasan |
+| Tim teknis | Staf lapangan, tiga orang per perusahaan (A7.4) | Baru, menggantikan `admin` |
+| CS | Staf layanan pelanggan, satu orang per perusahaan (A7.4) | Baru, menggantikan `admin` |
+| Pengawas | Kepala yang mewakili ketiga perusahaan (A7.3) | Peran `super_admin`, ditambah hak membaca log dan memulihkan data; mengelola akun, peran, penugasan, dan proyek baru |
+| Direksi dan owner | Pemegang peran `direksi` dan `owner` | Tetap, hanya melihat data operasional tanpa log (A7.2) |
 | Pembeli | Pemegang peran `customer` | Tetap |
 
-Tabel 4.6 memuat matriks hak akses usulan. Lambang yang dipakai adalah B (baca), T (buat dan ubah), H (hapus sementara), P (pulihkan), dan – (tidak boleh).
+Tabel 4.6 memuat matriks hak akses usulan. Lambang yang dipakai adalah B (baca), T (buat, ubah, dan hapus), P (pulihkan), dan – (tidak boleh).
 
 **Tabel 4.6 Matriks hak akses usulan**
 
-| Modul dan aksi | Tim teknis | CS | Pengawas | Direksi | Admin sistem | Pembeli |
-|---|---|---|---|---|---|---|
-| Progres dan foto dokumentasi | B, T¹ | B¹ | B | B | – | B (unit miliknya) |
-| Pembayaran | B¹ | B, T¹ | B | B | – | B (miliknya) |
-| Kepemilikan unit, serah terima, retensi | B¹ | B, T¹ | B | B | – | B (miliknya) |
-| Unit dan jadwal pembangunan | B, T¹ | B, T¹ | B | B | – | B (unit miliknya) |
-| Proyek dan klaster: ubah | T¹ | T¹ | B | B | T | – |
-| Proyek baru | – | – | – | – | T⁴ | – |
-| Progres, foto, pembayaran: hapus | H¹ ² | H¹ ² | – | – | – | – |
-| Data terhapus: pulihkan | – | – | P | – | – | – |
-| Akun pembeli | – | T | – | – | T | – |
-| Akun staf, peran, penugasan proyek | – | – | – | – | T³ | – |
-| Catatan audit: baca | – | – | B | – | – | – |
-| Catatan audit: ubah atau hapus | – | – | – | – | – | – |
+| Modul dan aksi | Tim teknis | CS | Pengawas | Direksi dan owner | Pembeli |
+|---|---|---|---|---|---|
+| Progres dan foto dokumentasi | B, T¹ ² | B¹ | B | B | B (unit miliknya) |
+| Pembayaran dan kepemilikan unit | B¹ | B, T¹ ² | B | B | B (miliknya) |
+| Klaster, unit, jadwal pembangunan, ubah data proyek | B¹ | B, T¹ | B | B | B (unit miliknya) |
+| Serah terima dan retensi | B¹; T¹ foto sesudah perbaikan | B, T¹ | B | B | B (miliknya) |
+| Proyek baru | – | – | T | – | – |
+| Data terhapus: pulihkan | – | – | P | – | – |
+| Akun pembeli | – | T | T | – | – |
+| Akun staf, peran, penugasan proyek | – | – | T³ | – | – |
+| Log aktivitas: baca | – | – | B | – | – |
+| Log aktivitas: ubah atau hapus | – | – | – | – | – |
 
-¹ Hanya pada proyek yang ditugaskan kepada staf tersebut.
-² Hanya data yang dibuat staf itu sendiri (A3.2, A5.6).
-³ Admin sistem tidak boleh merangkap peran operasional.
-⁴ Proyek baru dibuat admin sistem karena penugasan staf melekat pada proyek; pengisian datanya dilanjutkan staf yang ditugaskan (A5.4) [konfirmasi kunjungan 2].
+¹ Hanya pada proyek yang ditugaskan kepada staf tersebut (A7.8).
+² Penghapusan progres, foto, dan pembayaran bersifat sementara dan berlaku pula atas data yang dibuat staf lain maupun data lama (A7.11, A7.12).
+³ Pengawas tidak boleh merangkap peran operasional.
 
-Matriks ini menerapkan kontrol pada subbab 2.2.3 dalam tiga lapis. Peran membatasi aksi menurut bidang, penugasan membatasi proyek yang dapat diakses, dan kepemilikan data membatasi penghapusan pada data buatan sendiri. Pemisahan tugas statis diterapkan dengan melarang admin sistem merangkap peran operasional, sehingga pengelola akun tidak dapat memberi dirinya hak mengubah data. Pemeriksaan oleh orang kedua tidak dipakai sesuai keterangan pengawas (A2.2).
+Matriks ini menerapkan kontrol pada subbab 2.2.3 dalam dua lapis. Peran membatasi aksi menurut bidang, dan penugasan membatasi proyek yang dapat diakses. Pemisahan tugas statis diterapkan dengan melarang pengawas merangkap peran tim teknis atau CS. Dengan larangan ini, pihak yang membaca log dan memulihkan data tidak dapat mengubah data operasional, sedangkan staf yang mengubah data tidak dapat membaca maupun menghapus log yang merekam tindakannya.
 
 ## 4.6 Kebutuhan Fungsional dan Nonfungsional
 
@@ -179,19 +177,18 @@ Kebutuhan fungsional (KF) dikelompokkan per inkremen sesuai Tabel 1.1, seperti y
 | Kode | Kebutuhan | Masalah |
 |---|---|---|
 | **Inkremen 1** | | |
-| KF-01 | Admin sistem dapat membuat, mengubah, dan menonaktifkan akun staf perorangan serta menetapkan perannya | M1 |
-| KF-02 | Sistem menolak penetapan peran admin sistem bersama peran operasional pada akun yang sama | M1 |
+| KF-01 | Pengawas dapat membuat, mengubah, dan menonaktifkan akun staf perorangan serta menetapkan perannya | M1 |
+| KF-02 | Sistem menolak penetapan peran pengawas bersama peran operasional pada akun yang sama | M1 |
 | KF-03 | Sistem menegakkan matriks hak akses (Tabel 4.6) di sisi server pada setiap aksi dan menolak aksi di luar hak peran | M1 |
-| KF-04 | Admin sistem dapat menugaskan dan mencabut penugasan staf pada proyek | M1 |
+| KF-04 | Pengawas dapat membuat proyek serta menugaskan dan mencabut penugasan staf pada proyek; satu staf dapat ditugaskan pada banyak proyek dan satu proyek dapat dipegang banyak staf | M1 |
 | KF-05 | Sistem membatasi tim teknis dan CS pada data proyek yang ditugaskan kepadanya | M1 |
-| KF-06 | Sistem mencatat pembuat progres, foto, dan pembayaran, lalu hanya mengizinkan staf menghapus data yang dibuatnya sendiri | M1 |
 | **Inkremen 2** | | |
-| KF-07 | Sistem mencatat jejak audit untuk setiap pasangan entitas dan operasi pada Tabel 4.8, berisi pelaku, waktu, serta nilai sesuai jenis operasi | M2 |
-| KF-08 | Sistem mencatat setiap aksi yang ditolak beserta pelaku, aksi, dan data yang dituju | M2 |
-| KF-09 | Catatan audit tidak dapat diubah atau dihapus melalui aplikasi | M2 |
-| KF-10 | Pengawas dapat membaca catatan audit, menyaringnya menurut entitas, pelaku, dan rentang waktu, serta melihat riwayat perubahan progres per unit | M2 |
-| KF-11 | Penghapusan progres, foto, dan pembayaran bersifat sementara: data tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan | M2 |
-| KF-12 | Pengawas dapat memulihkan data terhapus beserta relasinya selama masa simpan | M2 |
+| KF-06 | Sistem mencatat jejak audit untuk setiap pasangan entitas dan operasi pada Tabel 4.8, berisi pelaku, waktu, serta nilai sesuai jenis operasi | M2 |
+| KF-07 | Sistem mencatat setiap aksi yang ditolak beserta pelaku, aksi, dan data yang dituju | M2 |
+| KF-08 | Catatan audit tidak dapat diubah atau dihapus melalui aplikasi | M2 |
+| KF-09 | Pengawas dapat membaca log aktivitas, menyaringnya menurut entitas, pelaku, dan rentang waktu, serta melihat riwayat perubahan progres per unit | M2 |
+| KF-10 | Penghapusan progres, foto, dan pembayaran bersifat sementara: data tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan 30 hari yang dapat diubah pengawas | M2 |
+| KF-11 | Pengawas dapat memulihkan data terhapus beserta relasinya selama masa simpan | M2 |
 
 Tabel 4.8 menetapkan pasangan entitas dan operasi yang wajib diaudit. Pasangan ini menjadi unit pengamatan ukuran cakupan audit pada Tabel 3.4.
 
@@ -206,7 +203,7 @@ Tabel 4.8 menetapkan pasangan entitas dan operasi yang wajib diaudit. Pasangan i
 | Proyek, klaster, unit, jadwal pembangunan | ✓ | ✓ | ✓ | – |
 | Akun staf, peran, penugasan | ✓ | ✓ | ✓ | – |
 
-Tabel 4.8 memuat 20 pasangan. Isi catatan mengikuti definisi catatan lengkap pada subbab 3.10. Foto tidak diubah, melainkan dihapus dan diunggah ulang, sehingga operasi ubah tidak berlaku. Operasi pulihkan hanya berlaku pada entitas yang dihapus sementara. Penolakan aksi di luar hak dicatat menurut KF-08 dan tidak dihitung sebagai pasangan.
+Tabel 4.8 memuat 20 pasangan. Isi catatan mengikuti definisi catatan lengkap pada subbab 3.10. Foto tidak diubah, melainkan dihapus dan diunggah ulang, sehingga operasi ubah tidak berlaku. Operasi pulihkan hanya berlaku pada entitas yang dihapus sementara. Penolakan aksi di luar hak dicatat menurut KF-07 dan tidak dihitung sebagai pasangan. Karena staf boleh mengubah dan menghapus data staf lain, catatan audit menjadi satu-satunya sarana untuk mengetahui siapa yang mengubah atau menghapus suatu data.
 
 ### 4.6.2 Kebutuhan Nonfungsional
 
@@ -228,20 +225,20 @@ KNF-02 mengubah sifat audit yang ada. Saat ini kegagalan pencatatan audit diabai
 
 | No | Data lama | Perlakuan |
 |---|---|---|
-| 1 | 5 akun `admin` bersama | Dinonaktifkan, bukan dihapus, setelah akun perorangan dibuat, agar catatan lama tetap menunjuk akun tersebut. Akun perorangan dibuat untuk 1 CS dan 3 tim teknis per perusahaan (A1.1) [jumlah dikonfirmasi kunjungan 2] |
-| 2 | Pembuat progres, foto, dan pembayaran lama | Dicatat sebagai akun `admin` bersama, sehingga tidak ada staf yang menjadi pemiliknya dan staf tidak dapat menghapusnya. Data lama tetap dapat diubah staf sesuai bidang dan penugasan. Pihak yang boleh menghapus data lama [konfirmasi kunjungan 2] |
+| 1 | 5 akun `admin` bersama | Dinonaktifkan, bukan dihapus, setelah 12 akun perorangan dibuat (3 tim teknis dan 1 CS per perusahaan, A7.4), agar catatan lama tetap menunjuk akun tersebut |
+| 2 | Progres, foto, dan pembayaran lama | Tetap dapat diubah dan dihapus staf sesuai bidang dan penugasan proyek (A7.11) |
 | 3 | 410 progres | Riwayat progres dimulai dari nilai saat migrasi; nilai sebelum migrasi tidak dapat direkonstruksi |
 | 4 | 1.001 catatan audit lama | Dipertahankan apa adanya; nilai lama kosong |
 | 5 | Penghapusan permanen pada progres, dokumentasi, dan pembayaran | Diganti hapus sementara; *trigger* `update_total_dibayar` mengabaikan baris terhapus |
 | 6 | Notifikasi progres | Tetap dikirim saat progres disimpan atau tahap dan persentasenya diubah |
 
-Masa simpan data terhapus diusulkan 90 hari [konfirmasi kunjungan 2]. Pengawas menghendaki masa simpan yang panjang karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). Setelah masa simpan berakhir, data dimusnahkan sesuai ketentuan penghapusan dan pemusnahan data pribadi pada UU Nomor 27 Tahun 2022 Pasal 43 dan 44 (subbab 2.2.4).
+Masa simpan data terhapus ditetapkan 30 hari (A7.10). Pengawas menghendaki data terhapus dapat dipulihkan karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). Perusahaan juga menimbang masa 90 hari, tetapi memilih 30 hari agar data yang disimpan tidak terlalu banyak. Karena itu, masa simpan dibuat sebagai nilai yang dapat diubah pengawas (KF-10). Masa simpan ini hanya berlaku bagi data yang dihapus sementara, sedangkan log aktivitas tetap tersimpan. Setelah masa simpan berakhir, data dimusnahkan sesuai ketentuan penghapusan dan pemusnahan data pribadi pada UU Nomor 27 Tahun 2022 Pasal 43 dan 44 (subbab 2.2.4).
 
 ## 4.7 Pemodelan Kebutuhan
 
 ### 4.7.1 Diagram *Use Case*
 
-Aktor pada diagram *use case* adalah peran pada Tabel 4.5 yang menjalankan fungsi baru. Direksi dan pembeli tidak digambarkan karena keduanya hanya membaca data seperti pada sistem lama, dan aplikasi pembeli berada di luar lingkup (subbab 1.5). Diagram *use case* ditunjukkan pada Gambar 4.7.
+Aktor pada diagram *use case* adalah peran pada Tabel 4.5 yang menjalankan fungsi baru. Direksi, owner, dan pembeli tidak digambarkan karena hanya membaca data seperti pada sistem lama, dan aplikasi pembeli berada di luar lingkup (subbab 1.5). Diagram *use case* ditunjukkan pada Gambar 4.7.
 
 **Gambar 4.7 Diagram *use case* pengembangan lanjut**
 
@@ -249,7 +246,7 @@ Aktor pada diagram *use case* adalah peran pada Tabel 4.5 yang menjalankan fungs
 
 <!-- Sumber: Gambar/UML/Gambar 4.7 Diagram use case.puml. Render ulang dari folder v2: java -jar Alat/plantuml.jar -tpng "Proposal/Gambar/UML/Gambar 4.7 Diagram use case.puml" -->
 
-Fungsi lama yang tidak tergambar, seperti pengelolaan unit, kepemilikan, serah terima, dan retensi, tetap berjalan seperti sebelumnya, tetapi dibatasi peran, penugasan, dan pencatatan audit (KF-03, KF-05, KF-07).
+Fungsi lama yang tidak tergambar, seperti pengelolaan klaster, unit, kepemilikan, serah terima, dan retensi, tetap berjalan seperti sebelumnya, tetapi dibatasi peran, penugasan, dan pencatatan audit (KF-03, KF-05, KF-06).
 
 ### 4.7.2 Skenario *Use Case* Utama
 
@@ -265,36 +262,36 @@ Skenario disajikan untuk tiga *use case* yang paling banyak mengubah proses. Ske
 | Alur alternatif | 3a. Unit berada di proyek yang tidak ditugaskan, atau aktor bukan tim teknis: sistem menolak aksi dan mencatat penolakan. 4a. Pencatatan audit gagal: sistem membatalkan penyimpanan |
 | Pascakondisi | Progres tampil kepada pembeli, dan nilai sebelum perubahan tersimpan di riwayat progres |
 
-**Tabel 4.12 Skenario UC05 Hapus data milik sendiri**
+**Tabel 4.12 Skenario UC05 Hapus data**
 
 | Bagian | Isi |
 |---|---|
 | Aktor | Tim teknis (progres dan foto) atau CS (pembayaran) |
 | Prasyarat | Aktor masuk dengan akun perorangan; data berada pada proyek yang ditugaskan kepada aktor |
-| Alur utama | 1. Aktor memilih data dan memilih hapus. 2. Sistem memeriksa peran, penugasan, dan pembuat data. 3. Sistem menandai data sebagai terhapus, mengecualikannya dari tampilan dan perhitungan total pembayaran, lalu mencatat audit beserta nilai lama |
-| Alur alternatif | 2a. Data dibuat staf lain atau berasal dari akun `admin` bersama: sistem menolak dan mencatat penolakan. 2b. Data di luar bidang aktor, misalnya tim teknis menghapus pembayaran: sistem menolak dan mencatat penolakan |
+| Alur utama | 1. Aktor memilih data dan memilih hapus. 2. Sistem memeriksa peran dan penugasan aktor tanpa memandang pembuat data. 3. Sistem menandai data sebagai terhapus, mengecualikannya dari tampilan dan perhitungan total pembayaran, lalu mencatat audit beserta nilai lama |
+| Alur alternatif | 2a. Data di luar bidang aktor, misalnya tim teknis menghapus pembayaran: sistem menolak dan mencatat penolakan. 2b. Data berada pada proyek yang tidak ditugaskan: sistem menolak dan mencatat penolakan |
 | Pascakondisi | Data tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan |
 
 **Tabel 4.13 Skenario UC06 Pulihkan data terhapus**
 
 | Bagian | Isi |
 |---|---|
-| Aktor | Pengawas [konfirmasi kunjungan 2] |
+| Aktor | Pengawas |
 | Prasyarat | Aktor masuk dengan akun perorangan; terdapat data yang dihapus sementara |
 | Alur utama | 1. Aktor membuka daftar data terhapus beserta pelaku dan waktu penghapusannya. 2. Aktor memilih data dan memilih pulihkan. 3. Sistem memeriksa masa simpan. 4. Sistem mengembalikan data beserta relasinya, menghitung ulang total pembayaran bila data berupa pembayaran, dan mencatat audit |
-| Alur alternatif | 3a. Masa simpan berakhir: data tidak dapat dipulihkan. 2a. Aktor bukan pengawas: sistem menolak dan mencatat penolakan |
+| Alur alternatif | 2a. Aktor bukan pengawas: sistem menolak dan mencatat penolakan. 3a. Masa simpan berakhir: data tidak dapat dipulihkan |
 | Pascakondisi | Data tampil kembali dengan nilai semula |
 
 ## 4.8 Pembagian Inkremen dan Matriks Penelusuran Awal
 
-Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang ditunjukkan pada Tabel 4.14. Inkremen pertama dikerjakan lebih dahulu karena jejak audit pada inkremen kedua membutuhkan identitas perorangan dan pencatatan pembuat data.
+Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang ditunjukkan pada Tabel 4.14. Inkremen pertama dikerjakan lebih dahulu karena jejak audit pada inkremen kedua membutuhkan identitas perorangan.
 
 **Tabel 4.14 Pembagian inkremen**
 
 | Inkremen | Fitur | Kebutuhan | Bergantung pada |
 |---|---|---|---|
-| 1 | Akun per staf dan matriks hak akses; penugasan staf per proyek; penghapusan hanya atas data milik sendiri | KF-01 s.d. KF-06; KNF-05 butir 1 dan 2 | – |
-| 2 | Jejak audit dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-07 s.d. KF-12; KNF-02; KNF-04; KNF-05 butir 3 s.d. 5 | Identitas perorangan dan pembuat data (inkremen 1) |
+| 1 | Akun per staf dan matriks hak akses; penugasan staf per proyek | KF-01 s.d. KF-05; KNF-05 butir 1 dan 2 | – |
+| 2 | Jejak audit dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-06 s.d. KF-11; KNF-02; KNF-04; KNF-05 butir 3 s.d. 5 | Identitas perorangan (inkremen 1) |
 
 KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.15 menghubungkan masalah, kebutuhan, dan ukuran perbandingan. Kolom kasus uji diisi pada bab hasil pengujian.
 
@@ -302,18 +299,10 @@ KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.15 menghubungkan masalah
 
 | Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.4) | Kasus uji |
 |---|---|---|---|
-| M1 | KF-01 s.d. KF-06, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak | Diisi pada Bab 6 |
-| M2 | KF-07 s.d. KF-12, KNF-02 | Cakupan audit; pemulihan penghapusan | Diisi pada Bab 6 |
+| M1 | KF-01 s.d. KF-05, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak | Diisi pada Bab 6 |
+| M2 | KF-06 s.d. KF-11, KNF-02 | Cakupan audit; pemulihan penghapusan | Diisi pada Bab 6 |
 | Integrasi | KNF-03 s.d. KNF-05 | – (kasus uji fungsi lama dan pembandingan migrasi) | Diisi pada Bab 6 |
 
 <!--
-DAFTAR PENANDA [konfirmasi] (hapus setelah ditutup)
-- 4.3 tahap evaluate: hasil tinjauan daring pengawas (A6.1)
-- 4.4, Tabel 4.5, Tabel 4.13: pemulih data terhapus (pengawas atau juga pembuat data)
-- Tabel 4.5: pengawas dipetakan ke peran owner
-- Tabel 4.6 catatan 4: pembuat proyek baru
-- Tabel 4.10 butir 1: jumlah akun perorangan; butir 2: penghapus data lama
-- 4.6.2: masa simpan 90 hari
-Hal yang perlu dicek: jumlah 20 pasangan pada Tabel 4.8 bila entitas berubah;
-subbab 1.5 (batasan) memuat aplikasi pembeli di luar lingkup; nomor bab hasil pengujian (Bab 6).
+Hal yang perlu dicek: jumlah 20 pasangan pada Tabel 4.8 bila entitas berubah; subbab 1.5 memuat aplikasi pembeli di luar lingkup.
 -->

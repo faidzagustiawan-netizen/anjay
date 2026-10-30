@@ -3,7 +3,7 @@
   <bpmn:collaboration id="Collab_TO-BE-3-Koreksi-Penghapusan">
     <bpmn:participant id="P_Peng" name="Perusahaan pengembang" processRef="Proc_P_Peng" />
     <bpmn:textAnnotation id="N1"><bpmn:text>Data tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan</bpmn:text></bpmn:textAnnotation>
-    <bpmn:textAnnotation id="N2"><bpmn:text>Pemulih: pengawas [konfirmasi kunjungan 2]</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N2"><bpmn:text>Masa simpan 30 hari; hanya pengawas yang dapat memulihkan</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="As_N1" sourceRef="N1" targetRef="E3" />
     <bpmn:association id="As_N2" sourceRef="N2" targetRef="R1" />
   </bpmn:collaboration>
@@ -28,7 +28,7 @@
         <bpmn:flowNodeRef>E4</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>E5</bpmn:flowNodeRef>
       </bpmn:lane>
-      <bpmn:lane id="L_Pgw" name="Pengawas [konfirmasi]">
+      <bpmn:lane id="L_Pgw" name="Pengawas (super admin)">
         <bpmn:flowNodeRef>S2</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>R1</bpmn:flowNodeRef>
       </bpmn:lane>
@@ -40,7 +40,7 @@
     <bpmn:task id="Y1" name="Memeriksa hak peran dan penugasan proyek"><bpmn:incoming>Fl_3</bpmn:incoming><bpmn:outgoing>Fl_4</bpmn:outgoing></bpmn:task>
     <bpmn:task id="Y2" name="Menyimpan perubahan beserta catatan audit nilai lama dan nilai baru"><bpmn:incoming>Fl_4</bpmn:incoming><bpmn:outgoing>Fl_5</bpmn:outgoing></bpmn:task>
     <bpmn:endEvent id="E1" name="Perubahan tertelusur"><bpmn:incoming>Fl_5</bpmn:incoming></bpmn:endEvent>
-    <bpmn:exclusiveGateway id="G2" name="Data milik sendiri di proyek tugasnya?"><bpmn:incoming>Fl_6</bpmn:incoming><bpmn:outgoing>Fl_7</bpmn:outgoing><bpmn:outgoing>Fl_8</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G2" name="Sesuai bidang dan proyek yang ditugaskan?"><bpmn:incoming>Fl_6</bpmn:incoming><bpmn:outgoing>Fl_7</bpmn:outgoing><bpmn:outgoing>Fl_8</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:task id="Y3" name="Menghapus sementara dan mencatat audit beserta nilai lama"><bpmn:incoming>Fl_7</bpmn:incoming><bpmn:outgoing>Fl_9</bpmn:outgoing></bpmn:task>
     <bpmn:endEvent id="E3" name="Data terhapus sementara"><bpmn:incoming>Fl_9</bpmn:incoming></bpmn:endEvent>
     <bpmn:endEvent id="E2" name="Penghapusan ditolak dan dicatat"><bpmn:incoming>Fl_8</bpmn:incoming></bpmn:endEvent>

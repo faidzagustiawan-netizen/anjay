@@ -27,6 +27,7 @@ TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
 OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v3.docx')
 BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3, 4)]
 LEMBAR = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Kunjungan 1.md')
+LEMBAR_LANJUTAN = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Lanjutan 26 Oktober.md')
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
 GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
 
@@ -472,32 +473,35 @@ def format_ref(k, f):
 
 def tulis_lampiran(doc, penomoran):
     teks = baca_md(LEMBAR)
-    doc.add_paragraph('HASIL WAWANCARA KUNJUNGAN 1', style='Appendix Heading 1')
+    doc.add_paragraph('HASIL WAWANCARA DENGAN PENGAWAS', style='Appendix Heading 1')
     p = doc.add_paragraph(style='Body Text First Indent')
-    add_inline(p, 'Wawancara dilaksanakan pada kunjungan pertama ke PT PodoRukun dengan lembar konfirmasi proses '
-                  'bisnis dan kebutuhan sebagai instrumen. Narasumber adalah pengawas yang mewakili Perusahaan A, B, '
-                  'dan C. Jawaban ditulis sesuai isian narasumber pada lembar konfirmasi.')
+    add_inline(p, 'Wawancara pertama dilaksanakan pada kunjungan pertama ke PT PodoRukun dengan lembar konfirmasi '
+                  'proses bisnis dan kebutuhan sebagai instrumen (bagian A.1 sampai A.6). Wawancara lanjutan atas '
+                  'rancangan usulan dilaksanakan secara luring pada 26 Oktober 2026 (bagian A.7). Narasumber kedua '
+                  'wawancara adalah pengawas yang mewakili Perusahaan A, B, dan C. Jawaban ditulis sesuai keterangan '
+                  'narasumber.')
     for b in teks.split('\n'):
         if b.startswith('**Narasumber'):
             add_inline(doc.add_paragraph(style='Body Text'), b.strip())
-    baris = teks.split('\n')
-    i = 0
-    while i < len(baris):
-        s = baris[i].strip()
-        if s.startswith('## ') and not s.startswith('## Persetujuan'):
-            doc.add_paragraph(re.sub(r'^##\s+[A-Z]\.\d*\s+', '', s), style='Appendix Heading 2')
-        elif s.startswith('|') and i + 1 < len(baris) and set(baris[i + 1].strip()) <= set('|-: '):
-            rows = []
-            while i < len(baris) and baris[i].strip().startswith('|'):
-                rows.append(sel(baris[i]))
-                i += 1
-            if rows[0][0] == 'Narasumber':
-                break
-            tabel(doc, rows[0], rows[2:])
-            continue
-        elif s.startswith('Peneliti membawa'):
-            add_inline(doc.add_paragraph(style='Body Text First Indent'), s)
-        i += 1
+    for sumber in (teks, baca_md(LEMBAR_LANJUTAN)):
+        baris = sumber.split('\n')
+        i = 0
+        while i < len(baris):
+            s = baris[i].strip()
+            if s.startswith('## ') and not s.startswith('## Persetujuan'):
+                doc.add_paragraph(re.sub(r'^##\s+[A-Z]\.\d*\s+', '', s), style='Appendix Heading 2')
+            elif s.startswith('|') and i + 1 < len(baris) and set(baris[i + 1].strip()) <= set('|-: '):
+                rows = []
+                while i < len(baris) and baris[i].strip().startswith('|'):
+                    rows.append(sel(baris[i]))
+                    i += 1
+                if rows[0][0] == 'Narasumber':
+                    break
+                tabel(doc, rows[0], rows[2:])
+                continue
+            elif s.startswith('Peneliti membawa') or s.startswith('Wawancara lanjutan dilaksanakan'):
+                add_inline(doc.add_paragraph(style='Body Text First Indent'), s)
+            i += 1
     hp = doc.add_paragraph('Persetujuan', style='Appendix Heading 2')
     hp.paragraph_format.keep_with_next = True
     t = doc.add_table(rows=1, cols=2)

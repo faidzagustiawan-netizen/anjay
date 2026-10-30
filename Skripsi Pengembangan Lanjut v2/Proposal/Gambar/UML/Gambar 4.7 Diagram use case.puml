@@ -3,14 +3,13 @@ skinparam dpi 200
 left to right direction
 actor "Tim teknis" as TT
 actor "CS" as CS
-actor "Pengawas" as PG
-actor "Admin sistem" as AS
+actor "Pengawas\n(super admin)" as PG
 rectangle "PodoRukun Track (pengembangan lanjut)" {
-  usecase "Kelola akun staf dan peran" as UC01
-  usecase "Kelola penugasan proyek" as UC02
   usecase "Catat dan perbarui progres" as UC03
   usecase "Catat dan ubah pembayaran" as UC04
-  usecase "Hapus data milik sendiri" as UC05
+  usecase "Hapus data" as UC05
+  usecase "Kelola akun staf dan peran" as UC01
+  usecase "Kelola penugasan proyek" as UC02
   usecase "Pulihkan data terhapus" as UC06
   usecase "Lihat jejak audit" as UC07
 }
@@ -18,8 +17,8 @@ TT -- UC03
 TT -- UC05
 CS -- UC04
 CS -- UC05
-UC01 -- AS
-UC02 -- AS
+UC01 -- PG
+UC02 -- PG
 UC06 -- PG
 UC07 -- PG
 @enduml

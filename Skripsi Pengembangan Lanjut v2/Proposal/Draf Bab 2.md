@@ -98,7 +98,7 @@ Kontrol identitas unik (IA-2) mensyaratkan setiap pengguna diidentifikasi secara
 
 Kendali akses berbasis peran (*role-based access control*, RBAC) menegakkan ketiga kontrol tersebut dengan mengelompokkan pengguna ke dalam peran, lalu memberi setiap peran daftar izin per modul. Pengguna dalam bagian yang sama dapat memiliki izin berbeda, misalnya satu pengguna boleh membuat pesanan pembelian tetapi tidak boleh mengubahnya, sedangkan pengguna lain boleh melakukan keduanya (Yuricha dan Phan, 2023). Pada sistem informasi, pembagian izin ini dituangkan dalam matriks hak akses yang membatasi aksi setiap peran sesuai bidang tugasnya.
 
-Survei yang merujuk daftar Top 10 tahun 2021 dari Open Web Application Security Project (OWASP) melaporkan bahwa kendali akses yang rusak (*broken access control*) menempati urutan pertama (Anas, Elgamal dan Youssef, 2024). OWASP Foundation (2021) dalam *Application Security Verification Standard* (ASVS) mensyaratkan kendali akses ditegakkan di sisi peladen (*server*), mengikuti hak minimum, dan tetap aman ketika terjadi galat. Standar yang sama mensyaratkan setiap operasi buat, baca, ubah, dan hapus terlindung dari akses ke data milik pihak lain (persyaratan 4.1.1, 4.1.3, 4.1.5, dan 4.2.1). Persyaratan ini menjadi sumber kasus uji matriks hak akses, penugasan staf per proyek, dan pembatasan penghapusan pada data milik sendiri.
+Survei yang merujuk daftar Top 10 tahun 2021 dari Open Web Application Security Project (OWASP) melaporkan bahwa kendali akses yang rusak (*broken access control*) menempati urutan pertama (Anas, Elgamal dan Youssef, 2024). OWASP Foundation (2021) dalam *Application Security Verification Standard* (ASVS) mensyaratkan kendali akses ditegakkan di sisi peladen (*server*), mengikuti hak minimum, dan tetap aman ketika terjadi galat. Standar yang sama mensyaratkan setiap operasi buat, baca, ubah, dan hapus terlindung dari akses ke data milik pihak lain (persyaratan 4.1.1, 4.1.3, 4.1.5, dan 4.2.1). Persyaratan ini menjadi sumber kasus uji matriks hak akses dan penugasan staf per proyek.
 
 ### 2.2.4 Jejak Audit (*Audit Trail*)
 
@@ -115,7 +115,7 @@ Siklus hidup pengembangan sistem (*system development life cycle*, SDLC) adalah 
 Pemilihan model untuk penelitian ini dilakukan dengan membandingkan prasyarat setiap model menurut sumbernya dengan keadaan kasus. Keadaan kasus yang menentukan adalah sebagai berikut:
 
 - kebutuhan sebagian besar sudah jelas dari temuan basis data dan wawancara, tetapi masih dapat berubah setelah tinjauan pengawas atau masukan pembimbing;
-- pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen pertama, dan pada akhir pengembangan, ditambah satu tinjauan daring atas rancangan usulan;
+- pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen pertama, dan pada akhir pengembangan, ditambah satu wawancara lanjutan atas rancangan usulan;
 - pengembangan dikerjakan satu orang dengan tenggat yang tetap;
 - setiap tambahan harus terintegrasi dengan sistem yang sedang berjalan;
 - fitur memiliki urutan ketergantungan, misalnya jejak audit membutuhkan identitas perorangan dari akun per staf;
@@ -226,7 +226,7 @@ Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi obj
 
 Sumber: Object Management Group (2017)
 
-Tabel 2.4 menunjukkan bahwa *use case diagram* hanya memakai sedikit simbol sehingga mudah dibaca oleh pengguna nonteknis. Pada penelitian ini, aktor adalah peran pada matriks hak akses, seperti tim teknis, CS, pengawas, dan admin sistem, sehingga *use case diagram* sekaligus memperlihatkan fungsi yang boleh dijalankan setiap peran.
+Tabel 2.4 menunjukkan bahwa *use case diagram* hanya memakai sedikit simbol sehingga mudah dibaca oleh pengguna nonteknis. Pada penelitian ini, aktor adalah peran pada matriks hak akses, seperti tim teknis, CS, dan pengawas, sehingga *use case diagram* sekaligus memperlihatkan fungsi yang boleh dijalankan setiap peran.
 
 #### 2.2.10.2 *Use Case Scenario*
 
@@ -246,7 +246,7 @@ Tabel 2.4 menunjukkan bahwa *use case diagram* hanya memakai sedikit simbol sehi
 
 Sumber: Pressman (2010)
 
-Tabel 2.5 menunjukkan bahwa pengecualian menjadi bagian tetap dari setiap *use case scenario*. Bagian ini penting bagi penelitian ini karena aksi yang harus ditolak sistem, seperti penghapusan data milik staf lain, dicatat sebagai pengecualian dan kemudian menjadi sumber kasus uji.
+Tabel 2.5 menunjukkan bahwa pengecualian menjadi bagian tetap dari setiap *use case scenario*. Bagian ini penting bagi penelitian ini karena aksi yang harus ditolak sistem, seperti penghapusan pembayaran oleh tim teknis, dicatat sebagai pengecualian dan kemudian menjadi sumber kasus uji.
 
 #### 2.2.10.3 *Class Diagram*
 

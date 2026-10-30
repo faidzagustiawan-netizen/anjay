@@ -5,10 +5,10 @@ Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
     python Alat/render_bpmn_png.py TO-BE-1-Pelaporan-Progres TO-BE-2-Pencatatan-Pembayaran TO-BE-3-Koreksi-Penghapusan
 Keluaran: Proposal/Gambar/BPMN/TO-BE-*.bpmn
 
-Isi mengikuti Draf Bab 4 dan matriks hak akses usulan setelah kunjungan 1: tanpa pemeriksa
-progres (A2.2, A5.5), penghapusan hanya oleh pembuat data (A3.2, A5.6), pembayaran dicatat CS
-setelah dicocokkan keuangan (A1.5). Bagian yang masih perlu dikonfirmasi pada kunjungan 2
-ditandai "[konfirmasi]".
+Isi mengikuti Draf Bab 4 dan matriks hak akses usulan: tanpa pemeriksa progres (A2.2, A5.5),
+pembayaran dicatat CS setelah dicocokkan keuangan (A1.5), staf boleh mengubah dan menghapus data
+staf lain dalam bidang dan proyek yang sama (A7.12), pemulihan hanya oleh pengawas yang memegang
+super admin dengan masa simpan 30 hari (A7.9, A7.10).
 """
 from buat_bpmn import build
 
@@ -87,7 +87,7 @@ def main():
             ("P_Peng", "Perusahaan pengembang", [
                 ("L_Staf", "Staf (tim teknis atau CS, proyek yang ditugaskan)", 260),
                 ("L_Sys", "PodoRukun Track", 460),
-                ("L_Pgw", "Pengawas [konfirmasi]", 180),
+                ("L_Pgw", "Pengawas (super admin)", 180),
             ]),
         ],
         nodes=[
@@ -98,7 +98,7 @@ def main():
             ("Y1", "task", "Memeriksa hak peran dan penugasan proyek", "L_Sys", 4, -150),
             ("Y2", "task", "Menyimpan perubahan beserta catatan audit nilai lama dan nilai baru", "L_Sys", 5, -150),
             ("E1", "end", "Perubahan tertelusur", "L_Sys", 6, -150),
-            ("G2", "xor", "Data milik sendiri di proyek tugasnya?", "L_Sys", 4, 60),
+            ("G2", "xor", "Sesuai bidang dan proyek yang ditugaskan?", "L_Sys", 4, 60),
             ("Y3", "task", "Menghapus sementara dan mencatat audit beserta nilai lama", "L_Sys", 5, 60),
             ("E3", "end", "Data terhapus sementara", "L_Sys", 6, 60),
             ("E2", "end", "Penghapusan ditolak dan dicatat", "L_Sys", 5, 150),
@@ -114,7 +114,7 @@ def main():
                ("S2", "R1", ""), ("R1", "G3", ""), ("G3", "Y4", "ya"), ("G3", "E5", "tidak"), ("Y4", "E4", "")],
         notes=[
             ("N1", "Data tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan", "E3", "right"),
-            ("N2", "Pemulih: pengawas [konfirmasi kunjungan 2]", "R1", "right"),
+            ("N2", "Masa simpan 30 hari; hanya pengawas yang dapat memulihkan", "R1", "right"),
         ],
     )
 
