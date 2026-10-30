@@ -233,40 +233,82 @@ def sel(baris):
     return [c.strip() for c in baris.strip().strip('|').split('|')]
 
 
+def lanjutkan_nomor(sec):
+    """Section baru menyalin pgNumType start=1 dari section isi; buang agar nomor halaman berlanjut."""
+    for e in sec._sectPr.findall(qn('w:pgNumType')):
+        if e.get(qn('w:start')) is not None:
+            del e.attrib[qn('w:start')]
+
+
 def gambar_landscape(doc, berkas, judul):
-    """Gambar lebar disajikan landscape (Panduan 3.6.3.2): bagian atas gambar di kiri, nomor halaman tetap di
-    tengah bawah. Gambar diputar 90 derajat berlawanan arah jarum jam dan keterangannya ditulis dalam sel tabel
-    tanpa garis dengan arah teks bawah-ke-atas, di sebelah kanan gambar (= di bawah gambar bila halaman diputar)."""
-    import tempfile
+    """Gambar lebar disajikan pada halaman landscape tersendiri (Panduan 3.6.3.2).
+
+    Halaman landscape dicetak pada kertas tegak dengan bagian atas di kiri (sisi jilid), sehingga margin diputar:
+    atas = margin kiri tegak (jilid), kiri = margin bawah tegak. Nomor halaman harus tetap di tengah bawah kertas
+    tegak, yaitu di tepi kiri halaman landscape, ditulis berputar (atas-ke-bawah) dalam tabel mengambang di footer.
+    """
+    from docx.enum.section import WD_ORIENT, WD_SECTION
     from PIL import Image
-    putar = os.path.join(tempfile.gettempdir(), 'rakit_' + os.path.basename(berkas))
+    tegak = doc.sections[-1]
+    W, H = tegak.page_width, tegak.page_height
+    ml, mr, mt, mb = tegak.left_margin, tegak.right_margin, tegak.top_margin, tegak.bottom_margin
+    jarak_footer = tegak.footer_distance
+    footer_asli = [copy.deepcopy(e) for e in tegak._sectPr.findall(qn('w:footerReference'))]
+
+    doc.add_section(WD_SECTION.NEW_PAGE)  # menutup bagian tegak sebelumnya
+    ls = doc.sections[-1]
+    lanjutkan_nomor(ls)
+    ls.orientation = WD_ORIENT.LANDSCAPE
+    ls.page_width, ls.page_height = H, W
+    ls.top_margin, ls.bottom_margin, ls.left_margin, ls.right_margin = ml, mr, mb, mt
+    for e in ls._sectPr.findall(qn('w:footerReference')):
+        ls._sectPr.remove(e)
+    ls.footer.is_linked_to_previous = False  # footer baru khusus halaman landscape
+    f = ls.footer
+    for par in f.paragraphs[1:]:
+        par._p.getparent().remove(par._p)
+    t = f.add_table(rows=1, cols=1, width=Cm(1.0))
+    tblPr = t._tbl.tblPr
+    pos = OxmlElement('w:tblpPr')
+    tengah = (ml + (W - ml - mr) / 2) / 360000  # pusat nomor halaman tegak, diukur dari tepi jilid (cm)
+    for k, v in (('w:leftFromText', '0'), ('w:rightFromText', '0'), ('w:vertAnchor', 'page'), ('w:horzAnchor', 'page'),
+                 ('w:tblpX', str(int((jarak_footer / 360000 - 0.2) * 567))), ('w:tblpY', str(int((tengah - 0.75) * 567)))):
+        pos.set(qn(k), v)
+    tblPr.insert(0, pos)
+    sel_no = t.rows[0].cells[0]
+    sel_no.width = Cm(1.0)
+    trPr = t.rows[0]._tr.get_or_add_trPr()
+    tinggi = OxmlElement('w:trHeight'); tinggi.set(qn('w:val'), str(int(1.5 * 567))); tinggi.set(qn('w:hRule'), 'exact')
+    trPr.append(tinggi)
+    arah = OxmlElement('w:textDirection'); arah.set(qn('w:val'), 'tbRl')
+    sel_no._tc.get_or_add_tcPr().append(arah)
+    pn = sel_no.paragraphs[0]
+    pn.style = f.paragraphs[0].style
+    pn.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    field_runs(pn, ' PAGE ', '1')
+
+    lebar = (ls.page_width - ls.left_margin - ls.right_margin) / 360000
+    tinggi_maks = (ls.page_height - ls.top_margin - ls.bottom_margin) / 360000 - 1.6  # sisa untuk keterangan
     with Image.open(berkas) as im:
-        im.rotate(90, expand=True).save(putar)
         rasio = im.width / im.height
-    panjang = 21.5  # cm, sisi panjang gambar sepanjang tinggi bidang teks (23,2 cm)
-    lebar_teks = TEXT_WIDTH / 1440 * 2.54
-    kol_ket = 1.4
-    pendek = min(panjang / rasio, lebar_teks - kol_ket - 0.4)
-    panjang = pendek * rasio
-    t = doc.add_table(rows=1, cols=2)
-    t.autofit = False
-    kiri, kanan = t.rows[0].cells
-    kiri.width, kanan.width = Cm(lebar_teks - kol_ket), Cm(kol_ket)
-    for c in (kiri, kanan):
-        c.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
-    pg = kiri.paragraphs[0]
-    pg.style = doc.styles['Body Text']
-    pg.paragraph_format.first_line_indent = Cm(0)
-    pg.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    pg.add_run().add_picture(putar, width=Cm(pendek), height=Cm(panjang))
-    arah = OxmlElement('w:textDirection'); arah.set(qn('w:val'), 'btLr')
-    kanan._tc.get_or_add_tcPr().append(arah)
-    pk = kanan.paragraphs[0]
-    pk._p.getparent().remove(pk._p)
-    pk = caption(kanan, 'Gambar', judul, posisi_atas=False)
-    pk.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    doc.add_paragraph(style='Body Text')
+    lebar = min(lebar, tinggi_maks * rasio)
+    p = doc.add_paragraph(style='Body Text')
+    p.paragraph_format.first_line_indent = Cm(0)
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.keep_with_next = True
+    p.add_run().add_picture(berkas, width=Cm(lebar))
+    caption(doc, 'Gambar', judul, posisi_atas=False)
+
+    doc.add_section(WD_SECTION.NEW_PAGE)  # menutup halaman landscape, kembali tegak
+    bs = doc.sections[-1]
+    lanjutkan_nomor(bs)
+    bs.orientation = WD_ORIENT.PORTRAIT
+    bs.page_width, bs.page_height = W, H
+    bs.left_margin, bs.right_margin, bs.top_margin, bs.bottom_margin = ml, mr, mt, mb
+    for e in bs._sectPr.findall(qn('w:footerReference')):
+        bs._sectPr.remove(e)
+    for e in reversed(footer_asli):
+        bs._sectPr.insert(0, e)
 
 
 def tulis_bab(doc, nomor, path, penomoran, laporan):
@@ -352,7 +394,7 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             with Image.open(berkas) as im:
                 lebar_asli = im.width / im.info.get('dpi', (96, 96))[0] * 2.54
                 rasio = im.width / im.height
-            if rasio > 1.6 and lebar_asli > lebar_cm:
+            if 'BPMN' in berkas and rasio > 1.6 and lebar_asli > lebar_cm:
                 gambar_landscape(doc, berkas, judul)
             else:
                 p = doc.add_paragraph(style='Body Text')
