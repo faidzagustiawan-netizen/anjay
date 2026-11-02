@@ -699,7 +699,7 @@ def tabel_lanjutan(d):
             baru = t.Split(r)
             label = d.Range(t.Range.End, t.Range.End).Paragraphs(1)
             label.Range.InsertBefore(f'{m.group(1)} (lanjutan)')
-            label.Style = 'Caption'
+            label.Style = d.Styles(-35)  # wdStyleCaption; nama 'Caption' gagal bila Word berbahasa lain
             label.KeepWithNext = True
             baru.Rows.Add(baru.Rows(1))
             for c in range(1, t.Columns.Count + 1):
