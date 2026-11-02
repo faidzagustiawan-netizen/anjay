@@ -649,13 +649,28 @@ def perbarui_field(path):
             f = d.TablesOfContents(i).Range.Fields(1)
             kode = f.Code.Text
             m = re.search(r'\\[tT] "([^"]*)"', kode)
-            if m and sep != ',':
-                f.Code.Text = kode.replace(m.group(1), m.group(1).replace(',', sep))
+            if not m:
+                continue
+            # Nama "Heading 1" tidak dikenali Word berbahasa lain (di Word Indonesia: "Judul 1"),
+            # sehingga judul bab hilang dari daftar isi. Judul bawaan diambil lewat \o yang tidak
+            # bergantung bahasa; \t hanya untuk gaya kustom.
+            butir = [s.strip() for s in re.split(r'[,;]', m.group(1))]
+            pasangan = list(zip(butir[0::2], butir[1::2]))
+            bawaan = [int(lv) for nama, lv in pasangan if re.fullmatch(r'Heading \d', nama)]
+            kustom = [(nama, lv) for nama, lv in pasangan if not re.fullmatch(r'Heading \d', nama)]
+            baru = kode.replace(m.group(0), f'\\t "{sep.join(sep.join(p) for p in kustom)}"' if kustom else '')
+            if bawaan and '\\o' not in baru:
+                baru = baru.replace('TOC', f'TOC \\o "{min(bawaan)}-{max(bawaan)}"', 1)
+            f.Code.Text = baru
+        # Gaya Title (judul sampul) bertingkat kerangka 1 sehingga ikut terambil \o; jadikan teks biasa
+        # pada gayanya, karena pengaturan per paragraf tidak dihiraukan TOC.
+        d.Styles(-63).ParagraphFormat.OutlineLevel = 10  # wdStyleTitle, wdOutlineLevelBodyText
         d.Fields.Update()
         for i in range(1, d.TablesOfContents.Count + 1):
             d.TablesOfContents(i).Update()
         for i in range(1, d.TablesOfFigures.Count + 1):
             d.TablesOfFigures(i).Update()
+        rapatkan_akhir_daftar(d)
         d.Repaginate()
         n = tabel_lanjutan(d)
         d.Fields.Update()
@@ -674,6 +689,28 @@ def perbarui_field(path):
         d.Close(False)
     finally:
         w.Quit()
+
+
+def rapatkan_akhir_daftar(d):
+    """Paragraf kosong penutup field daftar isi/tabel/gambar dibuat setinggi 1 pt.
+
+    Bila daftar tepat memenuhi satu halaman, paragraf kosong itu terdorong ke halaman baru,
+    lalu judul berikutnya (page break before) membuat halaman kosong di antaranya.
+    """
+    for koleksi in (d.TablesOfContents, d.TablesOfFigures):
+        for i in range(1, koleksi.Count + 1):
+            r = koleksi(i).Range
+            p = r.Paragraphs.Last
+            if p.Range.Text.strip():  # paragraf penutup field berada tepat sesudah rentang daftar
+                p = d.Range(r.End, r.End).Paragraphs(1)
+            if p.Range.Text.strip():
+                continue
+            p.Range.Font.Size = 1
+            p.Range.Font.Hidden = True  # 1 pt pun tetap terdorong bila halaman tepat penuh
+            p.SpaceBefore = 0
+            p.SpaceAfter = 0
+            p.LineSpacingRule = 4  # wdLineSpaceExactly
+            p.LineSpacing = 1
 
 
 def tabel_lanjutan(d):
