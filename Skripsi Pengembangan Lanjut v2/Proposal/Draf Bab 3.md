@@ -11,7 +11,7 @@ Draf 3: revisi teori Bu Faiz no. 4, 7-12; lingkup dua masalah dan dua inkremen s
 
 ## 3.1 Tipe dan Strategi Penelitian
 
-Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada bidang Pengembangan Sistem Informasi. Strateginya adalah pembuatan artefak teknologi informasi berupa perangkat lunak yang ditambahkan pada sistem yang sudah berjalan, yaitu PodoRukun Track. Tipe ini dipilih karena memenuhi dua syarat, yaitu sistem informasi berbasis perangkat lunak sudah dipakai dalam proses bisnis perusahaan dan terdapat sedikitnya dua masalah pada proses tersebut yang dapat diperbaiki (Tabel 1.1).
+Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada bidang Pengembangan Sistem Informasi. Strateginya adalah pembuatan artefak teknologi informasi berupa perangkat lunak yang ditambahkan pada sistem yang sudah berjalan, yaitu PodoRukun Track. Tipe ini dipilih karena kasus penelitian memenuhi dua syarat, yaitu sistem informasi berbasis perangkat lunak sudah dipakai dalam proses bisnis perusahaan dan terdapat sedikitnya dua masalah pada proses tersebut yang dapat diperbaiki (Tabel 1.1).
 
 ## 3.2 Alur Penelitian
 
@@ -25,9 +25,11 @@ Pada Gambar 3.1, empat tahap pertama dikerjakan satu kali untuk seluruh fitur. E
 
 ## 3.3 Subjek, Lokasi, dan Lingkungan Penelitian
 
-Subjek penelitian adalah PT PodoRukun beserta tiga anak perusahaannya yang bertindak langsung sebagai pengembang perumahan dan memakai PodoRukun Track. Dalam naskah, ketiga anak perusahaan disamarkan menjadi Perusahaan A, B, dan C. PT PodoRukun sebagai perusahaan induk mewakili ketiganya karena pengawasnya mengawasi ketiga anak perusahaan dan memantau catatan audit. Penelitian melibatkan PT PodoRukun dalam tiga kunjungan. Kunjungan pertama adalah wawancara konfirmasi proses bisnis yang berjalan dan kebutuhan. Kunjungan kedua adalah evaluasi inkremen pertama oleh pengawas. Kunjungan ketiga adalah uji terima oleh staf dari setiap peran. Di antara kunjungan pertama dan kedua, rancangan usulan dibahas bersama pengawas dalam wawancara luring lanjutan pada 26 Oktober 2026.
+Subjek penelitian adalah PT PodoRukun beserta tiga anak perusahaannya yang bertindak langsung sebagai pengembang perumahan dan memakai PodoRukun Track. Dalam naskah, ketiga anak perusahaan disamarkan menjadi Perusahaan A, B, dan C. PT PodoRukun sebagai perusahaan induk mewakili ketiganya karena pengawasnya mengawasi ketiga anak perusahaan dan memantau catatan audit.
 
-Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 12 Oktober 2026 yang telah dianonimkan.
+Penelitian melibatkan PT PodoRukun dalam tiga kunjungan. Kunjungan pertama berisi wawancara konfirmasi proses bisnis yang berjalan dan kebutuhan. Kunjungan kedua berisi evaluasi inkremen pertama oleh pengawas. Kunjungan ketiga berisi uji terima oleh staf dari setiap peran. Di antara kunjungan pertama dan kedua, rancangan usulan dibahas bersama pengawas dalam wawancara luring lanjutan pada 26 Oktober 2026.
+
+Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 12 Oktober 2026 yang telah dianonimkan. Keputusan penerapan pada sistem produksi berada di luar lingkup penelitian (subbab 1.5).
 
 ## 3.4 Identifikasi Masalah
 
@@ -83,7 +85,7 @@ Pengembangan dibagi menjadi dua inkremen sesuai Tabel 1.1. Inkremen pertama meng
 
 ### 3.8.1 Perancangan
 
-Rancangan disusun dengan pendekatan berorientasi objek, yaitu *class diagram* dan *sequence diagram* untuk alur utama (subbab 2.2.10), serta rancangan skema data beserta migrasinya. Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada. Keluaran tahap ini berupa dokumen rancangan inkremen.
+Rancangan disusun dengan pendekatan berorientasi objek melalui *class diagram* dan *sequence diagram* untuk alur utama (subbab 2.2.10), serta rancangan skema data beserta migrasinya. Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada. Keluaran tahap ini berupa dokumen rancangan inkremen.
 
 ### 3.8.2 Implementasi
 
@@ -106,7 +108,7 @@ Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *blac
 
 Ketiga fungsi tersebut dipilih karena keputusan di dalamnya, terutama cabang penolakan, jarang terpicu pada pemakaian biasa sehingga dapat lolos dari pengujian yang hanya melihat masukan dan keluaran. Pengujian jalur dasar memastikan setiap cabang tersebut dijalankan sedikitnya satu kali. Keputusan pada Tabel 3.2 diturunkan dari kriteria uji pada Tabel 1.1 dan dapat bertambah sesuai kebutuhan yang ditetapkan pada analisis kebutuhan. Graf alir dan perhitungannya disajikan pada bab hasil pengujian.
 
-Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti. Inkremen dinyatakan lulus bila seluruh kasus uji *white box* dan *black box* lulus. Kasus uji yang gagal diperbaiki lalu dijalankan ulang sampai lulus. Keluaran tahap ini berupa tabel hasil pengujian.
+Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti. Inkremen dinyatakan lulus bila seluruh kasus uji *white box* dan *black box* lulus. Bila ada kasus uji yang gagal, kode diperbaiki, lalu kasus uji tersebut dijalankan ulang sampai lulus. Keluaran tahap ini berupa tabel hasil pengujian.
 
 ### 3.8.4 Evaluasi Inkremen
 
@@ -127,11 +129,11 @@ Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke
 | UT-03 | Jejak audit nilai lama dan nilai baru | Tim teknis Perusahaan B | Mengubah persentase progres unit pada proyek yang ditugaskan | Perubahan tersimpan dan catatan audit memuat pelaku, waktu, nilai lama, dan nilai baru | | Lulus/Gagal |
 | UT-04 | Pemulihan data terhapus | Pengawas | Memulihkan pembayaran yang terhapus dalam masa simpan | Pembayaran tampil kembali dengan nilai semula | | Lulus/Gagal |
 
-Hasil uji terima diringkas sebagai jumlah skenario yang lulus dibandingkan dengan jumlah skenario pada setiap peran. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji, sehingga untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
+Hasil uji terima diringkas sebagai jumlah skenario yang lulus dibandingkan dengan jumlah skenario pada setiap peran. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
 
 ## 3.10 Analisis Perbandingan
 
-Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan di lingkungan uji. Data awal, tujuan bisnis, dan kondisi penugasan staf disetarakan, dan data dikembalikan ke kondisi awal sebelum setiap skenario. Penilaian pada setiap versi memakai metode penelaahan dan pengujian (subbab 2.2.4). Penelaahan memeriksa matriks hak akses dan struktur catatan audit, sedangkan pengujian menjalankan skenario dan mencocokkan respons, perubahan data, serta catatan audit dengan kriteria yang ditetapkan. Hasil setiap skenario diukur dengan empat ukuran seperti yang ditunjukkan pada Tabel 3.4.
+Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan di lingkungan uji. Data awal, tujuan bisnis, dan kondisi penugasan staf disetarakan, dan data dikembalikan ke kondisi awal sebelum setiap skenario. Penilaian pada setiap versi memakai metode penelaahan dan pengujian (subbab 2.2.4). Penelaahan memeriksa matriks hak akses dan struktur catatan audit, sedangkan pengujian menjalankan skenario dan mencocokkan respons, perubahan data, serta catatan audit dengan kriteria yang ditetapkan. Model BPMN *as-is* dan *to-be* juga dibandingkan untuk menunjukkan perubahan pembagian tugas. Hasil setiap skenario diukur dengan empat ukuran seperti yang ditunjukkan pada Tabel 3.4.
 
 **Tabel 3.4 Definisi ukuran perbandingan**
 
@@ -209,7 +211,7 @@ Tabel 3.5 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan 
 4. Staf CS mengubah nominal pembayaran, lalu perubahan tersebut ditelusuri.
 5. Staf CS menghapus pembayaran secara keliru, lalu data tersebut dipulihkan.
 
-Untuk setiap skenario dicatat tiga hal, yaitu sampai tidaknya kesalahan kepada pembeli, keterlacakan tindakan ke orang beserta nilai lama dan nilai barunya, serta keberhasilan pemulihan data. Data historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan langsung dengan hasil skenario. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji dan tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan. Model BPMN *as-is* dan *to-be* juga dibandingkan untuk menunjukkan perubahan pembagian tugas.
+Untuk setiap skenario dicatat tiga hal, yaitu sampai tidaknya kesalahan kepada pembeli, keterlacakan tindakan ke orang beserta nilai lama dan nilai barunya, serta keberhasilan pemulihan data. Data historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan langsung dengan hasil skenario. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji dan tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan.
 
 ## 3.11 Penarikan Kesimpulan
 
@@ -234,13 +236,13 @@ Penelitian dikerjakan pada satu komputer pengembang dengan perangkat lunak yang 
 | Pemodelan | Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5) |
 | Pengelolaan kode | Git 2.52.0 |
 
-Versi perangkat lunak pada Tabel 3.6 mengikuti versi yang dipakai sistem saat penelitian dimulai dan akan diperbarui bila berubah ketika implementasi dilaksanakan. Camunda Modeler dipakai untuk BPMN, sedangkan PlantUML dipakai untuk diagram UML.
+Versi perangkat lunak pada Tabel 3.6 mengikuti versi yang dipakai sistem saat penelitian dimulai dan akan diperbarui bila berubah ketika implementasi dilaksanakan.
 
 ## 3.13 Jadwal Penelitian
 
 <!-- Diperbarui 29 Oktober 2026: dua inkremen. Inkremen 2 dua minggu karena mencakup jejak audit seluruh entitas, riwayat progres, dan pemulihan. -->
 
-Penelitian dimulai awal Oktober 2026 dengan satu kunjungan perusahaan pada setiap tahap penting. Tanggal kunjungan kedua dan ketiga disesuaikan dengan ketersediaan perusahaan (A7.13), sehingga kegiatan setelah analisis kebutuhan dijadwalkan menurut lama pengerjaannya. Pembagian waktu setiap kegiatan ditunjukkan pada Tabel 3.7.
+Penelitian dimulai pada awal Oktober 2026 dan menjadwalkan satu kunjungan perusahaan pada setiap tahap penting. Tanggal kunjungan kedua dan ketiga disesuaikan dengan ketersediaan perusahaan (A7.13) sehingga kegiatan setelah analisis kebutuhan dijadwalkan menurut lama pengerjaannya. Pembagian waktu setiap kegiatan ditunjukkan pada Tabel 3.7.
 
 **Tabel 3.7 Jadwal penelitian**
 
