@@ -61,19 +61,26 @@ Tujuan penelitian ini adalah sebagai berikut.
 
 ## 1.5 Batasan Masalah
 
-1. Hasil pengembangan diimplementasikan dan dievaluasi di lingkungan uji yang memakai salinan basis data yang dianonimkan. Keputusan penerapan pada sistem produksi berada di luar lingkup penelitian.
-2. Pengembangan mencakup panel admin berbasis *website* beserta layanan *backend*-nya. Aplikasi bergerak untuk pembeli tidak diubah, tetapi antarmuka pemrograman yang dibacanya tetap diuji agar data progres, dokumentasi, dan pembayaran tampil dengan benar.
-3. Perbandingan mengukur kemampuan pengendalian sistem, bukan efisiensi operasional perusahaan.
-4. Pemeriksaan progres oleh orang kedua sebelum progres tampil kepada pembeli tidak dikembangkan karena perusahaan menilai pemeriksaan tersebut tidak diperlukan.
+1. Penelitian dilakukan pada PodoRukun Track yang dipakai tiga anak perusahaan PT PodoRukun. Keterangan proses bisnis dan kebutuhan diperoleh dari pengawas yang mewakili ketiga anak perusahaan, sedangkan staf tim teknis dan CS dilibatkan pada uji terima.
+2. Hasil pengembangan diimplementasikan dan dievaluasi di lingkungan uji yang memakai salinan basis data yang dianonimkan. Keputusan penerapan pada sistem produksi berada di luar lingkup penelitian.
+3. Pengembangan mencakup panel admin berbasis *website* beserta layanan *backend*-nya. Aplikasi bergerak untuk pembeli tidak diubah, tetapi antarmuka pemrograman yang dibacanya tetap diuji agar data progres, dokumentasi, dan pembayaran tampil dengan benar.
+4. Pembagian hak akses baru diterapkan pada peran tim teknis, CS, dan pengawas. Hak peran direksi, *owner*, dan pembeli tidak diubah.
+5. Jejak audit hanya mencakup pasangan entitas dan operasi yang ditetapkan pada analisis kebutuhan, dan pemulihan hanya berlaku bagi progres, foto dokumentasi, dan pembayaran yang dihapus dalam masa simpan. Nilai data sebelum pengembangan, termasuk riwayat progres dan nilai lama pada catatan audit lama, tidak direkonstruksi.
+6. Pencocokan pembayaran dengan mutasi rekening tetap dilakukan bagian keuangan di luar sistem. Penelitian tidak mencakup integrasi dengan bank atau penyedia layanan pembayaran, dan notifikasi progres kepada pembeli tetap berjalan seperti sebelumnya.
+7. Model *incremental* dijalankan dengan dua inkremen yang cakupannya ditetapkan sejak awal. Model tersebut dipakai sebagai cara pengembangan dan tidak dievaluasi.
+8. Pengujian *white box* dibatasi pada fungsi pemeriksaan hak akses, pembentukan catatan audit, dan pemulihan data terhapus. Pengujian kinerja dan uji penetrasi keamanan tidak dilakukan.
+9. Perbandingan mengukur kemampuan pengendalian sistem pada skenario yang diuji, bukan efisiensi operasional perusahaan maupun penurunan tingkat kesalahan operasional.
+10. Penelitian tidak menilai kepatuhan perusahaan terhadap Undang-Undang Nomor 27 Tahun 2022 secara menyeluruh. Undang-undang tersebut hanya dirujuk untuk pencatatan dan penghapusan data pribadi pembeli.
+11. Pemeriksaan progres oleh orang kedua sebelum progres tampil kepada pembeli tidak dikembangkan karena perusahaan menilai pemeriksaan tersebut tidak diperlukan.
 
 ## 1.6 Sistematika Pembahasan
 
 Naskah skripsi ini disusun dalam tujuh bab sebagai berikut.
 
-1. Bab 1 Pendahuluan memuat latar belakang, rumusan masalah, tujuan, manfaat, batasan masalah, dan sistematika pembahasan.
-2. Bab 2 Landasan Kepustakaan memuat kajian penelitian terdahulu dan teori yang dipakai pada analisis, perancangan, dan pengujian.
-3. Bab 3 Metodologi Penelitian menjelaskan tipe penelitian, subjek penelitian, alur penelitian, dan pelaksanaan setiap tahapannya.
-4. Bab 4 Analisis Kebutuhan menyajikan proses bisnis yang berjalan dan usulannya, analisis masalah, serta kebutuhan dan pemodelannya.
-5. Bab 5 Perancangan dan Implementasi menyajikan rancangan dan hasil implementasi setiap inkremen.
-6. Bab 6 Pengujian dan Analisis Perbandingan menyajikan hasil pengujian *white box*, pengujian *black box*, uji terima, dan perbandingan sistem sebelum dan sesudah pengembangan.
-7. Bab 7 Penutup memuat kesimpulan dan saran.
+1. Bab 1 Pendahuluan memuat latar belakang penelitian, yaitu akun admin yang dipakai bersama serta perubahan dan penghapusan data yang tidak tertelusur dan tidak dapat dipulihkan pada PodoRukun Track. Bab ini juga memuat rumusan masalah, tujuan, manfaat, batasan masalah sebagai ruang lingkup penelitian, dan sistematika pembahasan.
+2. Bab 2 Landasan Kepustakaan memuat penelitian terdahulu beserta kegunaannya bagi penelitian ini dan celah yang belum dikerjakan. Landasan teori meliputi profil perusahaan dan PodoRukun Track, pengembangan lanjut sistem informasi, RBAC, jejak audit, SDLC dan model *incremental*, *interview-based discovery*, BPMN, *Heuristic Process Redesign*, UML, serta pengujian *white box*, *black box*, dan uji terima. Teori tersebut menjadi acuan analisis, perancangan, dan pengujian pada bab berikutnya.
+3. Bab 3 Metodologi Penelitian menjelaskan tipe dan strategi penelitian, alur penelitian, serta subjek, lokasi, dan lingkungan penelitian. Bab ini juga menguraikan pelaksanaan setiap tahap, mulai dari identifikasi masalah, studi literatur, pengumpulan data, analisis kebutuhan, pengembangan inkremen, uji terima, dan analisis perbandingan sampai penarikan kesimpulan, beserta peralatan dan jadwal penelitian.
+4. Bab 4 Analisis Kebutuhan menyajikan gambaran PodoRukun Track, model proses bisnis *as-is*, analisis permasalahan, rancangan ulang proses, dan proses bisnis usulan. Bab ini juga menetapkan aktor, peran, dan matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan kebutuhan dengan *use case diagram* dan *use case scenario*, serta pembagian kebutuhan ke dalam dua inkremen. Hasil bab ini menjawab rumusan masalah pertama.
+5. Bab 5 Perancangan dan Implementasi menyajikan rancangan dan hasil implementasi setiap inkremen secara berurutan. Inkremen pertama mencakup akun per staf, matriks hak akses, dan penugasan staf per proyek, sedangkan inkremen kedua mencakup jejak audit dan penghapusan yang dapat dipulihkan. Rancangan setiap inkremen memuat *class diagram*, *sequence diagram*, serta skema data beserta migrasinya, sedangkan hasil implementasinya memuat fitur yang terpasang di lingkungan uji dan bukti integrasinya dengan data lama. Hasil bab ini menjawab rumusan masalah kedua.
+6. Bab 6 Pengujian dan Analisis Perbandingan menyajikan hasil pengujian *white box* dan pengujian *black box* pada setiap inkremen, termasuk pengujian ulang fungsi lama, beserta hasil evaluasi inkremen. Bab ini juga menyajikan hasil uji terima oleh staf setiap peran dan hasil perbandingan sistem sebelum dan sesudah pengembangan berdasarkan ukuran keterlacakan tindakan ke orang, penolakan aksi di luar hak, cakupan audit, dan pemulihan penghapusan. Hasil bab ini menjawab rumusan masalah ketiga dan keempat.
+7. Bab 7 Penutup memuat kesimpulan yang menjawab keempat rumusan masalah secara berurutan serta saran yang disusun dari keterbatasan penelitian dan fitur yang berada di luar lingkup penelitian.
