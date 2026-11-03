@@ -55,9 +55,13 @@ Tujuan penelitian ini adalah sebagai berikut.
 
 ## 1.4 Manfaat
 
-1. Bagi perusahaan pengguna, penelitian ini menghasilkan rancangan dan implementasi pengendalian akses dan jejak audit yang sudah teruji di lingkungan uji.
-2. Bagi pembeli, apabila hasil pengembangan diterapkan, progres dan pembayaran yang keliru dapat ditelusuri dan dikembalikan ke nilai sebelumnya.
-3. Bagi keilmuan sistem informasi, penelitian ini memberi contoh penerapan akun per staf, pemisahan tugas, dan jejak audit melalui pengembangan lanjut pada sistem informasi perusahaan pengembang perumahan.
+Penelitian ini diharapkan memberikan manfaat sebagai berikut.
+
+1. Bagi PT PodoRukun, penelitian ini menghasilkan rancangan dan implementasi pengendalian akses dan jejak audit yang sudah teruji di lingkungan uji, beserta matriks hak akses, model proses bisnis usulan, dan perlakuan data lama. Apabila hasil pengembangan diterapkan, pengawas dapat mengetahui staf yang mengubah atau menghapus setiap data beserta nilai sebelum dan sesudahnya, serta memulihkan data yang terhapus secara keliru selama masa simpan. Hasil pengujian dan perbandingan juga dapat menjadi bahan pertimbangan perusahaan dalam memutuskan penerapan pada sistem produksi.
+2. Bagi staf tim teknis dan CS, setiap staf memiliki akun sendiri dengan hak sesuai bidang dan proyek yang ditugaskan. Dengan demikian, tanggung jawab atas setiap data menjadi jelas, dan staf tidak dapat mengubah data di luar bidangnya secara tidak sengaja.
+3. Bagi pembeli, apabila hasil pengembangan diterapkan, progres dan pembayaran yang keliru dapat ditelusuri dan dikembalikan ke nilai sebelumnya. Perubahan dan penghapusan data pembayaran pembeli juga terekam sehingga perusahaan lebih mudah membuktikan perekaman pemrosesan data pribadi.
+4. Bagi keilmuan sistem informasi, penelitian ini memberi contoh penerapan akun per staf, pemisahan tugas, dan jejak audit melalui pengembangan lanjut pada sistem informasi perusahaan pengembang perumahan yang sudah berjalan, bukan dengan membangun sistem baru. Penelitian ini juga menyajikan ukuran keterlacakan tindakan ke orang, penolakan aksi di luar hak, cakupan audit, dan pemulihan penghapusan yang diturunkan dari kerangka pengendalian keamanan sistem informasi untuk membandingkan sistem sebelum dan sesudah pengembangan.
+5. Bagi peneliti selanjutnya, penelitian ini dapat menjadi rujukan pengembangan lanjut pada sistem yang sudah dipakai perusahaan, terutama cara mengintegrasikan fitur baru dengan data lama tanpa kehilangan data dan cara menguji fungsi pengendalian akses dan pencatatan audit dengan pengujian jalur dasar.
 
 ## 1.5 Batasan Masalah
 
