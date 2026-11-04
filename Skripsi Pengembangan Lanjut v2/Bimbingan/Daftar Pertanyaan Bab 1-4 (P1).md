@@ -199,3 +199,99 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 8 | Penghapusan sementara (*soft delete*) tidak bersumber pustaka. | "Rujukannya apa?" | Dasarnya kebutuhan pengawas (A3.3) dan nilai lama di jejak audit; bila diminta, cari sumber yang membahas *soft delete*. |
 | 9 | Jadwal kunjungan 2 dan 3 belum pasti. | "Uji terimanya kapan?" | Menyesuaikan perusahaan (A7.13); kegiatan dijadwalkan relatif, dan evaluasi tidak bergantung penuh pada kunjungan. |
 | 10 | Perubahan sejak persetujuan 6 Oktober: judul, 3 ke 2 masalah, 3 ke 2 inkremen, F3 dan F6 keluar, Heuristic Process Redesign masuk. | "Ini masih arah yang saya setujui?" | Sampaikan di awal bimbingan, sebelum ditanya, beserta alasan setiap perubahan. |
+
+---
+
+## Bagian 5. Fokus metode: pengambilan dan pengolahan data
+
+Bagian ini untuk pertanyaan seperti "wawancaranya pakai metode dan *framework* apa", "pertanyaannya disusun dari mana", dan "datanya diolah bagaimana di Bab 4". Halaman yang disebut adalah halaman tercetak buku dan sudah dicek ke PDF pada 4 November 2026.
+
+### 5.1 Peta singkat (hafalkan)
+
+| Data | Jenis | Cara memperoleh | Diolah menjadi | Dipakai di |
+|---|---|---|---|---|
+| Salinan basis data 12 Oktober 2026 | Sekunder, dari sistem perusahaan | Skrip menghitung angka agregat (tanpa data pribadi) | Fakta dan indikasi pada Lampiran B; bukti di *issue register* | 1.1, Tabel 4.2 |
+| Kode sumber dan dokumen sistem (DatabaseSchema.md, APISpecification.md, SystemArchitecture.md) | Sekunder | Penelaahan dokumen, dicocokkan dengan kode | Hak akses saat ini, pengendalian yang sudah ada, titik integrasi | Tabel 4.1, 4.1.1, Tabel 4.10 |
+| Wawancara kunjungan 1 (A1-A6) | Primer | *Interview-based discovery* dengan lembar konfirmasi | Konfirmasi *as-is*, penyebab prosedural, pembagian tugas, arah perbaikan | 4.1-4.5 |
+| Wawancara lanjutan 26 Oktober (A7) | Primer | Wawancara luring atas rancangan usulan | Peran, matriks hak akses, masa simpan, perlakuan data lama; tahap *evaluate* | 4.3, 4.5, 4.6 |
+
+### 5.2 Metode dan *framework* wawancara
+
+| No | Pertanyaan | Jawaban inti | Dasar |
+|---|---|---|---|
+| M1 | Wawancaranya pakai metode apa? | *Interview-based discovery*, yaitu salah satu dari tiga kelas metode penemuan proses menurut Dumas, et al. (2018): berbasis bukti, berbasis wawancara, dan berbasis lokakarya. | 2.2.7; Dumas bab 5 |
+| M2 | *Framework*-nya apa? | Fase *process discovery* pada BPM *lifecycle* Dumas, et al. (2018): wawancara, susun model, konfirmasi ke narasumber sampai sesuai. Untuk menggali kebutuhan dipakai pertanyaan bebas konteks Gause dan Weinberg (disitasi dalam Pressman, 2010). | 2.2.7; Dumas hlm. 162, 169-170; Pressman hlm. 127-128 |
+| M3 | Terstruktur, semi-terstruktur, atau tidak terstruktur? | Semi-terstruktur. Dumas menganjurkan memadukan bagian terstruktur (daftar pertanyaan untuk menguji dugaan) dan bagian bebas (narasumber menyampaikan hal lain). Di lembar, bagian terstruktur berupa daftar pertanyaan dan bagian bebas berupa kolom catatan. | 2.2.7, 3.6; Dumas hlm. 169-170 |
+| M4 | Kenapa wawancara, bukan observasi atau kuesioner? | Metode berbasis bukti sudah dipakai lewat penelaahan basis data dan kode, yang lebih objektif. Wawancara melengkapinya karena memberi keterangan yang tidak tercatat sistem, misalnya siapa memakai akun dan alur pencocokan pembayaran di luar sistem. Kuesioner tidak cocok untuk penemuan proses, dan penggunanya hanya 12 staf. Observasi tidak dilakukan karena waktu kunjungan terbatas; ini keterbatasan. | 2.2.7, 3.6 |
+| M5 | Kenapa narasumbernya pengawas? | Dumas mendefinisikan pakar domain sebagai orang yang paham betul cara proses dijalankan, bisa pelaksana, pemilik proses, atau manajer yang mengoordinasi pelaksana. Pengawas mengawasi ketiga perusahaan, memegang super admin, dan memantau audit (A7.3). Persetujuan model oleh pemilik proses juga menjadi akhir daur penemuan. | Dumas hlm. 161-162; 3.6 |
+| M6 | Kenapa cuma satu narasumber? | Pengawas memegang keseluruhan alur ketiga perusahaan. Untuk mengurangi bias satu sudut pandang, keterangannya ditriangulasi dengan bukti yang tidak bergantung pada ingatan, yaitu basis data dan kode. Keterangan yang tidak cocok ditandai sebagai keterbatasan. | 3.6 |
+| M7 | Arah penelusuran yang dipakai? | Arah maju, dari pemicu (pekerjaan lapangan, bukti bayar) sampai keluaran (data tampil ke pembeli). Dumas menyebut arah maju membantu memahami keputusan yang diambil di setiap tahap. | 3.6; Dumas hlm. 169 |
+| M8 | Wawancara dilakukan berapa kali? | Dua kali: kunjungan 1 (21-23 Oktober, A1-A6) untuk kondisi saat ini, dan wawancara luring lanjutan 26 Oktober (A7) atas rancangan usulan. Wawancara lanjutan menggantikan tinjauan daring (A6.1) yang tidak terlaksana. | 3.3, Lampiran A |
+| M9 | Kenapa rancangan usulan tidak dibawa ke kunjungan 1? | Supaya jawaban narasumber tentang kondisi saat ini tidak digiring oleh solusi peneliti. *To-be* disusun sesudahnya, lalu dibahas pada wawancara lanjutan. | 3.6, 3.7 |
+
+### 5.3 Landasan penyusunan pertanyaan
+
+| No | Pertanyaan | Jawaban inti | Dasar |
+|---|---|---|---|
+| Q1 | Pertanyaannya disusun dari mana? | Dari dua sumber. (1) Temuan penelaahan basis data dan kode, yang diubah menjadi dugaan untuk dikonfirmasi, sesuai fungsi bagian terstruktur menurut Dumas. (2) Unsur penemuan proses dan pertanyaan bebas konteks. Dasar setiap kelompok ada di Tabel 3.1 kolom "Dasar penyusunan". | Tabel 3.1; Dumas hlm. 170 |
+| Q2 | Contoh pertanyaan dari temuan basis data? | A2.4 (lebih dari separuh progres pernah diubah), A2.6 (tanggal maju dan foto ganda), A3.5 (31 dari 37 penghapusan kurang dari sehari), A4.1-A4.3 (pernyataan masalah). | Lampiran A, Lampiran B |
+| Q3 | Contoh dari unsur proses? | A1.1-A1.2 dan A1.5 (pelaku, aktivitas, masukan dan keluaran), A2.1 (alur dari lapangan sampai pembeli). Dumas meminta analis menanyakan masukan, keputusan, keluaran, dan ke mana hasil kerja diteruskan. | Tabel 3.1 baris A.1-A.2; Dumas hlm. 169 |
+| Q4 | Kenapa ada pertanyaan tentang kesalahan dan penghapusan? | Narasumber cenderung menceritakan keadaan normal, sehingga keadaan pengecualian perlu ditanyakan khusus (A2.5, A3.1-A3.5). | 2.2.7; Tabel 3.1 baris A.2-A.3 |
+| Q5 | Pertanyaan bebas konteks itu yang mana? | Kelompok pemangku kepentingan dan manfaat: A5.3 (bidang yang memakai sistem), A5.7 (pengelola akun), A3.4 (pembaca audit). Kelompok pemahaman persoalan dan keluaran yang baik: A3.3 (perlunya pemulihan dan masa simpan). Kelompok efektivitas komunikasi: isian kewenangan narasumber mewakili ketiga perusahaan di kepala lembar. | 2.2.7; Pressman hlm. 127-128 |
+| Q6 | Kenapa A.5 ditanyakan paling akhir? | A.5 menunjukkan draf BPMN dan matriks dari peneliti. Diajukan setelah A.1-A.4 agar jawaban terbuka tidak terpengaruh draf. | 3.6 |
+| Q7 | Pertanyaan wawancara lanjutan (A7) disusun dari mana? | Dari hal yang belum terjawab atau perlu diputuskan saat menyusun *to-be* dan matriks: pembaca log, pemegang super admin, jumlah staf, pembuat proyek, pengisi tiap data, penugasan, pemulih, masa simpan, perlakuan data lama, hak atas data staf lain, dan jadwal. | Lampiran A bagian A.7 |
+| Q8 | Ada uji coba instrumen? | Tidak ada uji coba formal. Lembar disusun 7 Oktober, ditambah butir dari temuan basis data 12 Oktober, lalu ditambah A1.5 dan A5.7 serta disamakan dengan Lampiran A proposal bersama revisi Bu Faiz pada 18 Oktober. Jawab jujur bila ditanya. | Riwayat di kepala Lembar Konfirmasi |
+
+### 5.4 Pelaksanaan dan pencatatan
+
+| No | Pertanyaan | Jawaban inti | Dasar |
+|---|---|---|---|
+| L1 | Instrumennya apa? | Lembar konfirmasi (Lampiran A), ditambah panduan wawancara berbahasa awam yang memberi urutan dan menandai pertanyaan utama. | 3.6; Panduan Wawancara Kunjungan 1 |
+| L2 | Jawaban dicatat bagaimana? | Kunjungan 1: jawaban tertulis pada lembar dan disalin apa adanya ke Lampiran A; yang dirapikan hanya tanda baca. Wawancara lanjutan: jawaban dicatat peneliti, lalu dikonfirmasi ulang. Setiap jawaban diberi kode (A1.1 dst.) agar dapat dirujuk dari Bab 4. | Hasil Wawancara Kunjungan 1 dan Lanjutan |
+| L3 | Itu wawancara atau kuesioner, kalau narasumber menulis jawabannya? | Lembar dipakai dalam sesi tatap muka mengikuti panduan; jawaban yang ditulis narasumber justru menjaga kata-kata narasumber tetap utuh. **Pastikan jawaban ini sesuai dengan yang terjadi saat kunjungan.** | 3.6 |
+| L4 | Apa yang dilakukan bila jawaban bertentangan? | Ditanyakan ulang secara eksplisit. Contoh: A3.2 dan A5.6 (staf hanya menghapus data miliknya) diperbarui oleh A7.11-A7.12 (boleh data staf lain dalam bidang dan proyek yang sama), dan naskah memakai jawaban terbaru dengan menyebut perubahannya. | 4.3 paragraf akhir |
+| L5 | Etikanya bagaimana? | Izin perusahaan (A6.4), basis data dianonimkan sebelum dipakai, hanya di lingkungan uji, tidak dibagikan, nama anak perusahaan disamarkan, angka disajikan agregat. | 3.6 paragraf akhir, Lampiran B |
+
+### 5.5 Pengolahan data basis data
+
+| No | Pertanyaan | Jawaban inti | Dasar |
+|---|---|---|---|
+| D1 | Basis data diolah dengan apa? | Skrip Python membaca salinan basis data dan hanya mencetak jumlah, tanpa data pribadi. Hasilnya angka agregat di Lampiran B. | 3.4; `Alat/analisis_basis_data*.py` |
+| D2 | "236 progres pernah diubah" dihitung bagaimana? | Membandingkan waktu pembuatan dan waktu perubahan terakhir setiap progres (perubahan lebih dari satu menit setelah dibuat). Ini fakta bahwa baris berubah, bukan bukti bahwa isinya salah. | Lampiran B; Temuan Basis Data bagian 2 |
+| D3 | "99% audit atas nama akun admin" dari mana? | Penghitungan pelaku pada tabel catatan audit: 988 dari 1.001 catatan (4 Agustus-12 Oktober 2026). | Lampiran B |
+| D4 | Fakta dan indikasi bedanya apa? | Fakta langsung terbaca dari data atau kode (misalnya 74 penghapusan permanen). Indikasi adalah pola yang mengarah pada kesalahan tetapi belum membuktikannya (31 dari 37 penghapusan kurang dari sehari). Indikasi tidak dipakai sebagai bukti kesalahan. | 3.4, Lampiran B, 4.2 |
+| D5 | Kenapa ada dua salinan (29 Agustus dan 12 Oktober)? | Naskah memakai salinan 12 Oktober. Salinan 29 Agustus hanya dipakai untuk menunjukkan tren: penghapusan permanen 43 ke 74, perubahan tanpa nilai lama 141 ke 261. | 4.2 paragraf akhir |
+| D6 | Data historis dibandingkan dengan hasil pengembangan? | Tidak. Data historis hanya menggambarkan kondisi awal; perbandingan memakai skenario yang sama pada dua salinan sistem. | 3.10 |
+
+### 5.6 Pengolahan data di Bab 4
+
+Alurnya mengikuti tujuh langkah subbab 3.7. Hafalkan bentuk "data masuk, diolah dengan apa, keluar apa".
+
+| Langkah | Data masuk | Diolah dengan | Keluaran |
+|---|---|---|---|
+| 1. *As-is* | Penelaahan kode dan basis data, A1.x, A2.1, A1.5 | BPMN (OMG, 2013); daur wawancara, konfirmasi A5.1 | Gambar 4.1-4.3 |
+| 2. Analisis masalah | Lampiran B, kode, A1.3, A1.4, A2.4, A3.1, A4.x | *Issue register* (Dumas, et al., 2018); penyebab dipisah sistem dan prosedur | Tabel 4.2 |
+| 3. Rancangan ulang | Tabel 4.2, kontrol 2.2.3-2.2.4, A2.2 | *Heuristic Process Redesign*: *initiate*, *design*, *evaluate* | Tabel 4.3 |
+| 4. *To-be* | Tabel 4.3, A7.x | BPMN | Tabel 4.4, Gambar 4.4-4.6 |
+| 5. Peran dan matriks | A1.2, A5.3, A5.7, A7.1-A7.9 | Kontrol identitas unik, pemisahan tugas, hak minimum | Tabel 4.5, 4.6 |
+| 6. Kebutuhan | Kolom perubahan Tabel 4.3, Tabel 4.6, A7.10-A7.12, temuan kode (*best effort*, hapus permanen) | Penurunan kebutuhan per perubahan proses | Tabel 4.7-4.10 |
+| 7. Pemodelan kebutuhan | Tabel 4.7 | *Use case diagram* dan skenario (OMG, 2017; Pressman, 2010) | Gambar 4.7, Tabel 4.11-4.17, 4.18-4.19 |
+
+| No | Pertanyaan | Jawaban inti | Dasar |
+|---|---|---|---|
+| B1 | Jawaban wawancara dianalisis dengan teknik apa? Tematik? | Bukan analisis tematik. Jawaban berupa keterangan faktual tentang proses, jadi dipakai langsung sebagai unsur model (pelaku, alur, keputusan) dan sebagai penyebab prosedural di *issue register*, setelah dicocokkan dengan bukti sistem. | 3.6, 4.2 |
+| B2 | Bagaimana jawaban wawancara jadi kebutuhan? | Jawaban menentukan perubahan proses pada Tabel 4.3 dan isi matriks (Tabel 4.6). Setiap perubahan diturunkan menjadi KF, misalnya A7.9-A7.10 menjadi KF-10 dan KF-11, A7.1 menjadi KF-09, A7.8 menjadi KF-04. | Tabel 4.3, 4.6, 4.7 |
+| B3 | Kebutuhan divalidasi siapa? | *To-be* dan matriks dibahas bersama pengawas pada wawancara lanjutan, yang sekaligus menjadi tahap *evaluate*. Kriteria uji terima akan dikonfirmasi pengawas sebelum pelaksanaan. | 3.7, 3.9 |
+| B4 | Apa bukti *as-is* benar? | Disusun dari kode dan basis data, lalu dinyatakan sesuai oleh pengawas (A5.1). Hak akses saat ini juga dinyatakan sesuai (A5.2). | 4.1.1, 4.1.2 |
+
+### 5.7 Celah metode yang perlu disiapkan
+
+| No | Celah | Saran |
+|---|---|---|
+| 1 | Nama narasumber, jabatan, tanggal, dan kewenangan mewakili di lembar asli kunjungan 1 masih kosong. | Minta pengawas melengkapi dan menandatangani lembar, atau siapkan bukti lain kunjungan (surat, foto, catatan bimbingan). Ini yang paling mungkin ditanyakan saat dosen meminta bukti wawancara. |
+| 2 | Wawancara lanjutan 26 Oktober dicatat peneliti, tanpa lembar yang diisi narasumber. | Siapkan lembar A7 untuk dikonfirmasi atau ditandatangani pengawas pada kunjungan berikutnya. |
+| 3 | Wawancara tidak disebut direkam. | Jawab jujur. Bila rekaman ada, sebutkan; bila tidak, andalkan jawaban tertulis kunjungan 1. |
+| 4 | Cara anonimisasi basis data tidak tertulis di naskah maupun di folder Alat. | Siapkan jawaban: kolom apa saja yang disamarkan (nama, telepon, email, alamat, dan sebagainya) dan dengan cara apa. Bila diminta, tambahkan satu kalimat di 3.6. |
+| 5 | Tabel 4.7 hanya mencantumkan kolom masalah, tanpa kode jawaban wawancara yang menjadi sumber setiap KF. | Bila dosen menanyakan asal setiap kebutuhan, jawab dengan rantai Tabel 4.3 dan 4.6 (B2). Pertimbangkan menambah kolom "Sumber" di Tabel 4.7. |
+| 6 | Naskah tidak memakai istilah data primer dan sekunder. | Hafalkan peta 5.1. Bila diminta, tambahkan satu kalimat di 3.6. |
+| 7 | Tidak ada observasi langsung dan tidak ada uji coba instrumen. | Akui sebagai keterbatasan; triangulasi dengan bukti sistem menjadi penggantinya. |
