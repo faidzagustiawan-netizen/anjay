@@ -91,7 +91,7 @@ Rancangan disusun dengan pendekatan berorientasi objek melalui *class diagram* d
 
 ### 3.8.2 Implementasi
 
-Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Platform ini tidak dipilih ulang karena kedua fitur dibangun di dalam sistem yang sedang berjalan. Pemeriksaan hak akses dan pencatatan audit harus berada pada layanan dan basis data yang sama dengan data yang dilindunginya, sehingga teknologi lain justru akan memisahkan fitur dari data dan kode lama. Integrasi dengan sistem lama dibuktikan dengan menjalankan migrasi skema pada salinan data lama, lalu membandingkan jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sebelum dan sesudah migrasi. Keluaran tahap ini berupa kode yang terpasang di lingkungan uji.
+Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Platform ini tidak dipilih ulang karena kedua fitur dibangun di dalam sistem yang sedang berjalan. Pemeriksaan hak akses dan pencatatan audit harus berada pada layanan dan basis data yang sama dengan data yang dilindunginya sehingga teknologi lain justru akan memisahkan fitur dari data dan kode lama. Integrasi dengan sistem lama dibuktikan dengan menjalankan migrasi skema pada salinan data lama, lalu membandingkan jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sebelum dan sesudah migrasi. Keluaran tahap ini berupa kode yang terpasang di lingkungan uji.
 
 ### 3.8.3 Pengujian
 
