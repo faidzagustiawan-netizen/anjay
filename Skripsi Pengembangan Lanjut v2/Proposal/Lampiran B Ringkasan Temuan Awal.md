@@ -10,7 +10,7 @@ Angka pada subbab 1.1 diperoleh dari penelaahan sistem berjalan dan dikonfirmasi
 | Masalah | Temuan | Cara memperoleh | Jenis | Keterangan wawancara |
 |---|---|---|---|---|
 | Akun admin dipakai bersama | Peran operasional staf hanya admin; pembatasan data hanya per perusahaan | Penelaahan kode pembatasan akses dan otorisasi rute | Fakta | Sesuai (A4.1, A5.2) |
-| Akun admin dipakai bersama | 410 progres, 2.324 foto, dan 1.488 pembayaran diisi melalui empat akun admin | Penghitungan pengisi pada tabel progres, dokumentasi, dan pembayaran | Fakta | Satu akun per PT dipakai empat orang (A1.1, A1.4) |
+| Akun admin dipakai bersama | 410 progres, 2.324 foto, dan 1.488 pembayaran diisi melalui akun admin; 398 progres, 2.292 foto, dan 1.469 pembayaran di antaranya melalui tiga akun operasional, satu per perusahaan, dan sisanya melalui akun penguji | Penghitungan pengisi pada tabel progres, dokumentasi, dan pembayaran | Fakta | Satu akun per PT dipakai empat orang (A1.1, A1.4) |
 | Akun admin dipakai bersama | 988 dari 1.001 catatan audit (99%) tercatat atas nama akun admin | Penghitungan pelaku pada tabel catatan audit | Fakta | Pelaku salah isi tidak dapat diketahui (A1.3) |
 | Perubahan dan penghapusan tidak tertelusur | Catatan audit hanya mencakup pembayaran, penjualan, dan pengguna; progres dan foto tidak tercatat | Penghitungan jenis entitas pada tabel catatan audit dan penelaahan kode | Fakta | Sesuai (A4.3) |
 | Perubahan dan penghapusan tidak tertelusur | 236 dari 410 progres pernah diubah setelah dibuat, dan nilai sebelumnya tidak tersimpan | Perbandingan waktu pembuatan dan waktu perubahan terakhir | Fakta | Pembaruan rutin dilakukan dengan mengubah progres yang sama (A2.4) |

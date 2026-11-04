@@ -1,6 +1,8 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
 <!--
+Draf 6, 4 November 2026: Kim, et al. (2020) dipindah dari pembuka Bab 1 ke 2.2.3; notasi yang tidak dipakai gambar mana pun dibuang
+(intermediate event, parallel gateway, data object, data store; include, extend, generalisasi use case); admin ditegaskan sebagai peran akun.
 Draf 4, 29 Oktober 2026. Struktur 2.1 Penelitian Terdahulu dan 2.2 Landasan Teori (2.2.1-2.2.12); judul subbab
 menyebut nama teori. Subbab Penilaian Kemampuan Pengendalian (NIST SP 800-53A) dilebur ke 2.2.3 dan 2.2.4.
 Kolom pemulihan pada Tabel 2.1 dihapus; penghapusan sementara dibahas di dalam 2.2.4. Tambah 2.2.1 profil objek
@@ -77,7 +79,7 @@ Landasan teori memuat konteks objek penelitian, konsep pengendalian yang menjadi
 
 PT PodoRukun adalah perusahaan induk dari tiga anak perusahaan yang bertindak langsung sebagai pengembang perumahan. Dalam naskah ini, ketiga anak perusahaan disamarkan menjadi Perusahaan A, B, dan C. Setiap anak perusahaan memiliki tim teknis yang mengawasi pembangunan di lapangan dan bagian layanan pelanggan (*customer service*, CS) yang melayani pembeli, sedangkan pengawas di perusahaan induk memantau ketiganya.
 
-PodoRukun Track adalah sistem informasi yang dipakai ketiga anak perusahaan untuk menyampaikan perkembangan pembangunan dan pembayaran unit kepada pembeli. Sistem terdiri atas tiga bagian, yaitu layanan *backend* yang dibangun dengan Fastify dan PostgreSQL, panel admin berbasis *website* yang dibangun dengan React untuk staf perusahaan, serta aplikasi bergerak bagi pembeli. Modul yang tersedia antara lain proyek dan klaster, unit, progres pembangunan, dokumentasi foto, pembayaran, serah terima, notifikasi, dan catatan audit. Kode sistem mendefinisikan peran *super admin*, *admin*, *direksi*, *owner*, dan *customer*, tetapi seluruh staf operasional memakai peran *admin*. Penelitian ini mengembangkan lanjut layanan *backend* dan panel admin, sedangkan aplikasi pembeli berada di luar lingkup penelitian.
+PodoRukun Track adalah sistem informasi yang dipakai ketiga anak perusahaan untuk menyampaikan perkembangan pembangunan dan pembayaran unit kepada pembeli. Sistem terdiri atas tiga bagian, yaitu layanan *backend* yang dibangun dengan Fastify dan PostgreSQL, panel admin berbasis *website* yang dibangun dengan React untuk staf perusahaan, serta aplikasi bergerak bagi pembeli. Modul yang tersedia antara lain proyek dan klaster, unit, progres pembangunan, dokumentasi foto, pembayaran, serah terima, notifikasi, dan catatan audit. Kode sistem mendefinisikan peran *super admin*, *admin*, *direksi*, *owner*, dan *customer*, tetapi seluruh staf operasional memakai peran *admin*. Istilah admin pada naskah ini merujuk pada peran akun tersebut, bukan pada jabatan pegawai. Penelitian ini mengembangkan lanjut layanan *backend* dan panel admin, sedangkan aplikasi pembeli berada di luar lingkup penelitian.
 
 ### 2.2.2 Pengembangan Lanjut Sistem Informasi
 
@@ -98,7 +100,7 @@ Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi y
 
 National Institute of Standards and Technology (NIST) Special Publication (SP) 800-53 Rev. 5 memuat katalog kontrol keamanan dan privasi bagi sistem informasi (Joint Task Force, 2020). Setiap kontrol diberi kode berupa singkatan kelompok kontrol dan nomor urut, misalnya AC (*Access Control*), AU (*Audit and Accountability*), dan IA (*Identification and Authentication*). Tiga kontrol dari katalog tersebut, yaitu identitas unik, pemisahan tugas, dan hak minimum, menjadi dasar pengendalian akses pada penelitian ini. Identitas unik ditegakkan melalui akun perorangan, sedangkan pemisahan tugas dan hak minimum ditegakkan melalui kendali akses berbasis peran yang menjadi pokok subbab ini.
 
-Kontrol identitas unik (IA-2) mensyaratkan setiap pengguna diidentifikasi secara unik, sedangkan akun bersama hanya boleh dipakai dengan syarat tertentu karena menghilangkan akuntabilitas (Joint Task Force, 2020). Pengguna akun bersama cenderung mengorbankan keamanan demi kemudahan akses (Moh, et al., 2024). Kontrol pemisahan tugas (AC-5) membagi kewenangan atas suatu proses kepada lebih dari satu orang sehingga tidak ada satu orang pun yang dapat menyelesaikan sendiri proses yang rawan kecurangan. Pemisahan ini dilakukan dengan dua langkah, yaitu mengidentifikasi tugas yang harus dipisahkan, lalu menetapkan otorisasi akses yang menegakkan pemisahan tersebut. Kontrol hak minimum (AC-6) membatasi pengguna hanya pada akses yang diperlukan untuk tugasnya (Joint Task Force, 2020).
+Kontrol identitas unik (IA-2) mensyaratkan setiap pengguna diidentifikasi secara unik, sedangkan akun bersama hanya boleh dipakai dengan syarat tertentu karena menghilangkan akuntabilitas (Joint Task Force, 2020). Pengguna akun bersama cenderung mengorbankan keamanan demi kemudahan akses (Moh, et al., 2024). Kontrol pemisahan tugas (AC-5) membagi kewenangan atas suatu proses kepada lebih dari satu orang sehingga tidak ada satu orang pun yang dapat menyelesaikan sendiri proses yang rawan kecurangan. Konsep ini berasal dari sistem akuntansi, tempat pemisahan tugas (*segregation of duties*) mencegah kecurangan dengan mempersempit peluang kolusi, dan masalah pada pemisahan tugas sering menjadi salah satu penyebab lemahnya pengendalian internal (Kim, et al., 2020). Pemisahan ini dilakukan dengan dua langkah, yaitu mengidentifikasi tugas yang harus dipisahkan, lalu menetapkan otorisasi akses yang menegakkan pemisahan tersebut. Kontrol hak minimum (AC-6) membatasi pengguna hanya pada akses yang diperlukan untuk tugasnya (Joint Task Force, 2020).
 
 Kendali akses berbasis peran (*role-based access control*, RBAC) menegakkan pemisahan tugas dan hak minimum dengan mengelompokkan pengguna ke dalam peran, lalu memberi setiap peran daftar izin per modul. Pengguna dalam bagian yang sama dapat memiliki izin berbeda, misalnya satu pengguna boleh membuat pesanan pembelian tetapi tidak boleh mengubahnya, sedangkan pengguna lain boleh melakukan keduanya (Yuricha dan Phan, 2023). Pada sistem informasi, pembagian izin ini dituangkan dalam matriks hak akses yang membatasi aksi setiap peran sesuai bidang tugasnya.
 
@@ -174,22 +176,18 @@ Model proses digambar dengan *Business Process Model and Notation* (BPMN). BPMN 
 | Simbol | Nama | Keterangan |
 |---|---|---|
 | ![](Gambar/Notasi/bpmn_start.png) | *Start event* | Menandai awal proses. *Event* adalah sesuatu yang terjadi selama proses berlangsung dan digambarkan sebagai lingkaran |
-| ![](Gambar/Notasi/bpmn_intermediate.png) | *Intermediate event* | Menandai kejadian di antara awal dan akhir proses, misalnya menunggu pesan atau waktu tertentu |
 | ![](Gambar/Notasi/bpmn_end.png) | *End event* | Menandai akhir proses dan digambarkan dengan garis lingkaran tebal |
 | ![](Gambar/Notasi/bpmn_task.png) | *Task* | Aktivitas atomik, yaitu pekerjaan yang dilakukan dalam proses dan tidak dipecah lagi |
 | ![](Gambar/Notasi/bpmn_xor.png) | *Exclusive gateway* | Mengendalikan percabangan alur sehingga hanya satu jalur keluar yang dipilih sesuai kondisinya |
-| ![](Gambar/Notasi/bpmn_and.png) | *Parallel gateway* | Membuka atau menggabungkan beberapa jalur yang berjalan bersamaan |
 | ![](Gambar/Notasi/bpmn_sequence.png) | *Sequence flow* | Menunjukkan urutan pelaksanaan aktivitas dalam proses |
 | ![](Gambar/Notasi/bpmn_message.png) | *Message flow* | Menunjukkan aliran pesan antara dua peserta yang digambarkan sebagai dua *pool* berbeda |
 | ![](Gambar/Notasi/bpmn_association.png) | *Association* | Menghubungkan informasi atau artefak, misalnya anotasi teks, dengan unsur BPMN |
 | ![](Gambar/Notasi/bpmn_pool.png) | *Pool* | Representasi grafis seorang peserta dalam kolaborasi dan wadah aktivitas peserta tersebut |
 | ![](Gambar/Notasi/bpmn_lane.png) | *Lane* | Subbagian di dalam *pool* untuk mengelompokkan aktivitas menurut pelaku atau bidang |
-| ![](Gambar/Notasi/bpmn_data_object.png) | *Data object* | Informasi yang dibutuhkan atau dihasilkan aktivitas |
-| ![](Gambar/Notasi/bpmn_data_store.png) | *Data store* | Tempat aktivitas membaca atau menyimpan data yang tetap ada di luar proses, misalnya basis data |
 
 Sumber: Object Management Group (2013)
 
-Tabel 2.3 menunjukkan bahwa setiap unsur BPMN memiliki bentuk yang berbeda sehingga peran unsur dapat dikenali dari simbolnya. Pada penelitian ini, pembagian *lane* per bidang memperlihatkan pembagian tugas setiap pelaku sehingga masalah pemisahan tugas, yaitu akun admin yang dipakai bersama oleh tim teknis dan CS, dapat ditunjukkan pada model *as-is*. *Exclusive gateway* dipakai untuk keputusan seperti diterima atau ditolaknya suatu aksi, sedangkan *data store* menggambarkan basis data PodoRukun Track.
+Tabel 2.3 menunjukkan bahwa setiap unsur BPMN memiliki bentuk yang berbeda sehingga peran unsur dapat dikenali dari simbolnya. Pada penelitian ini, pembagian *lane* per bidang memperlihatkan pembagian tugas setiap pelaku sehingga masalah pemisahan tugas, yaitu akun admin yang dipakai bersama oleh tim teknis dan CS, dapat ditunjukkan pada model *as-is*. *Exclusive gateway* dipakai untuk keputusan seperti diterima atau ditolaknya suatu aksi, sedangkan anotasi teks yang dihubungkan dengan *association* menandai letak masalah M1 dan M2 pada model.
 
 ### 2.2.9 *Heuristic Process Redesign*
 
@@ -214,7 +212,7 @@ Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi obj
 
 #### 2.2.10.1 *Use Case Diagram*
 
-*Use case diagram* menyatakan perilaku sistem dari sudut pandang penggunanya. Setiap *use case* merupakan spesifikasi perilaku, yaitu satu unit fungsi bermanfaat yang disediakan subjek kepada penggunanya. Subjek adalah sistem yang sedang dibahas, sedangkan pengguna dan sistem lain yang berinteraksi dengan subjek digambarkan sebagai aktor. Aktor memodelkan peran yang dimainkan oleh suatu entitas, baik pengguna manusia, perangkat keras, maupun sistem lain (Object Management Group, 2017). Hubungan antar-*use case* dinyatakan dengan *include*, yaitu perilaku *use case* lain yang selalu disisipkan, dan *extend*, yaitu perilaku tambahan yang hanya disisipkan pada kondisi tertentu. Simbol pada *use case diagram* ditunjukkan pada Tabel 2.4.
+*Use case diagram* menyatakan perilaku sistem dari sudut pandang penggunanya. Setiap *use case* merupakan spesifikasi perilaku, yaitu satu unit fungsi bermanfaat yang disediakan subjek kepada penggunanya. Subjek adalah sistem yang sedang dibahas, sedangkan pengguna dan sistem lain yang berinteraksi dengan subjek digambarkan sebagai aktor. Aktor memodelkan peran yang dimainkan oleh suatu entitas, baik pengguna manusia, perangkat keras, maupun sistem lain (Object Management Group, 2017). Simbol pada *use case diagram* ditunjukkan pada Tabel 2.4.
 
 **Tabel 2.4 Simbol pada *use case diagram***
 
@@ -223,9 +221,6 @@ Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi obj
 | ![](Gambar/Notasi/uc_actor.png) | Aktor | Peran yang dimainkan pengguna atau sistem lain ketika berinteraksi dengan subjek |
 | ![](Gambar/Notasi/uc_usecase.png) | *Use case* | Satu unit fungsi bermanfaat yang disediakan sistem kepada aktor, digambarkan sebagai elips |
 | ![](Gambar/Notasi/uc_association.png) | Asosiasi | Hubungan antara aktor dan *use case* yang menunjukkan aktor terlibat dalam *use case* tersebut |
-| ![](Gambar/Notasi/uc_include.png) | *Include* | Perilaku *use case* yang dituju selalu disisipkan ke dalam *use case* asal |
-| ![](Gambar/Notasi/uc_extend.png) | *Extend* | Perilaku *use case* asal disisipkan ke dalam *use case* yang dituju hanya pada kondisi tertentu |
-| ![](Gambar/Notasi/uc_generalization.png) | Generalisasi | Hubungan antara aktor atau *use case* khusus dan yang lebih umum; panah menunjuk ke yang umum |
 | ![](Gambar/Notasi/uc_boundary.png) | Batas sistem | Persegi panjang yang menandai subjek; *use case* di dalamnya berlaku bagi subjek tersebut |
 
 Sumber: Object Management Group (2017)

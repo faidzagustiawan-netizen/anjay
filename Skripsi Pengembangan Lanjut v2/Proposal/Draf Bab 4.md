@@ -18,7 +18,7 @@ Bab ini menyajikan hasil analisis kebutuhan sesuai langkah pada subbab 3.7, yait
 
 PodoRukun Track terdiri atas panel admin berbasis web, layanan *backend*, dan aplikasi bergerak untuk pembeli. Panel admin mengelola proyek, klaster, unit, jadwal pembangunan, progres dan foto dokumentasi, kepemilikan unit dan pembayaran, serah terima, retensi bangunan, serta akun pengguna. Sistem dipakai tiga perusahaan, dan data setiap perusahaan dipisahkan berdasarkan identitas perusahaan.
 
-Aplikasi menyediakan lima peran, yaitu `super_admin`, `owner`, `direksi`, `admin`, dan `customer` (pembeli). Pada salinan basis data 12 Oktober 2026 terdapat 5 akun `admin`, 9 akun `direksi`, 3 akun `owner`, dan 1 akun `super_admin`. Menurut pengawas, sistem hanya dipakai oleh tim teknis dan CS (A5.3). Di setiap perusahaan, satu akun `admin` dipakai bersamaan oleh empat orang, yaitu satu CS dan tiga anggota tim teknis (A1.1, A4.1). Tim teknis mengisi progres dan foto, sedangkan CS mengisi pembayaran serta data penjualan dan unit (A1.2). Tabel 4.1 merangkum hak setiap peran. Isi tabel diturunkan dari kode dan telah dinyatakan sesuai oleh pengawas (A5.2).
+Aplikasi menyediakan lima peran, yaitu `super_admin`, `owner`, `direksi`, `admin`, dan `customer` (pembeli). Istilah admin pada naskah ini merujuk pada peran akun, bukan jabatan pegawai. Pada salinan basis data 12 Oktober 2026 terdapat 5 akun `admin`, yaitu tiga akun operasional, satu untuk setiap perusahaan, dan dua akun penguji, 9 akun `direksi`, 3 akun `owner`, dan 1 akun `super_admin`. Menurut pengawas, sistem hanya dipakai oleh tim teknis dan CS (A5.3). Di setiap perusahaan, satu akun `admin` dipakai bersamaan oleh empat orang, yaitu satu CS dan tiga anggota tim teknis (A1.1, A4.1). Tim teknis mengisi progres dan foto, sedangkan CS mengisi pembayaran serta data penjualan dan unit (A1.2). Tabel 4.1 merangkum hak setiap peran. Isi tabel diturunkan dari kode dan telah dinyatakan sesuai oleh pengawas (A5.2).
 
 **Tabel 4.1 Hak akses saat ini**
 
@@ -69,7 +69,7 @@ Masalah dicatat dalam *issue register* (Dumas, et al., 2018) pada Tabel 4.2. Set
 
 | Kode | Masalah | Bukti (salinan 12 Oktober 2026, kode, dan wawancara) | Penyebab | Dampak pengendalian |
 |---|---|---|---|---|
-| M1 | Akun admin dipakai bersama sehingga pembagian tugas antarbidang tidak tercermin dan tindakan tidak tertelusur ke orang | 410 progres, 2.324 foto, dan 1.488 pembayaran diisi melalui 4 akun admin; 988 dari 1.001 catatan audit (99%) atas nama akun admin. Pengisi data yang keliru tidak dapat diketahui, dan data dapat diisi staf yang bukan bidangnya (A1.3) | Sistem: hanya satu peran operasional dengan hak tulis di semua modul; pembatasan hanya per perusahaan; tidak ada penugasan staf ke proyek. Prosedur: atasan tidak mewajibkan akun per orang (A1.4) | Tim teknis dapat mengubah atau menghapus pembayaran, CS dapat mengubah progres, dan setiap staf dapat membuka data seluruh proyek perusahaannya. Akun per orang saja tidak menyelesaikan masalah selama haknya sama |
+| M1 | Akun admin dipakai bersama sehingga pembagian tugas antarbidang tidak tercermin dan tindakan tidak tertelusur ke orang | 410 progres, 2.324 foto, dan 1.488 pembayaran diisi melalui akun admin, 398 progres, 2.292 foto, dan 1.469 pembayaran di antaranya melalui tiga akun operasional; 988 dari 1.001 catatan audit (99%) atas nama akun admin. Pengisi data yang keliru tidak dapat diketahui, dan data dapat diisi staf yang bukan bidangnya (A1.3) | Sistem: hanya satu peran operasional dengan hak tulis di semua modul; pembatasan hanya per perusahaan; tidak ada penugasan staf ke proyek. Prosedur: atasan tidak mewajibkan akun per orang (A1.4) | Tim teknis dapat mengubah atau menghapus pembayaran, CS dapat mengubah progres, dan setiap staf dapat membuka data seluruh proyek perusahaannya. Akun per orang saja tidak menyelesaikan masalah selama haknya sama |
 | M2 | Perubahan dan penghapusan data tidak tertelusur dan tidak dapat dipulihkan | Progres dan dokumentasi: 0 catatan audit, padahal 236 dari 410 progres (58%) pernah diubah setelah dibuat. 261 perubahan pembayaran tercatat tanpa nilai lama. 74 penghapusan pembayaran bersifat permanen tanpa nominal yang dihapus. Pelaku perubahan dan penghapusan tidak pernah dapat diketahui (A3.1, A4.3) | Sistem: audit belum mencakup progres dan dokumentasi, tidak menyimpan nilai lama, bersifat upaya terbaik, dan tidak ada hapus sementara. Prosedur: pembaruan progres dilakukan dengan mengubah catatan yang sama (A2.4) | Nilai sebelum perubahan hilang; kesalahan ubah atau hapus tidak dapat ditelusuri maupun dikembalikan; kewajiban merekam pemrosesan data pribadi pembeli, khususnya data pembayaran dan kepemilikan (UU Nomor 27 Tahun 2022 Pasal 31), sulit dibuktikan |
 
 Beberapa pola pada basis data mengarah pada koreksi atau uji coba, tetapi tidak diperlakukan sebagai kesalahan karena penyebabnya tidak dapat dipastikan:
@@ -127,7 +127,7 @@ Urutan kerja CS dan keuangan tidak berubah. Perbedaannya terletak pada akun pero
 
 ![TO-BE 3](Gambar/BPMN/TO-BE-3-Koreksi-Penghapusan.png)
 
-Koreksi dibedakan menurut jenisnya. Untuk perubahan, sistem memeriksa hak peran dan penugasan proyek, lalu menyimpan perubahan beserta nilai lama dan nilai baru. Untuk penghapusan, sistem memeriksa bahwa data berada dalam bidang dan proyek yang ditugaskan kepada staf, tanpa memandang siapa pembuat datanya (A7.12). Bila syarat terpenuhi, data dihapus sementara sehingga tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan. Bila kekeliruan penghapusan diketahui, pengawas memilih data terhapus dan memulihkannya (A7.9). Bila masa simpan belum berakhir, sistem mengembalikan data beserta relasinya dan mencatat pemulihan tersebut.
+Koreksi dibedakan menurut jenisnya. Untuk perubahan, sistem memeriksa hak peran dan penugasan proyek. Bila staf berhak, sistem menyimpan perubahan beserta nilai lama dan nilai baru; bila tidak, perubahan ditolak dan penolakan dicatat. Untuk penghapusan, sistem memeriksa bahwa data berada dalam bidang dan proyek yang ditugaskan kepada staf, tanpa memandang siapa pembuat datanya (A7.12). Bila syarat terpenuhi, data dihapus sementara sehingga tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan. Bila kekeliruan penghapusan diketahui, pengawas memilih data terhapus dan memulihkannya (A7.9). Bila masa simpan belum berakhir, sistem mengembalikan data beserta relasinya dan mencatat pemulihan tersebut.
 
 ## 4.5 Aktor, Peran, dan Matriks Hak Akses
 
@@ -248,11 +248,31 @@ Aktor pada diagram *use case* adalah peran pada Tabel 4.5 yang menjalankan fungs
 
 Gambar 4.7 memuat tiga aktor dan tujuh *use case*. Tim teknis mencatat dan memperbarui progres (UC03), sedangkan CS mencatat dan mengubah pembayaran (UC04); keduanya dapat menghapus data dalam bidangnya (UC05). Pengawas mengelola akun staf dan peran (UC01), mengelola penugasan proyek (UC02), memulihkan data terhapus (UC06), dan melihat jejak audit (UC07). Fungsi lama yang tidak tergambar, seperti pengelolaan klaster, unit, kepemilikan, serah terima, dan retensi, tetap berjalan seperti sebelumnya, tetapi dibatasi peran, penugasan, dan pencatatan audit (KF-03, KF-05, KF-06).
 
-### 4.7.2 Skenario *Use Case* Utama
+### 4.7.2 Skenario *Use Case*
 
-Skenario disajikan untuk tiga *use case* yang paling banyak mengubah proses. Skenario *use case* lainnya disusun pada tahap perancangan setiap inkremen.
+Skenario disajikan untuk ketujuh *use case* pada Gambar 4.7, seperti yang ditunjukkan pada Tabel 4.11 sampai Tabel 4.17. Skenario ini menjadi dasar kasus uji dan skenario uji terima pada setiap inkremen.
 
-**Tabel 4.11 Skenario UC03 Catat dan perbarui progres**
+**Tabel 4.11 Skenario UC01 Kelola akun staf dan peran**
+
+| Bagian | Isi |
+|---|---|
+| Aktor | Pengawas |
+| Prasyarat | Aktor masuk dengan akun perorangan berperan pengawas |
+| Alur utama | 1. Aktor membuka daftar akun staf. 2. Aktor membuat akun baru atau memilih akun yang ada, lalu mengisi data dan peran tim teknis atau CS. 3. Sistem memeriksa peran aktor dan kombinasi peran yang ditetapkan. 4. Sistem menyimpan akun dan mencatat audit beserta nilai lama dan nilai baru |
+| Alur alternatif | 2a. Aktor menonaktifkan akun: sistem menolak akun tersebut masuk tanpa menghapus catatan audit atas namanya. 3a. Peran pengawas digabung dengan peran operasional pada akun yang sama: sistem menolak dan mencatat penolakan. 3b. Aktor bukan pengawas: sistem menolak dan mencatat penolakan |
+| Pascakondisi | Setiap staf memiliki akun perorangan dengan satu peran operasional |
+
+**Tabel 4.12 Skenario UC02 Kelola penugasan proyek**
+
+| Bagian | Isi |
+|---|---|
+| Aktor | Pengawas |
+| Prasyarat | Aktor masuk dengan akun perorangan berperan pengawas; akun staf dan proyek sudah tersedia |
+| Alur utama | 1. Aktor memilih proyek, atau membuat proyek baru. 2. Aktor menambah atau mencabut staf yang ditugaskan pada proyek tersebut. 3. Sistem memeriksa peran aktor. 4. Sistem menyimpan penugasan dan mencatat audit |
+| Alur alternatif | 2a. Staf yang dipilih sudah ditugaskan pada proyek lain: penugasan tetap disimpan karena satu staf dapat memegang banyak proyek. 3a. Aktor bukan pengawas: sistem menolak dan mencatat penolakan |
+| Pascakondisi | Staf hanya dapat membuka dan mengubah data pada proyek yang ditugaskan kepadanya |
+
+**Tabel 4.13 Skenario UC03 Catat dan perbarui progres**
 
 | Bagian | Isi |
 |---|---|
@@ -262,7 +282,17 @@ Skenario disajikan untuk tiga *use case* yang paling banyak mengubah proses. Ske
 | Alur alternatif | 3a. Unit berada di proyek yang tidak ditugaskan, atau aktor bukan tim teknis: sistem menolak aksi dan mencatat penolakan. 4a. Pencatatan audit gagal: sistem membatalkan penyimpanan |
 | Pascakondisi | Progres tampil kepada pembeli, dan nilai sebelum perubahan tersimpan di riwayat progres |
 
-**Tabel 4.12 Skenario UC05 Hapus data**
+**Tabel 4.14 Skenario UC04 Catat dan ubah pembayaran**
+
+| Bagian | Isi |
+|---|---|
+| Aktor | CS |
+| Prasyarat | Aktor masuk dengan akun perorangan dan ditugaskan pada proyek unit tersebut; bukti pembayaran sudah dicocokkan bagian keuangan di luar sistem |
+| Alur utama | 1. Aktor memilih kepemilikan unit. 2. Aktor mengisi atau mengubah nominal, tanggal, catatan, dan bukti pembayaran. 3. Sistem memeriksa peran dan penugasan aktor. 4. Sistem menyimpan pembayaran, menghitung ulang total dibayar, lalu mencatat audit beserta nilai lama dan nilai baru |
+| Alur alternatif | 3a. Unit berada di proyek yang tidak ditugaskan, atau aktor bukan CS: sistem menolak aksi dan mencatat penolakan. 4a. Pencatatan audit gagal: sistem membatalkan penyimpanan |
+| Pascakondisi | Pembayaran dan total dibayar tampil kepada pembeli, dan nominal sebelum perubahan dapat ditelusuri |
+
+**Tabel 4.15 Skenario UC05 Hapus data**
 
 | Bagian | Isi |
 |---|---|
@@ -272,7 +302,7 @@ Skenario disajikan untuk tiga *use case* yang paling banyak mengubah proses. Ske
 | Alur alternatif | 2a. Data di luar bidang aktor, misalnya tim teknis menghapus pembayaran: sistem menolak dan mencatat penolakan. 2b. Data berada pada proyek yang tidak ditugaskan: sistem menolak dan mencatat penolakan |
 | Pascakondisi | Data tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan |
 
-**Tabel 4.13 Skenario UC06 Pulihkan data terhapus**
+**Tabel 4.16 Skenario UC06 Pulihkan data terhapus**
 
 | Bagian | Isi |
 |---|---|
@@ -282,20 +312,30 @@ Skenario disajikan untuk tiga *use case* yang paling banyak mengubah proses. Ske
 | Alur alternatif | 2a. Aktor bukan pengawas: sistem menolak dan mencatat penolakan. 3a. Masa simpan berakhir: data tidak dapat dipulihkan |
 | Pascakondisi | Data tampil kembali dengan nilai semula |
 
+**Tabel 4.17 Skenario UC07 Lihat jejak audit**
+
+| Bagian | Isi |
+|---|---|
+| Aktor | Pengawas |
+| Prasyarat | Aktor masuk dengan akun perorangan berperan pengawas |
+| Alur utama | 1. Aktor membuka log aktivitas. 2. Aktor menyaring catatan menurut entitas, pelaku, dan rentang waktu. 3. Sistem menampilkan pelaku, waktu, aksi, serta nilai lama dan nilai baru setiap catatan. 4. Aktor dapat membuka riwayat perubahan progres suatu unit |
+| Alur alternatif | 1a. Aktor bukan pengawas: sistem menolak dan mencatat penolakan. 3a. Aktor mencoba mengubah atau menghapus catatan: aplikasi tidak menyediakan aksi tersebut |
+| Pascakondisi | Setiap perubahan, penghapusan, pemulihan, dan penolakan dapat ditelusuri ke orangnya |
+
 ## 4.8 Pembagian Inkremen dan Matriks Penelusuran Awal
 
-Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang ditunjukkan pada Tabel 4.14. Inkremen pertama dikerjakan lebih dahulu karena jejak audit pada inkremen kedua membutuhkan identitas perorangan.
+Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang ditunjukkan pada Tabel 4.18. Inkremen pertama dikerjakan lebih dahulu karena jejak audit pada inkremen kedua membutuhkan identitas perorangan.
 
-**Tabel 4.14 Pembagian inkremen**
+**Tabel 4.18 Pembagian inkremen**
 
 | Inkremen | Fitur | Kebutuhan | Bergantung pada |
 |---|---|---|---|
-| 1 | Akun per staf dan matriks hak akses; penugasan staf per proyek | KF-01 s.d. KF-05; KNF-05 butir 1 dan 2 | – |
-| 2 | Jejak audit dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-06 s.d. KF-11; KNF-02; KNF-04; KNF-05 butir 3 s.d. 5 | Identitas perorangan (inkremen 1) |
+| 1 | Akun per staf dan matriks hak akses; penugasan staf per proyek | KF-01 s.d. KF-05; KNF-05 (Tabel 4.10 baris 1-2) | – |
+| 2 | Jejak audit dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-06 s.d. KF-11; KNF-02; KNF-04; KNF-05 (Tabel 4.10 baris 3-5) | Identitas perorangan (inkremen 1) |
 
-KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.15 menghubungkan masalah, kebutuhan, dan ukuran perbandingan. Kolom kasus uji diisi pada bab hasil pengujian.
+KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.19 menghubungkan masalah, kebutuhan, dan ukuran perbandingan. Kolom kasus uji diisi pada bab hasil pengujian.
 
-**Tabel 4.15 Matriks penelusuran awal**
+**Tabel 4.19 Matriks penelusuran awal**
 
 | Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.4) | Kasus uji |
 |---|---|---|---|

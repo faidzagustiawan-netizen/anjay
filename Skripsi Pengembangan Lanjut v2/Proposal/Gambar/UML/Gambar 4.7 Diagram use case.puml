@@ -5,13 +5,13 @@ actor "Tim teknis" as TT
 actor "CS" as CS
 actor "Pengawas\n(super admin)" as PG
 rectangle "PodoRukun Track (pengembangan lanjut)" {
-  usecase "Catat dan perbarui progres" as UC03
-  usecase "Catat dan ubah pembayaran" as UC04
-  usecase "Hapus data" as UC05
-  usecase "Kelola akun staf dan peran" as UC01
-  usecase "Kelola penugasan proyek" as UC02
-  usecase "Pulihkan data terhapus" as UC06
-  usecase "Lihat jejak audit" as UC07
+  usecase "UC03\nCatat dan perbarui progres" as UC03
+  usecase "UC04\nCatat dan ubah pembayaran" as UC04
+  usecase "UC05\nHapus data" as UC05
+  usecase "UC01\nKelola akun staf dan peran" as UC01
+  usecase "UC02\nKelola penugasan proyek" as UC02
+  usecase "UC06\nPulihkan data terhapus" as UC06
+  usecase "UC07\nLihat jejak audit" as UC07
 }
 TT -- UC03
 TT -- UC05

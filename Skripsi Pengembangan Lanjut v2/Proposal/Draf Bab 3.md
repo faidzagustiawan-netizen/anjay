@@ -1,6 +1,7 @@
 # BAB 3 METODOLOGI PENELITIAN
 
 <!--
+Draf 6, 4 November 2026: dasar satu narasumber, kolom Tabel 3.4 menjadi kriteria lulus, catatan sifat perbandingan, jadwal inkremen 1 dua minggu.
 Draf 5, 30 Oktober 2026: wawancara lanjutan 26 Oktober (A7.x). Pembatasan hapus data milik sendiri dibatalkan (A7.12); pengawas = super admin (A7.3).
 Draf 4, 29 Oktober 2026. Subbab disusun ulang satu subbab per kotak Gambar 3.1 baru (satu kolom, label umum):
 Identifikasi Masalah = 3.4; Studi Literatur = 3.5; Pengumpulan Data = 3.6; Analisis Kebutuhan = 3.7;
@@ -48,7 +49,7 @@ Studi literatur menelusuri buku, standar, dan artikel jurnal yang berkaitan deng
 
 Data dikumpulkan untuk mengonfirmasi temuan awal dan memperoleh keterangan proses bisnis yang tidak tercatat dalam sistem. Temuan penelaahan dipakai untuk menyusun draf BPMN *as-is* bagi tiga proses kunci, yaitu pelaporan progres, pencatatan pembayaran, serta koreksi dan penghapusan data. Draf matriks hak akses saat ini juga disusun dari kode pembatasan akses. Kedua draf dibawa ke kunjungan pertama untuk dikonfirmasi oleh pengawas PT PodoRukun.
 
-Wawancara dilaksanakan dengan *interview-based discovery* (subbab 2.2.7). Narasumbernya adalah pengawas yang mewakili Perusahaan A, B, dan C karena pengawas mengetahui pembagian tugas pada ketiga perusahaan. Instrumennya adalah lembar konfirmasi pada Lampiran A, yang memuat bagian terstruktur berupa daftar pertanyaan dan kolom catatan untuk keterangan di luar daftar pertanyaan. Alur pelaporan progres dan pencatatan pembayaran ditelusuri dengan arah maju, yaitu dari pekerjaan di lapangan atau bukti pembayaran sampai data tampil kepada pembeli. Pengelompokan pertanyaan beserta dasar penyusunannya ditunjukkan pada Tabel 3.1.
+Wawancara dilaksanakan dengan *interview-based discovery* (subbab 2.2.7). Narasumbernya adalah pengawas yang mewakili Perusahaan A, B, dan C karena pengawas mengetahui pembagian tugas pada ketiga perusahaan. Keterangan satu narasumber ditriangulasi dengan bukti yang tidak bergantung pada ingatan narasumber, yaitu penelaahan basis data dan kode sistem, sesuai anjuran Dumas, et al. (2018) untuk memadukan metode penggalian proses. Keterangan yang tidak dapat dicocokkan dengan bukti sistem diberi tanda dan dilaporkan sebagai keterbatasan. Instrumennya adalah lembar konfirmasi pada Lampiran A, yang memuat bagian terstruktur berupa daftar pertanyaan dan kolom catatan untuk keterangan di luar daftar pertanyaan. Alur pelaporan progres dan pencatatan pembayaran ditelusuri dengan arah maju, yaitu dari pekerjaan di lapangan atau bukti pembayaran sampai data tampil kepada pembeli. Pengelompokan pertanyaan beserta dasar penyusunannya ditunjukkan pada Tabel 3.1.
 
 **Tabel 3.1 Kelompok pertanyaan wawancara kunjungan 1**
 
@@ -59,7 +60,7 @@ Wawancara dilaksanakan dengan *interview-based discovery* (subbab 2.2.7). Narasu
 | A.3 Perubahan dan penghapusan data | Kejadian data berubah atau terhapus, kewenangan menghapus, kebutuhan pemulihan dan masa simpan, pembaca catatan audit, dan penyebab penghapusan cepat | Keadaan pengecualian dan pertanyaan bebas konteks tentang pemahaman persoalan |
 | A.4 Pernyataan atas masalah | Kesesuaian temuan basis data dengan keadaan perusahaan | Konfirmasi temuan berbasis bukti kepada pakar domain |
 | A.5 Konfirmasi kondisi saat ini dan arah perbaikan | Kesesuaian draf BPMN *as-is* dan matriks hak akses saat ini, bidang yang memakai sistem, kewenangan menghapus dan memulihkan, serta pengelola akun | Konfirmasi model dalam daur wawancara dan pertanyaan bebas konteks tentang pemangku kepentingan |
-| A.6 Kesediaan terlibat | Tinjauan daring, kunjungan kedua dan ketiga, serta pemakaian salinan basis data | Kesepakatan pelaksanaan penelitian |
+| A.6 Kesediaan terlibat | Pembahasan rancangan usulan (dilaksanakan sebagai wawancara luring lanjutan, kode A7), kunjungan kedua dan ketiga, serta pemakaian salinan basis data | Kesepakatan pelaksanaan penelitian |
 
 Bagian A.5 diajukan setelah bagian A.1 sampai A.4 agar jawaban narasumber tidak dipengaruhi draf yang dibawa peneliti. Keluaran tahap ini berupa jawaban wawancara, konfirmasi draf *as-is*, arah perbaikan, dan kesediaan perusahaan untuk terlibat pada tahap berikutnya.
 
@@ -137,7 +138,7 @@ Analisis perbandingan menjawab rumusan masalah keempat. Skenario dengan tujuan b
 
 **Tabel 3.4 Definisi ukuran perbandingan**
 
-| Ukuran | Unit pengamatan | Rumus | Bukti | Target sistem baru |
+| Ukuran | Unit pengamatan | Rumus | Bukti | Kriteria lulus |
 |---|---|---|---|---|
 | Keterlacakan tindakan ke orang | Setiap aksi tulis, hapus, dan pulihkan dalam skenario | Persamaan 3.1 | Catatan audit | 100% |
 | Penolakan aksi di luar hak | Kombinasi peran, aksi, dan proyek yang dilarang matriks hak akses dan penugasan | Persamaan 3.2 | Respons sistem, catatan audit | 100% |
@@ -192,7 +193,7 @@ $H_P$ = jumlah penghapusan yang dapat dipulihkan dengan isi dan relasi utuh
 
 $H$ = jumlah seluruh penghapusan dalam skenario yang masih dalam masa simpan
 
-Definisi, rumus, dan target pada Tabel 3.4 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Target sistem baru ditetapkan sebagai kriteria keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.5.
+Definisi, rumus, dan kriteria lulus pada Tabel 3.4 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Kriteria lulus ditetapkan sebagai batas keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.5.
 
 **Tabel 3.5 Dasar penurunan ukuran perbandingan**
 
@@ -212,6 +213,8 @@ Tabel 3.5 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan 
 5. Staf CS menghapus pembayaran secara keliru, lalu data tersebut dipulihkan.
 
 Untuk setiap skenario dicatat tiga hal, yaitu sampai tidaknya kesalahan kepada pembeli, keterlacakan tindakan ke orang beserta nilai lama dan nilai barunya, serta keberhasilan pemulihan data. Data historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan langsung dengan hasil skenario. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji dan tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan.
+
+Nilai rendah sistem lama pada keempat ukuran sudah dapat diperkirakan dari strukturnya, karena akun bersama tidak dapat menunjuk orang dan penghapusan permanen tidak dapat dipulihkan. Oleh karena itu, perbandingan tidak dimaksudkan untuk menunjukkan keunggulan sistem baru, melainkan untuk membuktikan bahwa kemampuan pengendalian yang dirancang benar-benar bekerja pada skenario yang setara, termasuk tidak menolak aksi yang diizinkan.
 
 ## 3.11 Penarikan Kesimpulan
 
@@ -252,11 +255,11 @@ Penelitian dimulai pada awal Oktober 2026 dan menjadwalkan satu kunjungan perusa
 | Bimbingan proposal dan revisi | 13 Oktober - 2 November 2026 |
 | Pengumpulan data: wawancara konfirmasi proses bisnis dan kebutuhan (kunjungan 1) | 21-23 Oktober 2026 |
 | Analisis kebutuhan (Bab 4), termasuk wawancara lanjutan atas rancangan usulan | 23-30 Oktober 2026 |
-| Inkremen 1: akun per staf, matriks hak akses, dan penugasan proyek | 1 minggu |
+| Inkremen 1: akun per staf, matriks hak akses, dan penugasan proyek | 2 minggu setelah analisis kebutuhan |
 | Evaluasi inkremen 1 oleh pengawas (kunjungan 2) | Setelah inkremen 1, menyesuaikan perusahaan |
-| Inkremen 2: jejak audit dan penghapusan yang dapat dipulihkan | 2 minggu |
+| Inkremen 2: jejak audit dan penghapusan yang dapat dipulihkan | 2 minggu setelah evaluasi inkremen 1 |
 | Uji terima per peran (kunjungan 3) | Setelah inkremen 2, menyesuaikan perusahaan |
-| Analisis perbandingan, penulisan Bab 5 dan Bab 6 | 1 minggu setelah uji terima |
+| Analisis perbandingan, penulisan Bab 5 dan Bab 6 | 1-2 minggu setelah uji terima |
 | Penulisan Bab 7 dan perbaikan naskah | Setelah analisis perbandingan |
 
-Tabel 3.7 menunjukkan bahwa inkremen kedua diberi waktu dua minggu karena mencakup jejak audit seluruh entitas yang ditetapkan, riwayat progres, dan pemulihan data. Kunjungan kedua dan ketiga dilaksanakan setelah inkremen yang dievaluasi selesai dan pada tanggal yang disepakati dengan perusahaan.
+Tabel 3.7 menunjukkan bahwa kegiatan setelah analisis kebutuhan dijadwalkan dalam minggu relatif terhadap kegiatan sebelumnya. Setiap inkremen diberi waktu dua minggu, yaitu satu minggu untuk perancangan dan implementasi serta satu minggu untuk pengujian dan perbaikan. Kunjungan kedua dan ketiga dilaksanakan setelah inkremen yang dievaluasi selesai dan pada tanggal yang disepakati dengan perusahaan.
