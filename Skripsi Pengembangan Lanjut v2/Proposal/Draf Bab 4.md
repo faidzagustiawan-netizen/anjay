@@ -244,7 +244,7 @@ Aktor pada diagram *use case* adalah peran pada Tabel 4.5 yang menjalankan fungs
 
 ![Use case](Gambar/UML/Gambar 4.7 Diagram use case.png)
 
-<!-- Sumber: Gambar/UML/Gambar 4.7 Diagram use case.puml. Render ulang dari folder v2: java -jar Alat/plantuml.jar -tpng "Proposal/Gambar/UML/Gambar 4.7 Diagram use case.puml" -->
+<!-- Sumber: Gambar/UML/Gambar 4.7 Diagram use case.drawio (draw.io). Ekspor PNG dengan nama yang sama; lihat Gambar/SUMBER GAMBAR.md. -->
 
 Gambar 4.7 memuat tiga aktor dan tujuh *use case*. Tim teknis mencatat dan memperbarui progres (UC03), sedangkan CS mencatat dan mengubah pembayaran (UC04); keduanya dapat menghapus data dalam bidangnya (UC05). Pengawas mengelola akun staf dan peran (UC01), mengelola penugasan proyek (UC02), memulihkan data terhapus (UC06), dan melihat jejak audit (UC07). Fungsi lama yang tidak tergambar, seperti pengelolaan klaster, unit, kepemilikan, serah terima, dan retensi, tetap berjalan seperti sebelumnya, tetapi dibatasi peran, penugasan, dan pencatatan audit (KF-03, KF-05, KF-06).
 
