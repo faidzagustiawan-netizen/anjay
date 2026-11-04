@@ -333,15 +333,15 @@ Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang dit
 | 1 | Akun per staf dan matriks hak akses; penugasan staf per proyek | KF-01 s.d. KF-05; KNF-05 (Tabel 4.10 baris 1-2) | – |
 | 2 | Jejak audit dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-06 s.d. KF-11; KNF-02; KNF-04; KNF-05 (Tabel 4.10 baris 3-5) | Identitas perorangan (inkremen 1) |
 
-KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.19 menghubungkan masalah, kebutuhan, dan ukuran perbandingan. Kolom kasus uji diisi pada bab hasil pengujian.
+KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.19 menghubungkan masalah, kebutuhan, dan ukuran perbandingan. Matriks ini dilengkapi dengan kode kasus uji pada tahap pengujian setiap inkremen (subbab 3.8.3).
 
 **Tabel 4.19 Matriks penelusuran awal**
 
-| Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.4) | Kasus uji |
-|---|---|---|---|
-| M1 | KF-01 s.d. KF-05, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak | Diisi pada Bab 6 |
-| M2 | KF-06 s.d. KF-11, KNF-02 | Cakupan audit; pemulihan penghapusan | Diisi pada Bab 6 |
-| Integrasi | KNF-03 s.d. KNF-05 | – (kasus uji fungsi lama dan pembandingan migrasi) | Diisi pada Bab 6 |
+| Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.4) |
+|---|---|---|
+| M1 | KF-01 s.d. KF-05, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak |
+| M2 | KF-06 s.d. KF-11, KNF-02 | Cakupan audit; pemulihan penghapusan |
+| Integrasi | KNF-03 s.d. KNF-05 | – (kasus uji fungsi lama dan pembandingan migrasi) |
 
 <!--
 Hal yang perlu dicek: jumlah 20 pasangan pada Tabel 4.8 bila entitas berubah; subbab 1.5 memuat aplikasi pembeli di luar lingkup.
