@@ -1,6 +1,7 @@
 # BAB 3 METODOLOGI PENELITIAN
 
 <!--
+Draf 7, 4 November 2026: alasan platform tidak dipilih ulang (3.8.2); kriteria lulus 100% ditetapkan peneliti, bukan disepakati perusahaan (3.10).
 Draf 6, 4 November 2026: dasar satu narasumber, kolom Tabel 3.4 menjadi kriteria lulus, catatan sifat perbandingan, jadwal inkremen 1 dua minggu.
 Draf 5, 30 Oktober 2026: wawancara lanjutan 26 Oktober (A7.x). Pembatasan hapus data milik sendiri dibatalkan (A7.12); pengawas = super admin (A7.3).
 Draf 4, 29 Oktober 2026. Subbab disusun ulang satu subbab per kotak Gambar 3.1 baru (satu kolom, label umum):
@@ -90,7 +91,7 @@ Rancangan disusun dengan pendekatan berorientasi objek melalui *class diagram* d
 
 ### 3.8.2 Implementasi
 
-Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Integrasi dengan sistem lama dibuktikan dengan menjalankan migrasi skema pada salinan data lama, lalu membandingkan jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sebelum dan sesudah migrasi. Keluaran tahap ini berupa kode yang terpasang di lingkungan uji.
+Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Platform ini tidak dipilih ulang karena kedua fitur dibangun di dalam sistem yang sedang berjalan. Pemeriksaan hak akses dan pencatatan audit harus berada pada layanan dan basis data yang sama dengan data yang dilindunginya, sehingga teknologi lain justru akan memisahkan fitur dari data dan kode lama. Integrasi dengan sistem lama dibuktikan dengan menjalankan migrasi skema pada salinan data lama, lalu membandingkan jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sebelum dan sesudah migrasi. Keluaran tahap ini berupa kode yang terpasang di lingkungan uji.
 
 ### 3.8.3 Pengujian
 
@@ -193,7 +194,7 @@ $H_P$ = jumlah penghapusan yang dapat dipulihkan dengan isi dan relasi utuh
 
 $H$ = jumlah seluruh penghapusan dalam skenario yang masih dalam masa simpan
 
-Definisi, rumus, dan kriteria lulus pada Tabel 3.4 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Kriteria lulus ditetapkan sebagai batas keberhasilan penelitian yang disepakati perusahaan, bukan angka baku yang ditetapkan NIST. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.5.
+Definisi, rumus, dan kriteria lulus pada Tabel 3.4 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Kriteria lulus ditetapkan peneliti sebagai batas keberhasilan penelitian, bukan angka baku yang ditetapkan NIST. Angka 100% dipakai karena setiap unit pengamatan yang tidak memenuhi kriteria berarti kendali yang dirancang tidak bekerja pada kasus tersebut. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.5.
 
 **Tabel 3.5 Dasar penurunan ukuran perbandingan**
 

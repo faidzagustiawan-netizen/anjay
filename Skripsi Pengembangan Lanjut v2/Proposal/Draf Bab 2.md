@@ -1,6 +1,7 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
 <!--
+Draf 7, 4 November 2026: alasan pendekatan berorientasi objek (2.2.10, Pressman 7.1); V(G) sebagai batas atas dan simpul predikat dua sisi keluar atau lebih (2.2.11).
 Draf 6, 4 November 2026: Kim, et al. (2020) dipindah dari pembuka Bab 1 ke 2.2.3; notasi yang tidak dipakai gambar mana pun dibuang
 (intermediate event, parallel gateway, data object, data store; include, extend, generalisasi use case); admin ditegaskan sebagai peran akun.
 Draf 4, 29 Oktober 2026. Struktur 2.1 Penelitian Terdahulu dan 2.2 Landasan Teori (2.2.1-2.2.12); judul subbab
@@ -17,11 +18,16 @@ OMG (2017) 639-640; Joint Task Force (2020) 22, 36, 67, 132; Joint Task Force (2
 30 Oktober 2026: tabel notasi BPMN (OMG 2013 Tabel 7.1 hlm. 26-27), use case (OMG 2017 hlm. 681-686),
 class (hlm. 144, 237, 242-244, 81), sequence (hlm. 614, 619, 625, 637), tujuan UML (hlm. 43), hukum Lehman
 (Pressman pdf hlm. 791) sudah dicek ke PDF.
-PERLU DICEK KE PDF sebelum dikirim: (a) definisi SDLC di McLeod dan Schell; (b) lima aktivitas kerangka proses
-umum di Pressman bab 2; (c) uraian wawancara Dumas (peran domain expert dan process analyst, daur wawancara,
-arah maju dan mundur, bagian terstruktur dan bebas) di bab 5; (d) pertanyaan bebas konteks Gause dan Weinberg
-di Pressman bab 5; (e) white box dan basis path testing di Pressman bab 18; (f) isi white box pada Fedianto (2024);
-(j) Persamaan 2.2 V(G) = P + 1, definisi simpul predikat dan jalur independen di Pressman bab 18; (i) Dumas bab 8.2.3 hlm. 315-316 dan Lampiran A hlm. 501-507 untuk 2.2.9 sudah dicek 30 Oktober 2026; (g) templat use case Cockburn sudah dicek di Pressman (pdf hlm. 165); (h) kode kontrol AC-5 pemisahan tugas di Joint Task Force (2020).
+Dicek ke PDF 4 November 2026 (nomor = halaman PDF): (b) lima aktivitas kerangka proses, Pressman pdf 90;
+(c) domain expert pdf 185, daur dan persetujuan pdf 186, arah maju dan mundur serta bagian terstruktur dan bebas
+pdf 193-194 (tercetak 169-170), Dumas bab 5; (d) tiga kelompok pertanyaan bebas konteks, Pressman pdf 156-157;
+(e) white box pdf 514; (j) V(G) = E - N + 2 dan V(G) = P + 1, simpul predikat "two or more edges", jalur independen,
+V(G) sebagai batas atas, Pressman pdf 516-517; (f) Fedianto hlm. 2 dan 5 (basic path, flowgraph, cyclomatic complexity);
+(h) AC-5 dua langkah, Joint Task Force (2020) pdf 63; terstruktur vs berorientasi objek, Pressman pdf 215 (tercetak 186).
+Sudah dicek 30 Oktober 2026: (i) Dumas bab 8.2.3 hlm. 315-316 dan Lampiran A hlm. 501-507; (g) templat Cockburn (Pressman pdf 165).
+MASIH PERLU DICEK: (a) definisi SDLC di McLeod dan Schell (foto halaman di arsip v1).
+Catatan AC-5 (pdf 63): diskusi kontrol menganjurkan pengelola kendali akses tidak sekaligus mengelola fungsi audit;
+pada penelitian ini pengawas memegang keduanya (Tabel 4.6). Siapkan sebagai keterbatasan.
 Fakta 2.2.1 berasal dari kode sistem (schema.js, folder modules) dan Bab 1, bukan dari pustaka.
 -->
 
@@ -208,7 +214,7 @@ Heuristik hanya menentukan arah perubahan proses, sedangkan bentuk kendali yang 
 
 *Unified Modeling Language* (UML) adalah bahasa pemodelan standar dari Object Management Group yang bertujuan menyediakan alat bagi arsitek sistem, perekayasa perangkat lunak, dan pengembang untuk analisis, perancangan, dan implementasi sistem berbasis perangkat lunak, serta untuk pemodelan proses bisnis (Object Management Group, 2017). Diagram UML dibedakan menjadi diagram struktur, yang menggambarkan bagian statis sistem, dan diagram perilaku, yang menggambarkan perilaku dinamis sistem.
 
-Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Penelitian ini memakai pendekatan berorientasi objek dengan UML melalui empat model berikut. *Use case diagram* dan *use case scenario* dipakai pada analisis kebutuhan, sedangkan *class diagram* dan *sequence diagram* dipakai pada perancangan.
+Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Pendekatan terstruktur memodelkan data dan proses yang mengubah data sebagai dua hal terpisah serta menitikberatkan aliran data antarproses, sedangkan pendekatan berorientasi objek memodelkan kelas beserta kerja sama antarkelas (Pressman, 2010). Penelitian ini memakai pendekatan berorientasi objek karena kedua fitur berpusat pada objek dan hubungannya, yaitu pengguna, peran, penugasan proyek, dan catatan audit, yang harus dihubungkan dengan objek yang sudah ada, seperti progres dan pembayaran. Pertanyaan yang dijawab rancangan juga bukan cara data mengalir, melainkan siapa yang boleh menjalankan aksi atas suatu objek dan bagaimana aksi tersebut tercatat. Pendekatan ini dituangkan dengan UML melalui empat model berikut. *Use case diagram* dan *use case scenario* dipakai pada analisis kebutuhan, sedangkan *class diagram* dan *sequence diagram* dipakai pada perancangan.
 
 #### 2.2.10.1 *Use Case Diagram*
 
@@ -303,9 +309,9 @@ $E$ = jumlah sisi (*edge*), yaitu garis alir yang menghubungkan dua simpul
 
 $N$ = jumlah simpul (*node*), yaitu satu atau beberapa pernyataan program yang dijalankan berurutan
 
-$P$ = jumlah simpul predikat, yaitu simpul yang memuat kondisi dan memiliki dua sisi keluar
+$P$ = jumlah simpul predikat, yaitu simpul yang memuat kondisi dan memiliki dua sisi keluar atau lebih
 
-Nilai $V(G)$ menunjukkan jumlah jalur independen, yaitu jalur yang melewati sedikitnya satu sisi yang belum dilewati jalur lain. Setiap jalur independen membutuhkan satu kasus uji, dan kedua persamaan menghasilkan nilai yang sama sehingga salah satunya dapat dipakai untuk memeriksa hasil yang lain (Pressman, 2010).
+Nilai $V(G)$ menunjukkan batas atas jumlah jalur independen pada himpunan jalur dasar. Jalur independen adalah jalur yang melewati sedikitnya satu sisi yang belum dilewati jalur lain. Setiap jalur independen membutuhkan satu kasus uji, dan kedua persamaan menghasilkan nilai yang sama sehingga salah satunya dapat dipakai untuk memeriksa hasil yang lain (Pressman, 2010).
 
 ### 2.2.12 *Black Box Testing*
 
