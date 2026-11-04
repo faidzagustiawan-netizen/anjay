@@ -31,7 +31,7 @@ LEMBAR_LANJUTAN = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara La
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
 GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
 
-JUDUL = 'PENGEMBANGAN LANJUT PENGENDALIAN AKSES DAN JEJAK AUDIT SISTEM INFORMASI PROGRES KONSTRUKSI PT PODORUKUN MENGGUNAKAN METODE INCREMENTAL'
+JUDUL = 'PENGEMBANGAN LANJUT MODUL PENGELOLAAN LOG AKTIVITAS PADA SISTEM INFORMASI PROGRES KONSTRUKSI PT PODORUKUN MENGGUNAKAN METODE INCREMENTAL'
 TEXT_WIDTH = 8153  # dxa, lebar teks template (A4, margin kiri 4 cm, kanan 3 cm)
 LAMPIRAN_B = os.path.join(ROOT, 'Proposal', 'Lampiran B Ringkasan Temuan Awal.md')
 

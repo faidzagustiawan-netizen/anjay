@@ -16,7 +16,7 @@ Singkatan aksi: **B** baca, **T** tulis (buat, ubah, hapus), **–** tidak boleh
 | Jadwal pembangunan, serah terima, retensi | B | B | B | T | B; menanggapi serah terima | `timeline`, `handover`, `retention.routes.js` |
 | Akun pembeli | T | B | B | T | – | `user.routes.js`, `user.service.js` |
 | Akun staf dan peran | T | B | B | – (hanya super_admin) | – | `user.service.js` (`assertCanManageStaff`) |
-| Catatan audit | B | B | B | B | – | `audit.routes.js:50, 72` |
+| Catatan log aktivitas | B | B | B | B | – | `audit.routes.js:50, 72` |
 | Perusahaan, banner | T | B | B | B | – | `company.routes.js`, `banners.routes.js` |
 
 Cakupan data: `admin` dan `direksi` dibatasi per perusahaan; `super_admin` dan `owner` lintas perusahaan (`scopes.js`). Tidak ada pembatasan per proyek dan tidak ada pembatasan per bidang.

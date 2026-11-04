@@ -29,8 +29,11 @@ Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi kepu
   - **Hasil pengembangan hanya untuk skripsi, tidak dipakai perusahaan di produksi** (7 Oktober 2026). Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (staging) dengan salinan basis data teranonimkan. Keputusan penerapan ke produksi di luar lingkup.
   - Keterangan awal penulis (7 Oktober 2026, belum resmi): satu akun admin bisa dipakai lebih dari 5 orang lintas bidang; tidak ada pemeriksaan progres sebelum terbit; tidak ada laporan data terhapus/salah ubah (M3 ditulis sebagai risiko pengendalian, bukan keluhan); uji terima dan demo per inkremen "perlu diusahakan"; salinan basis data boleh dipakai. Dikonfirmasi resmi lewat `Kunjungan Perusahaan/Lembar Konfirmasi Perusahaan.md`. Bila F3 tidak dikehendaki perusahaan (B2), F3 dikeluarkan.
 
-## Judul kerja (7 Oktober 2026)
+## Judul kerja (diganti 4 November 2026, revisi dosen pembimbing)
 
+**Pengembangan Lanjut Modul Pengelolaan Log Aktivitas pada Sistem Informasi Progres Konstruksi PT PodoRukun Menggunakan Metode Incremental.** Dosen tidak setuju istilah "audit" (pakai "log aktivitas") dan "integrasi" untuk pengembangan satu sistem. Akun per staf, hak akses, dan penugasan proyek tetap dikembangkan sebagai prasyarat log aktivitas (dua masalah tetap). RM menjadi tiga: (1) bagaimana modul dikembangkan agar setiap perubahan/penghapusan tercatat atas nama staf beserta nilai lama-baru; (2) tingkat penerimaan pengguna dari uji terima; (3) sejauh mana kemampuan menelusuri dan memulihkan meningkat dibanding sistem lama. RM analisis kebutuhan dihapus (cukup di Bab 3).
+
+Judul sebelumnya:
 **Pengembangan Lanjut Pengendalian Akses dan Jejak Audit Sistem Informasi Progres Konstruksi PT PodoRukun Menggunakan Metode Incremental** (16 kata; diganti 29 Oktober 2026, sebelumnya "Pengembangan Lanjut Fitur Pengendalian Akses dan Jejak Audit pada Sistem Informasi PT PodoRukun"). Lingkup seluruh sistem, karena pembatasan akses dan jejak audit berlaku di semua modul. F3 verifikasi progres diposisikan sebagai pemisahan tugas dinamis di dalam pengendalian akses. Berbeda dari judul bahan bimbingan; sampaikan ke Pak Mahrus.
 
 ## Tenggat
