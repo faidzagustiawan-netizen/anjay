@@ -98,7 +98,7 @@ Kelima skenario disusun dari pola kesalahan yang ditemukan di basis data:
 
 ### Keterbatasan (akui sebelum ditanya)
 
-- Pengujian berlangsung di lingkungan uji, bukan sistem produksi (Batasan 1.5 no. 1). Karena itu tidak ada data "sesudah" dari pemakaian nyata.
+- Pengujian berlangsung di lingkungan uji, bukan sistem produksi (Batasan 1.5 no. 2). Karena itu tidak ada data "sesudah" dari pemakaian nyata.
 - Skenario disusun peneliti. Untuk mengurangi bias, skenario diturunkan dari pola kesalahan di basis data.
 - Sistem lama tidak punya aksi persetujuan, sehingga diuji dengan tindakan yang setara secara bisnis, yaitu menyimpan langsung.
 - Persetujuan yang tercatat belum menjamin isi progres benar-benar diperiksa.

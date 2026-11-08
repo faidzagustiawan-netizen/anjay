@@ -35,6 +35,22 @@ def main(names):
             }""", xml)
             pp = b.new_page(device_scale_factor=2)
             pp.set_content("<html><body style='margin:0;background:#fff'>" + svg + "</body></html>")
+            # Istilah asing "log" dicetak miring sesuai naskah.
+            pp.evaluate(r"""() => {
+                const NS = 'http://www.w3.org/2000/svg';
+                document.querySelectorAll('svg tspan').forEach(t => {
+                    if (t.children.length || !/\blog\b/i.test(t.textContent)) return;
+                    const parts = t.textContent.split(/(\blog\b)/i);
+                    t.textContent = '';
+                    parts.forEach(s => {
+                        if (!s) return;
+                        const n = document.createElementNS(NS, 'tspan');
+                        n.textContent = s;
+                        if (/^log$/i.test(s)) n.setAttribute('font-style', 'italic');
+                        t.appendChild(n);
+                    });
+                });
+            }""")
             pp.query_selector("svg").screenshot(path=os.path.join(BPMN_DIR, nama + ".png"))
             pp.close()
             print("png:", nama)

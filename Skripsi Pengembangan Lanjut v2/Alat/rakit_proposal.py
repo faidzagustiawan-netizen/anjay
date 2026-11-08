@@ -38,10 +38,12 @@ LAMPIRAN_B = os.path.join(ROOT, 'Proposal', 'Lampiran B Ringkasan Temuan Awal.md
 # Kunci .bib yang disitasi di Bab 1-4 beserta penanda teksnya, untuk memeriksa bahwa semuanya memang muncul.
 DISITASI = {
     'majid2026': 'Majid', 'herdiansah2025': 'Herdiansah', 'wanita2023': 'Wanita', 'suharso2026': 'Suharso',
-    'mary2025': 'Mary dan Febriyani', 'asrofi2026': 'Asrofi', 'yuricha2023': 'Yuricha',
-    'wantah2026': 'Wantah', 'dewi2026': 'Dewi dan Asmunin', 'regueiro2021': 'Regueiro', 'fedianto2024': 'Fedianto',
+    'yuricha2023': 'Yuricha', 'regueiro2021': 'Regueiro', 'fedianto2024': 'Fedianto',
     'ayu2024': 'Ayu, et al.', 'putri2025': 'Putri, Afriansyah', 'sulaiman2025': 'Sulaiman', 'aprilisa2024': 'Aprilisa',
-    'kim2020': 'Kim, et al., 2020', 'moh2024': 'Moh, et al.', 'anas2024': 'Anas', 'nist2020': 'Joint Task Force',
+    'kim2020': 'Kim, et al., 2020', 'kim2025': 'Kim, et al. (2025)', 'groll2025': 'Groll, Fuchs dan Pernul',
+    'song2019': 'Song, et al.', 'renaud2024': 'Renaud', 'padayachee2016': 'Padayachee', 'ullah2024': 'Ullah',
+    'adlermilstein2020': 'Adler-Milstein', 'marcoperez2026': 'Marco-Pérez', 'ayalarivera2024': 'Ayala-Rivera',
+    'peffers2007': 'Peffers', 'venable2016': 'Venable', 'moh2024': 'Moh, et al.', 'anas2024': 'Anas', 'nist2020': 'Joint Task Force',
     'owasp2021': 'OWASP Foundation', 'kuhrmann2019': 'Kuhrmann', 'pressman2010': 'Pressman', 'mcleod2007': 'McLeod',
     'dumas2018': 'Dumas', 'braun2006': 'Braun dan Clarke', 'omg2013': 'Object Management Group, 2013', 'omg2017': 'Object Management Group, 2017',
     'istqb2019': 'ISTQB', 'nist53a2022': 'SP 800-53A',

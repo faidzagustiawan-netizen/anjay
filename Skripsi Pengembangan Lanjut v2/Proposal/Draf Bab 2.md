@@ -1,6 +1,8 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
 <!--
+Draf 11, 8 November 2026: 2.1 diganti seluruhnya (disusun per keputusan rancangan, sumber internasional; lihat komentar 2.1).
+Mary, Asrofi, Wantah, Dewi dikeluarkan dari 2.1 dan Daftar Referensi.
 Draf 10, 8 November 2026: penugasan staf per proyek dikeluarkan (Tabel 2.1 baris Majid dan penelitian ini, 2.1, 2.2.3, 2.2.10).
 Draf 9, 8 November 2026: 2.2.7 ditambah analisis tematik (Braun dan Clarke, 2006, hlm. 79, 82, 83-84, 87)
 sebagai teknik analisis data wawancara untuk RM 1 (kondisi dan faktor penyebab).
@@ -30,7 +32,7 @@ V(G) sebagai batas atas, Pressman pdf 516-517; (f) Fedianto hlm. 2 dan 5 (basic 
 (h) AC-5 dua langkah, Joint Task Force (2020) pdf 63; terstruktur vs berorientasi objek, Pressman pdf 215 (tercetak 186).
 Sudah dicek 30 Oktober 2026: (i) Dumas bab 8.2.3 hlm. 315-316 dan Lampiran A hlm. 501-507; (g) templat Cockburn (Pressman pdf 165).
 MASIH PERLU DICEK: (a) definisi SDLC di McLeod dan Schell (foto halaman di arsip v1).
-Catatan AC-5 (pdf 63): diskusi kontrol menganjurkan pengelola kendali akses tidak sekaligus mengelola fungsi log aktivitas;
+Catatan AC-5 (pdf 63): diskusi kontrol menganjurkan pengelola kendali akses tidak sekaligus mengelola fungsi *log* aktivitas;
 pada penelitian ini pengawas memegang keduanya (Tabel 4.7). Siapkan sebagai keterbatasan.
 Fakta 2.2.1 berasal dari kode sistem (schema.js, folder modules) dan Bab 1, bukan dari pustaka.
 -->
@@ -40,56 +42,99 @@ Bab ini memuat penelitian terdahulu dan landasan teori yang dipakai pada analisi
 ## 2.1 Penelitian Terdahulu
 
 <!--
-Draf 5, 30 Oktober 2026: 2.1 ditulis ulang setelah kesembilan artikel dibaca ulang dari PDF.
-Ginting, et al. (2024) dikeluarkan karena berupa cetak biru jasa bangun rumah dan semula dipakai untuk masalah verifikasi
-yang sudah dikeluarkan dari lingkup; diganti Wanita, et al. (2023) yang sudah disitir di 1.1.
-Dasar setiap klaim (halaman untuk pengecekan): Wanita 4 aktor; Herdiansah hlm. 457 (PIECES Control), 458 (admin tambah,
-ubah, hapus dengan konfirmasi); Majid hlm. 1147 (mandor hanya unit tugasnya), 1149 (riwayat laporan), 1150 (butir UAT
-"laporan dapat diperbaiki sebelum verifikasi"), 1152 (keterbatasan dan saran tanpa log aktivitas); Suharso bagian
-JWT dan saran pengujian keamanan; Mary bagian 3.7 Error Handling Review butir C (logging), 3.9 (5,38 menjadi 8,56);
-Asrofi hlm. 91 (uji per peran, peran statis, "access control alone does not guarantee"); Wantah hlm. 304-305
-(keputusan tercatat beserta penanggung jawab; saran log aktivitas); Dewi Gambar 23 (isi log aktivitas, dipantau owner).
+Usulan pengganti 2.1, 8 November 2026 (revisi 3: sumber utama 2021 ke atas). Belum dipasang ke Draf Bab 2.
+Prinsip: setiap keputusan rancangan didukung penelitian bereputasi. Sumber utama terbit 2021 ke atas
+(Parameter Penilaian Ujian v2, Kriteria 1: literatur 5 tahun terakhir); sumber lama hanya pendamping
+karena datanya belum tergantikan. Komposisi: 9 dari 12 sumber terbit 2021 ke atas.
+Penelitian berobjek perumahan (Majid, Herdiansah) hanya disebut di paragraf celah sebagai konteks objek.
+
+DASAR SETIAP KLAIM (semua sudah dicek ke PDF di Referensi/PDF; nomor = halaman tercetak):
+- Song, et al. (2019), Proc. ACM HCI 3(CSCW) art. 83. [pendamping] Survei N = 98 (83:5) dan N = 288 (83:14).
+  83:9-83:10: semua aksi melekat pada satu akun sehingga sulit membedakan siapa melakukan apa; contoh P8:
+  informasi keliru dimasukkan ke akun keuangan dan pelakunya tidak dapat dipastikan. 83:11: kesalahan kecil,
+  termasuk menghapus berkas orang lain tanpa sengaja, sulit dideteksi dan dibatalkan.
+- Moh, et al. (2024), SOUPS, hlm. 219-220 (sudah dicek sesi sebelumnya).
+- Groll, Fuchs dan Pernul (2025), ACM Computing Surveys 57(7) art. 180. 180:1: pemisahan tugas mencegah kecurangan;
+  180:2: pemisahan tugas juga mencegah pengguna membuat kesalahan proses dan melanggar kebijakan.
+- Kim, et al. (2025), International Journal of Accounting Information Systems 56: 100725. hlm. 1: pengendalian
+  membantu mencegah, mendeteksi, dan menanggapi kesalahan atau kecurangan; pemisahan tugas menurut AICPA.
+  hlm. 3: peran adalah sekumpulan hak (privilege). JANGAN pakai hlm. 2 (peluang naik seiring besar organisasi),
+  karena PodoRukun kecil.
+- Renaud, et al. (2024), Information & Management 61: 103877. hlm. 1: orang dalam menyebabkan pelanggaran
+  secara tidak sengaja maupun sengaja. hlm. 4: survei 154 eksekutif (C-suite). hlm. 10 (C2 fallible): manusia
+  pasti berbuat salah (slip, misalnya menekan tombol yang salah; lapse), dan pelatihan tidak akan pernah
+  mencegahnya. hlm. 11: hak akses minimum sebagai pertahanan terbaik; tindakan teknis pengendalian akses
+  penting; strategi untuk mencegah (sebelum) atau meredam dan memulihkan (sesudah).
+- Padayachee (2016), DSS 92: 47-56. [pendamping] Delphi, 23 pakar (hlm. 50). Tabel 1 hlm. 51: least privilege
+  91%, pemisahan tugas 73%, kendali akses lebih rinci 73%, RBAC 64%. CATATAN: pemantauan 36% dan audit trail
+  tamperproof 9% pada kategori "increase the risk" (hlm. 52); jangan klaim log sebagai penangkal.
+- Ullah, et al. (2024), Heliyon 10: e34407. hlm. 1: tanpa jejak audit akses muncul celah akuntabilitas, perubahan
+  data tanpa izin terjadi tanpa terdeteksi; sistem rentan penyalahgunaan yang disengaja maupun tidak; pengguna
+  dapat mengubah atau menghapus data tanpa dapat ditelusuri ke pengubahnya (hlm. 1-2). hlm. 2: perlu dicatat
+  siapa, peran, kapan, aksi apa, termasuk penambahan, pengeditan, koreksi, dan penghapusan. HANYA bagian masalah
+  yang dipakai; solusi blockchain dan studi kasus fiktif (hlm. 2) tidak disitir.
+- Adler-Milstein, et al. (2020), J. Biomedical Informatics 101: 103343. [pendamping] hlm. 1: log mencatat siapa,
+  aksi apa, kapan. hlm. 2: standar log sempit sehingga isi log berbeda antarsistem.
+- Marco-Pérez, et al. (2026), ACM Computing Surveys 58(7) art. 174 (terbitan Jan 2026). 174:1: metafora tempat
+  sampah. 174:4-174:5: penghapusan logis menandai data tidak berlaku, tetapi data masih tersimpan dan dapat
+  dipulihkan.
+- Ayala-Rivera, Portillo-Dominguez dan Pasquale (2024), Journal of Systems and Software 216: 112144. hlm. 1: regulasi pelindungan data
+  menuntut organisasi mengembangkan sistem yang ada agar memuat kendali teknis; pelanggaran data pribadi mencakup
+  perusakan, kehilangan, atau perubahan yang tidak disengaja. hlm. 2: pendekatan SoCo menyisipkan kendali pada
+  diagram sekuens tahap perancangan; dievaluasi pada FenixEdu, 285 alur data. hlm. 7 (Tabel 2): kendali Logging
+  untuk perubahan data, operasi sensitif, kegagalan akses; contoh mencatat semua perubahan pengguna pada data
+  mahasiswa. hlm. 8 (Tabel 3): RBAC dan kebijakan masa simpan. hlm. 13 (Tabel 4): kurang akuntabilitas diatasi
+  database auditing; akses tanpa izin diatasi RBAC.
+
+DIKELUARKAN pada revisi 3 (diganti sumber 2021+): Boxwala 2011 (diganti Renaud, Groll, Kim), King dan Williams
+2012 (diganti Ullah), da Cruz 2003 (diganti Ayala-Rivera). Wang 2019 sudah dikeluarkan sejak revisi 2.
+
+KUARTIL: cek manual di scimagojr.com sebelum menyebut "Q1" saat bimbingan. Heliyon perlu dicek khusus
+(jurnal akses terbuka multidisiplin). Proc. ACM HCI dan SOUPS: prosiding.
+
+CELAH SUMBER YANG MASIH TERBUKA:
+- Nilai lama dan nilai baru pada catatan log belum didukung langsung. Dasar terdekat: Ullah hlm. 2 (perubahan
+  data harus dicatat) dan Ayala-Rivera hlm. 7 (mencatat semua perubahan pada data), ditambah NIST AU-3 di 2.2.4.
 -->
 
-Penelitian terdahulu ditelaah untuk tiga keperluan, yaitu menunjukkan bahwa masalah pada PodoRukun Track juga muncul pada sistem sejenis, menemukan bagian yang belum dikerjakan penelitian sebelumnya, dan mengambil pola rancangan serta pengujian yang dapat dipakai. Delapan penelitian dibagi menjadi dua kelompok. Kelompok A berobjek pembangunan perumahan, sedangkan kelompok B berasal dari bidang lain yang sudah menerapkan kendali akses berbasis peran atau pencatatan aktivitas. Ringkasan dan kegunaan setiap penelitian ditunjukkan pada Tabel 2.1.
+Penelitian terdahulu ditelaah untuk menguji setiap keputusan rancangan modul pengelolaan aktivitas pengguna, yaitu akun per staf, pembatasan fitur per peran, *log* aktivitas, pemulihan data terhapus, dan pengembangan pada sistem yang sudah berjalan. Setiap keputusan didukung penelitian yang menunjukkan bahwa masalah serupa terjadi di organisasi lain beserta pengendalian yang dipakai untuk mengatasinya. Ringkasan penelitian dan implikasinya ditunjukkan pada Tabel 2.1.
 
-**Tabel 2.1 Perbandingan penelitian terdahulu**
+**Tabel 2.1 Penelitian terdahulu sebagai dasar keputusan rancangan**
 
-| Penelitian | Objek dan jenis sistem | Kendali akses | Catatan perubahan | Kegunaan bagi penelitian ini |
+| Keputusan rancangan | Penelitian | Objek dan metode | Temuan yang dipakai | Implikasi bagi penelitian ini |
 |---|---|---|---|---|
-| *Kelompok A: objek pembangunan perumahan* | | | | |
-| Wanita, et al. (2023) | Pemantauan progres Perumahan Rachita Garden; baru | Empat peran: pimpinan, admin, staf konstruksi, mandor | - | Bukti bahwa pelaporan progres perumahan sebelumnya berjalan melalui aplikasi pesan |
-| Herdiansah, et al. (2025) | Pemantauan unit rumah Perumahan Griya Harmoni Cibugel; baru | Satu peran admin proyek mengelola seluruh data | - | Bukti pola satu peran admin yang memegang hak tambah, ubah, dan hapus |
-| Majid, Santoso dan Siswanto (2026) | Pemantauan pembangunan PT Rahayu Lestari Sejahtera; baru | Tiga peran; mandor hanya melihat unit tugasnya | Riwayat laporan; nilai sebelum perbaikan tidak dibahas | Pembanding terdekat; pola pembagian hak akses per peran |
-| Suharso dan Rahman (2026) | Penjualan dan konstruksi Perumahan Citrayasa; baru | Autentikasi token; hak per peran tidak dirinci | - | Preseden model *incremental* per modul beserta *black box* dan UAT |
-| *Kelompok B: pola pengendalian dari bidang lain* | | | | |
-| Mary dan Febriyani (2025) | *Website* Sekolah XYZ; **berjalan** | RBAC dan pembatasan laju permintaan | Tindakan admin belum dicatat | Pola penilaian sebelum dan sesudah pada sistem berjalan; bukti RBAC belum mencakup penelusuran tindakan |
-| Asrofi, Kasmawi dan Ristra (2026) | Sistem informasi masjid; baru | Empat peran, diuji per peran | - | Pola kasus uji akses per peran |
-| Wantah, et al. (2026) | Pengadaan barang Unit Karya YPAC Jakarta; baru | Tiga peran | Hanya keputusan persetujuan; *log* aktivitas disarankan untuk penelitian lanjut | Bukti bahwa riwayat satu proses belum mencakup aktivitas lain |
-| Dewi dan Asmunin (2026) | Pencatatan transaksi Agen BRILink; baru | Dua peran: *owner* dan karyawan | *Log* aktivitas berisi pengguna, waktu, jenis aktivitas, dan detail perubahan; dipantau *owner* | Pola isi catatan log aktivitas dan pembatasan pembacanya |
-| **Penelitian ini** | **PodoRukun Track; berjalan** | **Akun per staf; hak per peran** | **Nilai lama dan nilai baru; penghapusan dapat dipulihkan** | |
+| Akun per staf | Moh, et al. (2024) | 300 responden; survei | Banyak sistem dirancang dengan anggapan satu akun dipakai satu orang, padahal berbagi akun lazim | Akun per staf harus tetap mudah dipakai agar staf tidak kembali berbagi akun |
+| | Song, et al. (2019) | Pekerja di berbagai tempat kerja; dua survei (98 dan 288 responden) | Semua aksi pada akun bersama melekat pada satu akun sehingga pelaku kesalahan input tidak dapat dipastikan | Akun admin bersama diganti akun per staf |
+| Pembatasan fitur per peran | Renaud, et al. (2024) | Tinjauan literatur ancaman orang dalam dan survei 154 eksekutif | Kesalahan manusia, seperti menekan tombol yang salah, tidak dapat dicegah dengan pelatihan; hak akses minimum dan pengendalian akses secara teknis menjadi pertahanan utama | Pembatasan dilakukan di sistem, bukan hanya lewat aturan kerja |
+| | Groll, Fuchs dan Pernul (2025); Kim, et al. (2025) | Tinjauan pemisahan tugas pada keamanan informasi dan sistem akuntansi | Pemisahan tugas dan pembagian hak per peran mencegah kecurangan sekaligus kesalahan proses | Hak setiap peran dibatasi pada fitur bidangnya |
+| | Padayachee (2016) | 23 pakar keamanan informasi; teknik Delphi | Hak akses minimum dinilai paling efektif (91%), disusul pemisahan tugas (73%) dan kendali akses berbasis peran (64%) | Urutan prioritas pengendalian mengikuti penilaian pakar |
+| *Log* aktivitas | Ullah, et al. (2024) | Sistem rekam medis elektronik; perancangan dan evaluasi jejak audit akses | Tanpa jejak audit, perubahan dan penghapusan data tidak dapat ditelusuri ke pelakunya; catatan perlu memuat pelaku, peran, waktu, dan aksi | Setiap perubahan dan penghapusan data dicatat beserta pelakunya |
+| | Adler-Milstein, et al. (2020) | Kajian pemanfaatan *log* rekam medis elektronik | Isi *log* berbeda antarsistem karena standarnya sempit | Isi catatan ditetapkan sejak analisis kebutuhan |
+| Pemulihan data terhapus | Marco-Pérez, et al. (2026) | Tinjauan istilah dan teknologi penghapusan data | Penghapusan logis menandai data tidak berlaku tanpa memusnahkannya sehingga data masih dapat dipulihkan | Penghapusan progres, foto, dan pembayaran diubah menjadi penghapusan logis selama masa simpan |
+| | Song, et al. (2019) | Lihat di atas | Pada akun bersama, kesalahan seperti menghapus berkas orang lain sulit dideteksi dan dibatalkan | Penghapusan perlu dapat ditelusuri dan dibatalkan |
+| Pengembangan pada sistem berjalan | Ayala-Rivera, Portillo-Dominguez dan Pasquale (2024) | Aplikasi akademik sumber terbuka (285 alur data); studi kasus | Kendali *logging*, kendali akses berbasis peran, dan kebijakan masa simpan dapat disisipkan ke rancangan sistem yang sudah ada | Modul ditambahkan ke PodoRukun Track yang sudah berjalan, dirancang lewat diagram sekuens |
 
-Keterangan: tanda - berarti hal tersebut tidak dibahas dalam artikelnya.
+Keputusan pertama adalah mengganti akun admin bersama dengan akun per staf. Moh, et al. (2024) mencatat bahwa banyak sistem dirancang dengan anggapan satu akun dipakai satu orang, padahal berbagi akun lazim terjadi. Song, et al. (2019) menunjukkan akibatnya: semua aksi pada akun bersama melekat pada satu akun, sehingga pelaku suatu aksi sulit dibedakan. Salah satu responden melaporkan informasi keliru yang dimasukkan ke akun keuangan tanpa dapat dipastikan siapa pelakunya. Kedua penelitian menunjukkan bahwa masalah akun admin bersama pada PodoRukun Track juga terjadi di organisasi lain, dan bahwa akun per staf perlu tetap mudah dipakai agar staf tidak kembali berbagi akun.
 
-Kelompok A memperlihatkan bahwa sistem pemantauan pembangunan perumahan umumnya dibangun untuk menggantikan pelaporan manual atau pelaporan melalui aplikasi pesan (Wanita, et al., 2023; Herdiansah, et al., 2025). Persoalan yang diselesaikan adalah tersedianya data progres secara terpusat, sedangkan siapa yang mengubah data belum menjadi perhatian. Pada sistem Herdiansah, et al. (2025), admin proyek menambah, mengubah, dan menghapus seluruh data penjadwalan dan progres. Pengamanan penghapusan pada sistem tersebut hanya berupa pesan konfirmasi. Padahal, analisis pada penelitian tersebut mencatat lemahnya kontrol terhadap data laporan. Pola satu peran admin ini sama dengan keadaan PodoRukun Track saat ini, yaitu satu peran admin memegang hak ubah dan hapus pada semua modul.
+Keputusan kedua adalah membatasi fitur yang dapat dipakai setiap peran. Renaud, et al. (2024) menjelaskan bahwa manusia pasti berbuat salah, misalnya menekan tombol yang salah, dan pelatihan tidak akan pernah sepenuhnya mencegahnya. Karena itu, hak akses minimum dan pengendalian akses secara teknis menjadi pertahanan utama. Groll, Fuchs dan Pernul (2025) dan Kim, et al. (2025) menambahkan bahwa pemisahan tugas dan pembagian hak per peran tidak hanya mencegah kecurangan, tetapi juga kesalahan proses. Penilaian pakar dalam Padayachee (2016) sejalan dengan temuan tersebut: hak akses minimum dinilai paling efektif, disusul pemisahan tugas dan kendali akses berbasis peran. Pada PodoRukun Track, masalah yang dilaporkan berupa kesalahan input dan penghapusan, bukan kecurangan. Karena itu, hak setiap peran dibatasi pada fitur bidangnya melalui sistem, bukan hanya melalui aturan kerja.
 
-Majid, Santoso dan Siswanto (2026) merupakan pembanding terdekat. Penelitian tersebut membagi hak akses mandor, staf konstruksi, dan pimpinan, membatasi mandor pada unit rumah yang menjadi tanggung jawabnya, dan menyediakan riwayat laporan yang dapat dicari per proyek, mandor, dan status. Pembagian hak per peran tersebut menjadi pembanding pembatasan aksi per peran pada penelitian ini. Namun, laporan masih dapat diperbaiki sebelum diverifikasi, dan artikel tidak menjelaskan apakah nilai sebelum perbaikan disimpan. Riwayat yang tersedia berupa daftar laporan, bukan catatan perubahan. Bagian keterbatasan dan saran penelitian tersebut juga tidak menyinggung log aktivitas. Dari kelompok yang sama, Suharso dan Rahman (2026) dipakai sebagai preseden model *incremental* pada sistem perumahan, yaitu pembagian inkremen per modul dengan pengujian *black box* teknik *equivalence partitioning* dan UAT. Hak akses pada penelitian tersebut hanya dijelaskan sebatas autentikasi token.
+Keputusan ketiga adalah mencatat setiap perubahan dan penghapusan data dalam *log* aktivitas. Ullah, et al. (2024) menunjukkan bahwa tanpa jejak audit, pengguna dapat mengubah atau menghapus data tanpa dapat ditelusuri ke pelakunya, baik disengaja maupun tidak. Catatan yang dibutuhkan mencakup pelaku, perannya, waktu, dan aksi yang dilakukan, termasuk penambahan, pengeditan, dan penghapusan. Adler-Milstein, et al. (2020) mencatat bahwa standar isi *log* masih sempit, sehingga isi *log* berbeda antarsistem. Karena itu, isi catatan *log* aktivitas pada penelitian ini ditetapkan sejak analisis kebutuhan.
 
-Kelompok B menunjukkan bahwa kendali akses dan pencatatan aktivitas saling membutuhkan. Di antara delapan penelitian pada Tabel 2.1, Mary dan Febriyani (2025) merupakan satu-satunya penelitian yang memperkuat sistem yang sudah berjalan. Penelitian tersebut menerapkan RBAC dan pembatasan laju permintaan pada *website* sekolah yang pernah diretas, lalu menilai delapan aspek kode sebelum dan sesudah perbaikan. Hasil pemeriksaan kode pada penelitian tersebut mencatat belum adanya pencatatan (*logging*) eksplisit, dan penulisnya menyarankan pencatatan untuk menelusuri tindakan admin. Asrofi, Kasmawi dan Ristra (2026) menguji setiap peran dengan memastikan aksi yang diizinkan berhasil dan aksi di luar hak ditolak, tetapi menyatakan bahwa kendali akses saja tidak menjamin keamanan sistem secara menyeluruh.
+Keputusan keempat adalah membuat penghapusan data dapat dipulihkan. Song, et al. (2019) menemukan bahwa pada akun bersama, kesalahan seperti menghapus berkas orang lain tanpa sengaja sulit dideteksi dan dibatalkan. Marco-Pérez, et al. (2026) membedakan penghapusan yang dapat dipulihkan dan yang tidak. Penghapusan logis menandai data sebagai tidak berlaku dan tidak dapat diakses, tetapi data masih tersimpan sehingga dapat dipulihkan. Pada PodoRukun Track, penghapusan progres, foto, dan pembayaran selama ini berlangsung permanen. Penelitian ini mengubahnya menjadi penghapusan logis yang dapat dipulihkan selama masa simpan.
 
-Wantah, et al. (2026) mencatat setiap keputusan persetujuan beserta pihak yang bertanggung jawab, tetapi pencatatan terbatas pada keputusan tersebut, dan penulisnya menyarankan *log* aktivitas untuk pengembangan selanjutnya. Dewi dan Asmunin (2026) melengkapi pembagian hak *owner* dan karyawan dengan *log* aktivitas yang mencatat nama pengguna, waktu, jenis aktivitas, dan detail perubahan data. *Log* tersebut hanya dipantau *owner*. Penelitian ini memakai pola uji per peran dari Asrofi, Kasmawi dan Ristra (2026) untuk kasus uji matriks hak akses, isi *log* dari Dewi dan Asmunin (2026) untuk isi catatan log aktivitas, serta penilaian sebelum dan sesudah dari Mary dan Febriyani (2025) sebagai pola ukuran perbandingan.
+Keputusan kelima adalah menambahkan modul pada sistem yang sudah berjalan, bukan membangun sistem baru. Ayala-Rivera, Portillo-Dominguez dan Pasquale (2024) menunjukkan bahwa regulasi pelindungan data menuntut organisasi mengembangkan sistem yang ada agar memuat kendali teknis. Dalam studi kasus pada aplikasi akademik sumber terbuka, kendali *logging*, kendali akses berbasis peran, dan kebijakan masa simpan disisipkan ke rancangan sistem melalui diagram sekuens. Ketiga kendali tersebut sejalan dengan isi modul pada penelitian ini. Temuan ini menjadi dasar penambahan modul pada PodoRukun Track yang sudah berjalan dan perancangannya melalui diagram sekuens.
 
-Kedua kelompok tersebut menyisakan dua celah. Celah pertama terletak pada penelitian berobjek perumahan yang menerapkan kendali akses pada sistem baru tanpa membahas keadaan ketika satu akun dipakai beberapa orang maupun penelusuran perubahan data. Celah kedua terletak pada penelitian yang sudah mencatat aktivitas, tetapi menerapkannya pada sistem baru, sedangkan satu-satunya penguatan sistem berjalan pada telaah ini justru belum mencatat tindakan admin. Kedua celah tersebut berkaitan langsung dengan keadaan PodoRukun Track. Sebanyak 99% catatan log aktivitas tercatat atas nama akun admin yang dipakai bersama, nilai sebelumnya pada 236 catatan progres yang pernah diubah tidak dapat diketahui lagi, dan 74 penghapusan pembayaran berlangsung permanen tanpa pencatatan nominal yang dihapus. Akun per staf tanpa log aktivitas hanya membatasi akses tanpa merekam tindakan, sedangkan log aktivitas tanpa akun per staf hanya merekam nama akun bersama. Karena itu, penelitian ini mengerjakan keduanya pada sistem yang sudah berjalan, yaitu akun per staf dengan hak per peran, serta log aktivitas dengan nilai lama dan nilai baru beserta penghapusan yang dapat dipulihkan. Ketiganya dikembangkan sebagai satu modul pengelolaan aktivitas pengguna. Sistem tersebut sudah dipakai sehingga kedua fitur juga harus menyatu dengan data dan fitur lama tanpa mengganggu fungsi yang sedang berjalan.
+Penelitian-penelitian tersebut membahas setiap pengendalian secara terpisah dan berlatar organisasi besar, seperti institusi kesehatan dan perguruan tinggi. Penelitian sistem informasi pembangunan perumahan di Indonesia umumnya membangun sistem baru dan belum membahas akun bersama maupun penelusuran perubahan data (Herdiansah, et al., 2025; Majid, Santoso dan Siswanto, 2026). Karena itu, penelitian ini menggabungkan akun per staf, pembatasan fitur per peran, *log* aktivitas, dan pemulihan data sebagai satu modul pengelolaan aktivitas pengguna pada sistem yang sudah berjalan di perusahaan pengembang perumahan.
 
 ## 2.2 Landasan Teori
 
-Landasan teori memuat konteks objek penelitian, konsep pengendalian yang menjadi dasar modul pengelolaan aktivitas pengguna, yaitu RBAC dan log aktivitas, model proses pengembangan, teknik pengumpulan dan analisis data, notasi pemodelan, dan teknik pengujian.
+Landasan teori memuat konteks objek penelitian, konsep pengendalian yang menjadi dasar modul pengelolaan aktivitas pengguna, yaitu RBAC dan *log* aktivitas, model proses pengembangan, teknik pengumpulan dan analisis data, notasi pemodelan, dan teknik pengujian.
 
 ### 2.2.1 Profil Perusahaan dan PodoRukun Track
 
 PT PodoRukun adalah perusahaan induk dari tiga anak perusahaan yang bertindak langsung sebagai pengembang perumahan. Dalam naskah ini, ketiga anak perusahaan disamarkan menjadi Perusahaan A, B, dan C. Setiap anak perusahaan memiliki tim teknis yang mengawasi pembangunan di lapangan dan bagian layanan pelanggan (*customer service*, CS) yang melayani pembeli, sedangkan pengawas di perusahaan induk memantau ketiganya.
 
-PodoRukun Track adalah sistem informasi yang dipakai ketiga anak perusahaan untuk menyampaikan perkembangan pembangunan dan pembayaran unit kepada pembeli. Sistem terdiri atas tiga bagian, yaitu layanan *backend* yang dibangun dengan Fastify dan PostgreSQL, panel admin berbasis *website* yang dibangun dengan React untuk staf perusahaan, serta aplikasi bergerak bagi pembeli. Modul yang tersedia antara lain proyek dan klaster, unit, progres pembangunan, dokumentasi foto, pembayaran, serah terima, notifikasi, dan catatan log aktivitas. Kode sistem mendefinisikan peran *super admin*, *admin*, *direksi*, *owner*, dan *customer*, tetapi seluruh staf operasional memakai peran *admin*. Istilah admin pada naskah ini merujuk pada peran akun tersebut, bukan pada jabatan pegawai. Penelitian ini mengembangkan lanjut layanan *backend* dan panel admin, sedangkan aplikasi pembeli berada di luar lingkup penelitian.
+PodoRukun Track adalah sistem informasi yang dipakai ketiga anak perusahaan untuk menyampaikan perkembangan pembangunan dan pembayaran unit kepada pembeli. Sistem terdiri atas tiga bagian, yaitu layanan *backend* yang dibangun dengan Fastify dan PostgreSQL, panel admin berbasis *website* yang dibangun dengan React untuk staf perusahaan, serta aplikasi bergerak bagi pembeli. Modul yang tersedia antara lain proyek dan klaster, unit, progres pembangunan, dokumentasi foto, pembayaran, serah terima, notifikasi, dan catatan *log* aktivitas. Kode sistem mendefinisikan peran *super admin*, *admin*, *direksi*, *owner*, dan *customer*, tetapi seluruh staf operasional memakai peran *admin*. Istilah admin pada naskah ini merujuk pada peran akun tersebut, bukan pada jabatan pegawai. Penelitian ini mengembangkan lanjut layanan *backend* dan panel admin, sedangkan aplikasi pembeli berada di luar lingkup penelitian.
 
 ### 2.2.2 Pengembangan Lanjut Sistem Informasi
 
@@ -102,7 +147,7 @@ Lehman dan rekan-rekannya merumuskan hukum evolusi perangkat lunak dari pengamat
 3. Hukum kompleksitas yang meningkat (*increasing complexity*), yaitu kompleksitas sistem bertambah selama berevolusi kecuali ada upaya untuk menjaga atau menguranginya.
 4. Hukum kualitas yang menurun (*declining quality*), yaitu kualitas sistem akan tampak menurun kecuali sistem dipelihara dengan cermat dan disesuaikan dengan perubahan lingkungan operasionalnya.
 
-Pressman (2010) menggambarkan bahwa setelah perangkat lunak diserahkan, pengembang segera menerima laporan kesalahan, permintaan penyesuaian dengan kebutuhan lingkungan pengguna, dan permintaan peningkatan dari kelompok pengguna yang baru melihat manfaat sistem. PodoRukun Track termasuk sistem tipe E karena dipakai dalam proses bisnis perusahaan. Kebutuhan pengendalian akses dan log aktivitas pada sistem ini pun baru tampak setelah beberapa bidang menggunakannya. Karena itu, penelitian ini termasuk peningkatan fungsi pada sistem yang sedang berjalan.
+Pressman (2010) menggambarkan bahwa setelah perangkat lunak diserahkan, pengembang segera menerima laporan kesalahan, permintaan penyesuaian dengan kebutuhan lingkungan pengguna, dan permintaan peningkatan dari kelompok pengguna yang baru melihat manfaat sistem. PodoRukun Track termasuk sistem tipe E karena dipakai dalam proses bisnis perusahaan. Kebutuhan pengendalian akses dan *log* aktivitas pada sistem ini pun baru tampak setelah beberapa bidang menggunakannya. Karena itu, penelitian ini termasuk peningkatan fungsi pada sistem yang sedang berjalan.
 
 Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi yang sudah berjalan. Pengujian yang pernah dilakukan atas fungsi lama perlu dijalankan ulang untuk memastikan perubahan tidak menimbulkan efek samping (Pressman, 2010). Hukum kompleksitas yang meningkat juga menuntut agar fitur baru dirancang terintegrasi dengan struktur yang ada, bukan ditambahkan secara terpisah.
 
@@ -116,11 +161,11 @@ Kendali akses berbasis peran (*role-based access control*, RBAC) menegakkan pemi
 
 Survei yang merujuk daftar Top 10 tahun 2021 dari Open Web Application Security Project (OWASP) melaporkan bahwa kendali akses yang rusak (*broken access control*) menempati urutan pertama (Anas, Elgamal dan Youssef, 2024). OWASP Foundation (2021) dalam *Application Security Verification Standard* (ASVS) mensyaratkan kendali akses ditegakkan di sisi peladen (*server*), mengikuti hak minimum, dan tetap aman ketika terjadi galat. Standar yang sama mensyaratkan setiap operasi buat, baca, ubah, dan hapus terlindung dari akses ke data milik pihak lain (persyaratan 4.1.1, 4.1.3, 4.1.5, dan 4.2.1). Persyaratan ini menjadi sumber kasus uji matriks hak akses dan pembatasan data per perusahaan.
 
-### 2.2.4 Log Aktivitas
+### 2.2.4 *Log* Aktivitas
 
-Log aktivitas adalah catatan kronologis mengenai pelaku, tindakan, waktu, dan hasil setiap kejadian. Kontrol isi catatan kejadian (AU-3) mensyaratkan setiap catatan memuat jenis kejadian, waktu, tempat, sumber, hasil, dan identitas pihak yang terlibat (Joint Task Force, 2020). OWASP Foundation (2021) menambahkan bahwa kegagalan kendali akses juga harus dicatat, setiap catatan harus cukup untuk menelusuri urutan kejadian, dan catatan harus terlindung dari akses serta perubahan yang tidak sah (persyaratan 7.1.3, 7.1.4, dan 7.3.3). Catatan log aktivitas yang disimpan dengan cara biasa rentan dimanipulasi sehingga integritasnya hilang (Regueiro, et al., 2021). Karena itu, catatan log aktivitas perlu dilindungi agar tidak dapat diubah atau dihapus melalui aplikasi. Selain itu, pencatatan nilai lama dan nilai baru pada setiap perubahan memungkinkan data yang keliru ditelusuri dan dikembalikan.
+*Log* aktivitas adalah catatan kronologis mengenai pelaku, tindakan, waktu, dan hasil setiap kejadian. Kontrol isi catatan kejadian (AU-3) mensyaratkan setiap catatan memuat jenis kejadian, waktu, tempat, sumber, hasil, dan identitas pihak yang terlibat (Joint Task Force, 2020). OWASP Foundation (2021) menambahkan bahwa kegagalan kendali akses juga harus dicatat, setiap catatan harus cukup untuk menelusuri urutan kejadian, dan catatan harus terlindung dari akses serta perubahan yang tidak sah (persyaratan 7.1.3, 7.1.4, dan 7.3.3). Catatan *log* aktivitas yang disimpan dengan cara biasa rentan dimanipulasi sehingga integritasnya hilang (Regueiro, et al., 2021). Karena itu, catatan *log* aktivitas perlu dilindungi agar tidak dapat diubah atau dihapus melalui aplikasi. Selain itu, pencatatan nilai lama dan nilai baru pada setiap perubahan memungkinkan data yang keliru ditelusuri dan dikembalikan.
 
-Nilai lama yang tersimpan pada log aktivitas juga menjadi dasar pemulihan data yang terhapus. Penghapusan sementara (*soft delete*) menandai data sebagai terhapus tanpa membuangnya dari basis data sehingga data yang terhapus karena kesalahan dapat dipulihkan selama masa simpan. Undang-Undang Nomor 27 Tahun 2022 mewajibkan pengendali data pribadi merekam seluruh kegiatan pemrosesan data pribadi (Pasal 31). Pasal 43 dan 44 mengatur penghapusan dan pemusnahan data pribadi dalam kondisi yang ditentukan, salah satunya adalah berakhirnya masa retensi disertai keterangan dimusnahkan berdasarkan jadwal retensi arsip (Pasal 44 ayat (1) huruf a). Karena itu, masa simpan data terhapus perlu ditetapkan dengan memperhatikan Pasal 43 dan 44 tersebut.
+Nilai lama yang tersimpan pada *log* aktivitas juga menjadi dasar pemulihan data yang terhapus. Penghapusan sementara (*soft delete*) menandai data sebagai terhapus tanpa membuangnya dari basis data sehingga data yang terhapus karena kesalahan dapat dipulihkan selama masa simpan. Undang-Undang Nomor 27 Tahun 2022 mewajibkan pengendali data pribadi merekam seluruh kegiatan pemrosesan data pribadi (Pasal 31). Pasal 43 dan 44 mengatur penghapusan dan pemusnahan data pribadi dalam kondisi yang ditentukan, salah satunya adalah berakhirnya masa retensi disertai keterangan dimusnahkan berdasarkan jadwal retensi arsip (Pasal 44 ayat (1) huruf a). Karena itu, masa simpan data terhapus perlu ditetapkan dengan memperhatikan Pasal 43 dan 44 tersebut.
 
 Pemenuhan kontrol pada subbab 2.2.3 dan 2.2.4 dapat dinilai dengan prosedur pada NIST SP 800-53A Rev. 5. Prosedur ini memakai tiga metode, yaitu penelaahan (*examine*), wawancara (*interview*), dan pengujian (*test*). Penelaahan memperoleh bukti dari spesifikasi, mekanisme, atau aktivitas, sedangkan pengujian menjalankan objek pada kondisi tertentu dan membandingkan keadaan aktual dengan perilaku yang diharapkan. Temuan penilaian dibedakan menjadi terpenuhi (*satisfied*) dan belum terpenuhi (*other than satisfied*), dan kategori kedua juga dipakai bila bukti belum cukup untuk mengambil keputusan (Joint Task Force, 2022).
 
@@ -134,7 +179,7 @@ Pemilihan model untuk penelitian ini dilakukan dengan membandingkan prasyarat se
 - pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen pertama, dan pada akhir pengembangan, ditambah satu wawancara lanjutan atas rancangan usulan;
 - pengembangan dikerjakan satu orang dengan tenggat yang tetap;
 - setiap tambahan harus terintegrasi dengan sistem yang sedang berjalan;
-- fitur memiliki urutan ketergantungan, misalnya log aktivitas membutuhkan identitas perorangan dari akun per staf;
+- fitur memiliki urutan ketergantungan, misalnya *log* aktivitas membutuhkan identitas perorangan dari akun per staf;
 - Panduan Skripsi Filkom mensyaratkan proses sesuai model SDLC dengan jumlah iterasi yang disesuaikan dengan kasus;
 - analisis kebutuhan seluruh fitur harus selesai lebih dahulu.
 
@@ -222,7 +267,7 @@ Heuristik hanya menentukan arah perubahan proses, sedangkan bentuk kendali yang 
 
 *Unified Modeling Language* (UML) adalah bahasa pemodelan standar dari Object Management Group yang bertujuan menyediakan alat bagi arsitek sistem, perekayasa perangkat lunak, dan pengembang untuk analisis, perancangan, dan implementasi sistem berbasis perangkat lunak, serta untuk pemodelan proses bisnis (Object Management Group, 2017). Diagram UML dibedakan menjadi diagram struktur, yang menggambarkan bagian statis sistem, dan diagram perilaku, yang menggambarkan perilaku dinamis sistem.
 
-Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Pendekatan terstruktur memodelkan data dan proses yang mengubah data sebagai dua hal terpisah serta menitikberatkan aliran data antarproses, sedangkan pendekatan berorientasi objek memodelkan kelas beserta kerja sama antarkelas (Pressman, 2010). Penelitian ini memakai pendekatan berorientasi objek karena kedua fitur berpusat pada objek dan hubungannya, yaitu pengguna, peran, izin, dan catatan log aktivitas, yang harus dihubungkan dengan objek yang sudah ada, seperti progres dan pembayaran. Pertanyaan yang dijawab rancangan juga bukan cara data mengalir, melainkan siapa yang boleh menjalankan aksi atas suatu objek dan bagaimana aksi tersebut tercatat. Pendekatan ini dituangkan dengan UML melalui empat model berikut. *Use case diagram* dan *use case scenario* dipakai pada analisis kebutuhan, sedangkan *class diagram* dan *sequence diagram* dipakai pada perancangan.
+Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Pendekatan terstruktur memodelkan data dan proses yang mengubah data sebagai dua hal terpisah serta menitikberatkan aliran data antarproses, sedangkan pendekatan berorientasi objek memodelkan kelas beserta kerja sama antarkelas (Pressman, 2010). Penelitian ini memakai pendekatan berorientasi objek karena kedua fitur berpusat pada objek dan hubungannya, yaitu pengguna, peran, izin, dan catatan *log* aktivitas, yang harus dihubungkan dengan objek yang sudah ada, seperti progres dan pembayaran. Pertanyaan yang dijawab rancangan juga bukan cara data mengalir, melainkan siapa yang boleh menjalankan aksi atas suatu objek dan bagaimana aksi tersebut tercatat. Pendekatan ini dituangkan dengan UML melalui empat model berikut. *Use case diagram* dan *use case scenario* dipakai pada analisis kebutuhan, sedangkan *class diagram* dan *sequence diagram* dipakai pada perancangan.
 
 #### 2.2.10.1 *Use Case Diagram*
 
@@ -278,7 +323,7 @@ Tabel 2.5 menunjukkan bahwa pengecualian menjadi bagian tetap dari setiap *use c
 
 Sumber: Object Management Group (2017)
 
-Perbedaan jenis hubungan antarkelas pada Tabel 2.6 dinyatakan melalui bentuk ujung garis. Pada penelitian ini, *class diagram* dipakai untuk menggambarkan kelas baru, seperti peran, izin, dan catatan log aktivitas, beserta hubungannya dengan kelas yang sudah ada, misalnya hubungan satu pengguna dengan banyak catatan log aktivitas.
+Perbedaan jenis hubungan antarkelas pada Tabel 2.6 dinyatakan melalui bentuk ujung garis. Pada penelitian ini, *class diagram* dipakai untuk menggambarkan kelas baru, seperti peran, izin, dan catatan *log* aktivitas, beserta hubungannya dengan kelas yang sudah ada, misalnya hubungan satu pengguna dengan banyak catatan *log* aktivitas.
 
 #### 2.2.10.4 *Sequence Diagram*
 
@@ -297,7 +342,7 @@ Perbedaan jenis hubungan antarkelas pada Tabel 2.6 dinyatakan melalui bentuk uju
 
 Sumber: Object Management Group (2017)
 
-Tabel 2.7 menunjukkan bahwa *sequence diagram* menggambarkan urutan pesan dari atas ke bawah sesuai waktu. Pada penelitian ini, diagram ini dipakai untuk menunjukkan titik pemeriksaan hak akses dan titik pembentukan catatan log aktivitas pada alur utama. *Combined fragment* alt dipakai untuk menggambarkan cabang aksi yang diizinkan dan aksi yang ditolak.
+Tabel 2.7 menunjukkan bahwa *sequence diagram* menggambarkan urutan pesan dari atas ke bawah sesuai waktu. Pada penelitian ini, diagram ini dipakai untuk menunjukkan titik pemeriksaan hak akses dan titik pembentukan catatan *log* aktivitas pada alur utama. *Combined fragment* alt dipakai untuk menggambarkan cabang aksi yang diizinkan dan aksi yang ditolak.
 
 ### 2.2.11 *White Box Testing*
 
