@@ -241,7 +241,7 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
                 p.paragraph_format.keep_with_next = True
             if len(header) >= 6:  # tabel lebar tetap tegak (Panduan 3.6.3.2): huruf diperkecil agar muat
                 for r in p.runs:
-                    r.font.size = Pt(8)
+                    r.font.size = Pt(9)
     for ri, data in enumerate(rows, 1):  # baris kelompok (hanya sel pertama terisi) dibentangkan selebar tabel
         if len(header) > 2 and data[0] and not any(c.strip() for c in data[1:]):
             t.rows[ri].cells[0].merge(t.rows[ri].cells[-1])
