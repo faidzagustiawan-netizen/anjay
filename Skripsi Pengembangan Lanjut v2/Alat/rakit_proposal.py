@@ -24,14 +24,14 @@ from persamaan import omath, omath_para
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
-OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v3.docx')
+OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v4.docx')
 BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3, 4)]
 LEMBAR = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Kunjungan 1.md')
 LEMBAR_LANJUTAN = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Lanjutan 26 Oktober.md')
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
 GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
 
-JUDUL = 'PENGEMBANGAN LANJUT MODUL PENGELOLAAN LOG AKTIVITAS PADA SISTEM INFORMASI PROGRES KONSTRUKSI PT PODORUKUN MENGGUNAKAN METODE INCREMENTAL'
+JUDUL = 'PENGEMBANGAN LANJUT MODUL PENGELOLAAN AKTIVITAS PENGGUNA PADA SISTEM INFORMASI PROGRES KONSTRUKSI PT PODORUKUN MENGGUNAKAN METODE INCREMENTAL'
 TEXT_WIDTH = 8153  # dxa, lebar teks template (A4, margin kiri 4 cm, kanan 3 cm)
 LAMPIRAN_B = os.path.join(ROOT, 'Proposal', 'Lampiran B Ringkasan Temuan Awal.md')
 
@@ -43,7 +43,7 @@ DISITASI = {
     'ayu2024': 'Ayu, et al.', 'putri2025': 'Putri, Afriansyah', 'sulaiman2025': 'Sulaiman', 'aprilisa2024': 'Aprilisa',
     'kim2020': 'Kim, et al., 2020', 'moh2024': 'Moh, et al.', 'anas2024': 'Anas', 'nist2020': 'Joint Task Force',
     'owasp2021': 'OWASP Foundation', 'kuhrmann2019': 'Kuhrmann', 'pressman2010': 'Pressman', 'mcleod2007': 'McLeod',
-    'dumas2018': 'Dumas', 'omg2013': 'Object Management Group, 2013', 'omg2017': 'Object Management Group, 2017',
+    'dumas2018': 'Dumas', 'braun2006': 'Braun dan Clarke', 'omg2013': 'Object Management Group, 2013', 'omg2017': 'Object Management Group, 2017',
     'istqb2019': 'ISTQB', 'nist53a2022': 'SP 800-53A',
     'uu27-2022': 'Nomor 27 Tahun 2022',
 }
@@ -585,9 +585,9 @@ def main():
     set_text(p[18], 'PROGRAM STUDI SISTEM INFORMASI')
     set_text(p[19], 'DEPARTEMEN SISTEM INFORMASI')
     set_text(p[23], '2026')
-    # Judul tiga baris (template satu baris): buang paragraf kosong penutup sampul dan satu baris kosong
-    # di bawah judul, agar sampul tetap satu halaman dan tidak muncul halaman kosong sebelum daftar isi.
-    for kosong in (p[24], p[4]):
+    # Judul empat baris (template satu baris): buang paragraf kosong penutup sampul dan dua baris kosong
+    # di bawah "PROPOSAL SKRIPSI", agar sampul tetap satu halaman dan tidak muncul halaman kosong sebelum daftar isi.
+    for kosong in (p[24], p[4], p[3]):
         assert not kosong.text.strip()
         kosong._p.getparent().remove(kosong._p)
 

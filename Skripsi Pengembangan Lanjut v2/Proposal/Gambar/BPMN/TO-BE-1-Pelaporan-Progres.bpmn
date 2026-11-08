@@ -4,14 +4,14 @@
     <bpmn:participant id="P_Peng" name="Perusahaan pengembang" processRef="Proc_P_Peng" />
     <bpmn:participant id="P_Beli" name="Pembeli" processRef="Proc_P_Beli" />
     <bpmn:messageFlow id="Msg_0" name="notifikasi progres" sourceRef="Y3" targetRef="B1" />
-    <bpmn:textAnnotation id="N1"><bpmn:text>Catatan audit memuat pelaku, waktu, nilai lama, dan nilai baru; nilai sebelum pembaruan tidak hilang</bpmn:text></bpmn:textAnnotation>
+    <bpmn:textAnnotation id="N1"><bpmn:text>Catatan log aktivitas memuat pelaku, waktu, nilai lama, dan nilai baru; nilai sebelum pembaruan tidak hilang</bpmn:text></bpmn:textAnnotation>
     <bpmn:textAnnotation id="N2"><bpmn:text>Tanpa pemeriksaan orang kedua; progres tetap langsung terbit</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="As_N1" sourceRef="N1" targetRef="Y2" />
     <bpmn:association id="As_N2" sourceRef="N2" targetRef="T3" />
   </bpmn:collaboration>
   <bpmn:process id="Proc_P_Peng" isExecutable="false">
     <bpmn:laneSet id="LS_P_Peng">
-      <bpmn:lane id="L_Tek" name="Tim teknis (akun perorangan, proyek yang ditugaskan)">
+      <bpmn:lane id="L_Tek" name="Tim teknis (akun perorangan)">
         <bpmn:flowNodeRef>S1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T2</bpmn:flowNodeRef>
@@ -30,9 +30,9 @@
     <bpmn:task id="T1" name="Memeriksa lapangan dan memotret"><bpmn:incoming>Fl_0</bpmn:incoming><bpmn:outgoing>Fl_1</bpmn:outgoing></bpmn:task>
     <bpmn:task id="T2" name="Masuk dengan akun perorangan"><bpmn:incoming>Fl_1</bpmn:incoming><bpmn:outgoing>Fl_2</bpmn:outgoing></bpmn:task>
     <bpmn:task id="T3" name="Mengisi atau memperbarui progres dan mengunggah foto"><bpmn:incoming>Fl_2</bpmn:incoming><bpmn:outgoing>Fl_3</bpmn:outgoing></bpmn:task>
-    <bpmn:task id="Y1" name="Memeriksa hak peran dan penugasan proyek"><bpmn:incoming>Fl_3</bpmn:incoming><bpmn:outgoing>Fl_4</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="Y1" name="Memeriksa hak peran"><bpmn:incoming>Fl_3</bpmn:incoming><bpmn:outgoing>Fl_4</bpmn:outgoing></bpmn:task>
     <bpmn:exclusiveGateway id="G1" name="Berhak?"><bpmn:incoming>Fl_4</bpmn:incoming><bpmn:outgoing>Fl_5</bpmn:outgoing><bpmn:outgoing>Fl_6</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:task id="Y2" name="Menyimpan progres beserta catatan audit"><bpmn:incoming>Fl_5</bpmn:incoming><bpmn:outgoing>Fl_7</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="Y2" name="Menyimpan progres beserta catatan log aktivitas"><bpmn:incoming>Fl_5</bpmn:incoming><bpmn:outgoing>Fl_7</bpmn:outgoing></bpmn:task>
     <bpmn:task id="Y3" name="Mengirim notifikasi ke pembeli unit"><bpmn:incoming>Fl_7</bpmn:incoming><bpmn:outgoing>Fl_8</bpmn:outgoing></bpmn:task>
     <bpmn:endEvent id="E1" name="Progres dan foto tampil di aplikasi pembeli"><bpmn:incoming>Fl_8</bpmn:incoming></bpmn:endEvent>
     <bpmn:endEvent id="E2" name="Aksi ditolak dan dicatat"><bpmn:incoming>Fl_6</bpmn:incoming></bpmn:endEvent>

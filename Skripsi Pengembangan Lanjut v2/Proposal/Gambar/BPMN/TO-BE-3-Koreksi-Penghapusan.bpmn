@@ -9,7 +9,7 @@
   </bpmn:collaboration>
   <bpmn:process id="Proc_P_Peng" isExecutable="false">
     <bpmn:laneSet id="LS_P_Peng">
-      <bpmn:lane id="L_Staf" name="Staf (tim teknis atau CS, proyek yang ditugaskan)">
+      <bpmn:lane id="L_Staf" name="Staf (tim teknis atau CS)">
         <bpmn:flowNodeRef>S1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T2</bpmn:flowNodeRef>
@@ -39,19 +39,19 @@
     <bpmn:exclusiveGateway id="G1" name="Jenis koreksi?"><bpmn:incoming>Fl_0</bpmn:incoming><bpmn:outgoing>Fl_1</bpmn:outgoing><bpmn:outgoing>Fl_2</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:task id="T2" name="Menghapus progres, foto, atau pembayaran"><bpmn:incoming>Fl_2</bpmn:incoming><bpmn:outgoing>Fl_8</bpmn:outgoing></bpmn:task>
     <bpmn:task id="T1" name="Mengubah data sesuai bidangnya"><bpmn:incoming>Fl_1</bpmn:incoming><bpmn:outgoing>Fl_3</bpmn:outgoing></bpmn:task>
-    <bpmn:task id="Y1" name="Memeriksa hak peran dan penugasan proyek"><bpmn:incoming>Fl_3</bpmn:incoming><bpmn:outgoing>Fl_4</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="Y1" name="Memeriksa hak peran"><bpmn:incoming>Fl_3</bpmn:incoming><bpmn:outgoing>Fl_4</bpmn:outgoing></bpmn:task>
     <bpmn:exclusiveGateway id="G4" name="Berhak?"><bpmn:incoming>Fl_4</bpmn:incoming><bpmn:outgoing>Fl_5</bpmn:outgoing><bpmn:outgoing>Fl_6</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:task id="Y2" name="Menyimpan perubahan beserta catatan audit nilai lama dan nilai baru"><bpmn:incoming>Fl_5</bpmn:incoming><bpmn:outgoing>Fl_7</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="Y2" name="Menyimpan perubahan dan mencatat log aktivitas"><bpmn:incoming>Fl_5</bpmn:incoming><bpmn:outgoing>Fl_7</bpmn:outgoing></bpmn:task>
     <bpmn:endEvent id="E1" name="Perubahan tertelusur"><bpmn:incoming>Fl_7</bpmn:incoming></bpmn:endEvent>
     <bpmn:endEvent id="E6" name="Perubahan ditolak dan dicatat"><bpmn:incoming>Fl_6</bpmn:incoming></bpmn:endEvent>
-    <bpmn:exclusiveGateway id="G2" name="Sesuai bidang dan proyek yang ditugaskan?"><bpmn:incoming>Fl_8</bpmn:incoming><bpmn:outgoing>Fl_9</bpmn:outgoing><bpmn:outgoing>Fl_10</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:task id="Y3" name="Menghapus sementara dan mencatat audit beserta nilai lama"><bpmn:incoming>Fl_9</bpmn:incoming><bpmn:outgoing>Fl_11</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="G2" name="Sesuai bidang staf?"><bpmn:incoming>Fl_8</bpmn:incoming><bpmn:outgoing>Fl_9</bpmn:outgoing><bpmn:outgoing>Fl_10</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="Y3" name="Menghapus sementara dan mencatat log aktivitas beserta nilai lama"><bpmn:incoming>Fl_9</bpmn:incoming><bpmn:outgoing>Fl_11</bpmn:outgoing></bpmn:task>
     <bpmn:endEvent id="E3" name="Data terhapus sementara"><bpmn:incoming>Fl_11</bpmn:incoming></bpmn:endEvent>
     <bpmn:endEvent id="E2" name="Penghapusan ditolak dan dicatat"><bpmn:incoming>Fl_10</bpmn:incoming></bpmn:endEvent>
     <bpmn:startEvent id="S2" name="Kekeliruan penghapusan diketahui"><bpmn:outgoing>Fl_12</bpmn:outgoing></bpmn:startEvent>
     <bpmn:task id="R1" name="Memilih data terhapus dan memulihkannya"><bpmn:incoming>Fl_12</bpmn:incoming><bpmn:outgoing>Fl_13</bpmn:outgoing></bpmn:task>
     <bpmn:exclusiveGateway id="G3" name="Masih dalam masa simpan?"><bpmn:incoming>Fl_13</bpmn:incoming><bpmn:outgoing>Fl_14</bpmn:outgoing><bpmn:outgoing>Fl_15</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:task id="Y4" name="Mengembalikan data beserta relasinya dan mencatat audit"><bpmn:incoming>Fl_14</bpmn:incoming><bpmn:outgoing>Fl_16</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="Y4" name="Mengembalikan data beserta relasinya dan mencatat log aktivitas"><bpmn:incoming>Fl_14</bpmn:incoming><bpmn:outgoing>Fl_16</bpmn:outgoing></bpmn:task>
     <bpmn:endEvent id="E4" name="Data pulih"><bpmn:incoming>Fl_16</bpmn:incoming></bpmn:endEvent>
     <bpmn:endEvent id="E5" name="Data tidak dapat dipulihkan"><bpmn:incoming>Fl_15</bpmn:incoming></bpmn:endEvent>
     <bpmn:sequenceFlow id="Fl_0" sourceRef="S1" targetRef="G1" />

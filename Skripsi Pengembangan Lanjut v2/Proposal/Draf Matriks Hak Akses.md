@@ -1,6 +1,6 @@
 # Draf Matriks Hak Akses
 
-Draf 3, 30 Oktober 2026 (setelah wawancara lanjutan 26 Oktober, kode A7.x). Bagian A diturunkan dari kode (salinan `D:\PodoRukun\Podorukuntrack\backend`, berkas terakhir diubah 5 Oktober 2026) dan dikonfirmasi pengawas pada kunjungan 1 (A5.2: sesuai). Bagian B disusun ulang dari jawaban kunjungan 1 (Hasil Wawancara Kunjungan 1.md) dan menjadi Tabel 4.4–4.5 pada Bab 4. Seluruh sel sudah dikonfirmasi; tidak ada penanda tersisa.
+Draf 3, 30 Oktober 2026 (setelah wawancara lanjutan 26 Oktober, kode A7.x). Bagian A diturunkan dari kode (salinan `D:\PodoRukun\Podorukuntrack\backend`, berkas terakhir diubah 5 Oktober 2026) dan dikonfirmasi pengawas pada kunjungan 1 (A5.2: sesuai). Bagian B disusun ulang dari jawaban kunjungan 1 (Hasil Wawancara Kunjungan 1.md) dan menjadi Tabel 4.6–4.7 pada Bab 4. Seluruh sel sudah dikonfirmasi; tidak ada penanda tersisa.
 
 Singkatan aksi: **B** baca, **T** tulis (buat, ubah, hapus), **–** tidak boleh.
 
@@ -19,7 +19,7 @@ Singkatan aksi: **B** baca, **T** tulis (buat, ubah, hapus), **–** tidak boleh
 | Catatan log aktivitas | B | B | B | B | – | `audit.routes.js:50, 72` |
 | Perusahaan, banner | T | B | B | B | – | `company.routes.js`, `banners.routes.js` |
 
-Cakupan data: `admin` dan `direksi` dibatasi per perusahaan; `super_admin` dan `owner` lintas perusahaan (`scopes.js`). Tidak ada pembatasan per proyek dan tidak ada pembatasan per bidang.
+Cakupan data: `admin` dan `direksi` dibatasi per perusahaan; `super_admin` dan `owner` lintas perusahaan (`scopes.js`). Tidak ada pembatasan per bidang.
 
 Keterangan pemakaian (basis data 12 Oktober 2026): 5 akun `admin`, 9 `direksi`, 3 `owner`, 1 `super_admin`. Menurut pengawas, setiap perusahaan memakai satu akun `admin` secara bersamaan oleh 1 CS dan 3 tim teknis (A1.1, A4.1). Aplikasi menerima lima peran (`user.routes.js`); `customer_service` hanya tersisa pada tipe enum basis data dan tidak dipakai.
 
@@ -27,7 +27,7 @@ Keterangan pemakaian (basis data 12 Oktober 2026): 5 akun `admin`, 9 `direksi`, 
 
 ## B. Usulan matriks (to-be)
 
-Dasar: kunjungan 1 (A1.2, A2.2, A3.4, A5.3, A5.5, A5.7) dan wawancara lanjutan 26 Oktober (A7.1–A7.12). A7.11 dan A7.12 memperbarui A3.2 dan A5.6: staf boleh mengubah dan menghapus data staf lain dan data lama dalam bidang dan proyek yang sama, karena setiap tindakan tercatat di log aktivitas. Isi bagian ini sama dengan Tabel 4.5 dan 4.6 di Draf Bab 4.
+Dasar: kunjungan 1 (A1.2, A2.2, A3.4, A5.3, A5.5, A5.7) dan wawancara lanjutan 26 Oktober (A7.1–A7.12). A7.11 dan A7.12 memperbarui A3.2 dan A5.6: staf boleh mengubah dan menghapus data staf lain dan data lama dalam bidang dan proyek yang sama, karena setiap tindakan tercatat di log aktivitas. Isi bagian ini sama dengan Tabel 4.6 dan 4.7 di Draf Bab 4.
 
 ### Peran usulan
 
@@ -35,7 +35,7 @@ Dasar: kunjungan 1 (A1.2, A2.2, A3.4, A5.3, A5.5, A5.7) dan wawancara lanjutan 2
 |---|---|---|
 | Tim teknis | Staf lapangan, tiga orang per perusahaan (A7.4) | Baru, menggantikan `admin` |
 | CS | Staf layanan pelanggan, satu orang per perusahaan (A7.4) | Baru, menggantikan `admin` |
-| Pengawas | Kepala yang mewakili ketiga perusahaan (A7.3) | Peran `super_admin`, ditambah hak membaca log dan memulihkan data; mengelola akun, peran, penugasan, dan proyek baru |
+| Pengawas | Kepala yang mewakili ketiga perusahaan (A7.3) | Peran `super_admin`, ditambah hak membaca log dan memulihkan data; mengelola akun, peran, dan proyek baru |
 | Direksi dan owner | Pemegang peran `direksi` dan `owner` | Tetap, hanya melihat data operasional tanpa log (A7.2) |
 | Pembeli | Pemegang peran `customer` | Tetap |
 
@@ -52,11 +52,11 @@ Lambang: **B** baca, **T** buat, ubah, dan hapus, **P** pulihkan, **–** tidak 
 | Proyek baru | – | – | T | – | – |
 | Data terhapus: pulihkan | – | – | P | – | – |
 | Akun pembeli | – | T | T | – | – |
-| Akun staf, peran, penugasan proyek | – | – | T³ | – | – |
+| Akun staf dan peran | – | – | T³ | – | – |
 | Log aktivitas: baca | – | – | B | – | – |
 | Log aktivitas: ubah atau hapus | – | – | – | – | – |
 
-¹ Hanya pada proyek yang ditugaskan kepada staf tersebut (A7.8).
+¹ Hanya pada data perusahaan tempat staf tersebut bekerja; staf dapat memegang proyek mana pun di perusahaannya (A7.8). Penugasan staf per proyek dikeluarkan dari lingkup (8 November 2026).
 ² Penghapusan progres, foto, dan pembayaran bersifat sementara dan berlaku pula atas data yang dibuat staf lain maupun data lama (A7.11, A7.12).
 ³ Pengawas tidak boleh merangkap peran operasional.
 
