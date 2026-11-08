@@ -41,7 +41,7 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 30 hari | Masa simpan data terhapus (A7.10); 90 hari sempat ditimbang |
 | 12 akun perorangan | 3 tim teknis + 1 CS per perusahaan (Tabel 4.10) |
 | 11 KF, 5 KNF, 7 *use case*, 20 pasangan entitas-operasi | Bab 4 |
-| 4 ukuran, 5 skenario | Perbandingan (Tabel 3.4, subbab 3.10) |
+| 4 ukuran, 5 skenario | Perbandingan (Tabel 3.5, subbab 3.8) |
 
 ### 1.4 Tanggal
 
@@ -80,7 +80,7 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 1.9 | Apa beda dengan penelitian terdekat? | Majid, Santoso dan Siswanto (2026) membatasi mandor per unit dan menyimpan riwayat laporan, tetapi tidak membahas nilai lama-baru maupun pemulihan, dan sistemnya baru. Penelitian ini mengerjakan akun per staf, hak per peran, *log* aktivitas dengan nilai lama dan baru, dan pemulihan pada sistem yang sudah berjalan. | 1.1, 2.1 |
 | 1.10 | Kenapa akun per orang saja tidak cukup? | Selama setiap akun memegang hak yang sama, tim teknis tetap bisa menghapus pembayaran. Identitas unik harus dipasangkan dengan pembatasan fitur per peran (matriks hak akses). | 1.1, Tabel 4.2 kolom dampak |
 | 1.11 | Kenapa inkremen 1 lebih dulu? | Jejak audit membutuhkan identitas perorangan. Tanpa akun per staf, audit hanya mencatat nama akun bersama. | 1.1 setelah Tabel 1.1, Tabel 4.18 |
-| 1.12 | RM mana dijawab bab mana? | RM1 Bab 4, RM2 Bab 5, RM3 dan RM4 Bab 6. | 1.6, 3.11 |
+| 1.12 | RM mana dijawab bab mana? | RM1 Bab 4, RM2 Bab 5, RM3 dan RM4 Bab 6. | 1.6, 3.9 |
 | 1.13 | Manfaat bagi pembeli kalau hasilnya tidak dipakai di produksi? | Manfaat ditulis bersyarat "apabila hasil pengembangan diterapkan". Penelitian hanya menyediakan hasil yang teruji sebagai bahan keputusan perusahaan. | 1.4 no. 1 dan 3, 1.5 no. 2 |
 | 1.14 | Kenapa direksi dan owner tidak diubah? | Mereka hanya melihat data dan tidak perlu membaca log (A7.2). Masalah terjadi pada peran yang menulis data. | 1.5 no. 4 |
 | 1.15 | Aplikasi pembeli di luar lingkup, tetapi diuji. Kenapa? | Penghapusan sementara mengubah data yang dibaca aplikasi pembeli. Antarmuka pemrograman yang dibacanya diuji agar data terhapus tidak tampil (KNF-04). | 1.5 no. 3, Tabel 4.9 |
@@ -93,7 +93,7 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 2.2 | Celahnya apa? | Penelitian internasional membahas setiap pengendalian terpisah dan berlatar organisasi besar (kesehatan, perguruan tinggi). Penelitian perumahan di Indonesia (Herdiansah 2025, Majid 2026) membangun sistem baru dan belum membahas akun bersama maupun penelusuran perubahan. | 2.1 paragraf terakhir |
 | 2.3 | Apa yang diambil dari setiap penelitian? | Moh 2024 dan Song 2019: akun bersama membuat pelaku tidak dapat dipastikan. Renaud 2024, Groll 2025, Kim 2025, Padayachee 2016: hak akses minimum dan pemisahan tugas mencegah kesalahan, bukan hanya kecurangan. Ullah 2024 dan Adler-Milstein 2020: isi *log* (pelaku, peran, waktu, aksi). Marco-Pérez 2026: penghapusan logis dapat dipulihkan. Ayala-Rivera 2024: *logging*, RBAC, dan masa simpan disisipkan ke sistem berjalan lewat *sequence diagram*. | Tabel 2.1 |
 | 2.4 | Kenapa teori Lehman? | Menjelaskan bahwa sistem tipe E harus terus diadaptasi dan kompleksitasnya naik, sehingga pengembangan lanjut harus terintegrasi dan disertai uji regresi. | 2.2.2 |
-| 2.5 | Kenapa NIST SP 800-53, bukan ISO 27001? | Hanya tiga kontrol akses (IA-2, AC-5, AC-6) dan isi audit (AU-3) yang dipakai, dan NIST menyediakan prosedur penilaian (SP 800-53A) untuk menguji pemenuhan kontrol. Saya tidak mengklaim kepatuhan standar secara utuh. | 2.2.3, 2.2.4, Tabel 3.5 |
+| 2.5 | Kenapa NIST SP 800-53, bukan ISO 27001? | Hanya tiga kontrol akses (IA-2, AC-5, AC-6) dan isi audit (AU-3) yang dipakai, dan NIST menyediakan prosedur penilaian (SP 800-53A) untuk menguji pemenuhan kontrol. Saya tidak mengklaim kepatuhan standar secara utuh. | 2.2.3, 2.2.4, Tabel 3.6 |
 | 2.6 | OWASP ASVS dipakai level berapa? | Tidak memakai level. Hanya persyaratan yang langsung menjadi kasus uji: 4.1.1, 4.1.3, 4.1.5, 4.2.1, 7.1.3, 7.1.4, 7.3.3. | 2.2.3, 2.2.4 |
 | 2.7 | Kenapa tidak membatasi staf per proyek? | Staf dapat memegang proyek mana pun di perusahaannya, dan penugasannya berubah-ubah (A7.8). Pembatasan per proyek akan sering menghalangi pekerjaan tanpa mengurangi masalah utama. Pembatasan cukup per fitur melalui peran (RBAC murni), ditambah pemisahan data per perusahaan yang sudah ada. Dicatat di Batasan 4. | 1.5 no. 4, Draf Matriks Hak Akses catatan 1 |
 | 2.8 | Apa beda pemisahan tugas statis dan dinamis? | Statis: satu orang tidak boleh memegang dua peran yang bertentangan; di sini pengawas tidak boleh merangkap peran operasional (KF-02). Pemisahan dinamis (verifikasi progres) dikeluarkan bersama masalah lama. | 4.5, Tabel 4.6 catatan 3 |
@@ -104,7 +104,7 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 2.13 | Kenapa memilih *incremental*, bukan *waterfall*? | *Waterfall* pembanding terdekat karena kebutuhan sudah jelas. Alasan utama: satu pengembang dengan tenggat tetap, keadaan yang menurut Pressman membuat *incremental* sangat berguna, karena inkremen yang selesai tetap utuh dan teruji. Alasan kedua: produk inti dievaluasi sebelum inkremen berikutnya. | Tabel 2.2 |
 | 2.14 | Kenapa bukan *prototyping*, RAD, Scrum? | *Prototyping*: kebutuhan sudah relatif jelas dan pengguna tidak dapat terlibat berulang. RAD: butuh tim khusus. Scrum/XP: tanpa tim dan pemilik produk. *Spiral*: tidak menuntut analisis risiko formal. | Tabel 2.2 |
 | 2.15 | Berorientasi objek atau terstruktur, kenapa? | Berorientasi objek, karena fitur berpusat pada objek dan hubungannya (pengguna, peran, catatan *log* aktivitas) yang harus dihubungkan dengan objek lama, dan pertanyaan rancangannya adalah siapa boleh berbuat apa, bukan cara data mengalir (Pressman, 2010). | 2.2.10 |
-| 2.16 | Kenapa *white box* hanya tiga fungsi? | Ketiganya menentukan boleh tidaknya aksi dan terekam tidaknya aksi. Cabang penolakan jarang terpicu pada pemakaian biasa sehingga bisa lolos dari *black box*. | Tabel 3.2, Batasan 6 |
+| 2.16 | Kenapa *white box* hanya tiga fungsi? | Ketiganya menentukan boleh tidaknya aksi dan terekam tidaknya aksi. Cabang penolakan jarang terpicu pada pemakaian biasa sehingga bisa lolos dari *black box*. | Tabel 3.3, Batasan 6 |
 | 2.17 | V(G) itu apa? | Kompleksitas siklomatis, batas atas jumlah jalur independen; V(G) = E - N + 2, diperiksa dengan V(G) = P + 1. Setiap jalur satu kasus uji. | 2.2.11 |
 | 2.18 | Contoh EP dan BVA di kasus ini? | EP: kombinasi peran, aksi, proyek, misalnya tim teknis menghapus pembayaran (kelas tidak sah). BVA: batas masa simpan 30 hari, diuji di sekitar batas tersebut. Lihat Bagian 4 no. 6. | 2.2.12, 3.8.3 |
 | 2.19 | Kenapa uji terima berupa skenario, bukan kuesioner? | Yang diuji adalah perilaku yang dapat diamati, termasuk penolakan aksi. Penolakan tidak terbukti dari tingkat persetujuan pengguna. | 2.2.13 |
@@ -114,25 +114,26 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 
 | No | Pertanyaan | Jawaban inti | Dasar |
 |---|---|---|---|
-| 3.1 | Tipe penelitian apa, dan apa syaratnya? | Implementatif, pengembangan lanjut. Syaratnya sistem berbasis perangkat lunak sudah dipakai dalam proses bisnis dan ada sedikitnya dua masalah yang dapat diperbaiki. | 3.1, Panduan B.1.1.4 |
-| 3.2 | Berapa tahap, dan mana yang diulang? | Sebelas tahap. Empat tahap pertama sekali; perancangan, implementasi, pengujian, evaluasi inkremen diulang dua kali; lalu uji terima, perbandingan, kesimpulan. Titik henti: belah ketupat "inkremen terakhir?". | 3.2, Gambar 3.1 |
-| 3.3 | Kenapa hanya satu narasumber? | Pengawas memegang super admin, mengawasi ketiga perusahaan, dan memantau audit (A7.3). Keterangannya ditriangulasi dengan basis data dan kode, sesuai anjuran Dumas memadukan metode penemuan. Keterangan yang tidak dapat dicocokkan ditandai sebagai keterbatasan. | 3.6 |
-| 3.4 | Kenapa draf *as-is* dibawa, tetapi *to-be* tidak? | *As-is* disusun dari bukti sistem dan perlu dikonfirmasi. *To-be* tidak dibawa agar tidak menggiring jawaban. Bagian A.5 juga ditanyakan setelah A.1-A.4. | 3.6 |
-| 3.5 | Arah maju itu apa? | Penelusuran dari pemicu (pekerjaan lapangan, bukti bayar) sampai keluaran (data tampil ke pembeli) (Dumas, et al., 2018). | 3.6, 2.2.7 |
-| 3.6 | Bagaimana etika datanya? | Izin perusahaan (A6.4), salinan dianonimkan, hanya di lingkungan uji, tidak dibagikan, tidak di repositori publik, nama anak perusahaan disamarkan. | 3.6 paragraf akhir |
-| 3.7 | Tujuh langkah analisis kebutuhan? | *As-is*, *issue register*, heuristik, *to-be*, aktor dan matriks, kebutuhan, *use case*. | 3.7 |
-| 3.8 | Integrasi dibuktikan bagaimana? | Migrasi dijalankan pada salinan data lama, lalu jumlah baris, relasi, dan total pembayaran per kepemilikan dibandingkan sebelum dan sesudah. Fungsi lama diuji ulang. | 3.8.2, KNF-03, KNF-05 |
-| 3.9 | Kenapa platform tidak dipilih ulang? | Fitur dibangun di dalam sistem yang berjalan. Pemeriksaan hak dan audit harus berada di layanan dan basis data yang sama dengan data yang dilindungi. | 3.8.2 |
-| 3.10 | Kapan inkremen dinyatakan selesai? | Seluruh kasus uji *white box* dan *black box* lulus pada pelari uji, lalu inkremen dievaluasi (pembimbing; inkremen 1 juga oleh pengawas). | 3.8.3, 3.8.4 |
-| 3.11 | Kalau ada kasus uji gagal? | Kode diperbaiki dan kasus diuji ulang sampai lulus, di dalam tahap pengujian. Tidak ada cabang terpisah di Gambar 3.1. | 3.8.3 |
-| 3.12 | Kenapa ada evaluasi oleh pembimbing? | Supaya setiap inkremen tetap dievaluasi walaupun jadwal kunjungan perusahaan mundur (A7.13). Inkremen 1 sebagai produk inti juga dievaluasi pengawas. | 3.8.4 |
-| 3.13 | Uji terima dinilai bagaimana? | Jumlah skenario lulus dibanding jumlah skenario per peran; diterima bila semua skenario setiap peran sesuai harapan. Bila staf tidak hadir, pengawas menjalankan skenario dan itu dilaporkan sebagai keterbatasan. | 3.9 |
+| 3.1 | Tipe penelitian apa, dan apa syaratnya? | Implementatif, pengembangan lanjut. Syaratnya sistem berbasis perangkat lunak sudah dipakai dalam proses bisnis dan ada sedikitnya dua masalah yang dapat diperbaiki. | Pembuka Bab 3, Panduan B.1.1.4 |
+| 3.2 | Berapa tahap, dan mana yang diulang? | Sebelas tahap. Empat tahap pertama sekali; perancangan, implementasi, pengujian, evaluasi inkremen diulang dua kali; lalu uji terima, perbandingan, kesimpulan. Titik henti: belah ketupat "inkremen terakhir?". | 3.1, Gambar 3.1 |
+| 3.3 | Kenapa hanya satu narasumber? | Pengawas memegang super admin, mengawasi ketiga perusahaan, dan memantau audit (A7.3). Keterangannya ditriangulasi dengan basis data dan kode, sesuai anjuran Dumas memadukan metode penemuan. Keterangan yang tidak dapat dicocokkan ditandai sebagai keterbatasan. | 3.4 |
+| 3.4 | Kenapa draf *as-is* dibawa, tetapi *to-be* tidak? | *As-is* disusun dari bukti sistem dan perlu dikonfirmasi. *To-be* tidak dibawa agar tidak menggiring jawaban. Bagian A.5 juga ditanyakan setelah A.1-A.4. | 3.4 |
+| 3.5 | Arah maju itu apa? | Penelusuran dari pemicu (pekerjaan lapangan, bukti bayar) sampai keluaran (data tampil ke pembeli) (Dumas, et al., 2018). | 3.4, 2.2.7 |
+| 3.6 | Bagaimana etika datanya? | Izin perusahaan (A6.4), salinan dianonimkan, hanya di lingkungan uji, tidak dibagikan, tidak di repositori publik, nama anak perusahaan disamarkan. | 3.4 paragraf akhir |
+| 3.7 | Tujuh langkah analisis kebutuhan? | *As-is*, *issue register*, heuristik, *to-be*, aktor dan matriks, kebutuhan, *use case*. | 3.5 |
+| 3.8 | Integrasi dibuktikan bagaimana? | Migrasi dijalankan pada salinan data lama, lalu jumlah baris, relasi, dan total pembayaran per kepemilikan dibandingkan sebelum dan sesudah. Fungsi lama diuji ulang. | 3.6.2, KNF-03, KNF-05 |
+| 3.9 | Kenapa platform tidak dipilih ulang? | Fitur dibangun di dalam sistem yang berjalan. Pemeriksaan hak dan audit harus berada di layanan dan basis data yang sama dengan data yang dilindungi. | 3.6.2 |
+| 3.10 | Kapan inkremen dinyatakan selesai? | Seluruh kasus uji *white box* dan *black box* lulus pada pelari uji, lalu inkremen dievaluasi (pembimbing; inkremen 1 juga oleh pengawas). | 3.6.3, 3.6.4 |
+| 3.11 | Kalau ada kasus uji gagal? | Kode diperbaiki dan kasus diuji ulang sampai lulus, di dalam tahap pengujian. Tidak ada cabang terpisah di Gambar 3.1. | 3.6.3 |
+| 3.12 | Kenapa ada evaluasi oleh pembimbing? | Supaya setiap inkremen tetap dievaluasi walaupun jadwal kunjungan perusahaan mundur (A7.13). Inkremen 1 sebagai produk inti juga dievaluasi pengawas. | 3.6.4 |
+| 3.13 | Uji terima dinilai bagaimana? | Jumlah skenario lulus dibanding jumlah skenario per peran; diterima bila semua skenario setiap peran sesuai harapan. Bila staf tidak hadir, pengawas menjalankan skenario dan itu dilaporkan sebagai keterbatasan. | 3.7 |
 | 3.14 | Empat ukuran perbandingan apa saja? | Keterlacakan tindakan ke orang, penolakan aksi di luar hak, cakupan audit, pemulihan penghapusan. Masing-masing persentase, Persamaan 3.1-3.4. | Tabel 3.4 |
-| 3.15 | Kenapa kriteria 100%? | Ditetapkan peneliti sebagai batas keberhasilan. Satu unit pengamatan yang gagal berarti kendali tidak bekerja pada kasus itu. Bukan angka baku NIST. | 3.10 |
-| 3.16 | Bagaimana kalau sistem baru menolak semua aksi? | Aksi yang diizinkan juga diuji sebagai pengimbang, sehingga penolakan menyeluruh tidak dihitung sebagai keberhasilan. | 3.10 |
-| 3.17 | Lima skenario apa saja, dan dari mana? | Progres keliru lalu dikembalikan; staf mengubah data di luar bidang; membuka proyek yang tidak ditugaskan; CS mengubah nominal; CS menghapus pembayaran lalu dipulihkan. Disusun dari pola basis data dan keterangan pengawas. | 3.10 |
-| 3.18 | Data historis dibandingkan dengan hasil skenario? | Tidak. Data historis hanya menggambarkan kondisi awal. Yang dibandingkan adalah hasil skenario yang sama pada dua salinan sistem. | 3.10 |
+| 3.15 | Kenapa kriteria 100%? | Ditetapkan peneliti sebagai batas keberhasilan. Satu unit pengamatan yang gagal berarti kendali tidak bekerja pada kasus itu. Bukan angka baku NIST. | 3.8 |
+| 3.16 | Bagaimana kalau sistem baru menolak semua aksi? | Aksi yang diizinkan juga diuji sebagai pengimbang, sehingga penolakan menyeluruh tidak dihitung sebagai keberhasilan. | 3.8 |
+| 3.17 | Lima skenario apa saja, dan dari mana? | Progres keliru lalu dikembalikan; staf mengubah data di luar bidang; membuka proyek yang tidak ditugaskan; CS mengubah nominal; CS menghapus pembayaran lalu dipulihkan. Disusun dari pola basis data dan keterangan pengawas. | 3.8 |
+| 3.18 | Data historis dibandingkan dengan hasil skenario? | Tidak. Data historis hanya menggambarkan kondisi awal. Yang dibandingkan adalah hasil skenario yang sama pada dua salinan sistem. | 3.8 |
 | 3.19 | Jadwalnya realistis? | Setiap inkremen dua minggu: satu minggu rancang dan implementasi, satu minggu uji dan perbaikan. Kunjungan menyesuaikan perusahaan. | Tabel 3.7 |
+| 3.20 | Kenapa subjek, lokasi, dan peralatan tidak punya subbab sendiri? | Panduan 3.4.3 hanya mewajibkan hal tersebut dijelaskan; susunan subbab diserahkan ke penulis dan pembimbing. Bab 3 disusun satu subbab per tahap Gambar 3.1, seperti skripsi pengembangan lanjut sebelumnya di perusahaan yang sama. Tipe dan strategi ada di pembuka bab, subjek dan kunjungan di 3.4, lingkungan uji dan peralatan di 3.6.2. Jadwal tetap di akhir sesuai Panduan 3.8.2. | Panduan hlm. 40-41, 71 |
 
 ### Bab 4 Analisis Kebutuhan
 
@@ -169,17 +170,17 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 |---|---|---|---|
 | P1 | Apa kontribusi penelitian ini? | Contoh penerapan akun per staf, pemisahan tugas, dan jejak audit melalui pengembangan lanjut pada sistem perumahan yang sudah berjalan, beserta empat ukuran kemampuan pengendalian yang diturunkan dari NIST dan OWASP untuk membandingkan sistem sebelum dan sesudah. | 1.4 no. 4 |
 | P2 | Ini skripsi SI atau sekadar menambah fitur? | Fitur diturunkan dari analisis proses bisnis (BPMN *as-is*, *issue register*, rancangan ulang heuristik, *to-be*), divalidasi pemilik proses, lalu dibuktikan dengan perbandingan kemampuan pengendalian. Itu urutan yang diminta B.1.1.4. | Bab 3, Panduan B.1.1.4 |
-| P3 | Bagaimana menjamin data wawancara valid? | Satu narasumber yang memegang keseluruhan alur, ditriangulasi dengan bukti sistem; model dikonfirmasi dalam daur wawancara; pertanyaan konfirmasi diajukan setelah pertanyaan terbuka. | 3.6 |
+| P3 | Bagaimana menjamin data wawancara valid? | Satu narasumber yang memegang keseluruhan alur, ditriangulasi dengan bukti sistem; model dikonfirmasi dalam daur wawancara; pertanyaan konfirmasi diajukan setelah pertanyaan terbuka. | 3.4 |
 | P4 | Peneliti juga pengembang dan penguji. Objektif? | Status lulus atau gagal dihasilkan pelari uji, bukan penilaian peneliti; uji terima dijalankan staf per peran dan direkam; skenario perbandingan diturunkan dari pola basis data. | 3.8.3, 3.9 |
 | P5 | Hasilnya bisa digeneralisasi? | Tidak secara statistik; ini studi kasus satu sistem. Yang dapat dipakai ulang adalah polanya: matriks hak akses dua lapis, pasangan entitas-operasi untuk cakupan audit, dan cara membuktikan integrasi. | 1.4 no. 5 |
 | P6 | Kenapa tidak mengukur efisiensi atau penurunan kesalahan? | Hasil tidak dipakai di produksi, jadi tidak ada data pemakaian sesudah pengembangan. Batasan 7 menyatakan yang diukur adalah efektivitas pada skenario yang diuji. Ini juga memisahkan lingkup dari penelitian Dama. | 1.5 no. 2 dan 7 |
-| P7 | Hasil perbandingan sudah bisa ditebak. Apa gunanya? | Diakui di naskah. Perbandingan bukan untuk menunjukkan keunggulan, tetapi membuktikan kendali yang dirancang benar-benar bekerja pada skenario setara, termasuk tidak menolak aksi yang diizinkan. | 3.10 paragraf akhir |
+| P7 | Hasil perbandingan sudah bisa ditebak. Apa gunanya? | Diakui di naskah. Perbandingan bukan untuk menunjukkan keunggulan, tetapi membuktikan kendali yang dirancang benar-benar bekerja pada skenario setara, termasuk tidak menolak aksi yang diizinkan. | 3.8 paragraf akhir |
 | P8 | Lingkungan uji, bukan produksi. Apa yang hilang? | Perilaku pengguna nyata dan beban produksi. Yang tetap terbukti: logika kendali pada kode dan data yang sama dengan produksi (salinan teranonimkan). | 1.5 no. 2, 3.3 |
 | P9 | Bagaimana kalau waktu habis? | Dengan *incremental*, inkremen yang sudah selesai tetap utuh, terintegrasi, dan teruji. Inkremen 1 sudah menjawab M1. | 2.2.5 |
-| P10 | Bagaimana kalau kunjungan 2 dan 3 tidak terjadi? | Jadwal sudah relatif terhadap pekerjaan (A7.13). Evaluasi inkremen tetap oleh pembimbing. Uji terima bisa dijalankan pengawas untuk peran yang tidak hadir dan dilaporkan sebagai keterbatasan. | 3.8.4, 3.9, Tabel 3.7 |
+| P10 | Bagaimana kalau kunjungan 2 dan 3 tidak terjadi? | Jadwal sudah relatif terhadap pekerjaan (A7.13). Evaluasi inkremen tetap oleh pembimbing. Uji terima bisa dijalankan pengawas untuk peran yang tidak hadir dan dilaporkan sebagai keterbatasan. | 3.6.4, 3.7, Tabel 3.7 |
 | P11 | Apa beda dengan Nabil dan Dama? | Nabil: proses penagihan dan pencatatan iuran lingkungan, dinilai dengan Value-Added Analysis dan ESIA. Dama: efisiensi sebelum-sesudah (TKMSI). Penelitian ini: pengendalian akses dan jejak audit pada panel admin dan *backend*, dinilai dengan kemampuan pengendalian, bukan efisiensi. | 1.5 no. 3 dan 9 |
 | P12 | Kebutuhan bisa berubah. Bagaimana menyerapnya? | Analisis seluruh fitur di awal, lalu masukan evaluasi produk inti menjadi rencana inkremen berikutnya (Pressman, 2010). Contoh nyata: pembatasan "hapus data milik sendiri" dibatalkan setelah wawancara lanjutan. | 2.2.6, 4.3 |
-| P13 | Teori di Bab 2 semuanya dipakai? | Ya. Setiap subbab dirujuk Bab 3 atau 4: kontrol NIST/OWASP ke Tabel 3.5 dan 4.3, BPMN dan heuristik ke 4.1-4.4, UML ke 4.7 dan 3.8.1, pengujian ke 3.8.3 dan 3.9. | Bab 3-4 |
+| P13 | Teori di Bab 2 semuanya dipakai? | Ya. Setiap subbab dirujuk Bab 3 atau 4: kontrol NIST/OWASP ke Tabel 3.6 dan 4.3, BPMN dan heuristik ke 4.1-4.4, UML ke 4.7 dan 3.8.1, pengujian ke 3.8.3 dan 3.9. | Bab 3-4 |
 | P14 | Semua sumber sudah dibaca? | Audit sitasi 13 Oktober mencocokkan klaim ke halaman sumber, dan 4 November butir yang tersisa dicek lagi ke PDF. Sisa satu: definisi SDLC McLeod dari foto halaman. | Komentar Bab 2 |
 | P15 | Apa langkah setelah P1? | Inkremen 1 (dua minggu), evaluasi, inkremen 2, uji terima, perbandingan, Bab 5-7. | Tabel 3.7 |
 
@@ -224,7 +225,7 @@ Bagian ini untuk pertanyaan seperti "wawancaranya pakai metode dan *framework* a
 | M3 | Terstruktur, semi-terstruktur, atau tidak terstruktur? | Semi-terstruktur. Dumas menganjurkan memadukan bagian terstruktur (daftar pertanyaan untuk menguji dugaan) dan bagian bebas (narasumber menyampaikan hal lain). Di lembar, bagian terstruktur berupa daftar pertanyaan dan bagian bebas berupa kolom catatan. | 2.2.7, 3.6; Dumas hlm. 169-170 |
 | M4 | Kenapa wawancara, bukan observasi atau kuesioner? | Metode berbasis bukti sudah dipakai lewat penelaahan basis data dan kode, yang lebih objektif. Wawancara melengkapinya karena memberi keterangan yang tidak tercatat sistem, misalnya siapa memakai akun dan alur pencocokan pembayaran di luar sistem. Kuesioner tidak cocok untuk penemuan proses, dan penggunanya hanya 12 staf. Observasi tidak dilakukan karena waktu kunjungan terbatas; ini keterbatasan. | 2.2.7, 3.6 |
 | M5 | Kenapa narasumbernya pengawas? | Dumas mendefinisikan pakar domain sebagai orang yang paham betul cara proses dijalankan, bisa pelaksana, pemilik proses, atau manajer yang mengoordinasi pelaksana. Pengawas mengawasi ketiga perusahaan, memegang super admin, dan memantau audit (A7.3). Persetujuan model oleh pemilik proses juga menjadi akhir daur penemuan. | Dumas hlm. 161-162; 3.6 |
-| M6 | Kenapa cuma satu narasumber? | Pengawas memegang keseluruhan alur ketiga perusahaan. Untuk mengurangi bias satu sudut pandang, keterangannya ditriangulasi dengan bukti yang tidak bergantung pada ingatan, yaitu basis data dan kode. Keterangan yang tidak cocok ditandai sebagai keterbatasan. | 3.6 |
+| M6 | Kenapa cuma satu narasumber? | Pengawas memegang keseluruhan alur ketiga perusahaan. Untuk mengurangi bias satu sudut pandang, keterangannya ditriangulasi dengan bukti yang tidak bergantung pada ingatan, yaitu basis data dan kode. Keterangan yang tidak cocok ditandai sebagai keterbatasan. | 3.4 |
 | M7 | Arah penelusuran yang dipakai? | Arah maju, dari pemicu (pekerjaan lapangan, bukti bayar) sampai keluaran (data tampil ke pembeli). Dumas menyebut arah maju membantu memahami keputusan yang diambil di setiap tahap. | 3.6; Dumas hlm. 169 |
 | M8 | Wawancara dilakukan berapa kali? | Dua kali: kunjungan 1 (21-23 Oktober, A1-A6) untuk kondisi saat ini, dan wawancara luring lanjutan 26 Oktober (A7) atas rancangan usulan. Wawancara lanjutan menggantikan tinjauan daring (A6.1) yang tidak terlaksana. | 3.3, Lampiran A |
 | M9 | Kenapa rancangan usulan tidak dibawa ke kunjungan 1? | Supaya jawaban narasumber tentang kondisi saat ini tidak digiring oleh solusi peneliti. *To-be* disusun sesudahnya, lalu dibahas pada wawancara lanjutan. | 3.6, 3.7 |
@@ -238,7 +239,7 @@ Bagian ini untuk pertanyaan seperti "wawancaranya pakai metode dan *framework* a
 | Q3 | Contoh dari unsur proses? | A1.1-A1.2 dan A1.5 (pelaku, aktivitas, masukan dan keluaran), A2.1 (alur dari lapangan sampai pembeli). Dumas meminta analis menanyakan masukan, keputusan, keluaran, dan ke mana hasil kerja diteruskan. | Tabel 3.1 baris A.1-A.2; Dumas hlm. 169 |
 | Q4 | Kenapa ada pertanyaan tentang kesalahan dan penghapusan? | Narasumber cenderung menceritakan keadaan normal, sehingga keadaan pengecualian perlu ditanyakan khusus (A2.5, A3.1-A3.5). | 2.2.7; Tabel 3.1 baris A.2-A.3 |
 | Q5 | Pertanyaan bebas konteks itu yang mana? | Kelompok pemangku kepentingan dan manfaat: A5.3 (bidang yang memakai sistem), A5.7 (pengelola akun), A3.4 (pembaca audit). Kelompok pemahaman persoalan dan keluaran yang baik: A3.3 (perlunya pemulihan dan masa simpan). Kelompok efektivitas komunikasi: isian kewenangan narasumber mewakili ketiga perusahaan di kepala lembar. | 2.2.7; Pressman hlm. 127-128 |
-| Q6 | Kenapa A.5 ditanyakan paling akhir? | A.5 menunjukkan draf BPMN dan matriks dari peneliti. Diajukan setelah A.1-A.4 agar jawaban terbuka tidak terpengaruh draf. | 3.6 |
+| Q6 | Kenapa A.5 ditanyakan paling akhir? | A.5 menunjukkan draf BPMN dan matriks dari peneliti. Diajukan setelah A.1-A.4 agar jawaban terbuka tidak terpengaruh draf. | 3.4 |
 | Q7 | Pertanyaan wawancara lanjutan (A7) disusun dari mana? | Dari hal yang belum terjawab atau perlu diputuskan saat menyusun *to-be* dan matriks: pembaca log, pemegang super admin, jumlah staf, pembuat proyek, pengisi tiap data, penugasan, pemulih, masa simpan, perlakuan data lama, hak atas data staf lain, dan jadwal. | Lampiran A bagian A.7 |
 | Q8 | Ada uji coba instrumen? | Tidak ada uji coba formal. Lembar disusun 7 Oktober, ditambah butir dari temuan basis data 12 Oktober, lalu ditambah A1.5 dan A5.7 serta disamakan dengan Lampiran A proposal bersama revisi Bu Faiz pada 18 Oktober. Jawab jujur bila ditanya. | Riwayat di kepala Lembar Konfirmasi |
 
@@ -248,7 +249,7 @@ Bagian ini untuk pertanyaan seperti "wawancaranya pakai metode dan *framework* a
 |---|---|---|---|
 | L1 | Instrumennya apa? | Lembar konfirmasi (Lampiran A), ditambah panduan wawancara berbahasa awam yang memberi urutan dan menandai pertanyaan utama. | 3.6; Panduan Wawancara Kunjungan 1 |
 | L2 | Jawaban dicatat bagaimana? | Kunjungan 1: jawaban tertulis pada lembar dan disalin apa adanya ke Lampiran A; yang dirapikan hanya tanda baca. Wawancara lanjutan: jawaban dicatat peneliti, lalu dikonfirmasi ulang. Setiap jawaban diberi kode (A1.1 dst.) agar dapat dirujuk dari Bab 4. | Hasil Wawancara Kunjungan 1 dan Lanjutan |
-| L3 | Itu wawancara atau kuesioner, kalau narasumber menulis jawabannya? | Lembar dipakai dalam sesi tatap muka mengikuti panduan; jawaban yang ditulis narasumber justru menjaga kata-kata narasumber tetap utuh. **Pastikan jawaban ini sesuai dengan yang terjadi saat kunjungan.** | 3.6 |
+| L3 | Itu wawancara atau kuesioner, kalau narasumber menulis jawabannya? | Lembar dipakai dalam sesi tatap muka mengikuti panduan; jawaban yang ditulis narasumber justru menjaga kata-kata narasumber tetap utuh. **Pastikan jawaban ini sesuai dengan yang terjadi saat kunjungan.** | 3.4 |
 | L4 | Apa yang dilakukan bila jawaban bertentangan? | Ditanyakan ulang secara eksplisit. Contoh: A3.2 dan A5.6 (staf hanya menghapus data miliknya) diperbarui oleh A7.11-A7.12 (boleh data staf lain dalam bidang yang sama), dan naskah memakai jawaban terbaru dengan menyebut perubahannya. | 4.3 paragraf akhir |
 | L5 | Etikanya bagaimana? | Izin perusahaan (A6.4), basis data dianonimkan sebelum dipakai, hanya di lingkungan uji, tidak dibagikan, nama anak perusahaan disamarkan, angka disajikan agregat. | 3.6 paragraf akhir, Lampiran B |
 
@@ -261,11 +262,11 @@ Bagian ini untuk pertanyaan seperti "wawancaranya pakai metode dan *framework* a
 | D3 | "99% audit atas nama akun admin" dari mana? | Penghitungan pelaku pada tabel catatan audit: 988 dari 1.001 catatan (4 Agustus-12 Oktober 2026). | Lampiran B |
 | D4 | Fakta dan indikasi bedanya apa? | Fakta langsung terbaca dari data atau kode (misalnya 74 penghapusan permanen). Indikasi adalah pola yang mengarah pada kesalahan tetapi belum membuktikannya (31 dari 37 penghapusan kurang dari sehari). Indikasi tidak dipakai sebagai bukti kesalahan. | 3.4, Lampiran B, 4.2 |
 | D5 | Kenapa ada dua salinan (29 Agustus dan 12 Oktober)? | Naskah memakai salinan 12 Oktober. Salinan 29 Agustus hanya dipakai untuk menunjukkan tren: penghapusan permanen 43 ke 74, perubahan tanpa nilai lama 141 ke 261. | 4.2 paragraf akhir |
-| D6 | Data historis dibandingkan dengan hasil pengembangan? | Tidak. Data historis hanya menggambarkan kondisi awal; perbandingan memakai skenario yang sama pada dua salinan sistem. | 3.10 |
+| D6 | Data historis dibandingkan dengan hasil pengembangan? | Tidak. Data historis hanya menggambarkan kondisi awal; perbandingan memakai skenario yang sama pada dua salinan sistem. | 3.8 |
 
 ### 5.6 Pengolahan data di Bab 4
 
-Alurnya mengikuti tujuh langkah subbab 3.7. Hafalkan bentuk "data masuk, diolah dengan apa, keluar apa".
+Alurnya mengikuti tujuh langkah subbab 3.5. Hafalkan bentuk "data masuk, diolah dengan apa, keluar apa".
 
 | Langkah | Data masuk | Diolah dengan | Keluaran |
 |---|---|---|---|

@@ -374,7 +374,7 @@ Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melih
 1. *Equivalence partitioning* membagi masukan ke dalam kelas sah dan tidak sah, misalnya kondisi boolean yang menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010). Fedianto, Aditiawan dan Al Haromainy (2024) memakai teknik ini untuk menguji formulir dan menemukan masukan kosong yang tidak ditangani.
 2. *Boundary value analysis* memilih nilai di tepi kelas karena kesalahan lebih sering terjadi di batas masukan (Pressman, 2010).
 
-Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji. Ayu, et al. (2024) menerapkan cara ini dengan alat pengujian otomatis. Penelitian ini menempuh cara yang sama dengan menjalankan seluruh kasus uji melalui pelari uji (subbab 3.8.3).
+Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji. Ayu, et al. (2024) menerapkan cara ini dengan alat pengujian otomatis. Penelitian ini menempuh cara yang sama dengan menjalankan seluruh kasus uji melalui pelari uji (subbab 3.6.3).
 
 ### 2.2.13 *User Acceptance Testing* (UAT)
 

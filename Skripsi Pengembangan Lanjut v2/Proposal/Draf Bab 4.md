@@ -18,7 +18,7 @@ Draf 2 (30 Oktober) ditulis ulang setelah kunjungan 1: dua masalah dan dua inkre
 Tidak ada sitasi baru; yang dipakai sudah ada di Bab 2-3. Sitasi tanpa nomor halaman (revisi penulisan no. 10).
 -->
 
-Bab ini menyajikan hasil analisis kebutuhan sesuai langkah pada subbab 3.7, yaitu model proses bisnis yang berjalan, analisis masalah, rancangan ulang proses, model proses usulan, peran dan matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan kebutuhan, serta pembagian inkremen. Seluruh kebutuhan tersebut menjadi dasar modul pengelolaan aktivitas pengguna. Sumber datanya adalah kode sistem, salinan basis data per 12 Oktober 2026, serta wawancara dengan pengawas PT PodoRukun pada kunjungan pertama dan wawancara lanjutan 26 Oktober 2026 (Lampiran A). Kode jawaban wawancara, misalnya A1.2, merujuk butir pada Lampiran A.
+Bab ini menyajikan hasil analisis kebutuhan sesuai langkah pada subbab 3.5, yaitu model proses bisnis yang berjalan, analisis masalah, rancangan ulang proses, model proses usulan, peran dan matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan kebutuhan, serta pembagian inkremen. Seluruh kebutuhan tersebut menjadi dasar modul pengelolaan aktivitas pengguna. Sumber datanya adalah kode sistem, salinan basis data per 12 Oktober 2026, serta wawancara dengan pengawas PT PodoRukun pada kunjungan pertama dan wawancara lanjutan 26 Oktober 2026 (Lampiran A). Kode jawaban wawancara, misalnya A1.2, merujuk butir pada Lampiran A.
 
 ## 4.1 Sistem dan Proses Bisnis yang Berjalan
 
@@ -71,7 +71,7 @@ Ketika kesalahan data diketahui, staf dari bidang mana pun dapat mengubah atau m
 
 ## 4.2 Analisis Permasalahan
 
-Subbab ini menjawab rumusan masalah pertama, yaitu kondisi dan faktor penyebab lemahnya pengelolaan aktivitas pengguna. Jawaban wawancara kunjungan pertama dan wawancara lanjutan dianalisis dengan analisis tematik sesuai subbab 3.6. Kode awal diturunkan dari empat kendali pada subbab 2.2.3 dan 2.2.4, yaitu identitas unik, pemisahan tugas, hak minimum, dan pencatatan kejadian. Selama pengodean muncul tiga kode baru yang tidak tercakup oleh kendali tersebut, yaitu kebijakan akun dari atasan, kebutuhan pemulihan karena kesalahan baru disadari belakangan, dan pengutamaan fleksibilitas kerja. Jawaban tentang pemeriksaan progres (A2.1–A2.3) tidak dikodekan karena berada di luar lingkup penelitian. Jawaban tentang pencocokan pembayaran, pola data uji coba, dan jadwal kunjungan (A1.5, A2.6, A7.13) juga tidak dikodekan karena tidak berkaitan dengan pengelolaan aktivitas pengguna. Jawaban tentang hak baca *log*, pembuat proyek, penugasan, dan pemulih data (A3.4, A7.1–A7.9) dipakai sebagai masukan kebutuhan pada subbab 4.5 dan 4.6. Hasil pengelompokan kode menjadi tema ditunjukkan pada Tabel 4.2.
+Subbab ini menjawab rumusan masalah pertama, yaitu kondisi dan faktor penyebab lemahnya pengelolaan aktivitas pengguna. Jawaban wawancara kunjungan pertama dan wawancara lanjutan dianalisis dengan analisis tematik sesuai subbab 3.4. Kode awal diturunkan dari empat kendali pada subbab 2.2.3 dan 2.2.4, yaitu identitas unik, pemisahan tugas, hak minimum, dan pencatatan kejadian. Selama pengodean muncul tiga kode baru yang tidak tercakup oleh kendali tersebut, yaitu kebijakan akun dari atasan, kebutuhan pemulihan karena kesalahan baru disadari belakangan, dan pengutamaan fleksibilitas kerja. Jawaban tentang pemeriksaan progres (A2.1–A2.3) tidak dikodekan karena berada di luar lingkup penelitian. Jawaban tentang pencocokan pembayaran, pola data uji coba, dan jadwal kunjungan (A1.5, A2.6, A7.13) juga tidak dikodekan karena tidak berkaitan dengan pengelolaan aktivitas pengguna. Jawaban tentang hak baca *log*, pembuat proyek, penugasan, dan pemulih data (A3.4, A7.1–A7.9) dipakai sebagai masukan kebutuhan pada subbab 4.5 dan 4.6. Hasil pengelompokan kode menjadi tema ditunjukkan pada Tabel 4.2.
 
 **Tabel 4.2 Hasil analisis tematik**
 
@@ -121,7 +121,7 @@ Proses usulan dirumuskan dengan *Heuristic Process Redesign* (subbab 2.2.9). Pad
 
 Kedua heuristik dipilih karena menargetkan dimensi kualitas. *Control addition* biasanya menambah waktu atau biaya proses (Dumas, et al., 2018). Pada rancangan ini, tambahan tersebut ditanggung sistem dalam bentuk pemeriksaan hak dan pencatatan otomatis sehingga urutan kerja staf tidak bertambah panjang.
 
-Tahap *evaluate* dilakukan secara kualitatif dalam wawancara lanjutan bersama pengawas pada 26 Oktober 2026 (subbab 3.7, Lampiran A bagian A.7). Pada tahap ini, perusahaan memilih fleksibilitas antarstaf dalam satu bidang. Staf boleh mengubah dan menghapus data yang dibuat staf lain maupun data lama, selama data tersebut berada dalam bidangnya (A7.11, A7.12). Pilihan ini memperbarui keterangan kunjungan pertama bahwa staf hanya menghapus data yang diinputnya sendiri (A3.2, A5.6). Karena itu, pembatasan menurut pembuat data tidak dipakai. Satu staf juga dapat memegang proyek mana pun sesuai kebutuhan perusahaan saat itu (A7.8), sehingga pembatasan per proyek tidak dipakai. Pencegahan tetap diberikan oleh pembatasan bidang, sedangkan kesalahan antarstaf dalam satu bidang ditangani dengan *log* aktivitas dan penghapusan yang dapat dipulihkan.
+Tahap *evaluate* dilakukan secara kualitatif dalam wawancara lanjutan bersama pengawas pada 26 Oktober 2026 (subbab 3.5, Lampiran A bagian A.7). Pada tahap ini, perusahaan memilih fleksibilitas antarstaf dalam satu bidang. Staf boleh mengubah dan menghapus data yang dibuat staf lain maupun data lama, selama data tersebut berada dalam bidangnya (A7.11, A7.12). Pilihan ini memperbarui keterangan kunjungan pertama bahwa staf hanya menghapus data yang diinputnya sendiri (A3.2, A5.6). Karena itu, pembatasan menurut pembuat data tidak dipakai. Satu staf juga dapat memegang proyek mana pun sesuai kebutuhan perusahaan saat itu (A7.8), sehingga pembatasan per proyek tidak dipakai. Pencegahan tetap diberikan oleh pembatasan bidang, sedangkan kesalahan antarstaf dalam satu bidang ditangani dengan *log* aktivitas dan penghapusan yang dapat dipulihkan.
 
 ## 4.4 Proses Bisnis Usulan
 
@@ -213,7 +213,7 @@ Kebutuhan fungsional (KF) dikelompokkan per inkremen sesuai Tabel 1.1, seperti y
 | KF-08 | Penghapusan progres, foto, dan pembayaran bersifat sementara, yaitu data tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan 30 hari yang dapat diubah pengawas | M2 |
 | KF-09 | Pengawas dapat memulihkan data terhapus beserta relasinya selama masa simpan | M2 |
 
-Tabel 4.9 menetapkan pasangan entitas dan operasi yang wajib dicatat dalam *log* aktivitas. Pasangan ini menjadi unit pengamatan ukuran cakupan *log* aktivitas pada Tabel 3.4.
+Tabel 4.9 menetapkan pasangan entitas dan operasi yang wajib dicatat dalam *log* aktivitas. Pasangan ini menjadi unit pengamatan ukuran cakupan *log* aktivitas pada Tabel 3.5.
 
 **Tabel 4.9 Pasangan entitas dan operasi yang dicatat dalam *log* aktivitas**
 
@@ -226,7 +226,7 @@ Tabel 4.9 menetapkan pasangan entitas dan operasi yang wajib dicatat dalam *log*
 | Proyek, klaster, unit, jadwal pembangunan | ✓ | ✓ | ✓ | – |
 | Akun staf dan peran | ✓ | ✓ | ✓ | – |
 
-Tabel 4.9 memuat 20 pasangan. Isi catatan mengikuti definisi catatan lengkap pada subbab 3.10. Foto tidak diubah, melainkan dihapus dan diunggah ulang, sehingga operasi ubah tidak berlaku. Operasi pulihkan hanya berlaku pada entitas yang dihapus sementara. Penolakan aksi di luar hak dicatat menurut KF-05 dan tidak dihitung sebagai pasangan. Karena staf boleh mengubah dan menghapus data staf lain, catatan *log* aktivitas menjadi satu-satunya sarana untuk mengetahui siapa yang mengubah atau menghapus suatu data.
+Tabel 4.9 memuat 20 pasangan. Isi catatan mengikuti definisi catatan lengkap pada subbab 3.8. Foto tidak diubah, melainkan dihapus dan diunggah ulang, sehingga operasi ubah tidak berlaku. Operasi pulihkan hanya berlaku pada entitas yang dihapus sementara. Penolakan aksi di luar hak dicatat menurut KF-05 dan tidak dihitung sebagai pasangan. Karena staf boleh mengubah dan menghapus data staf lain, catatan *log* aktivitas menjadi satu-satunya sarana untuk mengetahui siapa yang mengubah atau menghapus suatu data.
 
 ### 4.6.2 Kebutuhan Nonfungsional
 
@@ -240,7 +240,7 @@ Kebutuhan nonfungsional (KNF) dibatasi pada kebutuhan yang diuji, seperti yang d
 | KNF-02 | Aman saat galat: bila pemeriksaan hak atau pencatatan *log* aktivitas gagal, aksi dibatalkan, bukan diteruskan | Kasus uji *black box* |
 | KNF-03 | Integrasi tanpa regresi: fungsi lama tetap berjalan setelah setiap inkremen | Kasus uji *black box* fungsi lama |
 | KNF-04 | Kompatibilitas aplikasi pembeli: antarmuka pemrograman yang dibaca aplikasi pembeli tetap kompatibel dan tidak mengembalikan data terhapus | Kasus uji antarmuka pemrograman |
-| KNF-05 | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.8.2) |
+| KNF-05 | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.6.2) |
 
 KNF-02 mengubah sifat *log* aktivitas yang ada. Saat ini kegagalan pencatatan *log* aktivitas diabaikan agar operasi tetap berjalan, sedangkan pada sistem usulan, operasi dan catatan *log* aktivitasnya berhasil atau gagal bersama. Perlakuan data lama ditetapkan pada Tabel 4.11.
 
@@ -346,11 +346,11 @@ Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang dit
 | 1 | Akun per staf dan matriks hak akses | KF-01 s.d. KF-03; KNF-05 (Tabel 4.11 baris 1-2) | – |
 | 2 | *Log* aktivitas dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-04 s.d. KF-09; KNF-02; KNF-04; KNF-05 (Tabel 4.11 baris 3-5) | Identitas perorangan (inkremen 1) |
 
-KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.19 menghubungkan masalah, kebutuhan, dan ukuran perbandingan. Matriks ini dilengkapi dengan kode kasus uji pada tahap pengujian setiap inkremen (subbab 3.8.3).
+KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.19 menghubungkan masalah, kebutuhan, dan ukuran perbandingan. Matriks ini dilengkapi dengan kode kasus uji pada tahap pengujian setiap inkremen (subbab 3.6.3).
 
 **Tabel 4.19 Matriks penelusuran awal**
 
-| Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.4) |
+| Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.5) |
 |---|---|---|
 | M1 | KF-01 s.d. KF-03, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak |
 | M2 | KF-04 s.d. KF-09, KNF-02 | Cakupan *log* aktivitas; pemulihan penghapusan |

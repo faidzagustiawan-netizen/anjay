@@ -1,6 +1,9 @@
 # BAB 3 METODOLOGI PENELITIAN
 
 <!--
+Draf 12, 8 November 2026: disusun ulang satu subbab per tahap Gambar 3.1 (pola skripsi Nabil, Panduan 3.4.3
+membebaskan susunan subbab). Tipe dan strategi ke pembuka bab; subjek dan kunjungan ke 3.4; lingkungan uji dan
+peralatan ke 3.6.2. Nomor tabel: peralatan 3.2, white box 3.3, uji terima 3.4, ukuran 3.5, dasar ukuran 3.6.
 Draf 11, 8 November 2026: dasar design science pada 3.2 (Peffers, et al., 2007, hlm. 52, 56; Venable, Pries-Heje dan
 Baskerville, 2016, hlm. 78, 80-81); dasar sequence diagram untuk menyisipkan kendali pada 3.8.1 (Ayala-Rivera hlm. 2, 7).
 Draf 10, 8 November 2026: penugasan staf per proyek dikeluarkan: 3.8, black box, Tabel 3.2, UT-02 lama dihapus
@@ -20,11 +23,9 @@ Analisis Perbandingan = 3.10; Penarikan Kesimpulan = 3.11. Etika dilebur ke 3.6.
 Draf 3: revisi teori Bu Faiz no. 4, 7-12; lingkup dua masalah dan dua inkremen sesuai hasil kunjungan 1.
 -->
 
-## 3.1 Tipe dan Strategi Penelitian
+Bab ini menguraikan cara penelitian dilaksanakan, mulai dari identifikasi masalah sampai penarikan kesimpulan. Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada bidang Pengembangan Sistem Informasi. Strateginya adalah pembuatan artefak teknologi informasi berupa modul pengelolaan aktivitas pengguna yang ditambahkan pada sistem yang sudah berjalan, yaitu PodoRukun Track. Tipe ini dipilih karena kasus penelitian memenuhi dua syarat, yaitu sistem informasi berbasis perangkat lunak sudah dipakai dalam proses bisnis perusahaan dan terdapat sedikitnya dua masalah pada proses tersebut yang dapat diperbaiki (Tabel 1.1).
 
-Penelitian ini bertipe implementatif dengan pendekatan pengembangan lanjut pada bidang Pengembangan Sistem Informasi. Strateginya adalah pembuatan artefak teknologi informasi berupa modul pengelolaan aktivitas pengguna yang ditambahkan pada sistem yang sudah berjalan, yaitu PodoRukun Track. Tipe ini dipilih karena kasus penelitian memenuhi dua syarat, yaitu sistem informasi berbasis perangkat lunak sudah dipakai dalam proses bisnis perusahaan dan terdapat sedikitnya dua masalah pada proses tersebut yang dapat diperbaiki (Tabel 1.1).
-
-## 3.2 Alur Penelitian
+## 3.1 Tahapan Penelitian
 
 Penelitian dilaksanakan dalam sebelas tahap, mulai dari identifikasi masalah sampai penarikan kesimpulan. Tahap perancangan, implementasi, pengujian, dan evaluasi inkremen diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.6. Urutan seluruh tahap ditunjukkan pada Gambar 3.1.
 
@@ -32,19 +33,11 @@ Penelitian dilaksanakan dalam sebelas tahap, mulai dari identifikasi masalah sam
 
 ![Alur penelitian](Gambar/Gambar 3.1 Alur penelitian.png)
 
-Pada Gambar 3.1, empat tahap pertama dikerjakan satu kali untuk seluruh fitur. Empat tahap di dalam bingkai putus-putus diulang dua kali sesuai pembagian inkremen pada Tabel 1.1. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.4 sampai 3.11.
+Pada Gambar 3.1, empat tahap pertama dikerjakan satu kali untuk seluruh fitur. Empat tahap di dalam bingkai putus-putus diulang dua kali sesuai pembagian inkremen pada Tabel 1.1. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.2 sampai 3.9.
 
 Alur tersebut sejalan dengan metodologi *design science research* yang berangkat dari masalah (Peffers, et al., 2007). Identifikasi masalah, pengumpulan data, dan analisis kebutuhan sejalan dengan aktivitas identifikasi masalah dan penetapan tujuan solusi. Pengembangan inkremen sejalan dengan aktivitas perancangan dan demonstrasi artefak. Uji terima dan analisis perbandingan sejalan dengan aktivitas evaluasi, yaitu membandingkan tujuan solusi dengan hasil pengamatan atas artefak. Strategi evaluasinya mengacu pada Venable, Pries-Heje dan Baskerville (2016). Pengujian pada setiap inkremen merupakan evaluasi formatif, yaitu evaluasi untuk memperbaiki artefak selama dikembangkan. Uji terima dan analisis perbandingan merupakan evaluasi sumatif atas artefak yang sudah selesai. Seluruh evaluasi dilakukan di lingkungan uji sehingga bersifat artifisial, tetapi uji terima melibatkan staf yang memakai sistem sehari-hari.
 
-## 3.3 Subjek, Lokasi, dan Lingkungan Penelitian
-
-Subjek penelitian adalah PT PodoRukun beserta tiga anak perusahaannya yang bertindak langsung sebagai pengembang perumahan dan memakai PodoRukun Track. Dalam naskah, ketiga anak perusahaan disamarkan menjadi Perusahaan A, B, dan C. PT PodoRukun sebagai perusahaan induk mewakili ketiganya karena pengawasnya mengawasi ketiga anak perusahaan dan memantau catatan *log* aktivitas.
-
-Penelitian melibatkan PT PodoRukun dalam tiga kunjungan. Kunjungan pertama berisi wawancara konfirmasi proses bisnis yang berjalan dan kebutuhan. Kunjungan kedua berisi evaluasi inkremen pertama oleh pengawas. Kunjungan ketiga berisi uji terima oleh staf dari setiap peran. Di antara kunjungan pertama dan kedua, rancangan usulan dibahas bersama pengawas dalam wawancara luring lanjutan pada 26 Oktober 2026.
-
-Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 12 Oktober 2026 yang telah dianonimkan. Keputusan penerapan pada sistem produksi berada di luar lingkup penelitian (subbab 1.5).
-
-## 3.4 Identifikasi Masalah
+## 3.2 Identifikasi Masalah
 
 Masalah diidentifikasi dengan menelaah sistem yang sedang dipakai perusahaan melalui dua kegiatan berikut.
 
@@ -53,11 +46,15 @@ Masalah diidentifikasi dengan menelaah sistem yang sedang dipakai perusahaan mel
 
 Setiap temuan dibedakan menjadi fakta, yaitu yang langsung terbaca dari data atau kode, dan indikasi, yaitu pola yang mengarah pada kesalahan tetapi belum membuktikannya. Keluaran tahap ini berupa temuan awal masalah dan daftar titik integrasi pada sistem yang berjalan.
 
-## 3.5 Studi Literatur
+## 3.3 Studi Literatur
 
 Studi literatur menelusuri buku, standar, dan artikel jurnal yang berkaitan dengan temuan awal masalah. Buku dipakai untuk model proses, penemuan proses, pemodelan, dan pengujian. Standar dipakai untuk kontrol identitas, hak akses, dan catatan *log* aktivitas, sedangkan artikel jurnal dipakai sebagai penelitian terdahulu pembanding. Keluaran tahap ini berupa penelitian terdahulu dan landasan teori pada Bab 2.
 
-## 3.6 Pengumpulan Data
+## 3.4 Pengumpulan Data
+
+Data dikumpulkan dari subjek penelitian, yaitu PT PodoRukun beserta tiga anak perusahaannya yang bertindak langsung sebagai pengembang perumahan dan memakai PodoRukun Track. Dalam naskah, ketiga anak perusahaan disamarkan menjadi Perusahaan A, B, dan C. PT PodoRukun sebagai perusahaan induk mewakili ketiganya karena pengawasnya mengawasi ketiga anak perusahaan dan memantau catatan *log* aktivitas.
+
+Penelitian melibatkan PT PodoRukun dalam tiga kunjungan. Kunjungan pertama berisi wawancara konfirmasi proses bisnis yang berjalan dan kebutuhan. Kunjungan kedua berisi evaluasi inkremen pertama oleh pengawas. Kunjungan ketiga berisi uji terima oleh staf dari setiap peran. Di antara kunjungan pertama dan kedua, rancangan usulan dibahas bersama pengawas dalam wawancara luring lanjutan pada 26 Oktober 2026.
 
 Data dikumpulkan untuk mengonfirmasi temuan awal dan memperoleh keterangan proses bisnis yang tidak tercatat dalam sistem. Temuan penelaahan dipakai untuk menyusun draf BPMN *as-is* bagi tiga proses kunci, yaitu pelaporan progres, pencatatan pembayaran, serta koreksi dan penghapusan data. Draf matriks hak akses saat ini juga disusun dari kode pembatasan akses. Kedua draf dibawa ke kunjungan pertama untuk dikonfirmasi oleh pengawas PT PodoRukun.
 
@@ -80,7 +77,7 @@ Jawaban wawancara dianalisis dengan analisis tematik (subbab 2.2.7) untuk menjaw
 
 Pengumpulan data dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di lingkungan uji, dianonimkan sebelum dipakai, tidak dibagikan kepada pihak lain, dan tidak disimpan di repositori publik. Nama ketiga anak perusahaan disamarkan. Perlakuan ini mengikuti kewajiban pemrosesan data pribadi yang akurat, aman, dan dapat dipertanggungjawabkan dalam Undang-Undang Nomor 27 Tahun 2022.
 
-## 3.7 Analisis Kebutuhan
+## 3.5 Analisis Kebutuhan
 
 Analisis kebutuhan disusun dari hasil penelaahan dan wawancara melalui tujuh langkah berikut.
 
@@ -94,26 +91,47 @@ Analisis kebutuhan disusun dari hasil penelaahan dan wawancara melalui tujuh lan
 
 Model *to-be* dan matriks hak akses dibahas bersama pengawas dalam wawancara luring lanjutan sebelum analisis kebutuhan ditutup. Pembahasan ini menjadi tahap *evaluate* atas skenario rancangan ulang. Keluaran tahap ini disajikan pada Bab 4 dan menjadi masukan bagi seluruh inkremen.
 
-## 3.8 Pengembangan Inkremen
+## 3.6 Pengembangan Inkremen
 
-Pengembangan modul pengelolaan aktivitas pengguna dibagi menjadi dua inkremen sesuai Tabel 1.1. Inkremen pertama mengerjakan akun per staf dan matriks hak akses. Inkremen kedua mengerjakan *log* aktivitas dengan nilai lama dan nilai baru, riwayat progres, penghapusan yang dapat dipulihkan, dan tampilan catatan *log* aktivitas bagi pengawas. Setiap inkremen menjalankan empat tahap yang diuraikan pada subbab 3.8.1 sampai 3.8.4. Hasil perancangan dan implementasi kedua inkremen menjawab rumusan masalah kedua.
+Pengembangan modul pengelolaan aktivitas pengguna dibagi menjadi dua inkremen sesuai Tabel 1.1. Inkremen pertama mengerjakan akun per staf dan matriks hak akses. Inkremen kedua mengerjakan *log* aktivitas dengan nilai lama dan nilai baru, riwayat progres, penghapusan yang dapat dipulihkan, dan tampilan catatan *log* aktivitas bagi pengawas. Setiap inkremen menjalankan empat tahap yang diuraikan pada subbab 3.6.1 sampai 3.6.4. Hasil perancangan dan implementasi kedua inkremen menjawab rumusan masalah kedua.
 
-### 3.8.1 Perancangan
+### 3.6.1 Perancangan
 
 Rancangan disusun dengan pendekatan berorientasi objek melalui *class diagram* dan *sequence diagram* untuk alur utama (subbab 2.2.10), serta rancangan skema data beserta migrasinya. *Sequence diagram* juga dipakai untuk menentukan titik pemeriksaan hak akses dan pencatatan *log* aktivitas pada alur yang sudah ada, sebagaimana kendali keamanan disisipkan ke rancangan sistem berjalan pada Ayala-Rivera, Portillo-Dominguez dan Pasquale (2024). Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada. Keluaran tahap ini berupa dokumen rancangan inkremen.
 
-### 3.8.2 Implementasi
+### 3.6.2 Implementasi
 
-Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Platform ini tidak dipilih ulang karena kedua fitur dibangun di dalam sistem yang sedang berjalan. Pemeriksaan hak akses dan pencatatan *log* aktivitas harus berada pada layanan dan basis data yang sama dengan data yang dilindunginya sehingga teknologi lain justru akan memisahkan fitur dari data dan kode lama. Keutuhan data dan fungsi lama dibuktikan dengan menjalankan migrasi skema pada salinan data lama, lalu membandingkan jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sebelum dan sesudah migrasi. Keluaran tahap ini berupa kode yang terpasang di lingkungan uji.
+Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Platform ini tidak dipilih ulang karena kedua fitur dibangun di dalam sistem yang sedang berjalan. Pemeriksaan hak akses dan pencatatan *log* aktivitas harus berada pada layanan dan basis data yang sama dengan data yang dilindunginya sehingga teknologi lain justru akan memisahkan fitur dari data dan kode lama. Keutuhan data dan fungsi lama dibuktikan dengan menjalankan migrasi skema pada salinan data lama, lalu membandingkan jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sebelum dan sesudah migrasi.
 
-### 3.8.3 Pengujian
+Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 12 Oktober 2026 yang telah dianonimkan. Keputusan penerapan pada sistem produksi berada di luar lingkup penelitian (subbab 1.5).
+
+<!-- Diambil dari pengukuran 3 September 2026 di mesin yang sama; perbarui versi saat implementasi dimulai. -->
+
+Implementasi dan pengujian dikerjakan pada satu komputer pengembang dengan perangkat lunak yang sama dengan sistem yang berjalan agar hasil pengembangan dapat dipasang pada sistem yang berjalan tanpa mengganti teknologi. Perangkat keras dan perangkat lunak yang dipakai ditunjukkan pada Tabel 3.2.
+
+**Tabel 3.2 Peralatan penelitian**
+
+| Jenis | Spesifikasi |
+|---|---|
+| Perangkat keras | Lenovo LOQ 15APH8, AMD Ryzen 5 7640HS, RAM 16 GB |
+| Sistem operasi | Windows 11 Home 64-bit |
+| *Backend* | Node.js 25.5.0, Fastify 5.8.5, Drizzle ORM 0.45.2, BullMQ 5.79.0 |
+| Basis data | PostgreSQL 18.4 |
+| Panel admin | React 19.2.6, Vite 8.0.16 |
+| Pengujian | Vitest 3.2.6 |
+| Pemodelan | Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5) |
+| Pengelolaan kode | Git 2.52.0 |
+
+Versi perangkat lunak pada Tabel 3.2 mengikuti versi yang dipakai sistem saat penelitian dimulai dan akan diperbarui bila berubah ketika implementasi dilaksanakan. Keluaran tahap ini berupa kode yang terpasang di lingkungan uji.
+
+### 3.6.3 Pengujian
 
 Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *black box*.
 
-1. Pengujian *white box* (subbab 2.2.11) dilakukan dengan teknik jalur dasar pada tiga fungsi yang menentukan boleh tidaknya suatu tindakan dan terekam tidaknya tindakan tersebut. Ketiga fungsi tersebut beserta keputusan yang diuji ditunjukkan pada Tabel 3.2. Untuk setiap fungsi, peneliti menggambar graf alir dari kode hasil implementasi, menghitung kompleksitas siklomatis dengan Persamaan 2.1 dan memeriksanya dengan Persamaan 2.2, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
+1. Pengujian *white box* (subbab 2.2.11) dilakukan dengan teknik jalur dasar pada tiga fungsi yang menentukan boleh tidaknya suatu tindakan dan terekam tidaknya tindakan tersebut. Ketiga fungsi tersebut beserta keputusan yang diuji ditunjukkan pada Tabel 3.3. Untuk setiap fungsi, peneliti menggambar graf alir dari kode hasil implementasi, menghitung kompleksitas siklomatis dengan Persamaan 2.1 dan memeriksanya dengan Persamaan 2.2, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
 2. Pengujian *black box* (subbab 2.2.12) dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional. Kasus ujinya disusun untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran dan aksi, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, penghapusan data di luar bidang, upaya mengubah atau menghapus catatan *log* aktivitas, dan pemulihan data. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
 
-**Tabel 3.2 Fungsi yang diuji dengan pengujian *white box***
+**Tabel 3.3 Fungsi yang diuji dengan pengujian *white box***
 
 | Fungsi | Inkremen | Keputusan yang diuji | Akibat bila keputusan keliru |
 |---|---|---|---|
@@ -121,21 +139,21 @@ Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *blac
 | Pembentukan catatan *log* aktivitas | 2 | Jenis operasi; entitas termasuk yang dicatat dalam *log* aktivitas; terdapat nilai yang berubah | Perubahan tidak tercatat atau nilai lama hilang |
 | Pemulihan data terhapus | 2 | Data terhapus ditemukan; data masih dalam masa simpan; pengguna berhak memulihkan | Data hilang permanen atau dipulihkan oleh pengguna yang tidak berhak |
 
-Ketiga fungsi tersebut dipilih karena keputusan di dalamnya, terutama cabang penolakan, jarang terpicu pada pemakaian biasa sehingga dapat lolos dari pengujian yang hanya melihat masukan dan keluaran. Pengujian jalur dasar memastikan setiap cabang tersebut dijalankan sedikitnya satu kali. Keputusan pada Tabel 3.2 diturunkan dari kriteria uji pada Tabel 1.1 dan dapat bertambah sesuai kebutuhan yang ditetapkan pada analisis kebutuhan. Graf alir dan perhitungannya disajikan pada bab hasil pengujian.
+Ketiga fungsi tersebut dipilih karena keputusan di dalamnya, terutama cabang penolakan, jarang terpicu pada pemakaian biasa sehingga dapat lolos dari pengujian yang hanya melihat masukan dan keluaran. Pengujian jalur dasar memastikan setiap cabang tersebut dijalankan sedikitnya satu kali. Keputusan pada Tabel 3.3 diturunkan dari kriteria uji pada Tabel 1.1 dan dapat bertambah sesuai kebutuhan yang ditetapkan pada analisis kebutuhan. Graf alir dan perhitungannya disajikan pada bab hasil pengujian.
 
 Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti. Inkremen dinyatakan lulus bila seluruh kasus uji *white box* dan *black box* lulus. Bila ada kasus uji yang gagal, kode diperbaiki, lalu kasus uji tersebut dijalankan ulang sampai lulus. Keluaran tahap ini berupa tabel hasil pengujian.
 
-### 3.8.4 Evaluasi Inkremen
+### 3.6.4 Evaluasi Inkremen
 
 Setiap inkremen yang lulus pengujian ditelaah pembimbing, dan masukannya dicatat pada lembar bimbingan. Inkremen pertama juga dievaluasi pengawas pada kunjungan kedua karena inkremen tersebut menjadi produk inti bagi inkremen berikutnya. Masukan pengawas dan pembimbing dicatat sebagai bahan rencana inkremen berikutnya. Bila inkremen yang dievaluasi belum merupakan inkremen terakhir, penelitian kembali ke tahap perancangan untuk inkremen berikutnya. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima.
 
-## 3.9 Uji Terima
+## 3.7 Uji Terima
 
 Uji terima menjadi bagian dari jawaban rumusan masalah ketiga dan dilaksanakan pada kunjungan ketiga. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menilai kesesuaian perilaku sistem dengan kebutuhan. Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak.
 
-Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.13). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing. Bentuk instrumen ditunjukkan pada Tabel 3.3 dengan contoh skenario yang masih akan disesuaikan dengan kebutuhan pada Bab 4.
+Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.13). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing. Bentuk instrumen ditunjukkan pada Tabel 3.4 dengan contoh skenario yang masih akan disesuaikan dengan kebutuhan pada Bab 4.
 
-**Tabel 3.3 Bentuk instrumen uji terima**
+**Tabel 3.4 Bentuk instrumen uji terima**
 
 | Kode | Kebutuhan | Peran | Skenario | Hasil yang diharapkan | Hasil aktual | Status |
 |---|---|---|---|---|---|---|
@@ -147,11 +165,11 @@ Tingkat penerimaan dihitung sebagai jumlah skenario yang lulus dibandingkan deng
 
 Setelah seluruh skenario dijalankan, pengawas diwawancarai secara singkat untuk menilai apakah setiap faktor penyebab pada *issue register* Bab 4 sudah teratasi oleh modul. Penilaian ini memakai daftar faktor penyebab yang sama dengan hasil analisis tematik sehingga penggalian masalah dan validasi memakai acuan yang sama. Jawaban pengawas dilaporkan bersama hasil uji terima sebagai bukti kualitatif dan tidak menggantikan kriteria penerimaan setiap skenario.
 
-## 3.10 Analisis Perbandingan
+## 3.8 Analisis Perbandingan
 
-Analisis perbandingan melengkapi jawaban rumusan masalah ketiga. Skenario dengan tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan di lingkungan uji. Data awal, tujuan bisnis, dan akun staf disetarakan, dan data dikembalikan ke kondisi awal sebelum setiap skenario. Penilaian pada setiap versi memakai metode penelaahan dan pengujian (subbab 2.2.4). Penelaahan memeriksa matriks hak akses dan struktur catatan *log* aktivitas, sedangkan pengujian menjalankan skenario dan mencocokkan respons, perubahan data, serta catatan *log* aktivitas dengan kriteria yang ditetapkan. Model BPMN *as-is* dan *to-be* juga dibandingkan untuk menunjukkan perubahan pembagian tugas. Hasil setiap skenario diukur dengan empat ukuran seperti yang ditunjukkan pada Tabel 3.4.
+Analisis perbandingan melengkapi jawaban rumusan masalah ketiga. Skenario dengan tujuan bisnis yang sama dijalankan pada salinan sistem sebelum dan sesudah pengembangan di lingkungan uji. Data awal, tujuan bisnis, dan akun staf disetarakan, dan data dikembalikan ke kondisi awal sebelum setiap skenario. Penilaian pada setiap versi memakai metode penelaahan dan pengujian (subbab 2.2.4). Penelaahan memeriksa matriks hak akses dan struktur catatan *log* aktivitas, sedangkan pengujian menjalankan skenario dan mencocokkan respons, perubahan data, serta catatan *log* aktivitas dengan kriteria yang ditetapkan. Model BPMN *as-is* dan *to-be* juga dibandingkan untuk menunjukkan perubahan pembagian tugas. Hasil setiap skenario diukur dengan empat ukuran seperti yang ditunjukkan pada Tabel 3.5.
 
-**Tabel 3.4 Definisi ukuran perbandingan**
+**Tabel 3.5 Definisi ukuran perbandingan**
 
 | Ukuran | Unit pengamatan | Rumus | Bukti | Kriteria lulus |
 |---|---|---|---|---|
@@ -160,7 +178,7 @@ Analisis perbandingan melengkapi jawaban rumusan masalah ketiga. Skenario dengan
 | Cakupan *log* aktivitas | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Persamaan 3.3 | Catatan *log* aktivitas | 100% |
 | Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Persamaan 3.4 | Data sebelum dan sesudah pemulihan | 100% |
 
-Setiap ukuran pada Tabel 3.4 dinyatakan dalam persen dan dihitung pada setiap versi sistem. Keterlacakan tindakan ke orang dihitung dengan Persamaan 3.1.
+Setiap ukuran pada Tabel 3.5 dinyatakan dalam persen dan dihitung pada setiap versi sistem. Keterlacakan tindakan ke orang dihitung dengan Persamaan 3.1.
 
 $$K_T = \frac{A_P}{A} \times 100\%$$
 
@@ -208,18 +226,18 @@ $H_P$ = jumlah penghapusan yang dapat dipulihkan dengan isi dan relasi utuh
 
 $H$ = jumlah seluruh penghapusan dalam skenario yang masih dalam masa simpan
 
-Definisi, rumus, dan kriteria lulus pada Tabel 3.4 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Kriteria lulus ditetapkan peneliti sebagai batas keberhasilan penelitian, bukan angka baku yang ditetapkan NIST. Angka 100% dipakai karena setiap unit pengamatan yang tidak memenuhi kriteria berarti kendali yang dirancang tidak bekerja pada kasus tersebut. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.5.
+Definisi, rumus, dan kriteria lulus pada Tabel 3.5 dan Persamaan 3.1 sampai Persamaan 3.4 merupakan operasionalisasi peneliti untuk kasus ini. Kriteria lulus ditetapkan peneliti sebagai batas keberhasilan penelitian, bukan angka baku yang ditetapkan NIST. Angka 100% dipakai karena setiap unit pengamatan yang tidak memenuhi kriteria berarti kendali yang dirancang tidak bekerja pada kasus tersebut. Untuk ukuran penolakan aksi di luar hak, aksi yang diizinkan juga diuji sebagai pengimbang agar penolakan seluruh aksi tidak dianggap keberhasilan. Setiap ukuran diturunkan dari tujuan kontrol pada Bab 2 dan kebutuhan bisnis hasil wawancara, seperti yang ditunjukkan pada Tabel 3.6.
 
-**Tabel 3.5 Dasar penurunan ukuran perbandingan**
+**Tabel 3.6 Dasar penurunan ukuran perbandingan**
 
 | Ukuran | Dasar | Penurunan menjadi kriteria |
 |---|---|---|
 | Keterlacakan tindakan ke orang | Identitas unik (NIST IA-2) dan identitas pelaku kejadian (AU-3) pada subbab 2.2.3 dan 2.2.4 | Aksi dapat dikaitkan dengan akun perorangan dan staf pemiliknya, bukan hanya akun bersama |
 | Penolakan aksi di luar hak | Hak minimum (NIST AC-6), OWASP ASVS 4.1.3 dan 4.2.1 pada subbab 2.2.3 | Aksi terlarang menurut kombinasi peran dan aksi ditolak |
-| Cakupan *log* aktivitas | Isi catatan *log* aktivitas (NIST AU-3) dan keterlacakan kejadian (OWASP ASVS 7.1.4) pada subbab 2.2.4 | Cakupan dihitung atas pasangan entitas dan operasi yang ditetapkan, dengan kelengkapan sesuai jenis operasi pada Tabel 3.4 |
+| Cakupan *log* aktivitas | Isi catatan *log* aktivitas (NIST AU-3) dan keterlacakan kejadian (OWASP ASVS 7.1.4) pada subbab 2.2.4 | Cakupan dihitung atas pasangan entitas dan operasi yang ditetapkan, dengan kelengkapan sesuai jenis operasi pada Tabel 3.5 |
 | Pemulihan penghapusan | Penghapusan sementara pada subbab 2.2.4 dan kebutuhan pemulihan yang disampaikan pengawas | Data yang dihapus dalam masa simpan dapat dipulihkan dengan isi dan relasi utuh |
 
-Tabel 3.5 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan kriteria yang dapat diperiksa dari bukti sistem. Untuk menguji kemampuan sistem dalam menahan kesalahan, perbandingan memakai empat skenario kesalahan yang disusun dari pola pada basis data dan keterangan pengawas. Setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara, sedangkan langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem. Keempat skenario tersebut adalah sebagai berikut.
+Tabel 3.6 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan kriteria yang dapat diperiksa dari bukti sistem. Untuk menguji kemampuan sistem dalam menahan kesalahan, perbandingan memakai empat skenario kesalahan yang disusun dari pola pada basis data dan keterangan pengawas. Setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara, sedangkan langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem. Keempat skenario tersebut adalah sebagai berikut.
 
 1. Staf tim teknis memperbarui progres dengan persentase atau foto yang keliru, lalu nilai sebelumnya ditelusuri dan dikembalikan.
 2. Staf mengubah atau menghapus data di luar bidangnya, misalnya staf tim teknis menghapus pembayaran.
@@ -230,34 +248,13 @@ Untuk setiap skenario dicatat tiga hal, yaitu sampai tidaknya kesalahan kepada p
 
 Nilai rendah sistem lama pada keempat ukuran sudah dapat diperkirakan dari strukturnya, karena akun bersama tidak dapat menunjuk orang dan penghapusan permanen tidak dapat dipulihkan. Oleh karena itu, perbandingan tidak dimaksudkan untuk menunjukkan keunggulan sistem baru, melainkan untuk membuktikan bahwa kemampuan pengendalian yang dirancang benar-benar bekerja pada skenario yang setara, termasuk tidak menolak aksi yang diizinkan.
 
-## 3.11 Penarikan Kesimpulan
+## 3.9 Penarikan Kesimpulan
 
-Efektivitas modul pengelolaan aktivitas pengguna dinilai dengan menelusuri setiap faktor penyebab pada *issue register* Bab 4 sampai ke bukti pengujiannya. Setiap faktor penyebab dihubungkan dengan kebutuhan, kasus uji *white box* dan *black box*, skenario uji terima, ukuran perbandingan pada Tabel 3.4, dan penilaian pengawas. Modul dinyatakan efektif mengatasi suatu faktor penyebab bila kebutuhannya lulus pengujian, skenario uji terimanya diterima, dan ukuran perbandingannya memenuhi kriteria lulus. Penelusuran ini disajikan sebagai perluasan matriks penelusuran awal pada subbab 4.8.
+Efektivitas modul pengelolaan aktivitas pengguna dinilai dengan menelusuri setiap faktor penyebab pada *issue register* Bab 4 sampai ke bukti pengujiannya. Setiap faktor penyebab dihubungkan dengan kebutuhan, kasus uji *white box* dan *black box*, skenario uji terima, ukuran perbandingan pada Tabel 3.5, dan penilaian pengawas. Modul dinyatakan efektif mengatasi suatu faktor penyebab bila kebutuhannya lulus pengujian, skenario uji terimanya diterima, dan ukuran perbandingannya memenuhi kriteria lulus. Penelusuran ini disajikan sebagai perluasan matriks penelusuran awal pada subbab 4.8.
 
 Kesimpulan disusun dengan menjawab ketiga rumusan masalah secara berurutan. Rumusan masalah pertama dijawab oleh kondisi dan faktor penyebab yang dicatat pada analisis permasalahan di Bab 4. Rumusan masalah kedua dijawab oleh hasil perancangan dan implementasi pada Bab 5. Rumusan masalah ketiga dijawab oleh hasil pengujian *white box* dan *black box*, uji terima, dan analisis perbandingan pada Bab 6. Pengujian *white box* dan *black box* menjadi syarat sebelum uji terima dan analisis perbandingan dijalankan. Saran disusun dari keterbatasan yang ditemui selama penelitian dan fitur yang berada di luar lingkup penelitian.
 
-## 3.12 Peralatan Penelitian
-
-<!-- Diambil dari pengukuran 3 September 2026 di mesin yang sama; perbarui versi saat implementasi dimulai. -->
-
-Penelitian dikerjakan pada satu komputer pengembang dengan perangkat lunak yang sama dengan sistem yang berjalan agar hasil pengembangan dapat dipasang pada sistem yang berjalan tanpa mengganti teknologi. Perangkat keras dan perangkat lunak yang dipakai ditunjukkan pada Tabel 3.6.
-
-**Tabel 3.6 Peralatan penelitian**
-
-| Jenis | Spesifikasi |
-|---|---|
-| Perangkat keras | Lenovo LOQ 15APH8, AMD Ryzen 5 7640HS, RAM 16 GB |
-| Sistem operasi | Windows 11 Home 64-bit |
-| *Backend* | Node.js 25.5.0, Fastify 5.8.5, Drizzle ORM 0.45.2, BullMQ 5.79.0 |
-| Basis data | PostgreSQL 18.4 |
-| Panel admin | React 19.2.6, Vite 8.0.16 |
-| Pengujian | Vitest 3.2.6 |
-| Pemodelan | Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5) |
-| Pengelolaan kode | Git 2.52.0 |
-
-Versi perangkat lunak pada Tabel 3.6 mengikuti versi yang dipakai sistem saat penelitian dimulai dan akan diperbarui bila berubah ketika implementasi dilaksanakan.
-
-## 3.13 Jadwal Penelitian
+## 3.10 Jadwal Penelitian
 
 <!-- Diperbarui 29 Oktober 2026: dua inkremen. Inkremen 2 dua minggu karena mencakup *log* aktivitas seluruh entitas, riwayat progres, dan pemulihan. -->
 
