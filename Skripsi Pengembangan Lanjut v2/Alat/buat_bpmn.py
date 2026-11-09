@@ -19,8 +19,9 @@ COL_W = 150
 X0 = 210          # x kolom 0 (setelah label pool dan lajur)
 POOL_X = 120
 LABEL_W = 30
-SIZE = {"start": (36, 36), "end": (36, 36), "inter": (36, 36), "task": (110, 80),
-        "xor": (50, 50), "note": (190, 70)}
+# Ukuran diperbesar 9 November 2026 agar label huruf 15 px (render_bpmn_png.py) muat tanpa memenggal kata.
+SIZE = {"start": (36, 36), "end": (36, 36), "inter": (36, 36), "task": (130, 100),
+        "xor": (50, 50), "note": (215, 82)}
 TAG = {"start": "startEvent", "end": "endEvent", "inter": "intermediateThrowEvent",
        "task": "task", "xor": "exclusiveGateway", "note": "textAnnotation"}
 
@@ -44,7 +45,7 @@ def build(name, title, pools, nodes, flows, msgs=(), notes=(), label_below=()):
             lane_h[lid] = lane[2] if len(lane) > 2 else LANE_H
             y += lane_h[lid]
         pool_box[pid] = (POOL_X, top, pool_w, y - top)
-        y += 40
+        y += 64          # celah antar-pool, cukup untuk label pesan dua baris
     box = {}
     for nid, kind, _, lid, col, *dy in nodes:
         w, h = SIZE[kind]
@@ -134,15 +135,28 @@ def build(name, title, pools, nodes, flows, msgs=(), notes=(), label_below=()):
         mark = ' isMarkerVisible="true"' if kind == "xor" else ""
         lab = ""
         if kind == "xor" and nid not in label_below:
-            lab = f'<bpmndi:BPMNLabel><dc:Bounds x="{x - 37}" y="{y0 - 44}" width="{w + 74}" height="40" /></bpmndi:BPMNLabel>'
+            lab = f'<bpmndi:BPMNLabel><dc:Bounds x="{x - 52}" y="{y0 - 50}" width="{w + 104}" height="46" /></bpmndi:BPMNLabel>'
         elif kind in ("start", "end", "inter", "xor"):
-            lab = f'<bpmndi:BPMNLabel><dc:Bounds x="{x - 37}" y="{y0 + h + 4}" width="{w + 74}" height="40" /></bpmndi:BPMNLabel>'
+            lab = f'<bpmndi:BPMNLabel><dc:Bounds x="{x - 52}" y="{y0 + h + 4}" width="{w + 104}" height="46" /></bpmndi:BPMNLabel>'
         P.append(f'    <bpmndi:BPMNShape id="{nid}_di" bpmnElement="{nid}"{mark}>'
                  f'<dc:Bounds x="{x}" y="{y0}" width="{w}" height="{h}" />{lab}</bpmndi:BPMNShape>')
     for aid, *_ in notes:
         x, y0, w, h = box[aid]
         P.append(f'    <bpmndi:BPMNShape id="{aid}_di" bpmnElement="{aid}">'
                  f'<dc:Bounds x="{x}" y="{y0}" width="{w}" height="{h}" /></bpmndi:BPMNShape>')
+
+    def edge_label(eid, a, b, pts):
+        # Label pesan diletakkan di celah antar-pool, di kanan ruas tegak yang melintasinya,
+        # agar tidak tertimpa garis putus-putus maupun kotak di dalam lajur.
+        e = edge(eid, pts)
+        pa, pb = pool_box[node_pool[a]], pool_box[node_pool[b]]
+        atas, bawah = (pa, pb) if pa[1] < pb[1] else (pb, pa)
+        gy = (atas[1] + atas[3] + bawah[1]) / 2
+        sx = pts[0][0]
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+            if abs(x1 - x2) < 1 and min(y1, y2) <= gy <= max(y1, y2):
+                sx = x1
+        return e.replace("</bpmndi:BPMNEdge>", f'<bpmndi:BPMNLabel><dc:Bounds x="{sx + 6:.0f}" y="{gy - 10:.0f}" width="170" height="20" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>')
 
     def edge(eid, pts):
         wp = "".join(f'<di:waypoint x="{px:.0f}" y="{py:.0f}" />' for px, py in pts)
@@ -152,13 +166,19 @@ def build(name, title, pools, nodes, flows, msgs=(), notes=(), label_below=()):
         e = edge(f"Fl_{i}", pts)
         if lbl:
             (x1, y1), (x2, y2) = pts[0], pts[1]
-            lx, ly = (x1 + 8, y1 - 24) if abs(y1 - y2) < 1 else (x1 + 6, y1 + (6 if y2 > y1 else -26))
-            e = e.replace("</bpmndi:BPMNEdge>", f'<bpmndi:BPMNLabel><dc:Bounds x="{lx:.0f}" y="{ly:.0f}" width="90" height="20" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>')
+            if abs(y1 - y2) < 1:
+                # Label di atas ruas mendatar, dipusatkan pada ruas agar tidak menempel ke kotak tujuan.
+                lw = max(30, min(90, abs(x2 - x1) - 8))
+                lx, ly = min(x1, x2) + (abs(x2 - x1) - lw) / 2, y1 - 24
+            else:
+                lw = len(lbl) * 8 + 10
+                lx, ly = x1 - 6 - lw, y1 + (6 if y2 > y1 else -26)   # di kiri garis tegak
+            e = e.replace("</bpmndi:BPMNEdge>", f'<bpmndi:BPMNLabel><dc:Bounds x="{lx:.0f}" y="{ly:.0f}" width="{lw:.0f}" height="20" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>')
         P.append(e)
     for i, (a, b, _) in enumerate(msgs):
         A, B = box[a], box[b]
         xa = A[0] + A[2] / 2
-        P.append(edge(f"Msg_{i}", [bottom(A) if B[1] > A[1] else top(A), (xa, B[1] if B[1] > A[1] else B[1] + B[3])]
+        P.append(edge_label(f"Msg_{i}", a, b, [bottom(A) if B[1] > A[1] else top(A), (xa, B[1] if B[1] > A[1] else B[1] + B[3])]
                       if abs(xa - (B[0] + B[2] / 2)) < 1 else
                       [bottom(A) if B[1] > A[1] else top(A),
                        (xa, (A[1] + B[1] + B[3]) / 2 if B[1] < A[1] else (A[1] + A[3] + B[1]) / 2),
@@ -208,7 +228,7 @@ def main():
         notes=[
             ("N1", "Pembaruan rutin dilakukan dengan mengubah catatan progres yang sama", "T4", "below"),
             ("N2", "Tahap diisi bebas (19 variasi penulisan untuk ±4 tahap)", "T3", "right"),
-            ("N3", "M2: perubahan progres dan foto tidak diaudit", "T7", "below"),
+            ("N3", "M2: perubahan progres dan foto tidak tercatat di log aktivitas", "T7", "below"),
         ],
     )
 
@@ -220,7 +240,7 @@ def main():
             ("P_Peng", "Perusahaan pengembang", [
                 ("L_CS", "CS (memakai akun admin bersama)", 200),
                 ("L_Keu", "Keuangan (di luar sistem)", 150),
-                ("L_Sys", "PodoRukun Track", 200),
+                ("L_Sys", "PodoRukun Track", 240),
             ]),
         ],
         nodes=[
@@ -233,7 +253,7 @@ def main():
             ("T3", "task", "Mencatat nominal, tanggal, catatan, dan bukti", "L_CS", 4, -30),
             ("T4", "task", "Menyimpan pembayaran", "L_Sys", 5, -30),
             ("T5", "task", "Menghitung ulang total dibayar", "L_Sys", 6, -30),
-            ("T6", "task", "Mencatat audit payment.created", "L_Sys", 7, -30),
+            ("T6", "task", "Mencatat log aktivitas payment.created", "L_Sys", 7, -30),
             ("E1", "end", "Pembayaran tercatat", "L_Sys", 8, -30),
         ],
         flows=[("S1", "T1", ""), ("T1", "K1", ""), ("K1", "T2", "cocok"), ("T2", "T3", ""), ("T3", "T4", ""),
@@ -250,7 +270,7 @@ def main():
         pools=[
             ("P_Peng", "Perusahaan pengembang", [
                 ("L_Staf", "Staf bidang mana pun (akun admin bersama)", 220),
-                ("L_Sys", "PodoRukun Track", 330),
+                ("L_Sys", "PodoRukun Track", 370),
             ]),
             ("P_Beli", "Pembeli", [("L_Beli", "Pembeli")]),
         ],
@@ -261,22 +281,22 @@ def main():
             ("T2", "task", "Menghapus progres, foto, atau pembayaran", "L_Staf", 6, 50),
             ("T3", "task", "Menimpa nilai lama dengan nilai baru", "L_Sys", 2, -100),
             ("G2", "xor", "Entitas pembayaran?", "L_Sys", 3, -100),
-            ("T4", "task", "Mencatat audit tanpa nilai lama", "L_Sys", 4, -100),
+            ("T4", "task", "Mencatat log aktivitas tanpa nilai lama", "L_Sys", 4, -100),
             ("T5", "task", "Mengirim ulang notifikasi bila tahap atau persentase berubah", "L_Sys", 5, 0),
             ("T6", "task", "Menghapus baris secara permanen", "L_Sys", 6, 100),
             ("G3", "xor", "Entitas pembayaran?", "L_Sys", 7, 100),
-            ("T7", "task", "Mencatat audit tanpa nominal", "L_Sys", 8, 10),
+            ("T7", "task", "Mencatat log aktivitas tanpa nominal", "L_Sys", 8, 10),
             ("E1", "end", "Data berubah; nilai lama hilang", "L_Sys", 9, -100),
             ("E2", "end", "Data terhapus; tidak dapat dipulihkan", "L_Sys", 9, 100),
             ("B1", "task", "Menerima notifikasi ulang", "L_Beli", 5),
         ],
         flows=[("S1", "G1", ""), ("G1", "T1", "ubah"), ("G1", "T2", "hapus"), ("T1", "T3", ""), ("T3", "G2", ""),
-               ("G2", "T4", "ya"), ("G2", "T5", "tidak (progres)"), ("T4", "E1", ""), ("T5", "E1", ""),
+               ("G2", "T4", "ya"), ("G2", "T5", "tidak"), ("T4", "E1", ""), ("T5", "E1", ""),
                ("T2", "T6", ""), ("T6", "G3", ""), ("G3", "T7", "ya"), ("G3", "E2", "tidak"), ("T7", "E2", "")],
         msgs=[("T5", "B1", "notifikasi ulang")],
         notes=[
             ("N1", "M1: hak ubah dan hapus sama untuk semua staf, semua modul operasional", "T1", "right"),
-            ("N2", "M2: progres dan foto tidak diaudit sama sekali", "T3", "left"),
+            ("N2", "M2: progres dan foto sama sekali tidak tercatat di log aktivitas", "T3", "left"),
         ],
         label_below=("G3",),
     )

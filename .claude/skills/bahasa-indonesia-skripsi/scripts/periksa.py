@@ -325,6 +325,8 @@ def det_tanda_baca(teks, baris_dari):
         (r"\byaitu\s*:", "'yaitu' diikuti titik dua", "pilih salah satu: 'yaitu' ATAU titik dua", "perhatian"),
         (r"\bantara lain\s*:", "'antara lain' diikuti titik dua", "pilih salah satu", "perhatian"),
         (r"\bmisalnya\s*:", "'misalnya' diikuti titik dua", "pilih salah satu", "perhatian"),
+        # Ketentuan penulis (9 November 2026): rincian memakai angka, bukan butir.
+        (r"(?m)^[^\S\n]*[-*•▪◦][^\S\n]+(?=\S)", "daftar berbutir", "ganti dengan daftar bernomor (1., 2., 3.)", "peringatan"),
     ]
     for pola, masalah, saran, tingkat in aturan:
         for m in re.finditer(pola, teks):

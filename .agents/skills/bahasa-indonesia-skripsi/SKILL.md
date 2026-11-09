@@ -37,6 +37,16 @@ bukan membuatnya berbeda.
    pada naskah: skill itu dibuat untuk teks bahasa Inggris dan bertentangan
    dengan aturan 2.
 
+## Ketentuan tata tulis naskah
+
+Ketentuan yang ditetapkan penulis untuk skripsi ini, berlaku di atas kebiasaan umum:
+
+1. **Daftar rincian memakai angka (1., 2., 3.), bukan butir (•, -, atau *).**
+   Ditetapkan 9 November 2026. Berlaku untuk seluruh naskah Bab 1-7 dan
+   lampiran. Rincian yang bukan kalimat lengkap diawali huruf kecil dan diakhiri
+   titik koma, kecuali butir terakhir yang diakhiri titik. Pemindai menandai
+   baris berbutir sebagai "daftar berbutir".
+
 ## Batas dengan skill lain
 
 | Urusan | Skill |

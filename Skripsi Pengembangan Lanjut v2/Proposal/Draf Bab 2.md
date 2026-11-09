@@ -189,13 +189,13 @@ Siklus hidup pengembangan sistem (*system development life cycle*, SDLC) adalah 
 
 Pemilihan model untuk penelitian ini dilakukan dengan membandingkan prasyarat setiap model menurut sumbernya dengan keadaan kasus. Keadaan kasus yang menentukan adalah sebagai berikut:
 
-- kebutuhan sebagian besar sudah jelas dari temuan basis data dan wawancara, tetapi masih dapat berubah setelah tinjauan pengawas atau masukan pembimbing;
-- pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen pertama, dan pada akhir pengembangan, ditambah satu wawancara lanjutan atas rancangan usulan;
-- pengembangan dikerjakan satu orang dengan tenggat yang tetap;
-- setiap tambahan harus kompatibel dengan sistem yang sedang berjalan;
-- fitur memiliki urutan ketergantungan, misalnya *log* aktivitas membutuhkan identitas perorangan dari akun per staf;
-- Panduan Skripsi Filkom mensyaratkan proses sesuai model SDLC dengan jumlah iterasi yang disesuaikan dengan kasus;
-- analisis kebutuhan seluruh fitur harus selesai lebih dahulu.
+1. kebutuhan sebagian besar sudah jelas dari temuan basis data dan wawancara, tetapi masih dapat berubah setelah tinjauan pengawas atau masukan pembimbing;
+2. pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen pertama, dan pada akhir pengembangan, ditambah satu wawancara lanjutan atas rancangan usulan;
+3. pengembangan dikerjakan satu orang dengan tenggat yang tetap;
+4. setiap tambahan harus kompatibel dengan sistem yang sedang berjalan;
+5. fitur memiliki urutan ketergantungan, misalnya *log* aktivitas membutuhkan identitas perorangan dari akun per staf;
+6. Panduan Skripsi Filkom mensyaratkan proses sesuai model SDLC dengan jumlah iterasi yang disesuaikan dengan kasus;
+7. analisis kebutuhan seluruh fitur harus selesai lebih dahulu.
 
 Prasyarat keenam model yang dibandingkan beserta kesesuaiannya dengan keadaan kasus ditunjukkan pada Tabel 2.2.
 
