@@ -2,7 +2,9 @@
 
 <!-- Wawancara luring dengan pengawas PT PodoRukun pada 26 Oktober 2026, menggantikan tinjauan daring (A6.1) yang tidak terlaksana.
 Jawaban dicatat penulis dan dikonfirmasi ulang pada 30 Oktober 2026 (percakapan penyusunan Bab 4). Kode A7.x melanjutkan
-kode Lampiran A agar rujukan di naskah seragam. A7.11 dan A7.12 memperbarui A3.2 dan A5.6 kunjungan 1. -->
+kode Lampiran A agar rujukan di naskah seragam. A7.11 dan A7.12 memperbarui A3.2 dan A5.6 kunjungan 1.
+9 November 2026: jawaban A7.12 diperjelas oleh penulis (pewawancara) sesuai maksud narasumber, yaitu dalam bidang yang
+sama saja; sistem tidak menugaskan proyek kepada akun (A7.8), sehingga kata "proyek" yang ambigu dihapus. -->
 
 ## A.7 Wawancara lanjutan atas rancangan usulan
 
@@ -21,5 +23,5 @@ Wawancara lanjutan dilaksanakan secara luring pada 26 Oktober 2026 dan mengganti
 | A7.9 | Siapa yang boleh memulihkan data yang terhapus? | Pengawas saja, yaitu pemegang super admin |
 | A7.10 | Berapa lama data terhapus disimpan sebelum dihapus permanen? | 30 hari. Perusahaan sempat menimbang 90 hari, tetapi khawatir basis data menjadi lebih berat dan penyortiran *log* lebih rumit |
 | A7.11 | Bagaimana perlakuan data lama yang dibuat melalui akun admin bersama? | Tetap boleh diubah dan dihapus demi fleksibilitas |
-| A7.12 | Bolehkah staf mengubah dan menghapus data yang dibuat staf lain? | Boleh mengubah dan menghapus data milik akun lain dalam bidang dan proyek yang sama demi fleksibilitas, karena setiap tindakan tercatat di *log* aktivitas |
+| A7.12 | Bolehkah staf mengubah dan menghapus data yang dibuat staf lain? | Boleh mengubah dan menghapus data milik akun lain dalam bidang yang sama demi fleksibilitas, karena setiap tindakan tercatat di *log* aktivitas |
 | A7.13 | Apakah jadwal kunjungan kedua (sekitar 4 November) dan ketiga (sekitar 19–20 November) tetap? | Mundur; tanggalnya belum dapat dipastikan |

@@ -27,7 +27,7 @@ Keterangan pemakaian (basis data 12 Oktober 2026): 5 akun `admin`, 9 `direksi`, 
 
 ## B. Usulan matriks (to-be)
 
-Dasar: kunjungan 1 (A1.2, A2.2, A3.4, A5.3, A5.5, A5.7) dan wawancara lanjutan 26 Oktober (A7.1–A7.12). A7.11 dan A7.12 memperbarui A3.2 dan A5.6: staf boleh mengubah dan menghapus data staf lain dan data lama dalam bidang dan proyek yang sama, karena setiap tindakan tercatat di *log* aktivitas. Isi bagian ini sama dengan Tabel 4.6 dan 4.7 di Draf Bab 4.
+Dasar: kunjungan 1 (A1.2, A2.2, A3.4, A5.3, A5.5, A5.7) dan wawancara lanjutan 26 Oktober (A7.1–A7.12). A7.11 dan A7.12 memperbarui A3.2 dan A5.6: staf boleh mengubah dan menghapus data staf lain dan data lama dalam bidang yang sama, karena setiap tindakan tercatat di *log* aktivitas. Isi bagian ini sama dengan Tabel 4.6 dan 4.7 di Draf Bab 4.
 
 ### Peran usulan
 
