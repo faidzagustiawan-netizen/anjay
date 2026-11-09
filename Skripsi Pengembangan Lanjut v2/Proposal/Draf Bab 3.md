@@ -1,6 +1,7 @@
 # BAB 3 METODOLOGI PENELITIAN
 
 <!--
+Draf 13, 9 November 2026: paragraf penjelas Gambar 3.1 dipindah sebelum gambar agar halaman pembuka bab tidak setengah kosong (R18).
 Draf 12, 8 November 2026: disusun ulang satu subbab per tahap Gambar 3.1 (pola skripsi Nabil, Panduan 3.4.3
 membebaskan susunan subbab). Tipe dan strategi ke pembuka bab; subjek dan kunjungan ke 3.4; lingkungan uji dan
 peralatan ke 3.6.2. Nomor tabel: peralatan 3.2, white box 3.3, uji terima 3.4, ukuran 3.5, dasar ukuran 3.6.
@@ -29,13 +30,13 @@ Bab ini menguraikan cara penelitian dilaksanakan, mulai dari identifikasi masala
 
 Penelitian dilaksanakan dalam sebelas tahap, mulai dari identifikasi masalah sampai penarikan kesimpulan. Tahap perancangan, implementasi, pengujian, dan evaluasi inkremen diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.6. Urutan seluruh tahap ditunjukkan pada Gambar 3.1.
 
-**Gambar 3.1 Alur penelitian**
-
-![Alur penelitian](Gambar/Gambar 3.1 Alur penelitian.png)
-
 Pada Gambar 3.1, empat tahap pertama dikerjakan satu kali untuk seluruh fitur. Empat tahap di dalam bingkai putus-putus diulang dua kali sesuai pembagian inkremen pada Tabel 1.1. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.2 sampai 3.9.
 
 Alur tersebut sejalan dengan metodologi *design science research* yang berangkat dari masalah (Peffers, et al., 2007). Identifikasi masalah, pengumpulan data, dan analisis kebutuhan sejalan dengan aktivitas identifikasi masalah dan penetapan tujuan solusi. Pengembangan inkremen sejalan dengan aktivitas perancangan dan demonstrasi artefak. Uji terima dan analisis perbandingan sejalan dengan aktivitas evaluasi, yaitu membandingkan tujuan solusi dengan hasil pengamatan atas artefak. Strategi evaluasinya mengacu pada Venable, Pries-Heje dan Baskerville (2016). Pengujian pada setiap inkremen merupakan evaluasi formatif, yaitu evaluasi untuk memperbaiki artefak selama dikembangkan. Uji terima dan analisis perbandingan merupakan evaluasi sumatif atas artefak yang sudah selesai. Seluruh evaluasi dilakukan di lingkungan uji sehingga bersifat artifisial, tetapi uji terima melibatkan staf yang memakai sistem sehari-hari.
+
+**Gambar 3.1 Alur penelitian**
+
+![Alur penelitian](Gambar/Gambar 3.1 Alur penelitian.png)
 
 ## 3.2 Identifikasi Masalah
 
