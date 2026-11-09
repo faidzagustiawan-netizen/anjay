@@ -1,6 +1,6 @@
 ---
 name: bersihkan-metadata
-description: Membersihkan metadata pribadi dari berkas skripsi (DOCX, XLSX, PPTX, PDF, JPG, PNG) sebelum dikirim ke dosen pembimbing, perusahaan, atau diunggah — nama penulis/pengubah terakhir, nomor revisi, waktu penyuntingan, nama perusahaan, properti kustom, metadata/XMP PDF, EXIF/GPS foto, chunk teks PNG — serta membuang karakter tak terlihat sisa copy-paste yang merusak format Word. Juga melaporkan komentar, tracked changes, dan jalur lokal (C:\Users\...) yang masih tertinggal. Gunakan ketika pengguna menyebut metadata, properti dokumen, EXIF, "hapus nama saya dari berkas", "Inspect Document", privasi berkas sebelum kirim, foto lapangan/tangkapan layar berisi lokasi, atau karakter aneh/spasi hilang setelah tempel teks, meski kata "metadata" tidak disebut. Tidak menulis ulang isi teks.
+description: Membersihkan metadata pribadi dari berkas skripsi (DOCX, XLSX, PPTX, PDF, JPG, PNG, serta MD/TXT/HTML/TEX untuk karakter tak terlihat) sebelum dikirim ke dosen pembimbing, perusahaan, atau diunggah — nama penulis/pengubah terakhir, nomor revisi, waktu penyuntingan, nama perusahaan, properti kustom, metadata/XMP PDF, EXIF/GPS foto, chunk teks PNG — serta membuang karakter tak terlihat sisa copy-paste yang merusak format Word. Juga melaporkan komentar, tracked changes, dan jalur lokal (C:\Users\...) yang masih tertinggal. Gunakan ketika pengguna menyebut metadata, properti dokumen, EXIF, "hapus nama saya dari berkas", "Inspect Document", privasi berkas sebelum kirim, foto lapangan/tangkapan layar berisi lokasi, atau karakter aneh/spasi hilang setelah tempel teks, meski kata "metadata" tidak disebut. Tidak menulis ulang isi teks.
 ---
 
 # Bersihkan metadata berkas skripsi
@@ -33,6 +33,24 @@ Skill ini **tidak** menulis ulang, memparafrasekan, atau menyamarkan teks. Kalau
 | PDF | Info dictionary, XMP; berkas ditulis ulang penuh | anotasi/komentar halaman |
 | JPG | EXIF (termasuk GPS, kamera, tanggal), XMP, IPTC, komentar | — |
 | PNG | chunk tEXt/zTXt/iTXt/eXIf/tIME (perangkat lunak, tanggal, dsb.) | — |
+| MD/TXT/HTML/TEX/CSV/BIB | karakter tak terlihat, spasi eksotis, BOM; akhir baris CRLF/LF dipertahankan | jalur lokal di teks |
+
+## Lapis A watermarks-remover
+
+Deteksi karakter tak terlihat memakai `scripts/lapis_a/text_unicode.py`, salinan
+Lapis A dari [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover)
+(lisensi MIT di `scripts/lapis_a/LICENSE`). Daftarnya lebih lengkap dari regex
+bawaan (pemilih varian liar, karakter tag, filler, karakter cadangan) dan tetap
+mempertahankan ZWJ emoji serta penghubung aksara yang sah. Bila folder `lapis_a/`
+hilang, skrip kembali ke regex bawaan.
+
+Penyesuaian untuk skripsi:
+- Karakter Private Use (U+E000–F8FF) **tidak dibuang**: Word memakainya untuk
+  simbol font Symbol/Wingdings.
+- NBSP tetap dipertahankan (`normalize_spaces=False`).
+- **Hanya Lapis A yang dipasang.** Lapis B (penulisan ulang/parafrase agar lolos
+  detektor AI), skor stylometri, dan penghapusan C2PA/Content Credentials pada
+  gambar buatan AI sengaja tidak disertakan, sesuai aturan di atas.
 
 Komentar dan tracked changes tidak dihapus otomatis karena bisa berisi isi yang masih diperlukan; minta pengguna menerima/menolak perubahan dan menghapus komentar di Word (Review → Accept All / Delete All Comments), lalu jalankan skrip lagi.
 

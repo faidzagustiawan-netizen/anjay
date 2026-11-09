@@ -1,6 +1,8 @@
 """Bersihkan metadata pribadi dari berkas skripsi.
 
-Format: DOCX/XLSX/PPTX, PDF, JPG/JPEG, PNG.
+Format: DOCX/XLSX/PPTX, PDF, JPG/JPEG, PNG, dan teks polos
+(MD/TXT/HTML/TEX/CSV/BIB: hanya karakter tak terlihat dan spasi eksotis).
+Deteksi karakter tak terlihat memakai Lapis A watermarks-remover (lapis_a/).
 Berkas asli tidak pernah ditimpa: hasil ditulis sebagai <nama>_bersih.<ext>
 (atau ke --keluaran). Teks isi dokumen tidak diubah, kecuali karakter tak
 terlihat sisa copy-paste (zero-width, kontrol bidi, tag Unicode) dan spasi
@@ -29,15 +31,78 @@ TAK_TERLIHAT = re.compile(
 )
 # Spasi eksotis diganti spasi biasa. NBSP (U+00A0) sengaja dipertahankan
 # karena sering dipakai sah, mis. "Gambar 3.1" agar tidak terpisah baris.
+# Lintasan kedua sesudah Lapis A: sama dengan TAK_TERLIHAT tanpa ZWJ (U+200D),
+# karena ZWJ yang sah di dalam emoji sudah dinilai Lapis A. Kontrol bidi tetap
+# dibuang semua: tidak ada pemakaian sah dalam naskah berbahasa Indonesia.
+TAK_TERLIHAT_SISA = re.compile(
+    "[​‌⁠﻿­‪-‮⁦-⁩󠀀-󠁿]"
+)
 SPASI_EKSOTIS = re.compile("[ -   　]")
+
+PRIVATE_USE = re.compile("[-\U000f0000-\U0010fffd]")
 
 JALUR_LOKAL = re.compile(r"(?i)(?:file:///)?[A-Z]:[\\/](?:Users|Documents and Settings)[\\/][^\"<>\s]+")
 
 
+try:
+    # Lapis A watermarks-remover: daftar karakter tak terlihat yang lebih
+    # lengkap (pemilih varian liar, filler Hangul, karakter cadangan, dsb.)
+    # dan tetap mempertahankan ZWJ emoji serta penghubung aksara yang sah.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from lapis_a.text_unicode import clean_text as _lapis_a_clean
+except Exception:  # modul hilang: pakai regex bawaan
+    _lapis_a_clean = None
+
+
 def bersihkan_teks(s: str) -> tuple[str, int, int]:
-    s, n1 = TAK_TERLIHAT.subn("", s)
+    if _lapis_a_clean is not None:
+        # normalize_spaces=False: spasi ditangani SPASI_EKSOTIS di bawah supaya
+        # NBSP tetap dipertahankan.
+        # Karakter Private Use (U+E000-F8FF) dilindungi: Word memakainya untuk
+        # simbol font Symbol/Wingdings (bullet, centang). Teks dipotong di
+        # karakter itu, tiap potongan dibersihkan, lalu disambung lagi.
+        bagian = PRIVATE_USE.split(s)
+        pemisah = PRIVATE_USE.findall(s)
+        n1 = 0
+        bersih = []
+        for potong in bagian:
+            potong, st = _lapis_a_clean(potong, normalize_spaces=False)
+            n1 += st["removed_count"]
+            bersih.append(potong)
+        s = bersih[0] + "".join(p + b for p, b in zip(pemisah, bersih[1:]))
+        s, n1b = TAK_TERLIHAT_SISA.subn("", s)
+        n1 += n1b
+    else:
+        s, n1 = TAK_TERLIHAT.subn("", s)
     s, n2 = SPASI_EKSOTIS.subn(" ", s)
     return s, n1, n2
+
+
+# ---------------------------------------------------------------- teks polos
+
+FORMAT_TEKS = (".md", ".txt", ".html", ".htm", ".tex", ".csv", ".bib")
+
+
+def proses_teks(data: bytes) -> tuple[bytes, list[str]]:
+    try:
+        teks = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise ValueError("bukan teks UTF-8")
+    bom = data.startswith(b"\xef\xbb\xbf")
+    crlf = "\r\n" in teks
+    hasil, a, b = bersihkan_teks(teks)
+    temuan: list[str] = []
+    if bom:
+        temuan.append("BOM UTF-8 di awal berkas dibuang")
+    if a:
+        temuan.append(f"{a} karakter tak terlihat dibuang dari teks")
+    if b:
+        temuan.append(f"{b} spasi eksotis diganti spasi biasa")
+    for p in sorted(set(JALUR_LOKAL.findall(hasil))):
+        temuan.append(f"PERLU TINDAKAN: jalur lokal di teks: {p}")
+    if crlf:
+        hasil = hasil.replace("\r\n", "\n").replace("\n", "\r\n")
+    return hasil.encode("utf-8"), temuan
 
 
 # ---------------------------------------------------------------- OOXML
@@ -285,6 +350,8 @@ def main() -> int:
                     hasil, temuan = proses_jpeg(data)
                 elif ext == ".png":
                     hasil, temuan = proses_png(data)
+                elif ext in FORMAT_TEKS:
+                    hasil, temuan = proses_teks(data)
                 else:
                     print(f"  ! format {ext} tidak didukung")
                     gagal += 1
