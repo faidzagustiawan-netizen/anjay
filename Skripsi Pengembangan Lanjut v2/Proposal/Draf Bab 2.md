@@ -152,6 +152,7 @@ Lehman dan rekan-rekannya merumuskan hukum evolusi perangkat lunak dari pengamat
 
 Pressman (2010) menggambarkan bahwa setelah perangkat lunak diserahkan, pengembang segera menerima laporan kesalahan, permintaan penyesuaian dengan kebutuhan lingkungan pengguna, dan permintaan peningkatan dari kelompok pengguna yang baru melihat manfaat sistem. PodoRukun Track termasuk sistem tipe E karena dipakai dalam proses bisnis perusahaan. Kebutuhan pengendalian akses dan *log* aktivitas pada sistem ini pun baru tampak setelah beberapa bidang menggunakannya. Karena itu, penelitian ini termasuk peningkatan fungsi pada sistem yang sedang berjalan.
 
+<!-- halaman baru -->
 Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi yang sudah berjalan. Pengujian yang pernah dilakukan atas fungsi lama perlu dijalankan ulang untuk memastikan perubahan tidak menimbulkan efek samping (Pressman, 2010). Hukum kompleksitas yang meningkat juga menuntut agar fitur baru dirancang menyatu dengan struktur yang ada, bukan ditambahkan secara terpisah.
 
 ### 2.2.3 *Role-Based Access Control* (RBAC)
@@ -172,6 +173,7 @@ Nilai lama yang tersimpan pada *log* aktivitas juga menjadi dasar pemulihan data
 
 Pemenuhan kontrol pada subbab 2.2.3 dan 2.2.4 dapat dinilai dengan prosedur pada NIST SP 800-53A Rev. 5. Prosedur ini memakai tiga metode, yaitu penelaahan (*examine*), wawancara (*interview*), dan pengujian (*test*). Penelaahan memperoleh bukti dari spesifikasi, mekanisme, atau aktivitas, sedangkan pengujian menjalankan objek pada kondisi tertentu dan membandingkan keadaan aktual dengan perilaku yang diharapkan. Temuan penilaian dibedakan menjadi terpenuhi (*satisfied*) dan belum terpenuhi (*other than satisfied*), dan kategori kedua juga dipakai bila bukti belum cukup untuk mengambil keputusan (Joint Task Force, 2022).
 
+<!-- halaman baru -->
 ### 2.2.5 *Design Science Research* dan Strategi Evaluasi
 
 <!-- Dicek ke PDF 9 November 2026: Peffers, et al. (2007) hlm. 52-56 (enam aktivitas hlm. 55-56, evaluasi membandingkan

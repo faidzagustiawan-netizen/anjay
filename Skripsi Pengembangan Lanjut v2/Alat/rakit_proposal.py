@@ -253,7 +253,13 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
 
 def baca_md(path):
     teks = open(path, encoding='utf8').read()
+    # <!-- halaman baru --> memaksa unsur berikutnya mulai di halaman baru (dipasang penulis
+    # agar judul atau awal paragraf tidak tertinggal sendiri di dasar halaman).
+    teks = re.sub(r'<!--\s*halaman baru\s*-->', HALAMAN_BARU, teks)
     return re.sub(r'<!--.*?-->', '', teks, flags=re.S)
+
+
+HALAMAN_BARU = '@@HALAMAN_BARU@@'
 
 
 def sel(baris):
@@ -268,9 +274,17 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
     daftar_jenis = None
     no_persamaan = 0
     lebar_cm = TEXT_WIDTH / 1440 * 2.54
+    awal_halaman = None  # indeks paragraf pertama sesudah penanda halaman baru
     while i < len(baris):
+        if awal_halaman is not None and len(doc.paragraphs) > awal_halaman:
+            doc.paragraphs[awal_halaman].paragraph_format.page_break_before = True
+            awal_halaman = None
         b = baris[i].rstrip()
         s = b.strip()
+        if s == HALAMAN_BARU:
+            awal_halaman = len(doc.paragraphs)
+            i += 1
+            continue
         if not s:
             daftar_num = daftar_jenis = None
             i += 1
@@ -396,7 +410,11 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             add_inline(p, s)
         else:
             daftar_num = daftar_jenis = None
-            add_inline(doc.add_paragraph(style='Body Text First Indent'), s)
+            p = doc.add_paragraph(style='Body Text First Indent')
+            add_inline(p, s)
+            # Kalimat pengantar daftar tidak boleh terpisah dari daftarnya.
+            if s.endswith('berikut.') or s.endswith(':'):
+                p.paragraph_format.keep_with_next = True
         i += 1
 
 

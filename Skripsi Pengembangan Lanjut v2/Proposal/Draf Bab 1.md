@@ -60,6 +60,7 @@ Tabel 1.1 menunjukkan bahwa setiap masalah diselesaikan oleh satu inkremen. Inkr
 2. Bagaimana modul pengelolaan aktivitas pengguna dikembangkan berdasarkan faktor penyebab yang ditemukan agar kompatibel dengan data dan fungsi yang sudah ada pada Sistem Informasi Progres Konstruksi PT PodoRukun?
 3. Bagaimana efektivitas modul pengelolaan aktivitas pengguna dalam mengatasi lemahnya pengelolaan aktivitas pengguna pada Sistem Informasi Progres Konstruksi PT PodoRukun berdasarkan hasil pengujian dan perbandingan sebelum dan sesudah pengembangan?
 
+<!-- halaman baru -->
 ## 1.3 Tujuan
 
 Tujuan penelitian ini adalah sebagai berikut.
@@ -74,8 +75,7 @@ Penelitian ini diharapkan memberikan manfaat sebagai berikut.
 
 1. Bagi PT PodoRukun, penelitian ini menghasilkan modul pengelolaan aktivitas pengguna yang sudah diuji. Pengawas dapat mengetahui staf yang mengubah atau menghapus data beserta nilai sebelum dan sesudahnya, serta memulihkan data yang terhapus secara keliru.
 2. Bagi staf tim teknis dan CS, setiap staf memiliki akun sendiri dengan hak sesuai bidangnya sehingga tanggung jawab atas setiap data menjadi jelas.
-3. Bagi pembeli, progres dan pembayaran yang keliru dapat ditelusuri dan dikembalikan ke nilai sebelumnya.
-4. Bagi keilmuan sistem informasi dan peneliti selanjutnya, penelitian ini menjadi rujukan pengembangan lanjut pengelolaan aktivitas pengguna pada sistem yang sudah berjalan, beserta ukuran efektivitas yang diturunkan dari kerangka pengendalian keamanan sistem informasi.
+3. Bagi keilmuan sistem informasi dan peneliti selanjutnya, penelitian ini menjadi rujukan pengembangan lanjut pengelolaan aktivitas pengguna pada sistem yang sudah berjalan, beserta ukuran efektivitas yang diturunkan dari kerangka pengendalian keamanan sistem informasi.
 
 ## 1.5 Batasan Masalah
 
