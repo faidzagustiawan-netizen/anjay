@@ -43,6 +43,7 @@ dipatuhi di naskah terbaru. Skill ini melaporkan; tidak menyunting naskah tanpa 
 | R15 | Teori metode dan pengujian di Bab 2 terpisah (disimpulkan) | baca |
 | R16 | Judul subbab Bab 2 menyebut nama teori (disimpulkan) | baca |
 | R17 | Gambar 3.1 satu kolom, subbab Bab 3 satu per tahap (disimpulkan) | baca |
+| R18 | Tidak ada halaman setengah kosong, termasuk akhir bab dan gambar/tabel yang terdorong | skrip PDF |
 
 Asal, tanggal, pengecualian, dan contoh tiap butir: `references/daftar-revisi.md`.
 Baca berkas itu sebelum menilai butir yang meragukan.
@@ -51,7 +52,7 @@ Baca berkas itu sebelum menilai butir yang meragukan.
 
 | Urusan | Skill |
 | --- | --- |
-| Revisi dosen R01-R17 | **revisi-dosen** (skill ini) |
+| Revisi dosen R01-R18 | **revisi-dosen** (skill ini) |
 | Ejaan, kata baku, gaya akademik, konsistensi istilah umum | `bahasa-indonesia-skripsi` |
 | Struktur kalimat S-P-O-Pel-K | `periksa-spok` |
 | Metadata berkas sebelum dikirim | `bersihkan-metadata` |
@@ -80,10 +81,22 @@ Baca berkas itu sebelum menilai butir yang meragukan.
    - R09: subbab pengujian dan uji terima Bab 3.
    - R15/R16: daftar judul subbab Bab 2 (`grep "^###" "Draf Bab 2.md"`).
 
-4. **R13** hanya bila DOCX tersedia: buka paragraf Daftar Pustaka dan periksa
+4. **R18** pada PDF hasil rakitan (`Alat/rakit_proposal.py`):
+
+   ```bash
+   python "../../.agents/skills/revisi-dosen/scripts/cek_halaman.py" "Proposal Skripsi Pengembangan Lanjut v4.pdf"
+   ```
+
+   Opsi: `--ambang 0.5` (bagian halaman yang harus terisi), `--semua` (ikut
+   memeriksa halaman bagian awal bernomor romawi). Laporan menyebut penyebab:
+   akhir bab atau gambar/tabel terdorong. Usulan perbaikan mengikuti
+   `references/daftar-revisi.md` R18; perbaikan dilakukan di draf Markdown lalu
+   proposal dirakit ulang.
+
+5. **R13** hanya bila DOCX tersedia: buka paragraf Daftar Pustaka dan periksa
    perataan serta keseragaman entri.
 
-5. **Susun laporan** dengan format di bawah.
+6. **Susun laporan** dengan format di bawah.
 
 ## Format keluaran
 
@@ -95,7 +108,7 @@ Patuh: <n> butir · Melanggar: <a> (✗) · Perlu dinilai: <b> (⚠)
 | --- | --- | --- | --- | --- |
 | R11 | Bab 2 baris 118 | "menunjukkan akibatnya: semua aksi ..." | ✗ titik dua di tengah kalimat | "menunjukkan akibatnya, yaitu semua aksi ..." |
 
-**Butir baca:** R04 ✓, R05 ✓, R06 ✓, R07 ✓, R08 ✓, R09 ✓, R14 ⚠ ..., R15 ✓, R16 ✓, R17 ✓
+**Butir baca:** R04 ✓, R05 ✓, R06 ✓, R07 ✓, R08 ✓, R09 ✓, R14 ⚠ ..., R15 ✓, R16 ✓, R17 ✓, R18 ✓
 ```
 
 Ketentuan: satu baris satu temuan; kutipan secukupnya; usulan hanya menyentuh

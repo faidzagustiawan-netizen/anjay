@@ -137,3 +137,26 @@ Prototyping McLeod) sengaja tidak dimasukkan.
 - **Asal:** Daftar Perbaikan Lanjutan, 29 Oktober 2026.
 - **Aturan:** label tahap umum tanpa rincian dalam kurung; setiap kotak gambar
   punya subbab sendiri di Bab 3 dengan urutan yang sama.
+
+### R18 Tidak ada halaman setengah kosong
+- **Asal:** Bu Faiz, ditambahkan 9 November 2026 (contoh: proposal v4 halaman 25
+  dan 26).
+- **Aturan:** tidak boleh ada halaman yang isinya berhenti di sekitar separuh
+  halaman atau kurang, termasuk halaman terakhir sebuah bab.
+- **Dua penyebab yang sudah terjadi:**
+  1. *Sisa paragraf di akhir bab.* Halaman 25 hanya berisi lima baris penutup
+     Bab 2, lalu kosong karena Bab 3 dimulai di halaman baru. Perbaikan:
+     padatkan atau pindahkan isi sebelumnya (mis. tabel/gambar di halaman
+     sebelumnya, paragraf yang bisa diringkas) agar sisa itu naik ke halaman
+     sebelumnya, atau tambahkan isi yang memang diperlukan sehingga halaman
+     terakhir terisi.
+  2. *Gambar atau tabel terdorong ke halaman berikutnya.* Halaman 26 kosong
+     separuh bawah karena Gambar 3.1 tidak muat. Perbaikan: letakkan paragraf
+     sesudah gambar (penjelasan gambar) sebelum gambar dalam urutan naskah agar
+     mengisi ruang, perkecil gambar dalam batas terbaca, atau pindahkan gambar
+     ke akhir paragraf yang merujuknya.
+- **Pengecualian:** halaman bagian awal (sampul, pengesahan, kata pengantar,
+  daftar isi/tabel/gambar) dan halaman terakhir naskah. Tetap laporkan bila
+  ragu.
+- **Cara cek:** `scripts/cek_halaman.py` pada PDF hasil rakitan; ukur sampai
+  mana isi halaman berakhir.
