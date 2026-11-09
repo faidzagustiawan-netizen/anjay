@@ -4,7 +4,7 @@ Uji skill `periksa-spok` pada `Skripsi Pengembangan Lanjut v2/Proposal/Draf Bab 
 (Draf 5, 30 Oktober 2026), subbab 1.1 Latar Belakang. Naskah tidak diubah.
 
 Langkah:
-1. `python .claude/skills/periksa-spok/scripts/pecah_kalimat.py "Skripsi Pengembangan Lanjut v2/Proposal/Draf Bab 1.md" --subbab 1.1 --semua`
+1. `python .agents/skills/periksa-spok/scripts/pecah_kalimat.py "Skripsi Pengembangan Lanjut v2/Proposal/Draf Bab 1.md" --subbab 1.1 --semua`
    menghasilkan 39 kalimat, 0 kandidat (setelah "Karena itu," dikecualikan dari pola ANAK).
 2. Ke-39 kalimat dianalisis manual. Empat temuan di bawah tidak tertangkap skrip,
    karena itu langkah baca manual wajib.

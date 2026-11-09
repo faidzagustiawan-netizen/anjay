@@ -31,6 +31,13 @@ sebut satu baris di bagian "Di luar SPOK" dan sarankan menjalankan
    pelaku, dan subjek lesap dalam kalimat majemuk setara adalah **benar**.
 4. **Jangan mengarang kaidah.** Bila ragu, beri tanda ⚠ dan tulis "perlu
    diverifikasi dengan TBBBI/pedoman kampus", bukan ✗.
+5. **Usulan perbaikan selalu ditulis utuh dalam ragam baku**, apa pun gaya
+   keluaran percakapan yang sedang aktif (mis. mode ringkas/caveman). Gaya
+   ringkas hanya untuk komentar di luar naskah. Jangan menjalankan skill
+   penulisan umum (mis. `stop-slop`) pada naskah.
+
+Urutan bila naskah diperiksa lengkap: skill ini lebih dulu, lalu
+`bahasa-indonesia-skripsi` pada teks yang sudah diperbaiki strukturnya.
 
 ## Aturan wajib SPOK
 
@@ -95,7 +102,7 @@ keluaran sudah panjang.
 | S-PREP | S hilang karena kalimat diawali preposisi lalu langsung verba aktif | Dalam penelitian ini membahas akun per staf. | Penelitian ini membahas ... / Dalam penelitian ini dibahas ... |
 | S-PREP | idem | Bagi pengguna dapat melihat riwayat. | Pengguna dapat melihat ... |
 | S-PREP | idem | Untuk sistem ini menggunakan Laravel. | Sistem ini menggunakan ... |
-| P-HILANG | Kalimat hanya frasa nominal atau S + keterangan | Sistem yang dikembangkan untuk mencatat audit. | Sistem yang dikembangkan **berfungsi** mencatat ... |
+| P-HILANG | Kalimat hanya frasa nominal atau S + keterangan | Sistem yang dikembangkan untuk mencatat log aktivitas. | Sistem yang dikembangkan **berfungsi** mencatat ... |
 | O-PREP | O didahului preposisi | Bab ini membahas tentang kebutuhan. | Bab ini membahas kebutuhan. |
 | O-HILANG | Verba transitif tanpa O | Admin dapat mengubah tanpa batas. | Admin dapat mengubah **data** tanpa batas. |
 | DI-MANA | "di mana/yang mana" sebagai penghubung (pengaruh *where/which*) | Sistem lama, di mana akun dipakai bersama, ... | Sistem lama, **yang** akunnya dipakai bersama, ... |

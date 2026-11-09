@@ -121,6 +121,8 @@ diantara, disaat*.
 
 Catatan tambahan: *di mana* sebagai penghubung antarklausa (terjemahan
 *where*) sebaiknya diganti — pakai *yang*, *tempat*, atau pecah kalimat.
+Ini urusan struktur kalimat (kode DI-MANA di `periksa-spok`); skill ini hanya
+menangani ejaan *dimana* → *di mana*.
 
 ## 7. Penulisan judul dan penomoran
 

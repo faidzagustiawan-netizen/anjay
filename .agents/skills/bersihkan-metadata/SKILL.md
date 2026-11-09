@@ -13,13 +13,13 @@ Skill ini **tidak** menulis ulang, memparafrasekan, atau menyamarkan teks. Kalau
 
 1. **Periksa dulu** tanpa menulis apa pun, lalu tunjukkan temuan ke pengguna:
    ```bash
-   python .Codex/skills/bersihkan-metadata/scripts/bersihkan.py "jalur/berkas.docx" --periksa
+   python .agents/skills/bersihkan-metadata/scripts/bersihkan.py "jalur/berkas.docx" --periksa
    ```
    Banyak berkas sekaligus boleh: sebutkan semuanya atau pakai glob shell.
 
 2. **Bersihkan.** Hasil ditulis sebagai `<nama>_bersih.<ext>` di samping berkas asli; berkas asli tidak pernah ditimpa, supaya pengguna bisa membandingkan dan tidak kehilangan apa pun.
    ```bash
-   python .Codex/skills/bersihkan-metadata/scripts/bersihkan.py "berkas.docx" "foto.jpg" [--keluaran folder] [--penulis "Nama Mahasiswa"]
+   python .agents/skills/bersihkan-metadata/scripts/bersihkan.py "berkas.docx" "foto.jpg" [--keluaran folder] [--penulis "Nama Mahasiswa"]
    ```
    `--penulis`: pakai bila pengguna ingin namanya tetap tercantum sebagai penulis (wajar untuk naskah skripsi). Bawaan: dikosongkan. Tanyakan bila tidak jelas.
 

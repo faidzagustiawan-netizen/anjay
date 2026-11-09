@@ -43,7 +43,7 @@ atau ⚠ bila O jelas dari kalimat sebelumnya.
 | S-P-Pel | Akun admin menjadi akun bersama. |
 | S-P-K | Data tersimpan di basis data. |
 | S-P-O-Pel | CS mengirimi pembeli tagihan. |
-| S-P-O-K | Pengawas memeriksa catatan audit setiap pekan. |
+| S-P-O-K | Pengawas memeriksa catatan log aktivitas setiap pekan. |
 
 Kalimat yang lebih panjang adalah perluasan pola ini (K tambahan, klausa
 relatif "yang ...", atau penggabungan klausa).

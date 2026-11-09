@@ -14,6 +14,8 @@ Periksa berurutan:
      sehingga diketahui bahwa fungsi berjalan sesuai kebutuhan.*
    - ✓ *Pengujian black box pada seluruh modul admin menunjukkan bahwa fungsi
      berjalan sesuai kebutuhan.*
+   - Pemeriksaan rinci fungsi S-P-O-Pel-K dilakukan skill `periksa-spok`; di
+     sini cukup ditandai lalu dirujuk ke sana.
 2. **Satu kalimat satu gagasan utama.**
 3. **Hubungan antarklausa jelas.** Konjungsi harus cocok dengan hubungan
    logisnya: *karena* (sebab), *sehingga* (akibat), *sedangkan* (pertentangan

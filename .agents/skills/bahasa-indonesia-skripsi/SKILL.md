@@ -30,6 +30,29 @@ bukan membuatnya berbeda.
    jawaban. Menulis ke berkas hanya bila penulis memintanya secara eksplisit.
 7. **Angka, nama, kutipan, dan sitasi tidak pernah diubah** saat menyunting atau
    memparafrase.
+8. **Teks naskah selalu ditulis utuh dalam ragam baku**, apa pun gaya keluaran
+   percakapan yang sedang aktif (mis. mode ringkas/caveman). Gaya ringkas hanya
+   berlaku untuk komentar di luar naskah; Versi Revisi, usulan, dan parafrase
+   tidak dipadatkan. Jangan menjalankan skill penulisan umum (mis. `stop-slop`)
+   pada naskah: skill itu dibuat untuk teks bahasa Inggris dan bertentangan
+   dengan aturan 2.
+
+## Batas dengan skill lain
+
+| Urusan | Skill |
+| --- | --- |
+| Ejaan, kapital, tanda baca, kata baku, imbuhan, `di-` vs `di`, diksi, redundansi, gaya akademik, istilah teknis, konsistensi | **bahasa-indonesia-skripsi** (skill ini) |
+| Fungsi S, P, O, Pel, K; subjek/predikat hilang; kalimat rancu; anak kalimat tanpa induk; "di mana/yang mana" dan "daripada" sebagai penghubung | `periksa-spok` |
+| Metadata berkas dan karakter tak terlihat sisa tempel | `bersihkan-metadata` |
+
+Temuan SPOK yang terlihat saat membaca cukup disebut satu baris di Catatan
+Substantif dengan saran menjalankan `periksa-spok`; tidak dimasukkan ke tabel
+Temuan supaya tidak muncul dua kali.
+
+**Urutan bila naskah diperiksa lengkap:** `periksa-spok` lebih dulu (struktur
+kalimat), lalu skill ini (ejaan dan gaya) pada teks yang sudah diperbaiki.
+Dengan urutan ini, Versi Revisi skill ini tidak menimpa perbaikan struktur.
+`bersihkan-metadata` dijalankan terakhir, tepat sebelum berkas dikirim.
 
 ## Urutan prioritas kaidah
 
@@ -60,7 +83,7 @@ Kenali mode dari kata yang dipakai penulis. Bila ambigu, pakai MODE 1.
    daftar kandidat, bukan vonis.
 
    ```bash
-   python ".Codex/skills/bahasa-indonesia-skripsi/scripts/periksa.py" "Proposal/Proposal Skripsi - PodoRukunTrack (v2, fokus modul progres).docx"
+   python ".agents/skills/bahasa-indonesia-skripsi/scripts/periksa.py" "Skripsi Pengembangan Lanjut v2/Proposal/Draf Bab 1.md"
    ```
 
    Opsi: `--format md|json`, `--hanya konsistensi,kalimat_panjang`,
@@ -73,9 +96,10 @@ Kenali mode dari kata yang dipakai penulis. Bila ambigu, pakai MODE 1.
 2. **Saring keluaran skrip.** Setiap temuan dinilai ulang dalam konteks. Yang
    sudah benar dibuang dari laporan (lihat Jebakan di bawah).
 
-3. **Baca dan nilai isinya sendiri.** Skrip buta terhadap makna: subjek-predikat
-   hilang, hubungan sebab-akibat kacau, klaim tak didukung data, kalimat ambigu,
-   dan pergeseran makna teknis hanya bisa ditemukan dengan membaca.
+3. **Baca dan nilai isinya sendiri.** Skrip buta terhadap makna: hubungan
+   sebab-akibat kacau, klaim tak didukung data, kalimat ambigu, dan pergeseran
+   makna teknis hanya bisa ditemukan dengan membaca. Subjek-predikat hilang
+   adalah wilayah `periksa-spok` (lihat Batas dengan skill lain).
 
 4. **Untuk kutipan pendek** (satu kalimat/paragraf di dalam percakapan), lewati
    skrip dan langsung nilai.
