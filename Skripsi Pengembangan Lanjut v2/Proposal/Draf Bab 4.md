@@ -238,7 +238,7 @@ Kebutuhan nonfungsional (KNF) dibatasi pada kebutuhan yang diuji, seperti yang d
 |---|---|---|
 | KNF-01 | Keterlacakan: setiap aksi buat, ubah, hapus, dan pulihkan tercatat atas akun perorangan | Persamaan 3.1 |
 | KNF-02 | Aman saat galat: bila pemeriksaan hak atau pencatatan *log* aktivitas gagal, aksi dibatalkan, bukan diteruskan | Kasus uji *black box* |
-| KNF-03 | Integrasi tanpa regresi: fungsi lama tetap berjalan setelah setiap inkremen | Kasus uji *black box* fungsi lama |
+| KNF-03 | Tanpa regresi: fungsi lama tetap berjalan setelah setiap inkremen | Kasus uji *black box* fungsi lama |
 | KNF-04 | Kompatibilitas aplikasi pembeli: antarmuka pemrograman yang dibaca aplikasi pembeli tetap kompatibel dan tidak mengembalikan data terhapus | Kasus uji antarmuka pemrograman |
 | KNF-05 | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.6.2) |
 

@@ -91,6 +91,9 @@ Kenali mode dari kata yang dipakai penulis. Bila ambigu, pakai MODE 1.
    Detektor: `kata_baku`, `preposisi`, `prefiks`, `gaya`, `klaim`,
    `kalimat_panjang`, `tanda_baca`, `angka`, `konsistensi`, `akronim`.
 
+   Untuk `.md`, komentar HTML (catatan draf), blok kode, dan tag gambar
+   dilewati; nomor baris temuan tetap sesuai berkas asli.
+
    Skrip **tidak pernah menulis ke berkas apa pun**.
 
 2. **Saring keluaran skrip.** Setiap temuan dinilai ulang dalam konteks. Yang

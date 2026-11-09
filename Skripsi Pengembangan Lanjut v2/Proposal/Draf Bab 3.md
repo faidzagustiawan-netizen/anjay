@@ -42,9 +42,9 @@ Alur tersebut sejalan dengan metodologi *design science research* yang berangkat
 Masalah diidentifikasi dengan menelaah sistem yang sedang dipakai perusahaan melalui dua kegiatan berikut.
 
 1. Penelaahan basis data. Salinan basis data per 12 Oktober 2026 ditelusuri dengan skrip untuk mengukur pemakaian akun, cakupan catatan *log* aktivitas, perubahan progres, dan penghapusan data. Hasilnya disajikan sebagai angka agregat tanpa data pribadi pada Lampiran B.
-2. Penelaahan dokumen dan kode sistem. Dokumen skema basis data (DatabaseSchema.md), spesifikasi API (APISpecification.md), dan arsitektur sistem (SystemArchitecture.md) ditelaah untuk memahami struktur data, antarmuka layanan, serta pengendalian akses dan pencatatan *log* aktivitas. Isinya dicocokkan dengan kode sumber dan salinan basis data untuk memastikan kondisi implementasi serta menentukan titik integrasi fitur baru.
+2. Penelaahan dokumen dan kode sistem. Dokumen skema basis data (DatabaseSchema.md), spesifikasi API (APISpecification.md), dan arsitektur sistem (SystemArchitecture.md) ditelaah untuk memahami struktur data, antarmuka layanan, serta pengendalian akses dan pencatatan *log* aktivitas. Isinya dicocokkan dengan kode sumber dan salinan basis data untuk memastikan kondisi implementasi serta menentukan bagian sistem yang perlu diubah untuk fitur baru.
 
-Setiap temuan dibedakan menjadi fakta, yaitu yang langsung terbaca dari data atau kode, dan indikasi, yaitu pola yang mengarah pada kesalahan tetapi belum membuktikannya. Keluaran tahap ini berupa temuan awal masalah dan daftar titik integrasi pada sistem yang berjalan.
+Setiap temuan dibedakan menjadi fakta, yaitu yang langsung terbaca dari data atau kode, dan indikasi, yaitu pola yang mengarah pada kesalahan tetapi belum membuktikannya. Keluaran tahap ini berupa temuan awal masalah dan daftar bagian sistem berjalan yang perlu diubah.
 
 ## 3.3 Studi Literatur
 

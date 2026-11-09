@@ -89,9 +89,31 @@ def baca_teks(path: str) -> str:
         return f.read()
 
 
+def _sisakan_baris(m: re.Match) -> str:
+    # Ganti potongan dengan baris baru sejumlah aslinya supaya nomor baris
+    # temuan sesudahnya tetap cocok dengan berkas.
+    return "\n" * m.group(0).count("\n")
+
+
+def saring_markdown(teks: str) -> str:
+    """Buang bagian Markdown yang bukan kalimat naskah.
+
+    Komentar HTML (catatan draf), blok kode, dan tag gambar ![..](..)
+    menghasilkan banyak temuan palsu (tanda seru, spasi ganda, akronim di
+    catatan). Tag <br> di sel tabel menjadi spasi.
+    """
+    teks = re.sub(r"<!--.*?-->", _sisakan_baris, teks, flags=re.S)
+    teks = re.sub(r"^```.*?^```[^\n]*$", _sisakan_baris, teks, flags=re.S | re.M)
+    teks = re.sub(r"[^\S\n]*!\[[^\]]*\]\([^)]*\)", "", teks)
+    teks = re.sub(r"<br\s*/?>", " ", teks, flags=re.I)
+    return teks
+
+
 def muat_naskah(path: str) -> str:
     ext = os.path.splitext(path)[1].lower()
     teks = baca_docx(path) if ext == ".docx" else baca_teks(path)
+    if ext in (".md", ".markdown"):
+        teks = saring_markdown(teks)
     # Normalisasi supaya tanda kutip pintar dan spasi tak-putus tidak
     # mengacaukan pencocokan pola.
     teks = teks.replace(" ", " ").replace("​", "")
