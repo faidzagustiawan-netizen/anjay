@@ -103,9 +103,8 @@ Rancangan disusun dengan pendekatan berorientasi objek melalui *class diagram* d
 
 ### 3.6.2 Implementasi
 
-Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Platform ini tidak dipilih ulang karena kedua fitur dibangun di dalam sistem yang sedang berjalan. Pemeriksaan hak akses dan pencatatan *log* aktivitas harus berada pada layanan dan basis data yang sama dengan data yang dilindunginya sehingga teknologi lain justru akan memisahkan fitur dari data dan kode lama. Keutuhan data dan fungsi lama dibuktikan dengan menjalankan migrasi skema pada salinan data lama, lalu membandingkan jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sebelum dan sesudah migrasi.
+Kode ditulis dengan teknologi yang sudah dipakai sistem, yaitu Fastify dan Drizzle ORM pada *backend*, PostgreSQL sebagai basis data, serta React pada panel admin. Platform ini tidak dipilih ulang karena kedua fitur dibangun di dalam sistem yang sedang berjalan. Pemeriksaan hak akses dan pencatatan *log* aktivitas harus berada pada layanan dan basis data yang sama dengan data yang dilindunginya sehingga teknologi lain justru akan memisahkan fitur dari data dan kode lama. Keutuhan data dan fungsi lama dibuktikan dengan menjalankan migrasi skema pada salinan data lama, lalu membandingkan jumlah baris, relasi antar tabel, dan total pembayaran per kepemilikan sebelum dan sesudah migrasi.
 
-<!-- halaman baru -->
 Hasil pengembangan tidak dipasang pada sistem produksi perusahaan. Implementasi, pengujian, uji terima, dan analisis perbandingan dilakukan di lingkungan uji (*staging*) yang menjalankan salinan kode sistem dan salinan basis data per 12 Oktober 2026 yang telah dianonimkan. Keputusan penerapan pada sistem produksi berada di luar lingkup penelitian (subbab 1.5).
 
 <!-- Diambil dari pengukuran 3 September 2026 di mesin yang sama; perbarui versi saat implementasi dimulai. -->

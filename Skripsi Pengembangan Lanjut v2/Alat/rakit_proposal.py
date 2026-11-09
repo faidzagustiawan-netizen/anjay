@@ -589,6 +589,9 @@ def tulis_lampiran_b(doc):
 
 def main():
     doc = docx.Document(TEMPLATE)
+    # Template mematikan widow/orphan control sehingga satu baris paragraf dapat tertinggal
+    # sendiri di dasar atau puncak halaman. Diaktifkan pada gaya dasar agar sedikitnya dua baris.
+    doc.styles['Normal'].paragraph_format.widow_control = True
     body = doc.element.body
     anak = list(body)
 

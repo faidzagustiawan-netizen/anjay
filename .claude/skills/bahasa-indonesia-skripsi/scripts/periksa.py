@@ -327,6 +327,8 @@ def det_tanda_baca(teks, baris_dari):
         (r"\bmisalnya\s*:", "'misalnya' diikuti titik dua", "pilih salah satu", "perhatian"),
         # Ketentuan penulis (9 November 2026): rincian memakai angka, bukan butir.
         (r"(?m)^[^\S\n]*[-*•▪◦][^\S\n]+(?=\S)", "daftar berbutir", "ganti dengan daftar bernomor (1., 2., 3.)", "peringatan"),
+        # Ketentuan penulis (9 November 2026, mengikuti dosen): antar ditulis terpisah, kecuali antarmuka.
+        (r"\b[Aa]ntar(?!a|muka)[a-z]+", "antar digabung", "tulis terpisah (antar bidang); antarmuka tetap digabung", "peringatan"),
     ]
     for pola, masalah, saran, tingkat in aturan:
         for m in re.finditer(pola, teks):
