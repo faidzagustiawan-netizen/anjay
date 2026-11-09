@@ -7,5 +7,5 @@
 
 ## Skill skripsi
 - Skill aktif: `.claude/skills/` (Claude) dan salinannya `.agents/skills/` (Codex). Sunting di `.claude/skills/`, lalu salin ke `.agents/skills/` dengan jalur skrip `.agents/skills/...`.
-- Urutan pemeriksaan naskah: `periksa-spok` (struktur kalimat) → `bahasa-indonesia-skripsi` (ejaan, gaya) → `bersihkan-metadata` (sebelum berkas dikirim).
+- Urutan pemeriksaan naskah: `periksa-spok` (struktur kalimat) → `bahasa-indonesia-skripsi` (ejaan, gaya) → `revisi-dosen` (revisi dosen yang sudah diterima) → `bersihkan-metadata` (sebelum berkas dikirim).
 - Teks naskah (revisi, usulan, parafrase, isi bab) selalu ditulis utuh dalam ragam baku. Gaya obrolan ringkas (caveman) tidak berlaku untuk teks naskah. Jangan pakai `stop-slop` pada naskah berbahasa Indonesia.

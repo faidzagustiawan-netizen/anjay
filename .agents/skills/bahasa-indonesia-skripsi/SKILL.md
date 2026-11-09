@@ -43,6 +43,7 @@ bukan membuatnya berbeda.
 | --- | --- |
 | Ejaan, kapital, tanda baca, kata baku, imbuhan, `di-` vs `di`, diksi, redundansi, gaya akademik, istilah teknis, konsistensi | **bahasa-indonesia-skripsi** (skill ini) |
 | Fungsi S, P, O, Pel, K; subjek/predikat hilang; kalimat rancu; anak kalimat tanpa induk; "di mana/yang mana" dan "daripada" sebagai penghubung | `periksa-spok` |
+| Revisi dosen (istilah "audit"/"integrasi", bentuk RM, titik dua tengah kalimat, sitasi bernomor halaman, dsb.) | `revisi-dosen` |
 | Metadata berkas dan karakter tak terlihat sisa tempel | `bersihkan-metadata` |
 
 Temuan SPOK yang terlihat saat membaca cukup disebut satu baris di Catatan
@@ -50,7 +51,8 @@ Substantif dengan saran menjalankan `periksa-spok`; tidak dimasukkan ke tabel
 Temuan supaya tidak muncul dua kali.
 
 **Urutan bila naskah diperiksa lengkap:** `periksa-spok` lebih dulu (struktur
-kalimat), lalu skill ini (ejaan dan gaya) pada teks yang sudah diperbaiki.
+kalimat), lalu skill ini (ejaan dan gaya) pada teks yang sudah diperbaiki, lalu
+`revisi-dosen`.
 Dengan urutan ini, Versi Revisi skill ini tidak menimpa perbaikan struktur.
 `bersihkan-metadata` dijalankan terakhir, tepat sebelum berkas dikirim.
 
