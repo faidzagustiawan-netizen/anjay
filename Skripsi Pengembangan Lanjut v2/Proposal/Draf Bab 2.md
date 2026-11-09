@@ -384,15 +384,15 @@ Nilai $V(G)$ menunjukkan batas atas jumlah jalur independen pada himpunan jalur 
 
 ### 2.2.13 *Black Box Testing*
 
-Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melihat struktur kode program (Pressman, 2010). Pada penelitian ini, pengujian *black box* dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional, sedangkan kasus ujinya disusun dengan dua teknik yang saling melengkapi:
+Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melihat struktur kode program (Pressman, 2010). Pada penelitian ini, kasus uji *black box* atas seluruh kebutuhan fungsional disusun dengan dua teknik yang saling melengkapi:
 
 1. *Equivalence partitioning* membagi masukan ke dalam kelas sah dan tidak sah, misalnya kondisi boolean yang menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010). Fedianto, Aditiawan dan Al Haromainy (2024) menemukan masukan kosong yang tidak ditangani dengan teknik ini.
 2. *Boundary value analysis* memilih nilai di tepi kelas karena kesalahan lebih sering terjadi di batas masukan (Pressman, 2010).
 
-Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji. Ayu, et al. (2024) menerapkan cara ini dengan alat pengujian otomatis. Penelitian ini menjalankan seluruh kasus uji melalui pelari uji (subbab 3.6.3).
+Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji, seperti pada Ayu, et al. (2024). Penelitian ini menjalankan seluruh kasus uji melalui pelari uji (subbab 3.6.3).
 
 ### 2.2.14 *User Acceptance Testing* (UAT)
 
-Uji terima pengguna (*user acceptance testing*, UAT) dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010). Uji terima dapat dilaksanakan dengan kuesioner yang mengukur penilaian pengguna, seperti pada Putri, Afriansyah dan Prayesy (2026), atau dengan skenario yang dijalankan pengguna dan dinilai lulus atau gagal terhadap hasil yang diharapkan. Penelitian ini memakai skenario per peran karena yang diuji adalah aksi yang harus berhasil dan aksi yang harus ditolak pada setiap peran. Penolakan aksi di luar hak tidak terbukti dari tingkat persetujuan pengguna, tetapi langsung terlihat pada skenario.
+Uji terima pengguna (*user acceptance testing*, UAT) dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010). Uji terima dapat memakai kuesioner penilaian pengguna, seperti pada Putri, Afriansyah dan Prayesy (2026), atau skenario yang dinilai lulus atau gagal terhadap hasil yang diharapkan. Penelitian ini memakai skenario per peran karena penolakan aksi di luar hak tidak terbukti dari tingkat persetujuan pengguna, tetapi langsung terlihat pada skenario.
 
-Penyusunan uji terima mengacu pada *Certified Tester Foundation Level Syllabus – Acceptance Testing* dari International Software Testing Qualifications Board (ISTQB). Pendekatan berbasis kebutuhan menurunkan kasus uji dari kriteria penerimaan, yaitu kondisi yang harus dipenuhi sistem agar suatu kebutuhan dinyatakan diterima, serta memakai model proses bisnis dan aturan bisnis untuk memilih jalur dan keputusan yang diuji (ISTQB, 2019). Pada penelitian ini, kriteria penerimaan dituliskan sebagai hasil yang diharapkan pada skenario sehingga status lulus atau gagal setiap skenario dapat ditelusuri ke kebutuhannya.
+Menurut silabus uji terima International Software Testing Qualifications Board (ISTQB, 2019), kasus uji terima diturunkan dari kriteria penerimaan, yaitu kondisi yang harus dipenuhi sistem agar suatu kebutuhan diterima, serta dari model proses bisnis untuk memilih jalur yang diuji. Pada penelitian ini, kriteria penerimaan dituliskan sebagai hasil yang diharapkan pada setiap skenario.

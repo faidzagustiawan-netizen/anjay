@@ -205,6 +205,15 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
         widths.append(max(rata, terpanjang_kata * 1.3, 6) ** 0.85)
     total = sum(widths)
     widths = [int(lebar_teks * w / total) for w in widths]
+    # Kolom simbol notasi dikunci 2,8 cm agar ikon (dibuat selebar 2,6 cm) tidak diperkecil
+    # dan tulisan di dalamnya tetap terbaca; sisa lebar dibagi ke kolom lain sebanding.
+    kol_gbr = [i for i in range(len(header)) if any(i < len(r) and GAMBAR_SEL.match(r[i]) for r in asli)]
+    if kol_gbr:
+        tetap = int(2.8 * 567)
+        sisa = [i for i in range(len(header)) if i not in kol_gbr]
+        lebar_sisa = lebar_teks - tetap * len(kol_gbr)
+        jumlah_sisa = sum(widths[i] for i in sisa)
+        widths = [tetap if i in kol_gbr else int(lebar_sisa * widths[i] / jumlah_sisa) for i in range(len(header))]
     t = doc.add_table(rows=1 + len(rows), cols=len(header))
     tblPr = t._tbl.tblPr
     borders = OxmlElement('w:tblBorders')
@@ -350,6 +359,8 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             no, judul = tunda_gambar.split('|')
             # Berkas diambil dari tautan Markdown bila ada (mis. Gambar/BPMN/...), selain itu dari nama keterangan
             tautan = re.match(r'^!\[[^\]]*\]\(([^)]+)\)', s)
+            # Lebar tetap opsional: ![...](berkas.png){lebar=9cm}
+            lebar_tetap = re.search(r'\{lebar=([\d.]+)cm\}\s*$', s)
             berkas = os.path.join(ROOT, 'Proposal', tautan.group(1)) if tautan else ''
             if not os.path.exists(berkas):
                 berkas = os.path.join(GAMBAR, 'Gambar ' + no + ' ' + judul.replace('*', '') + '.png')
@@ -362,7 +373,8 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             p.paragraph_format.keep_with_next = True
             # Gambar dipasang pada ukuran aslinya (dpi berkas) bila lebih sempit dari lebar teks;
             # gambar lebar seperti BPMN tetap mendatar selebar bidang teks pada halaman tegak
-            p.add_run().add_picture(berkas, width=Cm(min(lebar_asli, lebar_cm)))
+            lebar = float(lebar_tetap.group(1)) if lebar_tetap else lebar_asli
+            p.add_run().add_picture(berkas, width=Cm(min(lebar, lebar_cm)))
             caption(doc, 'Gambar', judul, posisi_atas=False)
             laporan['gambar'] += 1
             tunda_gambar = None

@@ -36,9 +36,8 @@ Urutan tersebut mengikuti aktivitas *design science research* pada subbab 2.2.5 
 
 **Gambar 3.1 Alur penelitian**
 
-![Alur penelitian](Gambar/Gambar 3.1 Alur penelitian.png)
+![Alur penelitian](Gambar/Gambar 3.1 Alur penelitian.png){lebar=9cm}
 
-<!-- halaman baru -->
 ## 3.2 Identifikasi Masalah
 
 Masalah diidentifikasi dengan menelaah sistem yang sedang dipakai perusahaan melalui dua kegiatan berikut.
