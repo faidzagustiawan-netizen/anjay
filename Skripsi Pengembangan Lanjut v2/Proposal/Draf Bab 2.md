@@ -1,6 +1,7 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
 <!--
+Draf 13, 9 November 2026: subbab baru 2.2.5 Design Science Research dan Strategi Evaluasi (dasar 3.1); subbab SDLC sampai UAT bergeser menjadi 2.2.6-2.2.14.
 Draf 12, 9 November 2026: 2.2.13 dipadatkan agar akhir bab tidak menyisakan halaman setengah kosong (R18).
 Draf 11, 8 November 2026: 2.1 diganti seluruhnya (disusun per keputusan rancangan, sumber internasional; lihat komentar 2.1).
 Mary, Asrofi, Wantah, Dewi dikeluarkan dari 2.1 dan Daftar Referensi.
@@ -130,7 +131,7 @@ Penelitian-penelitian tersebut membahas setiap pengendalian secara terpisah dan 
 
 ## 2.2 Landasan Teori
 
-Landasan teori memuat konteks objek penelitian, konsep pengendalian yang menjadi dasar modul pengelolaan aktivitas pengguna, yaitu RBAC dan *log* aktivitas, model proses pengembangan, teknik pengumpulan dan analisis data, notasi pemodelan, dan teknik pengujian.
+Landasan teori memuat konteks objek penelitian, konsep pengendalian yang menjadi dasar modul pengelolaan aktivitas pengguna, yaitu RBAC dan *log* aktivitas, metodologi penelitian dan model proses pengembangan, teknik pengumpulan dan analisis data, notasi pemodelan, dan teknik pengujian.
 
 ### 2.2.1 Profil Perusahaan dan PodoRukun Track
 
@@ -171,7 +172,18 @@ Nilai lama yang tersimpan pada *log* aktivitas juga menjadi dasar pemulihan data
 
 Pemenuhan kontrol pada subbab 2.2.3 dan 2.2.4 dapat dinilai dengan prosedur pada NIST SP 800-53A Rev. 5. Prosedur ini memakai tiga metode, yaitu penelaahan (*examine*), wawancara (*interview*), dan pengujian (*test*). Penelaahan memperoleh bukti dari spesifikasi, mekanisme, atau aktivitas, sedangkan pengujian menjalankan objek pada kondisi tertentu dan membandingkan keadaan aktual dengan perilaku yang diharapkan. Temuan penilaian dibedakan menjadi terpenuhi (*satisfied*) dan belum terpenuhi (*other than satisfied*), dan kategori kedua juga dipakai bila bukti belum cukup untuk mengambil keputusan (Joint Task Force, 2022).
 
-### 2.2.5 *Software Development Life Cycle* (SDLC)
+### 2.2.5 *Design Science Research* dan Strategi Evaluasi
+
+<!-- Dicek ke PDF 9 November 2026: Peffers, et al. (2007) hlm. 52-56 (enam aktivitas hlm. 55-56, evaluasi membandingkan
+tujuan solusi dengan hasil demonstrasi hlm. 56, urutan nominal berpusat masalah hlm. 56); Venable, Pries-Heje dan
+Baskerville (2016) hlm. 78-79 (formatif dan sumatif, formatif berulang selama pengembangan), hlm. 80-81 (artifisial
+dan naturalistik, kelebihan masing-masing). -->
+
+*Design science research* (DSR) adalah penelitian yang menghasilkan dan mengevaluasi artefak teknologi informasi untuk memecahkan masalah yang teridentifikasi pada organisasi. Peffers, et al. (2007) menyusun metodologi DSR dalam enam aktivitas, yaitu identifikasi masalah dan motivasi, penetapan tujuan solusi, perancangan dan pengembangan, demonstrasi, evaluasi, serta komunikasi. Evaluasi dilakukan dengan membandingkan tujuan solusi dengan hasil pengamatan atas pemakaian artefak pada aktivitas demonstrasi. Penelitian tidak harus dimulai dari aktivitas pertama, tetapi penelitian yang berangkat dari pengamatan atas masalah mengikuti urutan mulai dari identifikasi masalah (Peffers, et al., 2007).
+
+Venable, Pries-Heje dan Baskerville (2016) membedakan evaluasi pada DSR menurut dua dimensi. Dimensi pertama adalah tujuan evaluasi. Evaluasi formatif dilakukan untuk memperbaiki artefak dan umumnya berulang selama pengembangan berlangsung, sedangkan evaluasi sumatif dilakukan untuk menilai hasil pengembangan yang sudah selesai. Dimensi kedua adalah lingkungan evaluasi. Evaluasi artifisial dilakukan di luar lingkungan nyata, misalnya melalui eksperimen laboratorium, simulasi, atau analisis berbasis kriteria, sedangkan evaluasi naturalistik dilakukan di lingkungan nyata dengan orang, sistem, dan tempat yang sebenarnya. Evaluasi artifisial lebih sederhana dan lebih mudah diulang, sedangkan evaluasi naturalistik lebih mendekati keadaan pemakaian yang sebenarnya (Venable, Pries-Heje dan Baskerville, 2016). Pada penelitian ini, aktivitas DSR menjadi dasar alur penelitian, sedangkan kedua dimensi evaluasi menjadi dasar penempatan pengujian, uji terima, dan analisis perbandingan pada Bab 3.
+
+### 2.2.6 *Software Development Life Cycle* (SDLC)
 
 Siklus hidup pengembangan sistem (*system development life cycle*, SDLC) adalah metodologi yang dipakai untuk mengembangkan, memelihara, dan mengganti sistem informasi (McLeod dan Schell, 2007). Pressman (2010) menyusun kerangka proses umum perangkat lunak dari lima aktivitas, yaitu komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan (*deployment*). Setiap model proses mengatur urutan dan pengulangan kelima aktivitas tersebut secara berbeda. Model yang dipakai perlu dipilih sesuai keadaan proyek. Hal ini sejalan dengan survei terhadap 69 praktisi di Eropa yang menemukan bahwa hampir semua perusahaan memakai perpaduan beberapa pendekatan pengembangan sesuai proyek masing-masing (Kuhrmann, et al., 2019).
 
@@ -200,7 +212,7 @@ Prasyarat keenam model yang dibandingkan beserta kesesuaiannya dengan keadaan ka
 
 Tabel 2.2 menunjukkan bahwa *waterfall* adalah pembanding terdekat karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih *incremental* adalah pengembangan yang dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010) membuat model ini sangat berguna. Setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Alasan kedua adalah evaluasi produk inti. Inkremen pertama, yaitu akun per staf dan peran, menjadi dasar inkremen berikutnya sehingga evaluasinya oleh pengguna masih dapat mengubah rencana inkremen sesudahnya (Pressman, 2010). Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan Aprilisa dan Aulia (2024) memakai model *prototyping* karena kebutuhan pengguna perlu dipahami melalui evaluasi prototipe berulang, keadaan yang berbeda dari kasus ini karena kebutuhan sudah relatif jelas (Tabel 2.2).
 
-### 2.2.6 Model *Incremental*
+### 2.2.7 Model *Incremental*
 
 Model *incremental* dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup pekerjaan tidak memungkinkan proses yang sepenuhnya linear. Model ini memadukan alur proses linear dan paralel, yaitu rangkaian linear dijalankan secara bertingkat seiring berjalannya waktu, dan setiap rangkaian menghasilkan inkremen perangkat lunak yang dapat diserahkan (Pressman, 2010). Susunan inkremen beserta aktivitasnya ditunjukkan pada Gambar 2.1.
 
@@ -214,7 +226,7 @@ Pada Gambar 2.1, setiap inkremen digambarkan sebagai satu rangkaian komunikasi, 
 
 Inkremen pertama biasanya berupa produk inti, yaitu inkremen yang memenuhi kebutuhan dasar, sedangkan fitur pelengkap belum diserahkan. Produk inti dipakai pelanggan atau dievaluasi secara rinci, dan hasil pemakaian atau evaluasi tersebut menjadi dasar rencana inkremen berikutnya, termasuk perubahan pada produk inti dan tambahan fitur. Proses ini diulang setelah setiap inkremen diserahkan sampai produk lengkap dihasilkan (Pressman, 2010). Dengan sifat tersebut, model *incremental* memberi dua keuntungan bagi pengembangan lanjut, yaitu setiap inkremen yang selesai sudah terintegrasi dan teruji pada sistem yang berjalan, serta masukan pengguna atas produk inti masih dapat mengubah rencana inkremen berikutnya.
 
-### 2.2.7 *Interview-Based Discovery* dan Analisis Tematik
+### 2.2.8 *Interview-Based Discovery* dan Analisis Tematik
 
 Penemuan proses (*process discovery*) menghimpun keterangan mengenai cara suatu proses bisnis dijalankan, lalu menuangkannya ke dalam model proses (Dumas, et al., 2018). Pengetahuan proses umumnya dimiliki pakar domain (*domain expert*), yaitu pihak yang menjalankan proses sehari-hari, sedangkan teknik pemodelan dikuasai analis proses (*process analyst*). Dumas, et al. (2018) membedakan tiga kelas metode penemuan, yaitu metode berbasis bukti (*evidence-based discovery*) yang menelaah dokumen, mengamati proses, atau menggali catatan sistem; metode berbasis wawancara (*interview-based discovery*); dan metode berbasis lokakarya (*workshop-based discovery*). Metode berbasis bukti lebih objektif, sedangkan wawancara memberi keterangan yang lebih kaya dan umpan balik yang segera sehingga beberapa metode dianjurkan untuk dipadukan.
 
@@ -226,9 +238,9 @@ Keterangan yang diperoleh dari wawancara berupa data kualitatif sehingga perlu d
 
 Braun dan Clarke (2006) menguraikan enam fase analisis tematik. Peneliti terlebih dahulu mengenali data dengan membacanya berulang kali. Peneliti lalu menyusun kode awal pada potongan data yang relevan dan mengelompokkan kode yang serupa menjadi calon tema. Calon tema ditinjau kembali terhadap data untuk memastikan kecocokannya, kemudian setiap tema didefinisikan dan diberi nama. Fase terakhir adalah menyusun laporan yang disertai kutipan data sebagai bukti setiap tema.
 
-### 2.2.8 *Business Process Model and Notation* (BPMN)
+### 2.2.9 *Business Process Model and Notation* (BPMN)
 
-Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Penemuan proses menghasilkan model proses saat ini atau *as-is* (Dumas, et al., 2018). Masalah yang ditemukan pada model tersebut dicatat dalam *issue register*, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah. Rancangan ulang proses kemudian menghasilkan model proses usulan atau *to-be* secara sistematis (Dumas, et al., 2018) dengan metode pada subbab 2.2.9. Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model *as-is* dan *to-be* untuk menunjukkan perbaikan alur kerja.
+Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Penemuan proses menghasilkan model proses saat ini atau *as-is* (Dumas, et al., 2018). Masalah yang ditemukan pada model tersebut dicatat dalam *issue register*, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah. Rancangan ulang proses kemudian menghasilkan model proses usulan atau *to-be* secara sistematis (Dumas, et al., 2018) dengan metode pada subbab 2.2.10. Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model *as-is* dan *to-be* untuk menunjukkan perbaikan alur kerja.
 
 Model proses digambar dengan *Business Process Model and Notation* (BPMN). BPMN mengelompokkan unsur pemodelannya ke dalam lima kategori, yaitu objek alir, data, objek penghubung, *swimlane*, dan artefak (Object Management Group, 2013). Objek alir terdiri atas *event*, *activity*, dan *gateway* yang menyatakan perilaku proses. Objek penghubung menghubungkan objek alir satu sama lain atau dengan informasi, sedangkan *swimlane*, yang berupa *pool* dan *lane*, mengelompokkan aktivitas menurut pelakunya. Notasi dasar yang dipakai pada penelitian ini ditunjukkan pada Tabel 2.3.
 
@@ -250,7 +262,7 @@ Sumber: Object Management Group (2013)
 
 Tabel 2.3 menunjukkan bahwa setiap unsur BPMN memiliki bentuk yang berbeda sehingga peran unsur dapat dikenali dari simbolnya. Pada penelitian ini, pembagian *lane* per bidang memperlihatkan pembagian tugas setiap pelaku sehingga masalah pemisahan tugas, yaitu akun admin yang dipakai bersama oleh tim teknis dan CS, dapat ditunjukkan pada model *as-is*. *Exclusive gateway* dipakai untuk keputusan seperti diterima atau ditolaknya suatu aksi, sedangkan anotasi teks yang dihubungkan dengan *association* menandai letak masalah M1 dan M2 pada model.
 
-### 2.2.9 *Heuristic Process Redesign*
+### 2.2.10 *Heuristic Process Redesign*
 
 *Heuristic Process Redesign* adalah metode rancangan ulang proses yang menelaah secara sistematis sekumpulan prinsip rancangan ulang sehingga bersifat analitis, bukan kreatif (Dumas, et al., 2018). Metode ini terdiri atas tiga tahap berikut.
 
@@ -265,13 +277,13 @@ Heuristik rancangan ulang adalah aturan praktis untuk menurunkan proses baru dar
 
 Heuristik hanya menentukan arah perubahan proses, sedangkan bentuk kendali yang dipasang diambil dari kontrol pada subbab 2.2.3 dan 2.2.4. Dumas, et al. (2018) juga mencatat bahwa aktivitas pemeriksaan dapat dipandang sebagai aktivitas tanpa nilai tambah bila tujuan kinerjanya adalah biaya. Karena itu, penambahan kendali hanya tepat bila tujuan kinerja yang ditetapkan adalah kualitas, dengan konsekuensi bahwa waktu atau biaya proses dapat bertambah.
 
-### 2.2.10 *Unified Modeling Language* (UML)
+### 2.2.11 *Unified Modeling Language* (UML)
 
 *Unified Modeling Language* (UML) adalah bahasa pemodelan standar dari Object Management Group yang bertujuan menyediakan alat bagi arsitek sistem, perekayasa perangkat lunak, dan pengembang untuk analisis, perancangan, dan implementasi sistem berbasis perangkat lunak, serta untuk pemodelan proses bisnis (Object Management Group, 2017). Diagram UML dibedakan menjadi diagram struktur, yang menggambarkan bagian statis sistem, dan diagram perilaku, yang menggambarkan perilaku dinamis sistem.
 
 Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Pendekatan terstruktur memodelkan data dan proses yang mengubah data sebagai dua hal terpisah serta menitikberatkan aliran data antarproses, sedangkan pendekatan berorientasi objek memodelkan kelas beserta kerja sama antarkelas (Pressman, 2010). Penelitian ini memakai pendekatan berorientasi objek karena kedua fitur berpusat pada objek dan hubungannya, yaitu pengguna, peran, izin, dan catatan *log* aktivitas, yang harus dihubungkan dengan objek yang sudah ada, seperti progres dan pembayaran. Pertanyaan yang dijawab rancangan juga bukan cara data mengalir, melainkan siapa yang boleh menjalankan aksi atas suatu objek dan bagaimana aksi tersebut tercatat. Pendekatan ini dituangkan dengan UML melalui empat model berikut. *Use case diagram* dan *use case scenario* dipakai pada analisis kebutuhan, sedangkan *class diagram* dan *sequence diagram* dipakai pada perancangan.
 
-#### 2.2.10.1 *Use Case Diagram*
+#### 2.2.11.1 *Use Case Diagram*
 
 *Use case diagram* menyatakan perilaku sistem dari sudut pandang penggunanya. Setiap *use case* merupakan spesifikasi perilaku, yaitu satu unit fungsi bermanfaat yang disediakan subjek kepada penggunanya. Subjek adalah sistem yang sedang dibahas, sedangkan pengguna dan sistem lain yang berinteraksi dengan subjek digambarkan sebagai aktor. Aktor memodelkan peran yang dimainkan oleh suatu entitas, baik pengguna manusia, perangkat keras, maupun sistem lain (Object Management Group, 2017). Simbol pada *use case diagram* ditunjukkan pada Tabel 2.4.
 
@@ -288,7 +300,7 @@ Sumber: Object Management Group (2017)
 
 Dari Tabel 2.4 terlihat bahwa *use case diagram* hanya memakai sedikit simbol sehingga mudah dibaca oleh pengguna nonteknis. Pada penelitian ini, aktor adalah peran pada matriks hak akses, seperti tim teknis, CS, dan pengawas, sehingga *use case diagram* sekaligus memperlihatkan fungsi yang boleh dijalankan setiap peran.
 
-#### 2.2.10.2 *Use Case Scenario*
+#### 2.2.11.2 *Use Case Scenario*
 
 *Use case diagram* belum menjelaskan langkah interaksi di dalam setiap *use case*. Karena itu, setiap *use case* diuraikan dalam bentuk naratif berupa urutan langkah interaksi antara aktor dan sistem, yang disebut *use case scenario* (Pressman, 2010). Cockburn menyarankan templat uraian rinci yang memuat tujuan, aktor, prasyarat, pemicu, skenario, dan pengecualian (Cockburn, 2001 disitasi dalam Pressman, 2010). Unsur templat yang dipakai pada penelitian ini ditunjukkan pada Tabel 2.5.
 
@@ -308,7 +320,7 @@ Sumber: Pressman (2010)
 
 Tabel 2.5 menunjukkan bahwa pengecualian menjadi bagian tetap dari setiap *use case scenario*. Bagian tersebut penting bagi penelitian ini karena aksi yang harus ditolak sistem, seperti penghapusan pembayaran oleh tim teknis, dicatat sebagai pengecualian dan kemudian menjadi sumber kasus uji.
 
-#### 2.2.10.3 *Class Diagram*
+#### 2.2.11.3 *Class Diagram*
 
 *Class diagram* termasuk diagram struktur yang menggambarkan kelas beserta atribut, operasi, dan hubungan antarkelas (Pressman, 2010). Kelas digambarkan sebagai persegi panjang dengan bagian nama, atribut, dan operasi (Object Management Group, 2017). Hubungan antarkelas dapat berupa asosiasi yang dilengkapi multiplisitas, agregasi dan komposisi untuk hubungan keseluruhan dan bagian, generalisasi untuk pewarisan, serta dependensi. Simbol pada *class diagram* ditunjukkan pada Tabel 2.6.
 
@@ -327,7 +339,7 @@ Sumber: Object Management Group (2017)
 
 Perbedaan jenis hubungan antarkelas pada Tabel 2.6 dinyatakan melalui bentuk ujung garis. Pada penelitian ini, *class diagram* dipakai untuk menggambarkan kelas baru, seperti peran, izin, dan catatan *log* aktivitas, beserta hubungannya dengan kelas yang sudah ada, misalnya hubungan satu pengguna dengan banyak catatan *log* aktivitas.
 
-#### 2.2.10.4 *Sequence Diagram*
+#### 2.2.11.4 *Sequence Diagram*
 
 *Sequence diagram* termasuk diagram perilaku yang menggambarkan interaksi dengan menitikberatkan pada urutan pesan yang dipertukarkan antarpeserta (Object Management Group, 2017). Setiap peserta digambarkan sebagai *lifeline*, yaitu persegi panjang sebagai kepala yang diikuti garis vertikal putus-putus yang menyatakan masa hidup peserta. Pesan sinkron digambarkan dengan panah berkepala penuh, sedangkan pesan balasan digambarkan dengan garis putus-putus. Pilihan perilaku digambarkan dengan *combined fragment* bertanda alt, yang hanya menjalankan satu operan yang kondisinya bernilai benar (Object Management Group, 2017). Simbol pada *sequence diagram* ditunjukkan pada Tabel 2.7.
 
@@ -346,7 +358,7 @@ Sumber: Object Management Group (2017)
 
 Tabel 2.7 menunjukkan bahwa *sequence diagram* menggambarkan urutan pesan dari atas ke bawah sesuai waktu. Pada penelitian ini, diagram ini dipakai untuk menunjukkan titik pemeriksaan hak akses dan titik pembentukan catatan *log* aktivitas pada alur utama. *Combined fragment* alt dipakai untuk menggambarkan cabang aksi yang diizinkan dan aksi yang ditolak.
 
-### 2.2.11 *White Box Testing*
+### 2.2.12 *White Box Testing*
 
 Pressman (2010) membagi kegiatan pengujian menjadi verifikasi dan validasi. Verifikasi memastikan perangkat lunak menjalankan fungsinya dengan benar, sedangkan validasi memastikan perangkat lunak dapat ditelusuri ke kebutuhan pelanggan. Penelitian ini memakai pengujian *white box* dan pengujian *black box* untuk verifikasi, serta uji terima untuk validasi.
 
@@ -368,7 +380,7 @@ $P$ = jumlah simpul predikat, yaitu simpul yang memuat kondisi dan memiliki dua 
 
 Nilai $V(G)$ menunjukkan batas atas jumlah jalur independen pada himpunan jalur dasar. Jalur independen adalah jalur yang melewati sedikitnya satu sisi yang belum dilewati jalur lain. Setiap jalur independen membutuhkan satu kasus uji, dan kedua persamaan menghasilkan nilai yang sama sehingga salah satunya dapat dipakai untuk memeriksa hasil yang lain (Pressman, 2010).
 
-### 2.2.12 *Black Box Testing*
+### 2.2.13 *Black Box Testing*
 
 Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melihat struktur kode program (Pressman, 2010). Pada penelitian ini, pengujian *black box* dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional, sedangkan kasus ujinya disusun dengan dua teknik yang saling melengkapi:
 
@@ -377,7 +389,7 @@ Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melih
 
 Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji. Ayu, et al. (2024) menerapkan cara ini dengan alat pengujian otomatis. Penelitian ini menjalankan seluruh kasus uji melalui pelari uji (subbab 3.6.3).
 
-### 2.2.13 *User Acceptance Testing* (UAT)
+### 2.2.14 *User Acceptance Testing* (UAT)
 
 Uji terima pengguna (*user acceptance testing*, UAT) dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010). Uji terima dapat dilaksanakan dengan kuesioner yang mengukur penilaian pengguna, seperti pada Putri, Afriansyah dan Prayesy (2026), atau dengan skenario yang dijalankan pengguna dan dinilai lulus atau gagal terhadap hasil yang diharapkan. Penelitian ini memakai skenario per peran karena yang diuji adalah aksi yang harus berhasil dan aksi yang harus ditolak pada setiap peran. Penolakan aksi di luar hak tidak terbukti dari tingkat persetujuan pengguna, tetapi langsung terlihat pada skenario.
 

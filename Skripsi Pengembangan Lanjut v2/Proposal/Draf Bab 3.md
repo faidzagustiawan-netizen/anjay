@@ -1,6 +1,7 @@
 # BAB 3 METODOLOGI PENELITIAN
 
 <!--
+Draf 14, 9 November 2026: 3.1 dipadatkan; definisi formatif dan sumatif dipindah ke subbab 2.2.5; rujukan 2.2.x disesuaikan dengan penomoran baru Bab 2.
 Draf 13, 9 November 2026: paragraf penjelas Gambar 3.1 dipindah sebelum gambar agar halaman pembuka bab tidak setengah kosong (R18).
 Draf 12, 8 November 2026: disusun ulang satu subbab per tahap Gambar 3.1 (pola skripsi Nabil, Panduan 3.4.3
 membebaskan susunan subbab). Tipe dan strategi ke pembuka bab; subjek dan kunjungan ke 3.4; lingkungan uji dan
@@ -28,11 +29,9 @@ Bab ini menguraikan cara penelitian dilaksanakan, mulai dari identifikasi masala
 
 ## 3.1 Tahapan Penelitian
 
-Penelitian dilaksanakan dalam sebelas tahap, mulai dari identifikasi masalah sampai penarikan kesimpulan. Tahap perancangan, implementasi, pengujian, dan evaluasi inkremen diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.6. Urutan seluruh tahap ditunjukkan pada Gambar 3.1.
+Penelitian dilaksanakan dalam sebelas tahap yang urutannya ditunjukkan pada Gambar 3.1. Empat tahap pertama dikerjakan satu kali untuk seluruh fitur. Empat tahap di dalam bingkai putus-putus, yaitu perancangan, implementasi, pengujian, dan evaluasi inkremen, diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.7 dan pembagian inkremen pada Tabel 1.1. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.2 sampai 3.9.
 
-Pada Gambar 3.1, empat tahap pertama dikerjakan satu kali untuk seluruh fitur. Empat tahap di dalam bingkai putus-putus diulang dua kali sesuai pembagian inkremen pada Tabel 1.1. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.2 sampai 3.9.
-
-Alur tersebut sejalan dengan metodologi *design science research* yang berangkat dari masalah (Peffers, et al., 2007). Identifikasi masalah, pengumpulan data, dan analisis kebutuhan sejalan dengan aktivitas identifikasi masalah dan penetapan tujuan solusi. Pengembangan inkremen sejalan dengan aktivitas perancangan dan demonstrasi artefak. Uji terima dan analisis perbandingan sejalan dengan aktivitas evaluasi, yaitu membandingkan tujuan solusi dengan hasil pengamatan atas artefak. Strategi evaluasinya mengacu pada Venable, Pries-Heje dan Baskerville (2016). Pengujian pada setiap inkremen merupakan evaluasi formatif, yaitu evaluasi untuk memperbaiki artefak selama dikembangkan. Uji terima dan analisis perbandingan merupakan evaluasi sumatif atas artefak yang sudah selesai. Seluruh evaluasi dilakukan di lingkungan uji sehingga bersifat artifisial, tetapi uji terima melibatkan staf yang memakai sistem sehari-hari.
+Urutan tersebut mengikuti aktivitas *design science research* pada subbab 2.2.5 dengan titik awal berupa masalah (Peffers, et al., 2007). Identifikasi masalah, pengumpulan data, dan analisis kebutuhan sejalan dengan identifikasi masalah dan penetapan tujuan solusi. Pengembangan inkremen sejalan dengan perancangan, pengembangan, dan demonstrasi, sedangkan uji terima dan analisis perbandingan sejalan dengan evaluasi. Aktivitas komunikasi diwujudkan dalam naskah skripsi ini. Pengujian setiap inkremen merupakan evaluasi formatif, sedangkan uji terima dan analisis perbandingan merupakan evaluasi sumatif (Venable, Pries-Heje dan Baskerville, 2016). Seluruh evaluasi dilakukan di lingkungan uji sehingga bersifat artifisial, tetapi uji terima melibatkan staf yang memakai sistem sehari-hari.
 
 **Gambar 3.1 Alur penelitian**
 
@@ -59,7 +58,7 @@ Penelitian melibatkan PT PodoRukun dalam tiga kunjungan. Kunjungan pertama beris
 
 Data dikumpulkan untuk mengonfirmasi temuan awal dan memperoleh keterangan proses bisnis yang tidak tercatat dalam sistem. Temuan penelaahan dipakai untuk menyusun draf BPMN *as-is* bagi tiga proses kunci, yaitu pelaporan progres, pencatatan pembayaran, serta koreksi dan penghapusan data. Draf matriks hak akses saat ini juga disusun dari kode pembatasan akses. Kedua draf dibawa ke kunjungan pertama untuk dikonfirmasi oleh pengawas PT PodoRukun.
 
-Wawancara dilaksanakan dengan *interview-based discovery* (subbab 2.2.7). Narasumbernya adalah pengawas yang mewakili Perusahaan A, B, dan C karena pengawas mengetahui pembagian tugas pada ketiga perusahaan. Keterangan satu narasumber ditriangulasi dengan bukti yang tidak bergantung pada ingatan narasumber, yaitu penelaahan basis data dan kode sistem, sesuai anjuran Dumas, et al. (2018) untuk memadukan metode penggalian proses. Keterangan yang tidak dapat dicocokkan dengan bukti sistem diberi tanda dan dilaporkan sebagai keterbatasan. Instrumennya adalah lembar konfirmasi pada Lampiran A, yang memuat bagian terstruktur berupa daftar pertanyaan dan kolom catatan untuk keterangan di luar daftar pertanyaan. Alur pelaporan progres dan pencatatan pembayaran ditelusuri dengan arah maju, yaitu dari pekerjaan di lapangan atau bukti pembayaran sampai data tampil kepada pembeli. Pengelompokan pertanyaan beserta dasar penyusunannya ditunjukkan pada Tabel 3.1.
+Wawancara dilaksanakan dengan *interview-based discovery* (subbab 2.2.8). Narasumbernya adalah pengawas yang mewakili Perusahaan A, B, dan C karena pengawas mengetahui pembagian tugas pada ketiga perusahaan. Keterangan satu narasumber ditriangulasi dengan bukti yang tidak bergantung pada ingatan narasumber, yaitu penelaahan basis data dan kode sistem, sesuai anjuran Dumas, et al. (2018) untuk memadukan metode penggalian proses. Keterangan yang tidak dapat dicocokkan dengan bukti sistem diberi tanda dan dilaporkan sebagai keterbatasan. Instrumennya adalah lembar konfirmasi pada Lampiran A, yang memuat bagian terstruktur berupa daftar pertanyaan dan kolom catatan untuk keterangan di luar daftar pertanyaan. Alur pelaporan progres dan pencatatan pembayaran ditelusuri dengan arah maju, yaitu dari pekerjaan di lapangan atau bukti pembayaran sampai data tampil kepada pembeli. Pengelompokan pertanyaan beserta dasar penyusunannya ditunjukkan pada Tabel 3.1.
 
 **Tabel 3.1 Kelompok pertanyaan wawancara kunjungan 1**
 
@@ -74,7 +73,7 @@ Wawancara dilaksanakan dengan *interview-based discovery* (subbab 2.2.7). Narasu
 
 Bagian A.5 diajukan setelah bagian A.1 sampai A.4 agar jawaban narasumber tidak dipengaruhi draf yang dibawa peneliti. Keluaran tahap ini berupa jawaban wawancara, konfirmasi draf *as-is*, arah perbaikan, dan kesediaan perusahaan untuk terlibat pada tahap berikutnya.
 
-Jawaban wawancara dianalisis dengan analisis tematik (subbab 2.2.7) untuk menjawab rumusan masalah pertama. Catatan wawancara kunjungan pertama dan wawancara lanjutan dibaca berulang kali, lalu setiap keterangan tentang pemakaian akun, pembagian tugas, serta perubahan dan penghapusan data diberi kode. Kode awal disusun secara teoretis dari kendali pada subbab 2.2.3 dan 2.2.4, yaitu identitas unik, pemisahan tugas, dan pencatatan kejadian. Kode baru tetap ditambahkan bila keterangan narasumber tidak tercakup oleh kode awal. Kode yang serupa dikelompokkan menjadi tema kondisi dan tema faktor penyebab, lalu setiap tema dicocokkan dengan bukti dari penelaahan basis data dan kode sistem. Tema yang didukung bukti sistem dicatat sebagai fakta, sedangkan tema yang hanya bersumber dari keterangan narasumber dicatat sebagai indikasi. Tema dan rumusan faktor penyebab dikonfirmasi kembali kepada pengawas sebelum dituangkan ke dalam *issue register* pada Bab 4. Keluaran analisis ini berupa daftar kondisi dan faktor penyebab lemahnya pengelolaan aktivitas pengguna beserta kode jawaban wawancara dan bukti sistem yang mendukungnya.
+Jawaban wawancara dianalisis dengan analisis tematik (subbab 2.2.8) untuk menjawab rumusan masalah pertama. Catatan wawancara kunjungan pertama dan wawancara lanjutan dibaca berulang kali, lalu setiap keterangan tentang pemakaian akun, pembagian tugas, serta perubahan dan penghapusan data diberi kode. Kode awal disusun secara teoretis dari kendali pada subbab 2.2.3 dan 2.2.4, yaitu identitas unik, pemisahan tugas, dan pencatatan kejadian. Kode baru tetap ditambahkan bila keterangan narasumber tidak tercakup oleh kode awal. Kode yang serupa dikelompokkan menjadi tema kondisi dan tema faktor penyebab, lalu setiap tema dicocokkan dengan bukti dari penelaahan basis data dan kode sistem. Tema yang didukung bukti sistem dicatat sebagai fakta, sedangkan tema yang hanya bersumber dari keterangan narasumber dicatat sebagai indikasi. Tema dan rumusan faktor penyebab dikonfirmasi kembali kepada pengawas sebelum dituangkan ke dalam *issue register* pada Bab 4. Keluaran analisis ini berupa daftar kondisi dan faktor penyebab lemahnya pengelolaan aktivitas pengguna beserta kode jawaban wawancara dan bukti sistem yang mendukungnya.
 
 Pengumpulan data dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di lingkungan uji, dianonimkan sebelum dipakai, tidak dibagikan kepada pihak lain, dan tidak disimpan di repositori publik. Nama ketiga anak perusahaan disamarkan. Perlakuan ini mengikuti kewajiban pemrosesan data pribadi yang akurat, aman, dan dapat dipertanggungjawabkan dalam Undang-Undang Nomor 27 Tahun 2022.
 
@@ -84,11 +83,11 @@ Analisis kebutuhan disusun dari hasil penelaahan dan wawancara melalui tujuh lan
 
 1. Menetapkan model BPMN *as-is* berdasarkan konfirmasi pengawas.
 2. Mencatat kondisi dan faktor penyebab hasil analisis tematik dalam *issue register* beserta bukti dan dampaknya.
-3. Merumuskan solusi dengan *Heuristic Process Redesign* (subbab 2.2.9). Tujuan kinerja ditetapkan pada dimensi kualitas, lalu setiap isu dipasangkan dengan heuristik *split responsibilities* atau *control addition* dan dengan kontrol pada subbab 2.2.3 dan 2.2.4 yang belum terpenuhi.
+3. Merumuskan solusi dengan *Heuristic Process Redesign* (subbab 2.2.10). Tujuan kinerja ditetapkan pada dimensi kualitas, lalu setiap isu dipasangkan dengan heuristik *split responsibilities* atau *control addition* dan dengan kontrol pada subbab 2.2.3 dan 2.2.4 yang belum terpenuhi.
 4. Memodelkan proses bisnis usulan (*to-be*) dari solusi yang dirumuskan.
 5. Mengidentifikasi aktor dan peran, yaitu tim teknis, CS, dan pengawas yang sekaligus memegang akun pengelola sistem, lalu menyusun matriks hak akses.
 6. Menyusun kebutuhan fungsional dan nonfungsional, termasuk perlakuan data lama seperti pemetaan akun admin ke peran baru.
-7. Memodelkan kebutuhan dengan *use case diagram* dan *use case scenario* (subbab 2.2.10).
+7. Memodelkan kebutuhan dengan *use case diagram* dan *use case scenario* (subbab 2.2.11).
 
 Model *to-be* dan matriks hak akses dibahas bersama pengawas dalam wawancara luring lanjutan sebelum analisis kebutuhan ditutup. Pembahasan ini menjadi tahap *evaluate* atas skenario rancangan ulang. Keluaran tahap ini disajikan pada Bab 4 dan menjadi masukan bagi seluruh inkremen.
 
@@ -98,7 +97,7 @@ Pengembangan modul pengelolaan aktivitas pengguna dibagi menjadi dua inkremen se
 
 ### 3.6.1 Perancangan
 
-Rancangan disusun dengan pendekatan berorientasi objek melalui *class diagram* dan *sequence diagram* untuk alur utama (subbab 2.2.10), serta rancangan skema data beserta migrasinya. *Sequence diagram* juga dipakai untuk menentukan titik pemeriksaan hak akses dan pencatatan *log* aktivitas pada alur yang sudah ada, sebagaimana kendali keamanan disisipkan ke rancangan sistem berjalan pada Ayala-Rivera, Portillo-Dominguez dan Pasquale (2024). Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada. Keluaran tahap ini berupa dokumen rancangan inkremen.
+Rancangan disusun dengan pendekatan berorientasi objek melalui *class diagram* dan *sequence diagram* untuk alur utama (subbab 2.2.11), serta rancangan skema data beserta migrasinya. *Sequence diagram* juga dipakai untuk menentukan titik pemeriksaan hak akses dan pencatatan *log* aktivitas pada alur yang sudah ada, sebagaimana kendali keamanan disisipkan ke rancangan sistem berjalan pada Ayala-Rivera, Portillo-Dominguez dan Pasquale (2024). Rancangan harus menjaga kompatibilitas dengan data dan antarmuka pemrograman yang sudah ada. Keluaran tahap ini berupa dokumen rancangan inkremen.
 
 ### 3.6.2 Implementasi
 
@@ -129,8 +128,8 @@ Versi perangkat lunak pada Tabel 3.2 mengikuti versi yang dipakai sistem saat pe
 
 Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *black box*.
 
-1. Pengujian *white box* (subbab 2.2.11) dilakukan dengan teknik jalur dasar pada tiga fungsi yang menentukan boleh tidaknya suatu tindakan dan terekam tidaknya tindakan tersebut. Ketiga fungsi tersebut beserta keputusan yang diuji ditunjukkan pada Tabel 3.3. Untuk setiap fungsi, peneliti menggambar graf alir dari kode hasil implementasi, menghitung kompleksitas siklomatis dengan Persamaan 2.1 dan memeriksanya dengan Persamaan 2.2, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
-2. Pengujian *black box* (subbab 2.2.12) dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional. Kasus ujinya disusun untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran dan aksi, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, penghapusan data di luar bidang, upaya mengubah atau menghapus catatan *log* aktivitas, dan pemulihan data. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
+1. Pengujian *white box* (subbab 2.2.12) dilakukan dengan teknik jalur dasar pada tiga fungsi yang menentukan boleh tidaknya suatu tindakan dan terekam tidaknya tindakan tersebut. Ketiga fungsi tersebut beserta keputusan yang diuji ditunjukkan pada Tabel 3.3. Untuk setiap fungsi, peneliti menggambar graf alir dari kode hasil implementasi, menghitung kompleksitas siklomatis dengan Persamaan 2.1 dan memeriksanya dengan Persamaan 2.2, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
+2. Pengujian *black box* (subbab 2.2.13) dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional. Kasus ujinya disusun untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran dan aksi, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, penghapusan data di luar bidang, upaya mengubah atau menghapus catatan *log* aktivitas, dan pemulihan data. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
 
 **Tabel 3.3 Fungsi yang diuji dengan pengujian *white box***
 
@@ -152,7 +151,7 @@ Setiap inkremen yang lulus pengujian ditelaah pembimbing, dan masukannya dicatat
 
 Uji terima menjadi bagian dari jawaban rumusan masalah ketiga dan dilaksanakan pada kunjungan ketiga. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menilai kesesuaian perilaku sistem dengan kebutuhan. Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak.
 
-Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.13). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing. Bentuk instrumen ditunjukkan pada Tabel 3.4 dengan contoh skenario yang masih akan disesuaikan dengan kebutuhan pada Bab 4.
+Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.14). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing. Bentuk instrumen ditunjukkan pada Tabel 3.4 dengan contoh skenario yang masih akan disesuaikan dengan kebutuhan pada Bab 4.
 
 **Tabel 3.4 Bentuk instrumen uji terima**
 

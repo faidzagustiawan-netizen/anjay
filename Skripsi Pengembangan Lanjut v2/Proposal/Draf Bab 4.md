@@ -1,6 +1,7 @@
 # BAB 4 ANALISIS KEBUTUHAN
 
 <!--
+Draf (9 November 2026): Gambar 4.1-4.6 dirujuk dari teks (Panduan 3.6.3.3); rujukan 2.2.x disesuaikan dengan penomoran baru Bab 2.
 Draf 6, 8 November 2026: penugasan staf per proyek dikeluarkan (keputusan penulis; alasan A7.8 di Bab 1.5).
 KF-04/KF-05 dan UC02 dihapus; KF-04..KF-09 menjadi KF-04..KF-07, UC02..UC06 menjadi UC02..UC05, tabel skenario
 dan tabel sesudahnya bergeser satu (Tabel 4.19 menjadi 4.19). Catatan kaki ¹ matriks kini pembatasan per perusahaan.
@@ -49,7 +50,7 @@ Pengendalian yang sudah ada adalah autentikasi per akun, pembatasan aksi per per
 
 ### 4.1.2 Model Proses Bisnis *As-Is*
 
-Tiga proses kunci dimodelkan dengan BPMN, yaitu pelaporan progres, pencatatan pembayaran, serta koreksi dan penghapusan data. Ketiganya dipilih karena memuat titik terjadinya kedua masalah pada Bab 1. Model disusun dari kode dan basis data, lalu dinyatakan sesuai oleh pengawas pada kunjungan pertama (A5.1).
+Tiga proses kunci dimodelkan dengan BPMN, yaitu pelaporan progres, pencatatan pembayaran, serta koreksi dan penghapusan data. Ketiganya dipilih karena memuat titik terjadinya kedua masalah pada Bab 1. Model disusun dari kode dan basis data, lalu dinyatakan sesuai oleh pengawas pada kunjungan pertama (A5.1). Ketiga model ditunjukkan pada Gambar 4.1 sampai Gambar 4.3.
 
 **Gambar 4.1 BPMN *as-is* pelaporan progres**
 
@@ -108,7 +109,7 @@ Perusahaan belum pernah menerima keluhan pembeli atas progres yang keliru karena
 
 ## 4.3 Rancangan Ulang Proses
 
-Proses usulan dirumuskan dengan *Heuristic Process Redesign* (subbab 2.2.9). Pada tahap *initiate*, tujuan kinerja ditetapkan pada dimensi kualitas, yaitu setiap tindakan atas data dibatasi sesuai tanggung jawab dan dapat ditelusuri ke pelakunya. Tujuan ini dibatasi oleh keterangan pengawas bahwa perusahaan tidak menghendaki pemeriksaan oleh orang kedua karena menambah waktu dan sumber daya (A2.2). Karena itu, kendali yang ditambahkan dijalankan oleh sistem dan tidak menambah langkah kerja manusia. Pada tahap *design*, setiap isu dipasangkan dengan heuristik dan kontrol yang belum terpenuhi, seperti yang ditunjukkan pada Tabel 4.4.
+Proses usulan dirumuskan dengan *Heuristic Process Redesign* (subbab 2.2.10). Pada tahap *initiate*, tujuan kinerja ditetapkan pada dimensi kualitas, yaitu setiap tindakan atas data dibatasi sesuai tanggung jawab dan dapat ditelusuri ke pelakunya. Tujuan ini dibatasi oleh keterangan pengawas bahwa perusahaan tidak menghendaki pemeriksaan oleh orang kedua karena menambah waktu dan sumber daya (A2.2). Karena itu, kendali yang ditambahkan dijalankan oleh sistem dan tidak menambah langkah kerja manusia. Pada tahap *design*, setiap isu dipasangkan dengan heuristik dan kontrol yang belum terpenuhi, seperti yang ditunjukkan pada Tabel 4.4.
 
 **Tabel 4.4 Pemasangan isu, heuristik, dan kontrol**
 
@@ -125,7 +126,7 @@ Tahap *evaluate* dilakukan secara kualitatif dalam wawancara lanjutan bersama pe
 
 ## 4.4 Proses Bisnis Usulan
 
-Model *to-be* diturunkan dari perubahan pada Tabel 4.4 tanpa mengubah urutan kerja lapangan. Tabel 4.5 merangkum letak perubahannya.
+Model *to-be* diturunkan dari perubahan pada Tabel 4.4 tanpa mengubah urutan kerja lapangan. Tabel 4.5 merangkum letak perubahannya, sedangkan model *to-be* ketiga proses ditunjukkan pada Gambar 4.4 sampai Gambar 4.6.
 
 **Tabel 4.5 Letak perubahan proses *as-is* ke *to-be***
 
