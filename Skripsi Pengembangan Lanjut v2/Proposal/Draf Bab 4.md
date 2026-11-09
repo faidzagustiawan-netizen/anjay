@@ -1,6 +1,7 @@
 # BAB 4 ANALISIS KEBUTUHAN
 
 <!--
+Draf (9 November 2026, tinjauan): Tabel 4.9 dipecah per entitas (30 pasangan), hapus akun = penonaktifan; KNF-02 satu transaksi; KNF-06 minimasi isi log; masa simpan log dan berkas foto.
 Draf (9 November 2026, lanjutan): KF-03 baru pengaturan hak peran atas fitur oleh pengawas; KF lama 03-09 menjadi 04-10; Tabel 4.9 ditambah hak peran (21 pasangan); UC01 dan 4.5 disesuaikan.
 Draf (9 November 2026): Gambar 4.1-4.6 dirujuk dari teks (Panduan 3.6.3.3); rujukan 2.2.x disesuaikan dengan penomoran baru Bab 2.
 Draf 6, 8 November 2026: penugasan staf per proyek dikeluarkan (keputusan penulis; alasan A7.8 di Bab 1.5).
@@ -226,11 +227,16 @@ Tabel 4.9 menetapkan pasangan entitas dan operasi yang wajib dicatat dalam *log*
 | Foto dokumentasi | ✓ | – | ✓ | ✓ |
 | Pembayaran | ✓ | ✓ | ✓ | ✓ |
 | Kepemilikan unit | ✓ | ✓ | ✓ | – |
-| Proyek, klaster, unit, jadwal pembangunan | ✓ | ✓ | ✓ | – |
-| Akun staf dan peran | ✓ | ✓ | ✓ | – |
+| Proyek | ✓ | ✓ | ✓ | – |
+| Klaster | ✓ | ✓ | ✓ | – |
+| Unit | ✓ | ✓ | ✓ | – |
+| Jadwal pembangunan | ✓ | ✓ | ✓ | – |
+| Akun staf | ✓ | ✓ | ✓¹ | – |
 | Hak peran atas fitur | – | ✓ | – | – |
 
-Tabel 4.9 memuat 21 pasangan. Isi catatan mengikuti definisi catatan lengkap pada subbab 3.8. Foto tidak diubah, melainkan dihapus dan diunggah ulang, sehingga operasi ubah tidak berlaku. Operasi pulihkan hanya berlaku pada entitas yang dihapus sementara. Hak peran atas fitur hanya diubah, tidak dibuat atau dihapus, karena daftar peran dan fitur ditetapkan sistem. Penolakan aksi di luar hak dicatat menurut KF-06 dan tidak dihitung sebagai pasangan. Karena staf boleh mengubah dan menghapus data staf lain, catatan *log* aktivitas menjadi satu-satunya sarana untuk mengetahui siapa yang mengubah atau menghapus suatu data.
+¹ Berupa penonaktifan akun (KF-01), bukan penghapusan, agar catatan *log* aktivitas lama tetap menunjuk akun tersebut.
+
+Setiap baris pada Tabel 4.9 adalah satu entitas data yang dikelola melalui panel admin sehingga tabel ini memuat 30 pasangan. Penetapan peran pada akun dicatat sebagai perubahan akun staf. Isi catatan mengikuti definisi catatan lengkap pada subbab 3.8. Foto tidak diubah, melainkan dihapus dan diunggah ulang, sehingga operasi ubah tidak berlaku. Operasi pulihkan hanya berlaku pada entitas yang dihapus sementara. Hak peran atas fitur hanya diubah, tidak dibuat atau dihapus, karena daftar peran dan fitur ditetapkan sistem. Penolakan aksi di luar hak dicatat menurut KF-06 dan tidak dihitung sebagai pasangan. Karena staf boleh mengubah dan menghapus data staf lain, catatan *log* aktivitas menjadi satu-satunya sarana untuk mengetahui siapa yang mengubah atau menghapus suatu data.
 
 ### 4.6.2 Kebutuhan Nonfungsional
 
@@ -241,10 +247,11 @@ Kebutuhan nonfungsional (KNF) dibatasi pada kebutuhan yang diuji, seperti yang d
 | Kode | Kebutuhan | Cara pembuktian |
 |---|---|---|
 | KNF-01 | Keterlacakan: setiap aksi buat, ubah, hapus, dan pulihkan tercatat atas akun perorangan | Persamaan 3.1 |
-| KNF-02 | Aman saat galat: bila pemeriksaan hak atau pencatatan *log* aktivitas gagal, aksi dibatalkan, bukan diteruskan | Kasus uji *black box* |
+| KNF-02 | Aman saat galat: perubahan data dan catatan *log* aktivitasnya disimpan dalam satu transaksi basis data sehingga bila pemeriksaan hak atau pencatatan *log* aktivitas gagal, aksi dibatalkan, bukan diteruskan | Kasus uji *black box* |
 | KNF-03 | Tanpa regresi: fungsi lama tetap berjalan setelah setiap inkremen | Kasus uji *black box* fungsi lama |
 | KNF-04 | Kompatibilitas aplikasi pembeli: antarmuka pemrograman yang dibaca aplikasi pembeli tetap kompatibel dan tidak mengembalikan data terhapus | Kasus uji antarmuka pemrograman |
 | KNF-05 | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antartabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.6.2) |
+| KNF-06 | Minimasi isi *log*: catatan *log* aktivitas tidak memuat kata sandi, token, atau atribut lain yang tidak diperlukan untuk menelusuri perubahan; perubahan kata sandi dicatat tanpa nilainya | Kasus uji *black box* |
 
 KNF-02 mengubah sifat *log* aktivitas yang ada. Saat ini kegagalan pencatatan *log* aktivitas diabaikan agar operasi tetap berjalan, sedangkan pada sistem usulan, operasi dan catatan *log* aktivitasnya berhasil atau gagal bersama. Perlakuan data lama ditetapkan pada Tabel 4.11.
 
@@ -259,7 +266,7 @@ KNF-02 mengubah sifat *log* aktivitas yang ada. Saat ini kegagalan pencatatan *l
 | 5 | Penghapusan permanen pada progres, dokumentasi, dan pembayaran | Diganti hapus sementara; *trigger* `update_total_dibayar` mengabaikan baris terhapus |
 | 6 | Notifikasi progres | Tetap dikirim saat progres disimpan atau tahap dan persentasenya diubah |
 
-Masa simpan data terhapus ditetapkan 30 hari (A7.10). Pengawas menghendaki data terhapus dapat dipulihkan karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). Perusahaan juga menimbang masa 90 hari, tetapi memilih 30 hari agar data yang disimpan tidak terlalu banyak. Masa simpan dibuat sebagai nilai yang dapat diubah pengawas (KF-09). Masa simpan ini hanya berlaku bagi data yang dihapus sementara, sedangkan *log* aktivitas tetap tersimpan. Setelah masa simpan berakhir, data terhapus dimusnahkan. Untuk data yang memuat data pribadi pembeli, seperti pembayaran, pemusnahan mengikuti ketentuan penghapusan dan pemusnahan data pribadi pada UU Nomor 27 Tahun 2022 Pasal 43 dan 44 (subbab 2.2.4).
+Masa simpan data terhapus ditetapkan 30 hari (A7.10). Pengawas menghendaki data terhapus dapat dipulihkan karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). Perusahaan juga menimbang masa 90 hari, tetapi memilih 30 hari agar data yang disimpan tidak terlalu banyak. Masa simpan dibuat sebagai nilai yang dapat diubah pengawas (KF-09). Masa simpan ini hanya berlaku bagi data yang dihapus sementara. Berkas foto pada penyimpanan berkas tidak dihapus selama masa simpan sehingga foto dapat dipulihkan bersama datanya. Setelah masa simpan berakhir, data terhapus beserta berkasnya dimusnahkan. *Log* aktivitas memiliki masa simpan tersendiri, yaitu selama data perusahaan yang dicatatnya masih disimpan, karena *log* aktivitas menjadi satu-satunya sarana untuk mengetahui siapa yang mengubah atau menghapus suatu data. Isi *log* aktivitas dibatasi pada atribut yang diperlukan untuk penelusuran (KNF-06). Untuk data yang memuat data pribadi pembeli, seperti pembayaran, pemusnahan mengikuti ketentuan penghapusan dan pemusnahan data pribadi pada UU Nomor 27 Tahun 2022 Pasal 43 dan 44 (subbab 2.2.4). Ketika data tersebut dimusnahkan, nilai lama dan nilai baru yang memuat data pribadinya pada *log* aktivitas ikut dikosongkan, sedangkan pelaku, waktu, dan jenis aksi tetap disimpan.
 
 ## 4.7 Pemodelan Kebutuhan
 
@@ -348,7 +355,7 @@ Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang dit
 | Inkremen | Fitur | Kebutuhan | Bergantung pada |
 |---|---|---|---|
 | 1 | Akun per staf dan matriks hak akses | KF-01 s.d. KF-04; KNF-05 (Tabel 4.11 baris 1-2) | – |
-| 2 | *Log* aktivitas dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-05 s.d. KF-10; KNF-02; KNF-04; KNF-05 (Tabel 4.11 baris 3-5) | Identitas perorangan (inkremen 1) |
+| 2 | *Log* aktivitas dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-05 s.d. KF-10; KNF-02; KNF-04; KNF-06; KNF-05 (Tabel 4.11 baris 3-5) | Identitas perorangan (inkremen 1) |
 
 KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.19 menghubungkan masalah, kebutuhan, dan ukuran perbandingan.
 
@@ -357,9 +364,9 @@ KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.19 menghubungkan masalah
 | Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.5) |
 |---|---|---|
 | M1 | KF-01 s.d. KF-04, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak |
-| M2 | KF-05 s.d. KF-10, KNF-02 | Cakupan *log* aktivitas; pemulihan penghapusan |
+| M2 | KF-05 s.d. KF-10, KNF-02, KNF-06 | Cakupan *log* aktivitas; pemulihan penghapusan |
 | Kompatibilitas | KNF-03 s.d. KNF-05 | – (kasus uji fungsi lama dan pembandingan migrasi) |
 
 <!--
-Hal yang perlu dicek: jumlah 20 pasangan pada Tabel 4.9 bila entitas berubah; subbab 1.5 memuat aplikasi pembeli di luar lingkup.
+Hal yang perlu dicek: jumlah 30 pasangan pada Tabel 4.9 bila entitas berubah; subbab 1.5 memuat aplikasi pembeli di luar lingkup.
 -->

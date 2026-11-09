@@ -1,6 +1,7 @@
 # BAB 3 METODOLOGI PENELITIAN
 
 <!--
+Draf 15, 9 November 2026 (tinjauan): kasus uji per pasangan Tabel 4.9 (3.6.3); peserta UAT dan penanda hasil pengganti (3.7); protokol perbandingan dan status pengamatan pembeli (3.8); jadwal bimbingan.
 Draf 14, 9 November 2026: 3.1 dipadatkan; definisi formatif dan sumatif dipindah ke subbab 2.2.5; rujukan 2.2.x disesuaikan dengan penomoran baru Bab 2.
 Draf 13, 9 November 2026: paragraf penjelas Gambar 3.1 dipindah sebelum gambar agar halaman pembuka bab tidak setengah kosong (R18).
 Draf 12, 8 November 2026: disusun ulang satu subbab per tahap Gambar 3.1 (pola skripsi Nabil, Panduan 3.4.3
@@ -129,7 +130,7 @@ Versi perangkat lunak pada Tabel 3.2 mengikuti versi yang dipakai sistem saat pe
 Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *black box*.
 
 1. Pengujian *white box* (subbab 2.2.12) dilakukan dengan teknik jalur dasar pada tiga fungsi yang menentukan boleh tidaknya suatu tindakan dan terekam tidaknya tindakan tersebut. Ketiga fungsi tersebut beserta keputusan yang diuji ditunjukkan pada Tabel 3.3. Untuk setiap fungsi, peneliti menggambar graf alir dari kode hasil implementasi, menghitung kompleksitas siklomatis dengan Persamaan 2.1 dan memeriksanya dengan Persamaan 2.2, menentukan jalur independen, dan menyusun satu kasus uji untuk setiap jalur.
-2. Pengujian *black box* (subbab 2.2.13) dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional. Kasus ujinya disusun untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran dan aksi, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, penghapusan data di luar bidang, upaya mengubah atau menghapus catatan *log* aktivitas, dan pemulihan data. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
+2. Pengujian *black box* (subbab 2.2.13) dilakukan sebagai satu pengujian atas seluruh kebutuhan fungsional. Kasus ujinya disusun untuk setiap kebutuhan fungsional dengan *equivalence partitioning* untuk kombinasi peran dan aksi, serta *boundary value analysis* untuk batas masa simpan data terhapus. Kasus uji mencakup aksi di luar hak, penghapusan data di luar bidang, upaya mengubah atau menghapus catatan *log* aktivitas, dan pemulihan data. Setiap pasangan entitas dan operasi pada Tabel 4.9 diuji dengan sedikitnya satu kasus uji yang memeriksa kelengkapan catatan *log* aktivitasnya. Kasus uji fitur lama, termasuk antarmuka pemrograman yang dibaca aplikasi pembeli, ikut dijalankan ulang.
 
 **Tabel 3.3 Fungsi yang diuji dengan pengujian *white box***
 
@@ -149,7 +150,7 @@ Setiap inkremen yang lulus pengujian ditelaah pembimbing, dan masukannya dicatat
 
 ## 3.7 Uji Terima
 
-Uji terima menjadi bagian dari jawaban rumusan masalah ketiga dan dilaksanakan pada kunjungan ketiga. Staf dari setiap peran menjalankan skenario sesuai tugasnya di lingkungan uji dan menilai kesesuaian perilaku sistem dengan kebutuhan. Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak.
+Uji terima menjadi bagian dari jawaban rumusan masalah ketiga dan dilaksanakan pada kunjungan ketiga. Pesertanya adalah sedikitnya satu staf tim teknis dan satu staf CS dari setiap perusahaan serta pengawas. Setiap peserta menjalankan skenario sesuai tugasnya di lingkungan uji dan menilai kesesuaian perilaku sistem dengan kebutuhan. Setiap skenario berisi aksi yang menjadi hak peran tersebut dan aksi yang harus ditolak.
 
 Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke kriteria penerimaan dan skenario per peran (subbab 2.2.14). Cakupannya meliputi alur utama, alur alternatif, aksi yang diizinkan, dan aksi yang harus ditolak pada BPMN *to-be* dan matriks hak akses. Setiap skenario memuat kode kebutuhan, kode skenario, peran, prasyarat, langkah, hasil yang diharapkan, hasil aktual, status lulus atau gagal, serta catatan pengguna. Kriteria dan cakupan dikonfirmasi pengawas sebelum pelaksanaan, dan instrumen ditelaah pembimbing. Bentuk instrumen ditunjukkan pada Tabel 3.4 dengan contoh skenario yang masih akan disesuaikan dengan kebutuhan pada Bab 4.
 
@@ -161,7 +162,7 @@ Instrumen uji terima disusun dengan menghubungkan setiap kebutuhan pada Bab 4 ke
 | UT-02 | *Log* aktivitas nilai lama dan nilai baru | Tim teknis Perusahaan B | Mengubah persentase progres unit | Perubahan tersimpan dan catatan *log* aktivitas memuat pelaku, waktu, nilai lama, dan nilai baru | | Lulus/Gagal |
 | UT-03 | Pemulihan data terhapus | Pengawas | Memulihkan pembayaran yang terhapus dalam masa simpan | Pembayaran tampil kembali dengan nilai semula | | Lulus/Gagal |
 
-Tingkat penerimaan dihitung sebagai jumlah skenario yang lulus dibandingkan dengan jumlah skenario pada setiap peran, disertai catatan staf atas skenario yang tidak sesuai. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut, dan keadaan ini dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
+Tingkat penerimaan dihitung sebagai jumlah skenario yang lulus dibandingkan dengan jumlah skenario pada setiap peran, disertai catatan staf atas skenario yang tidak sesuai. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut. Hasilnya ditandai terpisah dari skenario yang dijalankan pengguna peran tersebut dan dilaporkan sebagai keterbatasan uji terima. Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji terima direkam.
 
 Setelah seluruh skenario dijalankan, pengawas diwawancarai secara singkat untuk menilai apakah setiap faktor penyebab pada *issue register* Bab 4 sudah teratasi oleh modul. Penilaian ini memakai daftar faktor penyebab yang sama dengan hasil analisis tematik sehingga penggalian masalah dan validasi memakai acuan yang sama. Jawaban pengawas dilaporkan bersama hasil uji terima sebagai bukti kualitatif dan tidak menggantikan kriteria penerimaan setiap skenario.
 
@@ -237,14 +238,14 @@ Definisi, rumus, dan kriteria lulus pada Tabel 3.5 dan Persamaan 3.1 sampai Pers
 | Cakupan *log* aktivitas | Isi catatan *log* aktivitas (NIST AU-3) dan keterlacakan kejadian (OWASP ASVS 7.1.4) pada subbab 2.2.4 | Cakupan dihitung atas pasangan entitas dan operasi yang ditetapkan, dengan kelengkapan sesuai jenis operasi pada Tabel 3.5 |
 | Pemulihan penghapusan | Penghapusan sementara pada subbab 2.2.4 dan kebutuhan pemulihan yang disampaikan pengawas | Data yang dihapus dalam masa simpan dapat dipulihkan dengan isi dan relasi utuh |
 
-Tabel 3.6 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan kriteria yang dapat diperiksa dari bukti sistem. Untuk menguji kemampuan sistem dalam menahan kesalahan, perbandingan memakai empat skenario kesalahan yang disusun dari pola pada basis data dan keterangan pengawas. Setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara, sedangkan langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem. Keempat skenario tersebut adalah sebagai berikut.
+Tabel 3.6 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan kriteria yang dapat diperiksa dari bukti sistem. Untuk menguji kemampuan sistem dalam menahan kesalahan, perbandingan memakai empat skenario kesalahan yang disusun dari pola pada basis data dan keterangan pengawas. Setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara, sedangkan langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem. Pada sistem lama, aksi setiap peran dijalankan dengan akun admin bersama sesuai praktik yang berjalan, sedangkan pada sistem baru dijalankan dengan akun perorangan peran tersebut. Setiap skenario dijalankan satu kali pada setiap versi dengan langkah tertulis yang sama dan direkam. Pengulangan tidak diperlukan karena kedua sistem memberikan hasil yang sama untuk masukan dan data awal yang sama. Keempat skenario tersebut adalah sebagai berikut.
 
 1. Staf tim teknis memperbarui progres dengan persentase atau foto yang keliru, lalu nilai sebelumnya ditelusuri dan dikembalikan.
 2. Staf mengubah atau menghapus data di luar bidangnya, misalnya staf tim teknis menghapus pembayaran.
 3. Staf CS mengubah nominal pembayaran, lalu perubahan tersebut ditelusuri.
 4. Staf CS menghapus pembayaran secara keliru, lalu data tersebut dipulihkan.
 
-Untuk setiap skenario dicatat tiga hal, yaitu sampai tidaknya kesalahan kepada pembeli, keterlacakan tindakan ke orang beserta nilai lama dan nilai barunya, serta keberhasilan pemulihan data. Data historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan langsung dengan hasil skenario. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji dan tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan.
+Untuk setiap skenario dicatat tiga hal, yaitu sampai tidaknya kesalahan kepada pembeli, keterlacakan tindakan ke orang beserta nilai lama dan nilai barunya, serta keberhasilan pemulihan data. Sampai tidaknya kesalahan kepada pembeli merupakan pengamatan pendukung dan tidak dihitung sebagai ukuran pada Tabel 3.5. Data historis pada Bab 4 hanya menggambarkan kondisi awal dan tidak dibandingkan langsung dengan hasil skenario. Hasil perbandingan menjelaskan perubahan kemampuan pada skenario yang diuji dan tidak digunakan untuk menyimpulkan penurunan tingkat kesalahan operasional perusahaan.
 
 Nilai rendah sistem lama pada keempat ukuran sudah dapat diperkirakan dari strukturnya, karena akun bersama tidak dapat menunjuk orang dan penghapusan permanen tidak dapat dipulihkan. Oleh karena itu, perbandingan tidak dimaksudkan untuk menunjukkan keunggulan sistem baru, melainkan untuk membuktikan bahwa kemampuan pengendalian yang dirancang benar-benar bekerja pada skenario yang setara, termasuk tidak menolak aksi yang diizinkan.
 
@@ -265,7 +266,7 @@ Penelitian dimulai pada awal Oktober 2026 dan menjadwalkan satu kunjungan perusa
 | Kegiatan | Waktu |
 |---|---|
 | Identifikasi masalah, studi literatur, penyusunan Bab 1-3, draf BPMN *as-is* dan matriks hak akses saat ini | 6-16 Oktober 2026 |
-| Bimbingan proposal dan revisi | 13 Oktober - 2 November 2026 |
+| Bimbingan proposal dan revisi | 13 Oktober - November 2026 |
 | Pengumpulan data: wawancara konfirmasi proses bisnis dan kebutuhan (kunjungan 1) | 21-23 Oktober 2026 |
 | Analisis kebutuhan (Bab 4), termasuk wawancara lanjutan atas rancangan usulan | 23-30 Oktober 2026 |
 | Inkremen 1: akun per staf dan matriks hak akses | 2 minggu setelah analisis kebutuhan |
