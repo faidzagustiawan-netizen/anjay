@@ -1,6 +1,8 @@
 # Daftar Pertanyaan Bab 1-4 untuk Bimbingan P1
 
-Acuan: proposal v3 per 4 November 2026 (commit d9249c6), dua masalah dan dua inkremen. Berkas ini menggantikan `Bahan Belajar Bimbingan - Tanya Jawab Baris per Baris.md` (16 Oktober), yang masih memuat tiga masalah dan fitur verifikasi progres.
+Acuan: proposal v4 per 9 November 2026, dua masalah dan dua inkremen. Berkas ini menggantikan `Bahan Belajar Bimbingan - Tanya Jawab Baris per Baris.md` (16 Oktober), yang masih memuat tiga masalah dan fitur verifikasi progres.
+
+Pembaruan 23 November 2026: rumusan masalah disesuaikan dari empat butir (v3) menjadi tiga butir (v4); nomor KF, KNF, dan jumlah pasangan entitas-operasi disesuaikan dengan Tabel 4.8 dan Tabel 4.9 saat ini; jawaban soal teknik analisis wawancara (B1) dikoreksi karena naskah sekarang memakai analisis tematik.
 
 Cara memakai:
 
@@ -22,8 +24,8 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 
 | Masalah | Fitur | Inkremen | KF | Ukuran perbandingan |
 |---|---|---|---|---|
-| M1 akun admin dipakai bersama | Akun per staf + matriks hak akses | 1 | KF-01 s.d. KF-05 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak |
-| M2 perubahan dan penghapusan tidak tertelusur dan tidak dapat dipulihkan | Jejak audit nilai lama dan baru (termasuk riwayat progres); hapus sementara dan pemulihan; log hanya dibaca pengawas | 2 | KF-06 s.d. KF-11 | Cakupan audit; pemulihan penghapusan |
+| M1 akun admin dipakai bersama | Akun per staf + matriks hak akses | 1 | KF-01 s.d. KF-04 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak |
+| M2 perubahan dan penghapusan tidak tertelusur dan tidak dapat dipulihkan | *Log* aktivitas nilai lama dan baru (termasuk riwayat progres); hapus sementara dan pemulihan; log hanya dibaca pengawas | 2 | KF-05 s.d. KF-10 | Cakupan *log* aktivitas; pemulihan penghapusan |
 
 ### 1.3 Angka wajib hafal (salinan 12 Oktober 2026)
 
@@ -40,7 +42,7 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 31 dari 37 | Penghapusan terjadi kurang dari sehari setelah pembayaran dicatat; 18 diikuti pembayaran baru dalam 24 jam |
 | 30 hari | Masa simpan data terhapus (A7.10); 90 hari sempat ditimbang |
 | 12 akun perorangan | 3 tim teknis + 1 CS per perusahaan (Tabel 4.10) |
-| 11 KF, 5 KNF, 7 *use case*, 20 pasangan entitas-operasi | Bab 4 |
+| 10 KF, 6 KNF, 6 *use case*, 30 pasangan entitas-operasi | Bab 4 |
 | 4 ukuran, 5 skenario | Perbandingan (Tabel 3.5, subbab 3.8) |
 
 ### 1.4 Tanggal
@@ -80,7 +82,7 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 1.9 | Apa beda dengan penelitian terdekat? | Majid, Santoso dan Siswanto (2026) membatasi mandor per unit dan menyimpan riwayat laporan, tetapi tidak membahas nilai lama-baru maupun pemulihan, dan sistemnya baru. Penelitian ini mengerjakan akun per staf, hak per peran, *log* aktivitas dengan nilai lama dan baru, dan pemulihan pada sistem yang sudah berjalan. | 1.1, 2.1 |
 | 1.10 | Kenapa akun per orang saja tidak cukup? | Selama setiap akun memegang hak yang sama, tim teknis tetap bisa menghapus pembayaran. Identitas unik harus dipasangkan dengan pembatasan fitur per peran (matriks hak akses). | 1.1, Tabel 4.2 kolom dampak |
 | 1.11 | Kenapa inkremen 1 lebih dulu? | Jejak audit membutuhkan identitas perorangan. Tanpa akun per staf, audit hanya mencatat nama akun bersama. | 1.1 setelah Tabel 1.1, Tabel 4.18 |
-| 1.12 | RM mana dijawab bab mana? | RM1 Bab 4, RM2 Bab 5, RM3 dan RM4 Bab 6. | 1.6, 3.9 |
+| 1.12 | RM mana dijawab bab mana? | RM1 (kondisi dan faktor penyebab) dijawab Bab 4, RM2 (pengembangan) dijawab Bab 5, RM3 (efektivitas) dijawab Bab 6. Bab 7 menyimpulkan ketiga rumusan masalah. | 1.6, Sistematika Pembahasan |
 | 1.13 | Manfaat bagi pembeli kalau hasilnya tidak dipakai di produksi? | Manfaat ditulis bersyarat "apabila hasil pengembangan diterapkan". Penelitian hanya menyediakan hasil yang teruji sebagai bahan keputusan perusahaan. | 1.4 no. 1 dan 3, 1.5 no. 2 |
 | 1.14 | Kenapa direksi dan owner tidak diubah? | Mereka hanya melihat data dan tidak perlu membaca log (A7.2). Masalah terjadi pada peran yang menulis data. | 1.5 no. 4 |
 | 1.15 | Aplikasi pembeli di luar lingkup, tetapi diuji. Kenapa? | Penghapusan sementara mengubah data yang dibaca aplikasi pembeli. Antarmuka pemrograman yang dibacanya diuji agar data terhapus tidak tampil (KNF-04). | 1.5 no. 3, Tabel 4.9 |
@@ -96,8 +98,8 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 2.5 | Kenapa NIST SP 800-53, bukan ISO 27001? | Hanya tiga kontrol akses (IA-2, AC-5, AC-6) dan isi audit (AU-3) yang dipakai, dan NIST menyediakan prosedur penilaian (SP 800-53A) untuk menguji pemenuhan kontrol. Saya tidak mengklaim kepatuhan standar secara utuh. | 2.2.3, 2.2.4, Tabel 3.6 |
 | 2.6 | OWASP ASVS dipakai level berapa? | Tidak memakai level. Hanya persyaratan yang langsung menjadi kasus uji: 4.1.1, 4.1.3, 4.1.5, 4.2.1, 7.1.3, 7.1.4, 7.3.3. | 2.2.3, 2.2.4 |
 | 2.7 | Kenapa tidak membatasi staf per proyek? | Staf dapat memegang proyek mana pun di perusahaannya, dan penugasannya berubah-ubah (A7.8). Pembatasan per proyek akan sering menghalangi pekerjaan tanpa mengurangi masalah utama. Pembatasan cukup per fitur melalui peran (RBAC murni), ditambah pemisahan data per perusahaan yang sudah ada. Dicatat di Batasan 4. | 1.5 no. 4, Draf Matriks Hak Akses catatan 1 |
-| 2.8 | Apa beda pemisahan tugas statis dan dinamis? | Statis: satu orang tidak boleh memegang dua peran yang bertentangan; di sini pengawas tidak boleh merangkap peran operasional (KF-02). Pemisahan dinamis (verifikasi progres) dikeluarkan bersama masalah lama. | 4.5, Tabel 4.6 catatan 3 |
-| 2.9 | Kenapa audit harus dilindungi? | Log yang disimpan biasa rentan dimanipulasi (Regueiro, et al., 2021) dan ASVS 7.3.3 mensyaratkan perlindungan. Di sini log tidak dapat diubah atau dihapus melalui aplikasi (KF-08). | 2.2.4 |
+| 2.8 | Apa beda pemisahan tugas statis dan dinamis? | Statis: satu orang tidak boleh memegang dua peran yang bertentangan; di sini pengawas tidak boleh merangkap peran operasional (KF-02), dan hak membaca *log* serta memulihkan data tidak dapat diberikan ke peran operasional (KF-03). Pemisahan dinamis (verifikasi progres) dikeluarkan bersama masalah lama. | 4.5 paragraf akhir, Tabel 4.7 catatan 3 |
+| 2.9 | Kenapa audit harus dilindungi? | Log yang disimpan biasa rentan dimanipulasi (Regueiro, et al., 2021) dan ASVS 7.3.3 mensyaratkan perlindungan. Di sini log tidak dapat diubah atau dihapus melalui aplikasi (KF-07). | 2.2.4 |
 | 2.10 | Kenapa BPMN masih dipakai padahal pakai heuristik? | BPMN adalah notasi, heuristik adalah metode rancangan ulang. Heuristik menggantikan BPI/ESIA, bukan BPMN. Heuristik butuh model *as-is* sebagai objek; *lane* menunjukkan masalah pembagian tugas; skenario hasil heuristik harus dimodelkan sebagai *to-be* untuk dievaluasi pengawas; dan BPMN *to-be* menjadi cakupan skenario uji terima (ISTQB). | 2.2.8, 2.2.9, 3.9 |
 | 2.11 | Kenapa tidak memakai Value-Added Analysis seperti Nabil? | VVA mengukur efisiensi (aktivitas tanpa nilai tambah). Tujuan kinerja penelitian ini kualitas, dan *control addition* justru menambah pemeriksaan sehingga jumlah aktivitas tidak turun. Dumas mencatat pemeriksaan dapat dianggap tanpa nilai tambah bila tujuannya biaya. | 2.2.9 paragraf akhir |
 | 2.12 | Kenapa hanya dua dari 29 heuristik? | Keduanya menargetkan dimensi kualitas dan langsung sesuai dengan isu: tanggung jawab bersama (M1) dan tidak adanya kendali atas perubahan (M2). Lihat juga Bagian 4 no. 3. | 2.2.9 |
@@ -152,11 +154,11 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 | 4.11 | Progres masih langsung terbit? | Ya, sesuai keterangan pengawas (A2.2, A5.5). Bedanya, setiap perubahan kini tercatat sebagai riwayat. | 4.4 |
 | 4.12 | Kenapa pengawas tidak boleh merangkap peran operasional? | Supaya pihak yang membaca log dan memulihkan data tidak bisa mengubah data operasional, dan staf yang mengubah data tidak bisa membaca atau menghapus log yang merekamnya. | 4.5 paragraf akhir |
 | 4.13 | Siapa membuat proyek baru dan mengisi data proyek? | Proyek baru oleh pengawas (A7.5). Klaster, unit, jadwal oleh CS; progres dan dokumentasi oleh tim teknis (A7.6). | Tabel 4.6 |
-| 4.14 | Kenapa penolakan aksi juga dicatat? | ASVS 7.1.3 mensyaratkan kegagalan kendali akses dicatat; catatan ini juga dipakai menghitung ukuran penolakan. | KF-07 |
-| 4.15 | 20 pasangan itu dari mana? | Tabel 4.9: progres 4, foto 3, pembayaran 4, kepemilikan 3, proyek-klaster-unit-jadwal 3, akun staf dan peran 3. Foto tidak punya operasi ubah; pulihkan hanya pada entitas yang dihapus sementara. Lihat Bagian 4 no. 4. | Tabel 4.9 |
+| 4.14 | Kenapa penolakan aksi juga dicatat? | ASVS 7.1.3 mensyaratkan kegagalan kendali akses dicatat; catatan ini juga dipakai menghitung ukuran penolakan. | KF-06 |
+| 4.15 | 30 pasangan itu dari mana? | Tabel 4.9, sepuluh entitas: progres 4, foto 3, pembayaran 4, kepemilikan unit 3, proyek 3, klaster 3, unit 3, jadwal pembangunan 3, akun staf 3, hak peran atas fitur 1. Foto tidak punya operasi ubah; pulihkan hanya pada entitas yang dihapus sementara; hak peran atas fitur hanya diubah. | Tabel 4.9 |
 | 4.16 | Sekarang audit *best effort*. Usulannya? | KNF-02: operasi dan catatan audit berhasil atau gagal bersama. Bila pencatatan gagal, aksi dibatalkan. | KNF-02, UC03 4a |
 | 4.17 | Data lama diperlakukan bagaimana? | Akun admin dinonaktifkan, bukan dihapus, setelah 12 akun perorangan dibuat; data lama tetap dapat diubah sesuai bidang; riwayat progres mulai dari nilai saat migrasi; audit lama dibiarkan dengan nilai lama kosong; *trigger* total pembayaran mengabaikan baris terhapus. | Tabel 4.10 |
-| 4.18 | Kenapa masa simpan 30 hari? | Pilihan perusahaan (A7.10). Pengawas butuh pemulihan karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). 90 hari ditimbang, tetapi dikhawatirkan memberatkan basis data. Nilainya dapat diubah pengawas (KF-10). | 4.6.2 paragraf akhir |
+| 4.18 | Kenapa masa simpan 30 hari? | Pilihan perusahaan (A7.10). Pengawas butuh pemulihan karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). 90 hari ditimbang, tetapi dikhawatirkan memberatkan basis data. Nilainya dapat diubah pengawas (KF-09). | 4.6.2 paragraf akhir |
 | 4.19 | Setelah 30 hari bagaimana? | Data terhapus dimusnahkan. Untuk data pribadi pembeli, pemusnahan mengikuti UU PDP Pasal 43 dan 44. Log tetap tersimpan. | 4.6.2 |
 | 4.20 | Kenapa *use case* hanya enam dan aktor tiga? | Hanya fungsi baru atau yang berubah yang digambarkan. Direksi, owner, dan pembeli hanya membaca seperti sebelumnya. Fungsi lama tetap dibatasi peran dan dicatat dalam *log* aktivitas (KF-03, KF-04, KF-05). | 4.7.1 |
 | 4.21 | Pengecualian di *use case scenario* dipakai untuk apa? | Menjadi sumber kasus uji penolakan dan skenario uji terima, misalnya tim teknis menghapus pembayaran (UC05 2a). | 2.2.10.2, 4.7.2 |
@@ -190,10 +192,10 @@ Prinsip menjawab: (1) jawab langsung, (2) sebut dasarnya (data, kode jawaban waw
 
 | No | Celah | Kemungkinan pertanyaan | Jawaban yang disiapkan |
 |---|---|---|---|
-| 1 | Pengawas mengelola akun sekaligus membaca log dan memulihkan data. Diskusi AC-5 NIST menganjurkan pengelola kendali akses tidak sekaligus mengelola audit. | "Bukankah pengawas bisa menutupi jejak?" | Pengawas tidak dapat mengubah atau menghapus log (KF-08), dan setiap pemulihan serta perubahan akun tercatat. Perusahaan hanya punya satu pemegang super admin (A7.3), jadi pemisahan penuh tidak mungkin; ini dicatat sebagai keterbatasan dan saran. |
+| 1 | Pengawas mengelola akun sekaligus membaca log dan memulihkan data. Diskusi AC-5 NIST menganjurkan pengelola kendali akses tidak sekaligus mengelola audit. | "Bukankah pengawas bisa menutupi jejak?" | Pengawas tidak dapat mengubah atau menghapus log (KF-07), dan setiap pemulihan serta perubahan akun tercatat. Perusahaan hanya punya satu pemegang super admin (A7.3), jadi pemisahan penuh tidak mungkin; ini dicatat sebagai keterbatasan dan saran. |
 | 2 | Hanya dua masalah, tepat di batas minimum Panduan. | "Apakah cukup?" | Keduanya berbukti data, kode, dan konfirmasi pengawas. Masalah ketiga gugur karena ditolak perusahaan. Minta arahan dosen. |
 | 3 | Dua dari 29 heuristik dipilih tanpa tabel penyaringan. | "Heuristik lain kenapa tidak?" | Pemilihan mengikuti dimensi kualitas dan kecocokan dengan isu. Bila diminta, tambahkan tabel singkat heuristik berdimensi kualitas lain beserta alasan tidak dipakai. |
-| 4 | Tabel 4.8 menggabungkan proyek, klaster, unit, dan jadwal dalam satu baris, padahal tabel ini penyebut cakupan audit. | "Itu empat entitas atau satu?" | Digabung karena perlakuannya sama (buat, ubah, hapus, tanpa pemulihan). Bila dianggap mengecilkan penyebut, baris dipecah dan jumlah pasangan dihitung ulang. |
+| 4 | *(Sudah tidak berlaku pada v4)* Tabel 4.9 sebelumnya menggabungkan proyek, klaster, unit, dan jadwal dalam satu baris. | "Itu empat entitas atau satu?" | Sudah dipecah menjadi baris terpisah pada naskah saat ini (proyek, klaster, unit, jadwal pembangunan masing-masing satu baris), sehingga jumlah pasangan menjadi 30, bukan 20. Tidak perlu dijawab ulang kecuali dosen menanyakan versi lama. |
 | 5 | Kepemilikan unit dapat dihapus tetapi tidak dapat dipulihkan. | "Kalau kepemilikan terhapus, pembayarannya bagaimana?" | Pemulihan dibatasi pada progres, foto, dan pembayaran sesuai kebutuhan pengawas. Perlu dipastikan di rancangan inkremen 2 apakah penghapusan kepemilikan ikut dibatasi atau dijadikan hapus sementara. |
 | 6 | Batas masa simpan 30 hari belum didefinisikan inklusif atau tidak. | "Hari ke-30 masih bisa dipulihkan?" | Akan ditetapkan di rancangan inkremen 2 dan menjadi nilai BVA (hari ke-29, ke-30, ke-31). |
 | 7 | *Control addition* untuk hapus sementara dan pembatasan baca log tidak persis "pemeriksaan" menurut Dumas. | "Itu *control addition*?" | Heuristik hanya memberi arah perubahan (dimensi kualitas); bentuk kendalinya diambil dari kontrol NIST dan OWASP (2.2.9 paragraf akhir). Pembatasan baca log bisa juga dipandang sebagai hak minimum (AC-6). |
@@ -280,8 +282,8 @@ Alurnya mengikuti tujuh langkah subbab 3.5. Hafalkan bentuk "data masuk, diolah 
 
 | No | Pertanyaan | Jawaban inti | Dasar |
 |---|---|---|---|
-| B1 | Jawaban wawancara dianalisis dengan teknik apa? Tematik? | Bukan analisis tematik. Jawaban berupa keterangan faktual tentang proses, jadi dipakai langsung sebagai unsur model (pelaku, alur, keputusan) dan sebagai penyebab prosedural di *issue register*, setelah dicocokkan dengan bukti sistem. | 3.6, 4.2 |
-| B2 | Bagaimana jawaban wawancara jadi kebutuhan? | Jawaban menentukan perubahan proses pada Tabel 4.3 dan isi matriks (Tabel 4.6). Setiap perubahan diturunkan menjadi KF, misalnya A7.9-A7.10 menjadi KF-10 dan KF-11, A7.1 menjadi KF-09, A7.8 menjadi KF-04. | Tabel 4.3, 4.6, 4.7 |
+| B1 | Jawaban wawancara dianalisis dengan teknik apa? Tematik? | Ya, analisis tematik (Braun dan Clarke, 2006). Kode awal disusun teoretis dari kontrol pada subbab 2.2.3-2.2.4 (identitas unik, pemisahan tugas, hak minimum, pencatatan kejadian); tiga kode baru muncul dari data (kebijakan akun dari atasan, kebutuhan pemulihan, pengutamaan fleksibilitas kerja). Kode dikelompokkan jadi tema kondisi (T1-T4) dan faktor penyebab (F1-F5), lalu tiap tema dicocokkan ke bukti sistem dan dilabel fakta atau indikasi sebelum dituang ke *issue register*. | 3.4, 4.2, 2.2.8 |
+| B2 | Bagaimana jawaban wawancara jadi kebutuhan? | Jawaban menentukan perubahan proses pada Tabel 4.3 dan isi matriks (Tabel 4.6). Setiap perubahan diturunkan menjadi KF, misalnya A7.9-A7.10 (masa simpan dan pemulihan) menjadi KF-09 dan KF-10, A7.8 (staf memegang proyek mana pun) menjadi dasar KF-04 tidak membatasi per proyek. | Tabel 4.3, 4.6, 4.8 |
 | B3 | Kebutuhan divalidasi siapa? | *To-be* dan matriks dibahas bersama pengawas pada wawancara lanjutan, yang sekaligus menjadi tahap *evaluate*. Kriteria uji terima akan dikonfirmasi pengawas sebelum pelaksanaan. | 3.7, 3.9 |
 | B4 | Apa bukti *as-is* benar? | Disusun dari kode dan basis data, lalu dinyatakan sesuai oleh pengawas (A5.1). Hak akses saat ini juga dinyatakan sesuai (A5.2). | 4.1.1, 4.1.2 |
 
