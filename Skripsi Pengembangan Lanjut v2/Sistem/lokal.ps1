@@ -4,8 +4,9 @@
 #   .\lokal.ps1 status  - cek keduanya
 #   .\lokal.ps1 reset   - buang podorukuntrack_dev, salin ulang dari snapshot 12 Oktober, anonimkan
 #   .\lokal.ps1 init    - buat cluster, pulihkan dump 12 Oktober, anonimkan (sekali, mesin baru)
+#   .\lokal.ps1 migrasi - terapkan migrasi 0004+ pada podorukuntrack_dev
 #   .\lokal.ps1 anonim  - anonimkan snapshot dan podorukuntrack_dev, lalu tampilkan hasil cek
-param([ValidateSet('start','stop','status','reset','init','anonim')][string]$Aksi = 'status')
+param([ValidateSet('start','stop','status','reset','init','anonim','migrasi')][string]$Aksi = 'status')
 
 $ErrorActionPreference = 'Continue'
 $Root   = $PSScriptRoot
@@ -31,6 +32,16 @@ function Anonimkan([string]$db) {
   if ($LASTEXITCODE -ne 0) { throw "Anonimisasi $db gagal." }
   "$db teranonimkan."
 }
+# Migrasi pengembangan lanjut (0004 dan sesudahnya) tidak ada di dump 12 Oktober,
+# jadi dijalankan ulang setiap kali basis data kerja dibuat. Semua berkas idempoten.
+function Migrasi([string]$db) {
+  Get-ChildItem (Join-Path $Root 'backend\drizzle') -Filter '0*.sql' |
+    Where-Object { [int]($_.Name.Substring(0,4)) -ge 4 } | Sort-Object Name | ForEach-Object {
+      & (Pg 'psql') -h 127.0.0.1 -p $Port -U postgres -d $db -v ON_ERROR_STOP=1 -q -f $_.FullName
+      if ($LASTEXITCODE -ne 0) { throw "Migrasi $($_.Name) pada $db gagal." }
+      "Migrasi $($_.Name) diterapkan pada $db."
+    }
+}
 function CekAnonim([string]$db) { & (Pg 'psql') -h 127.0.0.1 -p $Port -U postgres -d $db -At -f $Cek }
 function StartRedis {
   docker info *> $null
@@ -47,6 +58,7 @@ switch ($Aksi) {
     & (Pg 'psql') -h 127.0.0.1 -p $Port -U postgres -d $Snap -v ON_ERROR_STOP=1 -q -f $Dump
     Anonimkan $Snap
     & (Pg 'createdb') -h 127.0.0.1 -p $Port -U postgres -T $Snap $Dev
+    Migrasi $Dev
     node (Join-Path $Root 'akun-uji.mjs')
     "Selesai: $Snap (snapshot) dan $Dev (kerja)."
   }
@@ -55,6 +67,7 @@ switch ($Aksi) {
     Anonimkan $Snap; Anonimkan $Dev
     CekAnonim $Dev
   }
+  'migrasi' { if (-not (PgUp)) { StartPg }; Migrasi $Dev }
   'start'  { StartPg; StartRedis }
   'stop'   {
     if (PgUp) { & (Pg 'pg_ctl') -D $PgData -m fast stop }
@@ -72,6 +85,7 @@ switch ($Aksi) {
     & (Pg 'createdb') -h 127.0.0.1 -p $Port -U postgres -T $Snap $Dev
     "$Dev disalin ulang dari $Snap."
     Anonimkan $Dev   # pengaman bila snapshot dipulihkan ulang tanpa anonimisasi
+    Migrasi $Dev
     node (Join-Path $Root 'akun-uji.mjs')
   }
 }
