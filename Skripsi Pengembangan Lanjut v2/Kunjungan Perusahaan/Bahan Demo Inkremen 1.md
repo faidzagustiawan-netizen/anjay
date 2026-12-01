@@ -60,6 +60,7 @@ Kolom **Hasil** diisi saat demo: S (sesuai) atau TS (tidak sesuai). Kolom **Cata
 | D13 | Pengawas | Mengubah peran akun tim teknis dari D1 menjadi Super Admin | Ditolak: pengawas tidak boleh merangkap peran operasional pada akun yang sama | | |
 | D14 | Pengawas | Menonaktifkan akun tim teknis dari D1 | Status akun menjadi Nonaktif; tombol hapus tidak tersedia untuk akun staf | | |
 | D15 | Tim teknis (akun D1) | Mencoba masuk dengan akun yang sudah dinonaktifkan | Ditolak dengan pesan akun dinonaktifkan | | |
+| D16 | Tim teknis (akun uji kedua) | Membuka unit yang memiliki keluhan retensi, lalu menyunting satu keluhan | Hanya bagian foto sesudah perbaikan yang dapat diubah; deskripsi, status, dan foto keluhan tidak dapat diubah | | |
 
 ## 4. Pertanyaan evaluasi
 
@@ -104,9 +105,9 @@ Kolom **Hasil** diisi saat demo: S (sesuai) atau TS (tidak sesuai). Kolom **Cata
 1. Nyalakan Docker Desktop, lalu `.\lokal.ps1 start` di folder `Sistem`.
 2. `.\lokal.ps1 reset` agar data kembali ke salinan 12 Oktober; migrasi 0004 dan akun uji dibuat otomatis. Kredensial ada di `Sistem/.local/akun-uji.txt`.
 3. Jalankan backend (`npm run start` di `backend`) dan frontend (`npm run dev` di `frontend`), atau lewat konfigurasi `prtrack-backend` dan `prtrack-frontend`.
-4. Jalankan `npx vitest run tests/inkremen1-hak-akses.test.js` di `backend`; pastikan 31 kasus lulus sebelum berangkat.
-5. Siapkan satu unit Perusahaan A yang memiliki progres dan pembayaran, misalnya Proyek A01, Blok A, Unit A-16.
-6. Untuk D1–D2 dan D15 siapkan surel uji (misalnya `demo.teknis@skripsi.test`) dan kata sandi yang dicatat di tempat aman. Jangan memakai data asli staf.
+4. Jalankan `npx vitest run tests/inkremen1-hak-akses.test.js` di `backend`; pastikan 33 kasus lulus sebelum berangkat.
+5. Siapkan satu unit Perusahaan A yang memiliki progres dan pembayaran, misalnya Proyek A01, Blok A, Unit A-16. Untuk D16 siapkan unit Perusahaan A yang memiliki keluhan retensi, misalnya Unit A-11.
+6. Untuk D1–D2 dan D15 siapkan surel uji (misalnya `demo.teknis@skripsi.test`) dan kata sandi yang dicatat di tempat aman. Jangan memakai data asli staf. D16 memakai akun `uji.teknis` karena akun D1 sudah dinonaktifkan pada D14.
 7. Bila demo tidak dapat memakai laptop peneliti di lokasi, siapkan rekaman layar setiap skenario sebagai cadangan.
 
 ### Pemetaan skenario ke kebutuhan dan kasus uji
@@ -118,6 +119,7 @@ Kolom **Hasil** diisi saat demo: S (sesuai) atau TS (tidak sesuai). Kolom **Cata
 | D9–D12 | KF-03 | KU-17–KU-22 |
 | D13 | KF-02 | KU-27, KU-28 |
 | D14, D15 | KF-01 | KU-30, KU-31 |
+| D16 | KF-04 | KU-32, KU-33 |
 
 ### Sesudah demo
 
