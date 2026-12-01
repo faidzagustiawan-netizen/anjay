@@ -1,150 +1,513 @@
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-01 tim teknis boleh menulis progres 63ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-02 CS tidak boleh menulis progres 5ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-03 CS boleh membaca progres 9ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-04 CS boleh menulis pembayaran 11ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-05 tim teknis tidak boleh menulis pembayaran 4ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-06 tim teknis boleh membaca kepemilikan dan pembayaran 18ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-07 tim teknis tidak boleh mengubah klaster, unit, dan jadwal 10ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-08 CS boleh mengubah klaster, unit, dan jadwal 17ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-09 tim teknis tidak boleh mengubah serah terima dan retensi 10ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-10 hanya pengawas yang membuat dan menghapus proyek 17ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-11 pengawas, direksi, dan owner hanya membaca data operasional 12ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-12 log aktivitas hanya dibaca pengawas 18ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-13 akun pembeli: CS boleh, tim teknis tidak 20ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-14 regresi: akun admin lama tetap dapat menulis selama masa peralihan 12ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-15 pembeli tetap membaca progres unitnya dan tidak dapat menulis 8ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-16 hak efektif dikirim ke frontend sesuai peran 4ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-04 keluhan retensi: foto sesudah perbaikan (hasil evaluasi simulasi D16) > KU-32 tim teknis hanya boleh mengubah foto sesudah perbaikan pada keluhan 21ms
+Log Vitest inkremen 1 (matriks hak rinci), dijalankan 2026-12-01 21:17 dengan: npx vitest run --reporter=verbose
+
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'progres': 'menyala' 83ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'progres': 'mati' 43ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'progres': 'menyala' 42ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'progres': 'mati' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'progres': 'menyala' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'progres': 'mati' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'progres': 'menyala' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'progres': 'mati' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'foto_progres': 'menyala' 45ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'foto_progres': 'mati' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'foto_progres': 'menyala' 41ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'foto_progres': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'foto_progres': 'menyala' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'foto_progres': 'mati' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'foto_progres': 'menyala' 31ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'foto_progres': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'jadwal': 'menyala' 44ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'jadwal': 'mati' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'jadwal': 'menyala' 40ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'jadwal': 'mati' 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'jadwal': 'menyala' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'jadwal': 'mati' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'jadwal': 'menyala' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'jadwal': 'mati' 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'kepemilikan': 'menyala' 41ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'kepemilikan': 'mati' 31ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'kepemilikan': 'menyala' 39ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'kepemilikan': 'mati' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'kepemilikan': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'kepemilikan': 'mati' 26ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'kepemilikan': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'kepemilikan': 'mati' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'pembayaran': 'menyala' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'pembayaran': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'pembayaran': 'menyala' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'pembayaran': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'pembayaran': 'menyala' 41ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'pembayaran': 'mati' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'pembayaran': 'menyala' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'pembayaran': 'mati' 27ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'data_proyek': 'menyala' 49ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'data_proyek': 'mati' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'klaster': 'menyala' 43ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'klaster': 'mati' 49ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'klaster': 'menyala' 31ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'klaster': 'mati' 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'klaster': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'klaster': 'mati' 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'unit': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'unit': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'unit': 'menyala' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'unit': 'mati' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'unit': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'unit': 'mati' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'serah_terima': 'menyala' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'serah_terima': 'mati' 49ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'serah_terima': 'menyala' 41ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'serah_terima': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'serah_terima': 'menyala' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'serah_terima': 'mati' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'serah_terima': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'serah_terima': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'retensi': 'menyala' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'retensi': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'retensi': 'menyala' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'retensi': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'retensi': 'menyala' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'retensi': 'mati' 27ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'retensi': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'retensi': 'mati' 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'keluhan': 'menyala' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'keluhan': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'keluhan': 'menyala' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'keluhan': 'mati' 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'keluhan': 'menyala' 57ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'keluhan': 'mati' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'keluhan': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'keluhan': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'foto_perbaikan': 'menyala' 55ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'foto_perbaikan': 'mati' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'foto_perbaikan': 'menyala' 53ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'foto_perbaikan': 'mati' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'akun_pembeli': 'menyala' 41ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'lihat' 'akun_pembeli': 'mati' 48ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'akun_pembeli': 'menyala' 109ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'tambah' 'akun_pembeli': 'mati' 27ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'akun_pembeli': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'ubah' 'akun_pembeli': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'akun_pembeli': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'tim_teknis' 'hapus' 'akun_pembeli': 'mati' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'progres': 'menyala' 31ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'progres': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'progres': 'menyala' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'progres': 'mati' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'progres': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'progres': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'progres': 'menyala' 40ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'progres': 'mati' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'foto_progres': 'menyala' 45ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'foto_progres': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'foto_progres': 'menyala' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'foto_progres': 'mati' 27ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'foto_progres': 'menyala' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'foto_progres': 'mati' 26ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'foto_progres': 'menyala' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'foto_progres': 'mati' 26ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'jadwal': 'menyala' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'jadwal': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'jadwal': 'menyala' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'jadwal': 'mati' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'jadwal': 'menyala' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'jadwal': 'mati' 60ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'jadwal': 'menyala' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'jadwal': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'kepemilikan': 'menyala' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'kepemilikan': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'kepemilikan': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'kepemilikan': 'mati' 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'kepemilikan': 'menyala' 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'kepemilikan': 'mati' 31ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'kepemilikan': 'menyala' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'kepemilikan': 'mati' 32ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'pembayaran': 'menyala' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'pembayaran': 'mati' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'pembayaran': 'menyala' 28ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'pembayaran': 'mati' 30ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'pembayaran': 'menyala' 31ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'pembayaran': 'mati' 31ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'pembayaran': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'pembayaran': 'mati' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'data_proyek': 'menyala' 51ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'data_proyek': 'mati' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'klaster': 'menyala' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'klaster': 'mati' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'klaster': 'menyala' 33ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'klaster': 'mati' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'klaster': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'klaster': 'mati' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'unit': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'unit': 'mati' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'unit': 'menyala' 57ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'unit': 'mati' 40ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'unit': 'menyala' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'unit': 'mati' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'serah_terima': 'menyala' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'serah_terima': 'mati' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'serah_terima': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'serah_terima': 'mati' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'serah_terima': 'menyala' 34ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'serah_terima': 'mati' 40ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'serah_terima': 'menyala' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'serah_terima': 'mati' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'retensi': 'menyala' 40ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'retensi': 'mati' 40ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'retensi': 'menyala' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'retensi': 'mati' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'retensi': 'menyala' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'retensi': 'mati' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'retensi': 'menyala' 41ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'retensi': 'mati' 44ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'keluhan': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'keluhan': 'mati' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'keluhan': 'menyala' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'keluhan': 'mati' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'keluhan': 'menyala' 37ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'keluhan': 'mati' 36ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'keluhan': 'menyala' 66ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'keluhan': 'mati' 42ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'foto_perbaikan': 'menyala' 64ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'foto_perbaikan': 'mati' 39ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'foto_perbaikan': 'menyala' 83ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'foto_perbaikan': 'mati' 44ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'akun_pembeli': 'menyala' 40ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'lihat' 'akun_pembeli': 'mati' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'akun_pembeli': 'menyala' 39ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'tambah' 'akun_pembeli': 'mati' 38ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'akun_pembeli': 'menyala' 57ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'ubah' 'akun_pembeli': 'mati' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'akun_pembeli': 'menyala' 39ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > 'cs' 'hapus' 'akun_pembeli': 'mati' 35ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 setiap saklar hak peran operasional ditegakkan saat menyala dan mati > jumlah saklar 45 per peran dan 180 kasus 27ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'foto_progres': diizinkan=true 40ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'foto_progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'foto_progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'foto_progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'jadwal': diizinkan=true 8ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'jadwal': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'jadwal': diizinkan=false 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'jadwal': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'kepemilikan': diizinkan=true 26ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'kepemilikan': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'kepemilikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'kepemilikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'pembayaran': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'pembayaran': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'pembayaran': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'pembayaran': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'data_proyek': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'klaster': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'klaster': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'klaster': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'unit': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'unit': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'unit': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'retensi': diizinkan=true 8ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'keluhan': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'keluhan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'keluhan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'keluhan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'foto_perbaikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'foto_perbaikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'lihat' 'akun_pembeli': diizinkan=true 8ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'tambah' 'akun_pembeli': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'ubah' 'akun_pembeli': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'super_admin' 'hapus' 'akun_pembeli': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'foto_progres': diizinkan=true 29ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'foto_progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'foto_progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'foto_progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'jadwal': diizinkan=true 8ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'jadwal': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'jadwal': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'jadwal': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'kepemilikan': diizinkan=true 11ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'kepemilikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'kepemilikan': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'kepemilikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'pembayaran': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'pembayaran': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'pembayaran': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'pembayaran': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'data_proyek': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'klaster': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'klaster': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'klaster': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'unit': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'unit': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'unit': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'serah_terima': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'retensi': diizinkan=true 8ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'retensi': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'keluhan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'keluhan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'keluhan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'keluhan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'foto_perbaikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'foto_perbaikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'lihat' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'tambah' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'ubah' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'owner' 'hapus' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'foto_progres': diizinkan=true 14ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'foto_progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'foto_progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'foto_progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'jadwal': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'jadwal': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'jadwal': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'jadwal': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'kepemilikan': diizinkan=true 10ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'kepemilikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'kepemilikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'kepemilikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'pembayaran': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'pembayaran': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'pembayaran': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'pembayaran': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'data_proyek': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'klaster': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'klaster': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'klaster': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'unit': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'unit': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'unit': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'serah_terima': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'serah_terima': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'retensi': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'retensi': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'keluhan': diizinkan=true 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'keluhan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'keluhan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'keluhan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'foto_perbaikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'foto_perbaikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'lihat' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'tambah' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'ubah' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'direksi' 'hapus' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'progres': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'foto_progres': diizinkan=true 8ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'foto_progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'foto_progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'foto_progres': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'jadwal': diizinkan=true 9ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'jadwal': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'jadwal': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'jadwal': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'kepemilikan': diizinkan=true 8ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'kepemilikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'kepemilikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'kepemilikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'pembayaran': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'pembayaran': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'pembayaran': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'pembayaran': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'data_proyek': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'klaster': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'klaster': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'klaster': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'unit': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'unit': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'unit': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'serah_terima': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'serah_terima': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'retensi': diizinkan=true 8ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'retensi': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'retensi': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'keluhan': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'keluhan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'keluhan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'keluhan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'foto_perbaikan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'foto_perbaikan': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'lihat' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'tambah' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'ubah' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'customer' 'hapus' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'progres': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'foto_progres': diizinkan=true 11ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'foto_progres': diizinkan=true 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'foto_progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'foto_progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'jadwal': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'jadwal': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'jadwal': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'jadwal': diizinkan=true 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'kepemilikan': diizinkan=true 10ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'kepemilikan': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'kepemilikan': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'kepemilikan': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'pembayaran': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'pembayaran': diizinkan=true 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'pembayaran': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'pembayaran': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'data_proyek': diizinkan=true 25ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'klaster': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'klaster': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'klaster': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'unit': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'unit': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'unit': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'serah_terima': diizinkan=true 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'retensi': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'retensi': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'retensi': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'retensi': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'keluhan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'keluhan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'keluhan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'keluhan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'foto_perbaikan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'foto_perbaikan': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'lihat' 'akun_pembeli': diizinkan=true 11ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'tambah' 'akun_pembeli': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'ubah' 'akun_pembeli': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > 'admin' 'hapus' 'akun_pembeli': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-35 peran dengan hak tetap tidak terpengaruh pengaturan > jumlah kelas 5 peran x 45 pasangan 0ms
+ ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan > KU-36 tim teknis dan CS tidak dapat membaca unit perusahaan lain 13ms
+ ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan > KU-37 tim teknis tidak dapat mengubah progres perusahaan lain 5ms
+ ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan > KU-38 daftar progres tim teknis hanya memuat perusahaannya 6ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-39 aplikasi pembeli tetap membaca data unitnya 34ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-40 pembeli tetap dapat mengajukan keluhan dan menanggapi serah terima 10ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-41 dasbor tetap terbuka bagi pengawas, owner, direksi, dan staf 49ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-42 daftar perusahaan tetap dapat dibaca staf 12ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-43 permintaan tanpa sesi tetap ditolak 401 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'tim_teknis' unggah 'foto (bukti pembayaran)': diizinkan=false 11ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'cs' unggah 'foto (bukti pembayaran)': diizinkan=true 11ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'tim_teknis' unggah 'handover (foto serah terima)': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'cs' unggah 'handover (foto serah terima)': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'tim_teknis' unggah 'dokumen (serah terima)': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'cs' unggah 'dokumen (serah terima)': diizinkan=true 9ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'tim_teknis' unggah 'unit (foto unit)': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'cs' unggah 'unit (foto unit)': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'tim_teknis' unggah 'logo (logo proyek)': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'cs' unggah 'logo (logo proyek)': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'tim_teknis' unggah 'retention (foto keluhan)': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'cs' unggah 'retention (foto keluhan)': diizinkan=true 9ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'tim_teknis' unggah 'foto progres': diizinkan=true 9ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-44 unggah berkas diperiksa menurut jenis unggahan > 'cs' unggah 'foto progres': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > Aturan ketergantungan dan data dasar > KU-45 mematikan Lihat Kepemilikan mematikan seluruh hak Pembayaran 41ms
+ ✓ tests/inkremen1-blackbox.test.js > Aturan ketergantungan dan data dasar > KU-46 tanpa Lihat Kepemilikan, daftar unit tetap tampil dengan status terjual 43ms
+ ✓ tests/inkremen1-blackbox.test.js > Aturan ketergantungan dan data dasar > KU-47 data dasar navigasi (proyek, klaster, unit) selalu dapat dilihat staf 62ms
+ ✓ tests/inkremen1-blackbox.test.js > Aturan ketergantungan dan data dasar > KU-48 pemegang Tambah Kepemilikan dapat memilih pembeli tanpa Lihat Akun pembeli 49ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-01 tim teknis boleh menghapus progres 44ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-02 CS tidak boleh menghapus progres 4ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-03 CS boleh melihat progres 7ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-04 CS boleh menghapus pembayaran 10ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-05 tim teknis tidak boleh menghapus pembayaran 3ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-06 tim teknis boleh melihat kepemilikan unit 15ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-07 tim teknis tidak boleh menghapus klaster, unit, dan jadwal 9ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-08 CS boleh menghapus unit dan jadwal 15ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-09 tim teknis tidak boleh menghapus serah terima dan retensi 6ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-10 hanya pengawas yang membuat dan menghapus proyek 20ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-11 pengawas, direksi, dan owner hanya melihat data operasional 10ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-12 log aktivitas hanya dibaca pengawas 25ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-13 akun pembeli: CS boleh, tim teknis tidak 9ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-14 regresi: akun admin lama tetap memegang hak penuh selama masa peralihan 11ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-15 pembeli tetap melihat progres unitnya dan tidak dapat menghapusnya 11ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (pengaturan awal matriks rinci) > KU-16 hak efektif dikirim ke frontend sesuai peran 3ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 keluhan retensi: foto sesudah perbaikan (hasil evaluasi simulasi D16) > KU-32 tim teknis hanya boleh mengubah foto sesudah perbaikan pada keluhan 23ms
  ✓ tests/inkremen1-hak-akses.test.js > KF-04 keluhan retensi: foto sesudah perbaikan (hasil evaluasi simulasi D16) > KU-33 CS boleh mengubah seluruh isian keluhan 5ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-17 pengawas membaca matriks dua peran operasional x enam fitur 5ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-17 pengawas membaca matriks dua peran operasional x 13 fitur x empat aksi 5ms
  ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-18 peran operasional tidak dapat membuka pengaturan hak akses 7ms
  ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-19 hak membaca log dan memulihkan data tidak dapat diberikan ke peran operasional 10ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-20 hak hanya dapat diatur untuk peran operasional 4ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-21 perubahan hak langsung ditegakkan tanpa mengubah kode 29ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-22 tulis tanpa baca dinormalkan menjadi baca dan tulis 8ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-23 pengawas membuat akun tim teknis dan CS perorangan 230ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-24 akun tim teknis dan CS wajib terikat ke perusahaan 9ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-25 peran admin bersama tidak dapat diberikan lagi 4ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-26 hanya pengawas yang membuat akun staf 4ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-27 akun tim teknis tidak dapat dijadikan pengawas (KF-02) 9ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-28 akun pengawas tidak dapat dijadikan peran operasional (KF-02) 119ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-29 peran tim teknis dan CS dapat ditukar oleh pengawas 11ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-30 akun staf operasional tidak dihapus, hanya dinonaktifkan 6ms
- ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-31 akun yang dinonaktifkan tidak dapat masuk 248ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'progres': diizinkan=true 47ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'progres': diizinkan=true 11ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'pembayaran': diizinkan=true 20ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'pembayaran': diizinkan=false 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'data_proyek': diizinkan=true 6ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'data_proyek': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'serah_terima': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'serah_terima': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'foto_perbaikan': diizinkan=true 13ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'akun_pembeli': diizinkan=false 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'akun_pembeli': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'progres': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'progres': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'pembayaran': diizinkan=true 13ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'pembayaran': diizinkan=true 7ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'data_proyek': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'data_proyek': diizinkan=true 6ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'serah_terima': diizinkan=true 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'serah_terima': diizinkan=true 6ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'foto_perbaikan': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'akun_pembeli': diizinkan=true 15ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'akun_pembeli': diizinkan=true 10ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'progres': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'progres': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'pembayaran': diizinkan=true 13ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'pembayaran': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'data_proyek': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'data_proyek': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'serah_terima': diizinkan=true 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'serah_terima': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'foto_perbaikan': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'akun_pembeli': diizinkan=true 9ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'akun_pembeli': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'progres': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'progres': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'pembayaran': diizinkan=true 13ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'pembayaran': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'data_proyek': diizinkan=true 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'data_proyek': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'serah_terima': diizinkan=true 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'serah_terima': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'foto_perbaikan': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'akun_pembeli': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'akun_pembeli': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'progres': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'progres': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'pembayaran': diizinkan=true 12ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'pembayaran': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'data_proyek': diizinkan=true 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'data_proyek': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'serah_terima': diizinkan=true 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'serah_terima': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'foto_perbaikan': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'akun_pembeli': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'akun_pembeli': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'progres': diizinkan=true 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'progres': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'pembayaran': diizinkan=true 9ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'pembayaran': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'data_proyek': diizinkan=true 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'data_proyek': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'serah_terima': diizinkan=true 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'serah_terima': diizinkan=false 3ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'akun_pembeli': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'akun_pembeli': diizinkan=false 2ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'progres': diizinkan=true 6ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'progres': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'pembayaran': diizinkan=true 11ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'pembayaran': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'data_proyek': diizinkan=true 9ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'data_proyek': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'serah_terima': diizinkan=true 5ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'serah_terima': diizinkan=true 4ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'foto_perbaikan': diizinkan=true 9ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'akun_pembeli': diizinkan=true 11ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'akun_pembeli': diizinkan=true 7ms
- ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > jumlah kelas sesuai matriks 0ms
- ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan (catatan kaki 1 Tabel 4.7) > KU-35 tim teknis dan CS tidak dapat membaca unit perusahaan lain 14ms
- ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan (catatan kaki 1 Tabel 4.7) > KU-36 tim teknis tidak dapat mengubah progres perusahaan lain 7ms
- ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan (catatan kaki 1 Tabel 4.7) > KU-37 daftar progres tim teknis hanya memuat perusahaannya 6ms
- ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-38 aplikasi pembeli tetap membaca data unitnya 27ms
- ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-39 pembeli tetap dapat mengajukan keluhan dan menanggapi serah terima 15ms
- ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-40 dasbor tetap terbuka bagi pengawas, owner, direksi, dan staf 52ms
- ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-41 daftar perusahaan tetap dapat dibaca staf 12ms
- ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-42 permintaan tanpa sesi tetap ditolak 401 3ms
- ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J1 1-2-8: tanpa identitas peran, ditolak 403 4ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-20 hak hanya dapat diatur untuk peran operasional 3ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-21 perubahan hak langsung ditegakkan tanpa mengubah kode 31ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-22 tambah tanpa lihat dinormalkan menjadi lihat dan tambah 7ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-23 pengawas membuat akun tim teknis dan CS perorangan 181ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-24 akun tim teknis dan CS wajib terikat ke perusahaan 7ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-25 peran admin bersama tidak dapat diberikan lagi 3ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-26 hanya pengawas yang membuat akun staf 3ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-27 akun tim teknis tidak dapat dijadikan pengawas (KF-02) 6ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-28 akun pengawas tidak dapat dijadikan peran operasional (KF-02) 89ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-29 peran tim teknis dan CS dapat ditukar oleh pengawas 26ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-30 akun staf operasional tidak dihapus, hanya dinonaktifkan 5ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-31 akun yang dinonaktifkan tidak dapat masuk 171ms
+ ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J1 1-2-8: tanpa identitas peran, ditolak 403 3ms
  ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J2 1-3-4-8: peran termasuk hak tetap (alsoRoles), diteruskan 1ms
  ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J3 1-3-5-6-8: peran operasional memiliki hak, diteruskan 1ms
  ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J4 1-3-5-7-8: peran operasional tidak memiliki hak, ditolak 403 1ms
- ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J1 1-3-12: fitur tidak dikenal, false 0ms
- ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J2 1-2-3-12: fitur dikenal, aksi tidak dikenal, false 0ms
- ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J3 1-2-4-5-12: peran lama admin, true 0ms
- ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J4 1-2-4-6-7-12: peran bukan operasional, false 0ms
- ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J5 1-2-4-6-8-9-10-12: aksi baca, mengikuti kolom baca 0ms
- ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J6 1-2-4-6-8-9-11-12: aksi tulis, mengikuti kolom tulis 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 5) > WB-F2-J1 1-3-9: fitur tidak dikenal, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 5) > WB-F2-J2 1-2-3-9: fitur dikenal, aksi tidak dikenal, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 5) > WB-F2-J3 1-2-4-5-9: peran lama admin, true 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 5) > WB-F2-J4 1-2-4-6-7-9: peran bukan operasional, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 5) > WB-F2-J5 1-2-4-6-8-9: peran operasional, mengikuti tabel hak 0ms
  ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J1 1-3: tanpa pengguna, false 1ms
  ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J2 1-2-3: pengguna tanpa peran, false 0ms
  ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J3 1-2-4-6-7: pengawas, tabel tanpa company_id, tanpa saringan 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J4 1-2-4-6-8: pengawas, tabel ber-company_id, kecuali perusahaan tester 1ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J4 1-2-4-6-8: pengawas, tabel ber-company_id, kecuali perusahaan tester 0ms
  ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J5 1-2-4-5-6-8: owner, tabel ber-company_id, kecuali perusahaan tester 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J6 ...-9-10-13: pembeli tanpa id, false 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J7 ...-9-10-11-13: pembeli dengan id bukan UUID, false 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J8 ...-11-14-15: pembeli, tabel ber-user_id, saring pemilik 1ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J9 ...-14-16-17: pembeli, tabel ber-unit_id, saring unit miliknya 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J10 ...-16-18-19: pembeli, tabel ber-assignment_id, saring kepemilikannya 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J11 ...-18-20-21: pembeli, tabel proyek, saring proyek unitnya 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J12 ...-20-22-23: pembeli, tabel klaster, saring klaster unitnya 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J13 ...-22-24-26: pembeli tanpa company_id, tanpa saringan 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J14 ...-24-25-26: pembeli ber-company_id, tabel tanpa company_id, tanpa saringan 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J15 ...-24-25-27: pembeli dan tabel ber-company_id, saring perusahaan 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J16 1-2-4-5-9-28-29: staf, tabel tanpa company_id, tanpa saringan 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J17 ...-28-30-31: staf tanpa perusahaan, false 0ms
- ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J18 ...-28-30-32: staf berperusahaan, saring perusahaannya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J6 ...-9-10-12: pembeli tanpa id, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J7 ...-10-11-12: pembeli dengan id bukan UUID, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J8 ...-11-13-14: pembeli, tabel ber-user_id, saring pemilik 1ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J9 ...-13-15-16: pembeli, tabel ber-unit_id, saring unit miliknya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J10 ...-15-17-18: pembeli, tabel ber-assignment_id, saring kepemilikannya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J11 ...-17-19-20: pembeli, tabel proyek, saring proyek unitnya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J12 ...-19-21-22: pembeli, tabel klaster, saring klaster unitnya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J13 ...-21-23-25: pembeli tanpa company_id, tanpa saringan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J14 ...-23-24-25: pembeli ber-company_id, tabel tanpa company_id, tanpa saringan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J15 ...-23-24-26: pembeli dan tabel ber-company_id, saring perusahaan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J16 1-2-4-5-9-27-28: staf, tabel tanpa company_id, tanpa saringan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J17 ...-27-29-30: staf tanpa perusahaan, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J18 ...-27-29-31: staf berperusahaan, saring perusahaannya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F4 normalizeFeature (V(G) = 3) > WB-F4-J1 1-2-4-6: tanpa tambah/ubah/hapus dan bukan data dasar, nilai dipertahankan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F4 normalizeFeature (V(G) = 3) > WB-F4-J2 1-2-3-4-6: ada aksi tulis, lihat ikut menyala; aksi tak berlaku dibuang 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F4 normalizeFeature (V(G) = 3) > WB-F4-J3 1-2-4-5-6: data dasar, lihat selalu true 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F5 applyParentRule (V(G) = 5) > WB-F5-J1 1-2-10: fitur tanpa induk, tidak berubah 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F5 applyParentRule (V(G) = 5) > WB-F5-J2 1-3-5-7-9-10: induk dan anak dapat dilihat, tidak berubah 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F5 applyParentRule (V(G) = 5) > WB-F5-J3 1-3-4-5-7-9-10: foto sesudah perbaikan, lihat mengikuti keluhan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F5 applyParentRule (V(G) = 5) > WB-F5-J4 1-3-5-6-7-8-9-10: induk tidak dapat dilihat, seluruh hak anak mati 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F5 applyParentRule (V(G) = 5) > WB-F5-J5 1-3-5-7-8-9-10: induk dapat dilihat, anak tidak dapat dilihat, aksi tulis mati 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F6 uploadPermissionPairs (V(G) = 8) > WB-F6-J1 1-2-15: berkas melekat pada progres, butuh Tambah Foto progres 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F6 uploadPermissionPairs (V(G) = 8) > WB-F6-J2 1-3-4-15: foto tanpa progres = bukti pembayaran 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F6 uploadPermissionPairs (V(G) = 8) > WB-F6-J3 1-3-5-7-15: foto serah terima 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F6 uploadPermissionPairs (V(G) = 8) > WB-F6-J4 1-3-5-6-7-15: dokumen serah terima 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F6 uploadPermissionPairs (V(G) = 8) > WB-F6-J5 ...-6-8-9-15: foto unit 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F6 uploadPermissionPairs (V(G) = 8) > WB-F6-J6 ...-8-10-11-15: logo proyek 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F6 uploadPermissionPairs (V(G) = 8) > WB-F6-J7 ...-10-12-13-15: foto keluhan retensi 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F6 uploadPermissionPairs (V(G) = 8) > WB-F6-J8 ...-12-14-15: jenis lain (video), foto progres 0ms
  Test Files  3 passed (3)
-      Tests  146 passed (146)
-   Start at  20:35:42
-   Duration  13.49s (transform 594ms, setup 0ms, collect 8.87s, tests 3.04s, environment 1ms, prepare 623ms)
+      Tests  509 passed (509)

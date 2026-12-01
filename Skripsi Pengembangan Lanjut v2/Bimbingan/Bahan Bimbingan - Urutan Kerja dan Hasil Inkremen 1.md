@@ -9,7 +9,7 @@
 
 1. Urutan kerja sudah diperbaiki sesuai arahan dosen. Inkremen 1 dikerjakan lebih dahulu, sedangkan naskah ditulis sesudah hasil pengerjaan tersedia.
 2. Setiap inkremen menjalankan siklus model *incremental* secara utuh, yaitu komunikasi, perencanaan, pemodelan, konstruksi, serta penyerahan dan evaluasi. Analisis kebutuhan berada di dalam siklus setiap inkremen.
-3. Konstruksi inkremen 1 (KF-01 sampai KF-04) sudah selesai di lingkungan uji dan lulus pengujian *white box* (28 kasus uji) dan *black box* (118 kasus uji).
+3. Konstruksi inkremen 1 (KF-01 sampai KF-04) sudah selesai di lingkungan uji dan lulus pengujian *white box* (43 kasus uji) dan *black box* (466 kasus uji).
 4. Inkremen 1 belum dinyatakan selesai karena tahap penyerahan dan evaluasi oleh pengawas perusahaan belum dilaksanakan. Jadwal kunjungan ke perusahaan belum pasti.
 5. Inkremen 2 belum dikerjakan. Inkremen 2 dimulai sesudah inkremen 1 dievaluasi dan diawali dengan komunikasi ulang dengan perusahaan.
 
@@ -28,8 +28,8 @@
 |---|---|---|
 | Komunikasi | Selesai, berdasarkan kunjungan 21–23 Oktober dan wawancara 26 Oktober 2026 | Belum, dilaksanakan sesudah evaluasi inkremen 1 |
 | Perencanaan | Selesai, lingkup KF-01 sampai KF-04 | Belum |
-| Pemodelan | Selesai, berupa matriks hak akses (Tabel 4.7), skenario UC01, dan rancangan tabel hak peran | Belum |
-| Konstruksi dan pengujian | Selesai di lingkungan uji; lulus 28 kasus uji *white box* dan 118 kasus uji *black box* | Belum |
+| Pemodelan | Selesai, berupa matriks hak akses (Tabel 4.7) yang diperinci menjadi 13 fitur dengan aksi lihat, tambah, ubah, dan hapus, skenario UC01, dan rancangan tabel hak peran | Belum |
+| Konstruksi dan pengujian | Selesai di lingkungan uji; lulus 43 kasus uji *white box* dan 466 kasus uji *black box* | Belum |
 | Penyerahan dan evaluasi | Bahan demo siap, menunggu jadwal kunjungan | Belum |
 
 ## 3. Hasil konstruksi inkremen 1
@@ -40,14 +40,16 @@ Pengembangan dilakukan pada salinan basis data 12 Oktober 2026 yang data pribadi
 |---|---|---|
 | KF-01 Akun staf perorangan | Pengawas membuat akun tim teknis dan CS, dan setiap akun wajib terikat ke satu perusahaan. Akun staf dinonaktifkan, tidak dihapus, dan akun nonaktif tidak dapat masuk. | KU-23 sampai KU-26, KU-29 sampai KU-31 |
 | KF-02 Larangan rangkap peran | Sistem menolak perubahan akun pengawas menjadi tim teknis atau CS, dan sebaliknya. | KU-27, KU-28 |
-| KF-03 Pengaturan hak peran | Menu Hak Akses memuat tabel enam fitur untuk dua peran operasional dengan Tabel 4.7 sebagai pengaturan awal. Hak membaca *log* aktivitas, memulihkan data, mengelola akun staf, membuat proyek, dan mengatur hak akses tidak dapat diberikan kepada peran operasional. | KU-17 sampai KU-22 |
-| KF-04 Penegakan hak di sisi peladen | Setiap aksi diperiksa di peladen berdasarkan hak yang berlaku. Tampilan menyesuaikan peran, misalnya tombol ubah tidak muncul pada fitur bidang lain, tetapi datanya tetap dapat dibaca. | KU-01 sampai KU-16, KU-32, KU-33 |
+| KF-03 Pengaturan hak peran | Menu Hak Akses memuat 13 fitur dalam lima kelompok, masing-masing dengan saklar Lihat, Tambah, Ubah, dan Hapus untuk dua peran operasional, dengan Tabel 4.7 sebagai dasar pengaturan awal. Aturan ketergantungan dijalankan otomatis, misalnya mematikan Lihat Kepemilikan unit ikut mematikan seluruh hak Pembayaran. Hak membaca *log* aktivitas, memulihkan data, mengelola akun staf, membuat proyek, dan mengatur hak akses tidak dapat diberikan kepada peran operasional. | KU-17 sampai KU-22, KU-34, KU-45, KU-47 |
+| KF-04 Penegakan hak di sisi peladen | Setiap aksi diperiksa di peladen berdasarkan hak yang berlaku. Tampilan menyesuaikan peran, misalnya tombol ubah tidak muncul pada fitur bidang lain, tetapi datanya tetap dapat dibaca. | KU-01 sampai KU-16, KU-32 sampai KU-48 |
 
-Seluruh kasus uji dijalankan otomatis dengan Vitest sesuai subbab 3.6.3. Pengujian *white box* memakai teknik jalur dasar pada tiga fungsi pemeriksaan hak akses, yaitu `authorizeFeature` (V(G) = 4), `hasPermission` (V(G) = 6), dan `getTenantScope` (V(G) = 18), dengan satu kasus uji untuk setiap jalur independen. Pengujian *black box* mencakup kasus uji per kebutuhan fungsional, *equivalence partitioning* atas 76 kombinasi peran, fitur, dan aksi terhadap Tabel 4.7, pembatasan per perusahaan, serta regresi fitur lama termasuk antarmuka yang dibaca aplikasi pembeli. Rinciannya ada pada berkas Hasil Pengujian Inkremen 1. Selain itu, penulis melakukan gladi demo dengan memerankan pengguna perusahaan. Gladi ini menemukan tiga kekurangan yang sudah diperbaiki dan diuji ulang.
+Seluruh kasus uji dijalankan otomatis dengan Vitest sesuai subbab 3.6.3. Pengujian *white box* memakai teknik jalur dasar pada enam fungsi pemeriksaan hak akses, yaitu `authorizeFeature` (V(G) = 4), `hasPermission` (V(G) = 5), `getTenantScope` (V(G) = 18), `normalizeFeature` (V(G) = 3), `applyParentRule` (V(G) = 5), dan `uploadPermissionPairs` (V(G) = 8), dengan satu kasus uji untuk setiap jalur independen. Pengujian *black box* mencakup kasus uji per kebutuhan fungsional, *equivalence partitioning* atas 90 saklar hak tim teknis dan CS (masing-masing diuji menyala dan mati, 180 kasus), 225 kelas peran dengan hak tetap, pembatasan per perusahaan, unggah berkas menurut jenisnya, aturan ketergantungan, serta regresi fitur lama termasuk antarmuka yang dibaca aplikasi pembeli. Rinciannya ada pada berkas Hasil Pengujian Inkremen 1. Selain itu, penulis melakukan gladi demo dengan memerankan pengguna perusahaan. Gladi ini menemukan tiga kekurangan yang sudah diperbaiki dan diuji ulang.
 
 1. Tim teknis masih dapat mengubah deskripsi dan status keluhan retensi, padahal Tabel 4.7 hanya memberikan hak unggah foto sesudah perbaikan. Perbaikan dilakukan di peladen dan tampilan, lalu ditambahkan kasus uji KU-32, KU-33, dan skenario demo D16.
 2. Halaman masuk menampilkan pesan umum ketika akun nonaktif mencoba masuk. Pesan diganti menjadi keterangan bahwa akun telah dinonaktifkan.
 3. Dialog perubahan peran tetap terbuka setelah perubahan ditolak sistem. Dialog kini tertutup dan peran kembali ke nilai semula.
+
+Uji coba menu Hak Akses oleh penulis juga menemukan bahwa mematikan Baca Pembayaran membuat daftar unit tampil kosong, karena daftar unit dan data kepemilikan dimuat dalam satu permintaan. Temuan ini menjadi dasar perincian matriks hak menjadi 13 fitur dan empat aksi. Setiap bagian layar kini dimuat terpisah, dan status terjual diambil dari data unit.
 
 Gladi ini hanya menjadi persiapan dan tidak dipakai sebagai data evaluasi. Data evaluasi inkremen 1 hanya berasal dari pengawas perusahaan.
 

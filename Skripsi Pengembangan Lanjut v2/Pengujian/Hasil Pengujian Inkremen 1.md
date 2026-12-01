@@ -1,7 +1,9 @@
 # Hasil Pengujian Inkremen 1
 
-<!-- Bahan Bab 6 subbab pengujian inkremen 1. Dihasilkan dari keluaran Vitest pada 2026-12-01.
-Log lengkap: "Log Vitest Inkremen 1.txt" di folder yang sama. Kode uji: Sistem/backend/tests/. -->
+<!-- Bahan Bab 6 subbab pengujian inkremen 1. Dihasilkan dari keluaran Vitest pada 2026-12-01,
+sesudah matriks hak akses diperinci menjadi 13 fitur x lihat/tambah/ubah/hapus
+(Analisis/Rancangan Matriks Hak Akses Rinci.md). Log lengkap: "Log Vitest Inkremen 1.txt"
+di folder yang sama. Kode uji: Sistem/backend/tests/. -->
 
 ## 1. Ringkasan
 
@@ -9,44 +11,47 @@ Pengujian inkremen 1 terdiri atas pengujian *white box* dan pengujian *black box
 
 | Pengujian | Berkas uji | Kasus uji | Lulus | Gagal |
 |---|---|---|---|---|
-| *White box* (jalur dasar) | `inkremen1-whitebox.test.js` | 28 | 28 | 0 |
+| *White box* (jalur dasar) | `inkremen1-whitebox.test.js` | 43 | 43 | 0 |
 | *Black box* per kebutuhan fungsional | `inkremen1-hak-akses.test.js` | 33 | 33 | 0 |
-| *Black box* matriks hak, pembatasan perusahaan, dan regresi | `inkremen1-blackbox.test.js` | 85 | 85 | 0 |
-| **Jumlah** | | **146** | **146** | **0** |
+| *Black box* saklar hak, peran hak tetap, pembatasan perusahaan, regresi, unggah, dan aturan ketergantungan | `inkremen1-blackbox.test.js` | 433 | 433 | 0 |
+| **Jumlah** | | **509** | **509** | **0** |
 
 Lingkungan pengujian adalah sebagai berikut.
 
-1. Node.js 25.5.0, Vitest 3.2.6, Fastify 5, dan PostgreSQL 18 di laptop peneliti.
-2. Basis data `podorukuntrack_dev`, yaitu salinan 12 Oktober 2026 yang data pribadinya sudah disamarkan, dengan migrasi `0004_role_permissions.sql` dan akun uji `uji.lokal`, `uji.teknis`, dan `uji.cs`.
+1. Node.js 25.5.0, Vitest 3.2.6, Fastify 5.8, dan PostgreSQL 18 di laptop peneliti.
+2. Basis data `podorukuntrack_dev`, yaitu salinan 12 Oktober 2026 yang data pribadinya sudah disamarkan, dengan migrasi `0004_role_permissions.sql` dan `0005_role_permissions_rinci.sql` serta akun uji `uji.lokal`, `uji.teknis`, dan `uji.cs`.
 3. Uji *white box* memakai basis data tiruan sehingga hanya bergantung pada kode. Uji *black box* memanggil antarmuka pemrograman aplikasi melalui `app.inject` dengan token setiap peran.
-4. Berkas uji dijalankan berurutan (`vitest.config.js`) karena KU-21 mengubah hak peran sementara.
+4. Berkas uji dijalankan berurutan (`vitest.config.js`) karena sebagian kasus mengubah hak peran sementara. Hak peran dikembalikan ke pengaturan awal sesudah setiap kasus.
 
 Inkremen 1 dinyatakan lulus pengujian karena seluruh kasus uji *white box* dan *black box* lulus.
 
 ## 2. Pengujian *white box*
 
-Fungsi pemeriksaan hak akses (Tabel 3.3) diwujudkan oleh tiga fungsi. Pengujian memakai teknik jalur dasar: graf alir digambar dari kode, kompleksitas siklomatis dihitung dengan Persamaan 2.1 dan diperiksa dengan Persamaan 2.2, lalu satu kasus uji disusun untuk setiap jalur independen.
+Fungsi pemeriksaan hak akses (Tabel 3.3) diwujudkan oleh enam fungsi. Pengujian memakai teknik jalur dasar: graf alir digambar dari kode, kompleksitas siklomatis dihitung dengan Persamaan 2.1 dan diperiksa dengan Persamaan 2.2, lalu satu kasus uji disusun untuk setiap jalur independen.
 
 | Fungsi | Berkas | Keputusan yang diuji | N | E | P | V(G) = E − N + 2 | V(G) = P + 1 |
 |---|---|---|---|---|---|---|---|
-| F1 `authorizeFeature` (penangan) | `src/shared/utils/permissions.js` baris 134–143 | Peran ada; peran berhak tetap; peran operasional berhak atas fitur dan aksi | 8 | 10 | 3 | 4 | 4 |
-| F2 `hasPermission` | `src/shared/utils/permissions.js` baris 112–118 | Fitur dan aksi dikenal; peran lama; peran operasional; kolom baca atau tulis | 12 | 16 | 5 | 6 | 6 |
+| F1 `authorizeFeature` (penangan) | `src/shared/utils/permissions.js` baris 202–208 | Peran ada; peran berhak tetap; peran operasional berhak atas fitur dan aksi | 8 | 10 | 3 | 4 | 4 |
+| F2 `hasPermission` | `src/shared/utils/permissions.js` baris 172–177 | Fitur dan aksi dikenal; peran lama; peran operasional | 9 | 12 | 4 | 5 | 5 |
 | F3 `getTenantScope` | `src/shared/utils/scopes.js` baris 14–124 | Data berada pada perusahaan pengguna (staf); data milik pembeli; pengecualian perusahaan penguji (pengawas dan owner) | 32 | 48 | 17 | 18 | 18 |
+| F4 `normalizeFeature` | `src/shared/utils/permissions.js` baris 101–106 | Aturan ketergantungan 1–3: aksi tak berlaku dibuang; tambah, ubah, atau hapus menyalakan lihat; data dasar selalu dapat dilihat | 6 | 7 | 2 | 3 | 3 |
+| F5 `applyParentRule` | `src/shared/utils/permissions.js` baris 109–116 | Aturan ketergantungan 4–5: fitur anak dibatasi lihat fitur induk; foto sesudah perbaikan mengikuti keluhan | 10 | 13 | 4 | 5 | 5 |
+| F6 `uploadPermissionPairs` | `src/shared/utils/permissions.js` baris 237–248 | Hak unggah menurut tujuan unggahan (jenis berkas) | 15 | 21 | 7 | 8 | 8 |
 
-Kondisi majemuk (`||` dan `&&` di dalam `if`) dipecah menjadi simpul predikat tersendiri. Operator `||` yang hanya memilih nilai bawaan, seperti `user.sub || user.id`, tidak dihitung sebagai predikat karena tidak mengubah alur.
+Kondisi majemuk (`||` dan `&&` di dalam `if`) dipecah menjadi simpul predikat tersendiri. Operator `||` atau `??` yang hanya memilih nilai bawaan tidak dihitung sebagai predikat karena tidak mengubah alur. Pernyataan `switch` diperlakukan sebagai rangkaian perbandingan, satu predikat untuk setiap label `case`.
 
 ### 2.1 F1 `authorizeFeature`
 
 | Simpul | Baris | Pernyataan |
 |---|---|---|
-| 1 | 135–136 | `role = request.user?.role`; `if (!role)` (predikat) |
-| 2 | 136 | tolak 403 "Insufficient privileges" |
-| 3 | 137 | `if (alsoRoles.includes(role))` (predikat) |
-| 4 | 137 | `return` (diteruskan) |
-| 5 | 138 | `if (await hasPermission(role, fitur, aksi))` (predikat) |
-| 6 | 138 | `return` (diteruskan) |
-| 7 | 139–142 | tolak 403 "Peran Anda tidak memiliki hak …" |
-| 8 | 143 | akhir |
+| 1 | 203–204 | `role = request.user?.role`; `if (!role)` (predikat) |
+| 2 | 204 | tolak 403 "Insufficient privileges" |
+| 3 | 205 | `if (alsoRoles.includes(role))` (predikat) |
+| 4 | 205 | `return` (diteruskan) |
+| 5 | 206 | `if (await hasPermission(role, fitur, aksi))` (predikat) |
+| 6 | 206 | `return` (diteruskan) |
+| 7 | 207 | tolak 403 "Peran Anda tidak memiliki hak …" |
+| 8 | 208 | akhir |
 
 ```mermaid
 flowchart TD
@@ -65,26 +70,23 @@ flowchart TD
 | Kode | Jalur | Masukan | Hasil yang diharapkan | Hasil |
 |---|---|---|---|---|
 | WB-F1-J1 | 1-2-8 | `request.user` kosong | 403 "Forbidden: Insufficient privileges" | Lulus |
-| WB-F1-J2 | 1-3-4-8 | `super_admin`, fitur progres baca, `alsoRoles` memuat `super_admin` | Diteruskan, tanpa 403 | Lulus |
-| WB-F1-J3 | 1-3-5-6-8 | `tim_teknis`, progres tulis | Diteruskan, tanpa 403 | Lulus |
-| WB-F1-J4 | 1-3-5-7-8 | `cs`, progres tulis | 403 "Peran Anda tidak memiliki hak mengubah fitur ini.", kode `FORBIDDEN_PERMISSION` | Lulus |
+| WB-F1-J2 | 1-3-4-8 | `super_admin`, progres lihat, `alsoRoles` memuat `super_admin` | Diteruskan, tanpa 403 | Lulus |
+| WB-F1-J3 | 1-3-5-6-8 | `tim_teknis`, progres hapus | Diteruskan, tanpa 403 | Lulus |
+| WB-F1-J4 | 1-3-5-7-8 | `cs`, progres hapus | 403 "Peran Anda tidak memiliki hak menghapus progres pembangunan.", kode `FORBIDDEN_PERMISSION` | Lulus |
 
 ### 2.2 F2 `hasPermission`
 
 | Simpul | Baris | Pernyataan |
 |---|---|---|
-| 1 | 113 | `!FEATURE_KEYS.includes(fitur)` (predikat) |
-| 2 | 113 | `!ACTIONS.includes(aksi)` (predikat) |
-| 3 | 113 | `return false` |
-| 4 | 114 | `role === LEGACY_ROLE` (predikat) |
-| 5 | 114 | `return true` |
-| 6 | 115 | `!OPERATIONAL_ROLES.includes(role)` (predikat) |
-| 7 | 115 | `return false` |
-| 8 | 116 | `perm = (await loadPermissions())[role][fitur]` |
-| 9 | 117 | `aksi === 'baca'` (predikat) |
-| 10 | 117 | `perm.baca` |
-| 11 | 117 | `perm.tulis` |
-| 12 | 118 | akhir |
+| 1 | 173 | `!FEATURE_BY_KEY[fitur]` (predikat) |
+| 2 | 173 | `!ACTIONS.includes(aksi)` (predikat) |
+| 3 | 173 | `return false` |
+| 4 | 174 | `role === LEGACY_ROLE` (predikat) |
+| 5 | 174 | `return true` |
+| 6 | 175 | `!OPERATIONAL_ROLES.includes(role)` (predikat) |
+| 7 | 175 | `return false` |
+| 8 | 176 | `return (await loadPermissions())[role][fitur][aksi]` |
+| 9 | 177 | akhir |
 
 ```mermaid
 flowchart TD
@@ -96,24 +98,19 @@ flowchart TD
   4 -->|bukan| 6((6))
   6 -->|bukan operasional| 7((7))
   6 -->|operasional| 8((8))
-  8 --> 9((9))
-  9 -->|baca| 10((10))
-  9 -->|tulis| 11((11))
-  3 --> 12((12))
-  5 --> 12
-  7 --> 12
-  10 --> 12
-  11 --> 12
+  3 --> 9((9))
+  5 --> 9
+  7 --> 9
+  8 --> 9
 ```
 
 | Kode | Jalur | Masukan (peran, fitur, aksi) | Hasil yang diharapkan | Hasil |
 |---|---|---|---|---|
-| WB-F2-J1 | 1-3-12 | `tim_teknis`, `log_aktivitas`, baca | `false` | Lulus |
-| WB-F2-J2 | 1-2-3-12 | `tim_teknis`, `progres`, `pulihkan` | `false` | Lulus |
-| WB-F2-J3 | 1-2-4-5-12 | `admin`, `pembayaran`, tulis | `true` | Lulus |
-| WB-F2-J4 | 1-2-4-6-7-12 | `super_admin`, `progres`, tulis | `false` | Lulus |
-| WB-F2-J5 | 1-2-4-6-8-9-10-12 | `tim_teknis`, `pembayaran`, baca | `true` (kolom baca) | Lulus |
-| WB-F2-J6 | 1-2-4-6-8-9-11-12 | `tim_teknis`, `pembayaran`, tulis | `false` (kolom tulis) | Lulus |
+| WB-F2-J1 | 1-3-9 | `tim_teknis`, `log_aktivitas`, lihat | `false` | Lulus |
+| WB-F2-J2 | 1-2-3-9 | `tim_teknis`, `progres`, `pulihkan` | `false` | Lulus |
+| WB-F2-J3 | 1-2-4-5-9 | `admin`, `pembayaran`, hapus | `true` | Lulus |
+| WB-F2-J4 | 1-2-4-6-7-9 | `super_admin`, `progres`, ubah | `false` | Lulus |
+| WB-F2-J5 | 1-2-4-6-8-9 | `tim_teknis`, `pembayaran`, lihat dan tambah | `true` dan `false`, sesuai tabel hak | Lulus |
 
 ### 2.3 F3 `getTenantScope`
 
@@ -227,7 +224,131 @@ Setiap jalur berakhir di simpul 32. Awalan "…" pada kolom jalur mengikuti jalu
 | WB-F3-J17 | …-27-29-30 | `cs` tanpa perusahaan | `false` | Lulus |
 | WB-F3-J18 | …-27-29-31 | `cs` berperusahaan | `company_id` = perusahaan staf | Lulus |
 
-Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memiliki kolom perusahaan. Pada tabel seperti itu, pembatasan per perusahaan dilakukan oleh repositori melalui gabungan ke tabel proyek. Perilaku ini berasal dari sistem lama dan diuji dari sisi masukan dan keluaran pada KU-35 sampai KU-37.
+Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memiliki kolom perusahaan. Pada tabel seperti itu, pembatasan per perusahaan dilakukan oleh repositori melalui gabungan ke tabel proyek. Perilaku ini berasal dari sistem lama dan diuji dari sisi masukan dan keluaran pada KU-36 sampai KU-38.
+
+### 2.4 F4 `normalizeFeature`
+
+| Simpul | Baris | Pernyataan |
+|---|---|---|
+| 1 | 102 | `p` = aksi yang berlaku pada fitur dan bernilai `true` |
+| 2 | 103 | `WRITE_ACTIONS.some((a) => p[a])` (predikat) |
+| 3 | 103 | `p.lihat = true` |
+| 4 | 104 | `f.dasar` (predikat) |
+| 5 | 104 | `p.lihat = true` |
+| 6 | 105 | `return p` |
+
+```mermaid
+flowchart TD
+  1((1)) --> 2((2))
+  2 -->|ada aksi tulis| 3((3))
+  2 -->|tidak| 4((4))
+  3 --> 4
+  4 -->|data dasar| 5((5))
+  4 -->|bukan| 6((6))
+  5 --> 6
+```
+
+| Kode | Jalur | Masukan | Hasil yang diharapkan | Hasil |
+|---|---|---|---|---|
+| WB-F4-J1 | 1-2-4-6 | progres, lihat menyala, tambah mati | nilai dipertahankan | Lulus |
+| WB-F4-J2 | 1-2-3-4-6 | foto sesudah perbaikan, lihat mati, tambah dan ubah menyala | lihat menyala, tambah menyala, ubah dibuang karena tidak berlaku | Lulus |
+| WB-F4-J3 | 1-2-4-5-6 | klaster tanpa isian | lihat menyala (data dasar) | Lulus |
+
+### 2.5 F5 `applyParentRule`
+
+| Simpul | Baris | Pernyataan |
+|---|---|---|
+| 1 | 110 | `!parent` (predikat) |
+| 2 | 110 | `return p` |
+| 3 | 111–112 | `q = { ...p }`; `f.key === 'foto_perbaikan'` (predikat) |
+| 4 | 112 | `q.lihat = parent.lihat` |
+| 5 | 113 | `!parent.lihat` (predikat) |
+| 6 | 113 | `q.lihat = false` |
+| 7 | 114 | `!q.lihat` (predikat) |
+| 8 | 114 | tambah, ubah, dan hapus dimatikan |
+| 9 | 115 | `return q` |
+| 10 | 116 | akhir |
+
+```mermaid
+flowchart TD
+  1((1)) -->|tanpa induk| 2((2))
+  1 -->|ada induk| 3((3))
+  3 -->|foto sesudah perbaikan| 4((4))
+  3 -->|bukan| 5((5))
+  4 --> 5
+  5 -->|induk tidak dilihat| 6((6))
+  5 -->|induk dilihat| 7((7))
+  6 --> 7
+  7 -->|lihat mati| 8((8))
+  7 -->|lihat menyala| 9((9))
+  8 --> 9
+  2 --> 10((10))
+  9 --> 10
+```
+
+| Kode | Jalur | Masukan (fitur, hak, hak induk) | Hasil yang diharapkan | Hasil |
+|---|---|---|---|---|
+| WB-F5-J1 | 1-2-10 | progres, lihat dan tambah, tanpa induk | tidak berubah | Lulus |
+| WB-F5-J2 | 1-3-5-7-9-10 | pembayaran, lihat dan tambah, kepemilikan dilihat | tidak berubah | Lulus |
+| WB-F5-J3 | 1-3-4-5-7-9-10 | foto sesudah perbaikan, tambah, keluhan dilihat | lihat menyala mengikuti keluhan | Lulus |
+| WB-F5-J4 | 1-3-5-6-7-8-9-10 | pembayaran, seluruh hak, kepemilikan tidak dilihat | seluruh hak mati | Lulus |
+| WB-F5-J5 | 1-3-5-7-8-9-10 | keluhan, lihat mati, retensi dilihat | seluruh hak mati | Lulus |
+
+### 2.6 F6 `uploadPermissionPairs`
+
+| Simpul | Baris | Pernyataan |
+|---|---|---|
+| 1 | 238 | `hasProgressId` (predikat) |
+| 2 | 238 | hak tambah foto dokumentasi progres |
+| 3 | 240 | `case 'foto'` (predikat) |
+| 4 | 240 | hak tambah atau ubah pembayaran |
+| 5 | 241 | `case 'handover'` (predikat) |
+| 6 | 242 | `case 'dokumen'` (predikat) |
+| 7 | 242 | hak tambah atau ubah serah terima |
+| 8 | 243 | `case 'unit'` (predikat) |
+| 9 | 243 | hak tambah atau ubah unit |
+| 10 | 244 | `case 'logo'` (predikat) |
+| 11 | 244 | hak ubah data proyek |
+| 12 | 245 | `case 'retention'` (predikat) |
+| 13 | 245 | hak tambah atau ubah keluhan, atau tambah foto sesudah perbaikan |
+| 14 | 246 | `default`: hak tambah foto dokumentasi progres |
+| 15 | 248 | akhir |
+
+```mermaid
+flowchart TD
+  1((1)) -->|melekat pada progres| 2((2))
+  1 -->|tidak| 3((3))
+  3 -->|foto| 4((4))
+  3 --> 5((5))
+  5 -->|handover| 7((7))
+  5 --> 6((6))
+  6 -->|dokumen| 7
+  6 --> 8((8))
+  8 -->|unit| 9((9))
+  8 --> 10((10))
+  10 -->|logo| 11((11))
+  10 --> 12((12))
+  12 -->|retention| 13((13))
+  12 -->|lainnya| 14((14))
+  2 --> 15((15))
+  4 --> 15
+  7 --> 15
+  9 --> 15
+  11 --> 15
+  13 --> 15
+  14 --> 15
+```
+
+| Kode | Jalur | Masukan (jenis, melekat pada progres) | Hasil yang diharapkan | Hasil |
+|---|---|---|---|---|
+| WB-F6-J1 | 1-2-15 | foto, ya | tambah foto dokumentasi progres | Lulus |
+| WB-F6-J2 | 1-3-4-15 | foto, tidak (bukti pembayaran) | tambah atau ubah pembayaran | Lulus |
+| WB-F6-J3 | 1-3-5-7-15 | handover | tambah atau ubah serah terima | Lulus |
+| WB-F6-J4 | 1-3-5-6-7-15 | dokumen | tambah atau ubah serah terima | Lulus |
+| WB-F6-J5 | …-6-8-9-15 | unit | tambah atau ubah unit | Lulus |
+| WB-F6-J6 | …-8-10-11-15 | logo | ubah data proyek | Lulus |
+| WB-F6-J7 | …-10-12-13-15 | retention | tambah atau ubah keluhan, atau tambah foto sesudah perbaikan | Lulus |
+| WB-F6-J8 | …-12-14-15 | video | tambah foto dokumentasi progres | Lulus |
 
 ## 3. Pengujian *black box*
 
@@ -235,30 +356,28 @@ Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memi
 
 | Kode | Kasus uji | Hasil |
 |---|---|---|
-| KU-01 | tim teknis boleh menulis progres | Lulus |
-| KU-02 | CS tidak boleh menulis progres | Lulus |
-| KU-03 | CS boleh membaca progres | Lulus |
-| KU-04 | CS boleh menulis pembayaran | Lulus |
-| KU-05 | tim teknis tidak boleh menulis pembayaran | Lulus |
-| KU-06 | tim teknis boleh membaca kepemilikan dan pembayaran | Lulus |
-| KU-07 | tim teknis tidak boleh mengubah klaster, unit, dan jadwal | Lulus |
-| KU-08 | CS boleh mengubah klaster, unit, dan jadwal | Lulus |
-| KU-09 | tim teknis tidak boleh mengubah serah terima dan retensi | Lulus |
+| KU-01 | tim teknis boleh menghapus progres | Lulus |
+| KU-02 | CS tidak boleh menghapus progres | Lulus |
+| KU-03 | CS boleh melihat progres | Lulus |
+| KU-04 | CS boleh menghapus pembayaran | Lulus |
+| KU-05 | tim teknis tidak boleh menghapus pembayaran | Lulus |
+| KU-06 | tim teknis boleh melihat kepemilikan unit | Lulus |
+| KU-07 | tim teknis tidak boleh menghapus klaster, unit, dan jadwal | Lulus |
+| KU-08 | CS boleh menghapus unit dan jadwal | Lulus |
+| KU-09 | tim teknis tidak boleh menghapus serah terima dan retensi | Lulus |
 | KU-10 | hanya pengawas yang membuat dan menghapus proyek | Lulus |
-| KU-11 | pengawas, direksi, dan owner hanya membaca data operasional | Lulus |
+| KU-11 | pengawas, direksi, dan owner hanya melihat data operasional | Lulus |
 | KU-12 | log aktivitas hanya dibaca pengawas | Lulus |
 | KU-13 | akun pembeli: CS boleh, tim teknis tidak | Lulus |
-| KU-14 | regresi: akun admin lama tetap dapat menulis selama masa peralihan | Lulus |
-| KU-15 | pembeli tetap membaca progres unitnya dan tidak dapat menulis | Lulus |
-| KU-16 | hak efektif dikirim ke frontend sesuai peran | Lulus |
-| KU-32 | tim teknis hanya boleh mengubah foto sesudah perbaikan pada keluhan | Lulus |
-| KU-33 | CS boleh mengubah seluruh isian keluhan | Lulus |
-| KU-17 | pengawas membaca matriks dua peran operasional x enam fitur | Lulus |
+| KU-14 | regresi: akun admin lama tetap memegang hak penuh selama masa peralihan | Lulus |
+| KU-15 | pembeli tetap melihat progres unitnya dan tidak dapat menghapusnya | Lulus |
+| KU-16 | hak efektif dikirim ke frontend sesuai peran, dalam empat aksi | Lulus |
+| KU-17 | pengawas membaca matriks dua peran operasional x 13 fitur x empat aksi | Lulus |
 | KU-18 | peran operasional tidak dapat membuka pengaturan hak akses | Lulus |
 | KU-19 | hak membaca log dan memulihkan data tidak dapat diberikan ke peran operasional | Lulus |
 | KU-20 | hak hanya dapat diatur untuk peran operasional | Lulus |
 | KU-21 | perubahan hak langsung ditegakkan tanpa mengubah kode | Lulus |
-| KU-22 | tulis tanpa baca dinormalkan menjadi baca dan tulis | Lulus |
+| KU-22 | tambah tanpa lihat dinormalkan menjadi lihat dan tambah | Lulus |
 | KU-23 | pengawas membuat akun tim teknis dan CS perorangan | Lulus |
 | KU-24 | akun tim teknis dan CS wajib terikat ke perusahaan | Lulus |
 | KU-25 | peran admin bersama tidak dapat diberikan lagi | Lulus |
@@ -268,45 +387,86 @@ Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memi
 | KU-29 | peran tim teknis dan CS dapat ditukar oleh pengawas | Lulus |
 | KU-30 | akun staf operasional tidak dihapus, hanya dinonaktifkan | Lulus |
 | KU-31 | akun yang dinonaktifkan tidak dapat masuk | Lulus |
+| KU-32 | tim teknis hanya boleh mengubah foto sesudah perbaikan pada keluhan | Lulus |
+| KU-33 | CS boleh mengubah seluruh isian keluhan | Lulus |
 
-### 3.2 *Equivalence partitioning* peran, fitur, dan aksi (KU-34)
+### 3.2 *Equivalence partitioning* saklar hak peran operasional (KU-34)
 
-Setiap kombinasi peran, fitur, dan aksi diperlakukan sebagai satu kelas ekuivalen. Kelas sah adalah kombinasi yang diizinkan Tabel 4.7, sedangkan kelas tidak sah adalah kombinasi yang dilarang. Nilai harapan diturunkan dari Tabel 4.7, bukan dari kode. Setiap kelas diwakili satu titik akhir, yaitu `GET` daftar untuk aksi baca dan penghapusan id acak untuk aksi tulis. Aksi baca yang diizinkan harus menghasilkan 200, aksi tulis yang diizinkan tidak boleh menghasilkan 403, dan aksi yang dilarang harus menghasilkan 403.
+Setiap saklar hak tim teknis dan CS membentuk dua kelas ekuivalen. Kelas sah adalah saklar menyala, sehingga permintaan tidak boleh ditolak 403. Kelas tidak sah adalah saklar mati, sehingga permintaan harus ditolak 403. Setiap kasus dimulai dari pengaturan awal, lalu pengawas menyalakan atau mematikan satu saklar melalui antarmuka pengaturan hak akses, dan peran yang bersangkutan memanggil titik akhir wakil fitur dan aksi tersebut (Rancangan bagian 7). Aksi tambah, ubah, dan hapus memakai id acak sehingga permintaan yang diizinkan berakhir 400 atau 404 tanpa mengubah data. Khusus foto sesudah perbaikan, uji memakai satu keluhan sementara yang dibuat dan dihapus oleh uji, dan hak ubah keluhan dimatikan lebih dahulu agar saklar foto sesudah perbaikan teruji tersendiri.
 
-Isi sel adalah hasil uji untuk aksi baca (B) dan tulis (T). Tanda ✓ berarti diizinkan dan lulus, ✗ berarti ditolak 403 sesuai harapan dan lulus, dan – berarti kelas tidak diuji pada matriks.
+Jumlah saklar adalah 45 untuk setiap peran operasional. Dengan dua peran dan dua kelas untuk setiap saklar, terdapat 180 kasus uji. Isi sel menunjukkan hasil kedua kelas: ✓ berarti kelas menyala diizinkan dan kelas mati ditolak 403, sedangkan – berarti aksi tidak dapat diatur.
 
-| Peran | Progres | Pembayaran | Data proyek | Serah terima | Foto perbaikan | Akun pembeli |
-|---|---|---|---|---|---|---|
-| Tim teknis | B ✓, T ✓ | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B –, T ✓ | B ✗, T ✗ |
-| CS | B ✓, T ✗ | B ✓, T ✓ | B ✓, T ✓ | B ✓, T ✓ | B –, T ✓ | B ✓, T ✓ |
-| Pengawas | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B –, T ✗ | B ✓, T ✓ |
-| Owner | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B –, T ✗ | B ✗, T ✗ |
-| Direksi | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B –, T ✗ | B ✗, T ✗ |
-| Pembeli | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B ✓, T ✗ | B –, T – | B ✗, T ✗ |
-| Admin (lama) | B ✓, T ✓ | B ✓, T ✓ | B ✓, T ✓ | B ✓, T ✓ | B –, T ✓ | B ✓, T ✓ |
+| Kelompok | Fitur | Tim teknis L / T / U / H | CS L / T / U / H |
+|---|---|---|---|
+| Pembangunan | Progres pembangunan | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Pembangunan | Foto dokumentasi progres | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Pembangunan | Jadwal pembangunan | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Penjualan | Kepemilikan unit | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Penjualan | Pembayaran | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Data proyek | Data proyek | – / – / ✓ / – | – / – / ✓ / – |
+| Data proyek | Klaster | – / ✓ / ✓ / ✓ | – / ✓ / ✓ / ✓ |
+| Data proyek | Unit | – / ✓ / ✓ / ✓ | – / ✓ / ✓ / ✓ |
+| Purna jual | Serah terima | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Purna jual | Retensi | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Purna jual | Keluhan retensi | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Purna jual | Foto sesudah perbaikan | – / ✓ / – / ✓ | – / ✓ / – / ✓ |
+| Akun | Akun pembeli | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
 
-Peran `admin` adalah peran lama yang memegang hak penuh selama masa peralihan (KNF-03). Foto sesudah perbaikan oleh pembeli adalah fitur lama keluhan retensi dan diuji pada KU-39. Fitur foto sesudah perbaikan tidak memiliki titik akhir baca tersendiri karena dibaca bersama data retensi.
+### 3.3 Kelas peran dengan hak tetap (KU-35)
+
+Pengawas, owner, direksi, pembeli, dan peran lama `admin` tidak diatur melalui menu Hak Akses. Hak setiap peran ini diuji terhadap 45 pasangan fitur dan aksi yang sama dengan KU-34, sehingga terdapat 225 kelas. Nilai harapan diturunkan dari Rancangan bagian 4, bukan dari kode. Tanda ✓ berarti diizinkan dan lulus, sedangkan ✗ berarti ditolak 403 sesuai harapan dan lulus.
+
+| Fitur | Pengawas | Owner dan direksi | Pembeli | Admin (lama) |
+|---|---|---|---|---|
+| Progres, foto progres, jadwal, kepemilikan, pembayaran, serah terima, retensi | L ✓; T, U, H ✗ | L ✓; T, U, H ✗ | L ✓; T, U, H ✗ | L, T, U, H ✓ |
+| Data proyek, klaster, unit | T, U, H ✗ | T, U, H ✗ | T, U, H ✗ | T, U, H ✓ |
+| Keluhan retensi | L ✓; T, U, H ✗ | L ✓; T, U, H ✗ | L, T, U ✓; H ✗ | L, T, U, H ✓ |
+| Foto sesudah perbaikan | T, H ✗ | T, H ✗ | T, H ✓ | T, H ✓ |
+| Akun pembeli | L, T, U, H ✓ | L, T, U, H ✗ | L, T, U, H ✗ | L, T, U, H ✓ |
+
+Pembeli mengajukan dan mengubah keluhan atas unitnya sendiri melalui aplikasi pembeli. Perilaku ini berasal dari sistem lama dan dipertahankan (KNF-03).
 
 Teknik *boundary value analysis* direncanakan untuk batas masa simpan data terhapus. Masukan tersebut baru ada pada inkremen 2 sehingga teknik ini belum dipakai pada inkremen 1.
 
-### 3.3 Pembatasan per perusahaan dan regresi fitur lama
+### 3.4 Pembatasan per perusahaan dan regresi fitur lama
 
 | Kode | Kasus uji | Hasil |
 |---|---|---|
-| KU-35 | tim teknis dan CS tidak dapat membaca unit perusahaan lain | Lulus |
-| KU-36 | tim teknis tidak dapat mengubah progres perusahaan lain | Lulus |
-| KU-37 | daftar progres tim teknis hanya memuat perusahaannya | Lulus |
-| KU-38 | aplikasi pembeli tetap membaca data unitnya | Lulus |
-| KU-39 | pembeli tetap dapat mengajukan keluhan dan menanggapi serah terima | Lulus |
-| KU-40 | dasbor tetap terbuka bagi pengawas, owner, direksi, dan staf | Lulus |
-| KU-41 | daftar perusahaan tetap dapat dibaca staf | Lulus |
-| KU-42 | permintaan tanpa sesi tetap ditolak 401 | Lulus |
+| KU-36 | tim teknis dan CS tidak dapat membaca unit perusahaan lain | Lulus |
+| KU-37 | tim teknis tidak dapat mengubah progres perusahaan lain | Lulus |
+| KU-38 | daftar progres tim teknis hanya memuat perusahaannya | Lulus |
+| KU-39 | aplikasi pembeli tetap membaca data unitnya | Lulus |
+| KU-40 | pembeli tetap dapat mengajukan keluhan dan menanggapi serah terima | Lulus |
+| KU-41 | dasbor tetap terbuka bagi pengawas, owner, direksi, dan staf | Lulus |
+| KU-42 | daftar perusahaan tetap dapat dibaca staf | Lulus |
+| KU-43 | permintaan tanpa sesi tetap ditolak 401 | Lulus |
+
+### 3.5 Unggah berkas, aturan ketergantungan, dan data dasar navigasi
+
+| Kode | Kasus uji | Hasil |
+|---|---|---|
+| KU-44 | unggah berkas diperiksa menurut jenis unggahan: bukti pembayaran, foto dan dokumen serah terima, foto unit, dan logo proyek boleh bagi CS dan ditolak bagi tim teknis; foto progres boleh bagi tim teknis dan ditolak bagi CS; foto keluhan boleh bagi keduanya (14 kasus) | Lulus |
+| KU-45 | mematikan Lihat Kepemilikan unit mematikan seluruh hak Pembayaran | Lulus |
+| KU-46 | tanpa Lihat Kepemilikan unit, daftar unit tetap tampil dengan status terjual | Lulus |
+| KU-47 | data dasar navigasi (proyek, klaster, unit) selalu dapat dilihat staf | Lulus |
+| KU-48 | pemegang Tambah Kepemilikan unit dapat memilih pembeli tanpa Lihat Akun pembeli | Lulus |
+
+Pada KU-44 berkas yang dikirim berekstensi `.jpg` tetapi isinya bukan gambar. Bila hak ada, unggahan ditolak pemeriksaan isi berkas (400) sebelum dikirim ke penyimpanan, sehingga uji tidak mengunggah berkas apa pun. Bila hak tidak ada, unggahan ditolak 403.
+
+### 3.6 Pemeriksaan tampilan
+
+Selain uji otomatis, tampilan diperiksa melalui peramban di lingkungan uji. Pengawas mematikan Lihat Kepemilikan unit untuk CS pada menu Hak Akses. Saklar Pembayaran CS ikut mati dan tidak dapat dinyalakan sebelum Lihat Kepemilikan unit dinyalakan kembali. Sesudah disimpan, CS membuka Proyek A02, Blok A: daftar unit tetap memuat 21 unit dengan 16 unit berstatus terjual. Pada Unit A-21, tab Penugasan tidak tampil, sedangkan tab Timelines dan Progress & Docs tetap dapat dibuka. Tab Progress & Docs hanya menampilkan bagian progres, dan tidak ada permintaan yang ditolak 403.
 
 ## 4. Temuan selama pengujian
 
-Pengujian ini tidak menemukan cacat baru pada kode. Dua kasus sempat gagal karena kesalahan pada penulisan kasus ujinya, bukan pada sistem, dan diperbaiki sebelum pengujian akhir:
+Pengujian ini menemukan dua cacat pada sistem, dan keduanya sudah diperbaiki sebelum pengujian akhir.
 
-1. WB-F3-J4 dan WB-F3-J5 mencari teks `not in` dengan huruf kecil, padahal kueri memakai `NOT IN`.
-2. Jumlah kelas KU-34 semula ditulis 81, padahal matriks Tabel 4.7 menghasilkan 76 kelas.
+1. **Daftar unit kosong bila hak membaca pembayaran dimatikan.** Daftar unit memuat data unit dan data kepemilikan dalam satu permintaan gabungan, sehingga penolakan data kepemilikan menggagalkan seluruh muatan. Cacat ini ditemukan saat penulis mencoba menu Hak Akses dan menjadi dasar perincian matriks hak. Perbaikan berupa status terjual yang diambil dari data unit dan pemuatan setiap bagian secara terpisah. Perbaikan ini dicakup oleh KU-46 dan pemeriksaan tampilan.
+2. **Unggah berkas selalu ditolak di lingkungan uji.** Rute unggah memiliki skema isian (*body*), padahal isian multipart tidak dibaca ke dalam isian permintaan, sehingga setiap unggahan ditolak dengan pesan "must be object". Selain itu, hak unggah sebelumnya selalu memeriksa hak tulis progres, sehingga CS tidak dapat mengunggah bukti pembayaran dan foto serah terima. Skema isian dihapus dan hak unggah kini diperiksa menurut jenis unggahan. Perbaikan ini dicakup oleh KU-44 dan WB-F6.
 
-Tiga kekurangan yang ditemukan pada gladi demo (keluhan retensi oleh tim teknis, pesan akun nonaktif, dan dialog perubahan peran) sudah diperbaiki sebelum pengujian ini. Perbaikan keluhan retensi dicakup oleh KU-32 dan KU-33, sedangkan penolakan akun nonaktif dicakup oleh KU-31. Pesan pada halaman masuk dan dialog perubahan peran berada di antarmuka sehingga diperiksa melalui peramban dan skenario demo D13 dan D15.
+Beberapa kasus sempat gagal karena kesalahan pada penulisan kasus ujinya, bukan pada sistem, dan diperbaiki sebelum pengujian akhir:
+
+1. Contoh isian jadwal dan retensi memakai tanggal tanpa jam, padahal skema meminta format tanggal dan jam (ISO 8601). Validasi skema berjalan sebelum pemeriksaan hak sehingga kelas saklar mati menghasilkan 400, bukan 403.
+2. Uji mengirim ratusan permintaan dari satu alamat sehingga terkena batas laju 500 permintaan per menit untuk pembeli. Uji kini memakai alamat asal acak untuk setiap permintaan.
+
+Tiga kekurangan yang ditemukan pada gladi demo (keluhan retensi oleh tim teknis, pesan akun nonaktif, dan dialog perubahan peran) sudah diperbaiki sebelum pengujian ini. Perbaikan keluhan retensi dicakup oleh KU-32, KU-33, dan kelas foto sesudah perbaikan pada KU-34, sedangkan penolakan akun nonaktif dicakup oleh KU-31. Pesan pada halaman masuk dan dialog perubahan peran berada di antarmuka sehingga diperiksa melalui peramban dan skenario demo D13 dan D15.
