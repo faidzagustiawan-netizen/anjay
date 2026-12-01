@@ -126,3 +126,4 @@ Kolom **Hasil** diisi saat demo: S (sesuai) atau TS (tidak sesuai). Kolom **Cata
 - Salin jawaban E1–E9 dan kesimpulan ke berkas hasil evaluasi (kode jawaban E1.x) untuk dipakai sebagai bukti tahap penyerahan dan evaluasi inkremen 1 di Bab 5.
 - Catat perubahan yang benar-benar terjadi akibat evaluasi, atau nyatakan tidak ada perubahan beserta alasannya.
 - Perubahan pada pembagian hak (E1–E5) dikerjakan dan diuji ulang sebelum inkremen 2 dimulai.
+- Bila inkremen 1 diterima, lanjutkan dengan `Panduan Wawancara Inkremen 2.md` pada kunjungan yang sama.
