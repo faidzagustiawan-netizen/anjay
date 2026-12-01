@@ -105,8 +105,8 @@ Kolom **Hasil** diisi saat demo: S (sesuai) atau TS (tidak sesuai). Kolom **Cata
 1. Nyalakan Docker Desktop, lalu `.\lokal.ps1 start` di folder `Sistem`.
 2. `.\lokal.ps1 reset` agar data kembali ke salinan 12 Oktober; migrasi 0004 dan akun uji dibuat otomatis. Kredensial ada di `Sistem/.local/akun-uji.txt`.
 3. Jalankan backend (`npm run start` di `backend`) dan frontend (`npm run dev` di `frontend`), atau lewat konfigurasi `prtrack-backend` dan `prtrack-frontend`.
-4. Jalankan `npx vitest run tests/inkremen1-hak-akses.test.js` di `backend`; pastikan 33 kasus lulus sebelum berangkat.
-5. Siapkan satu unit Perusahaan A yang memiliki progres dan pembayaran, misalnya Proyek A01, Blok A, Unit A-16. Untuk D16 siapkan unit Perusahaan A yang memiliki keluhan retensi, misalnya Unit A-11.
+4. Jalankan `npx vitest run` di `backend`; pastikan seluruh 146 kasus uji *white box* dan *black box* lulus sebelum berangkat (rincian di `Pengujian/Hasil Pengujian Inkremen 1.md`).
+5. Siapkan satu unit Perusahaan A yang memiliki progres dan pembayaran, misalnya Proyek A01, Blok A, Unit A-16. Untuk D16 siapkan unit Perusahaan A yang memiliki keluhan retensi, yaitu Proyek A02, Blok A, Unit A-11 (tab Retensi).
 6. Untuk D1–D2 dan D15 siapkan surel uji (misalnya `demo.teknis@skripsi.test`) dan kata sandi yang dicatat di tempat aman. Jangan memakai data asli staf. D16 memakai akun `uji.teknis` karena akun D1 sudah dinonaktifkan pada D14.
 7. Bila demo tidak dapat memakai laptop peneliti di lokasi, siapkan rekaman layar setiap skenario sebagai cadangan.
 

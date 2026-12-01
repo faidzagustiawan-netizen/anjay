@@ -1,0 +1,150 @@
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-01 tim teknis boleh menulis progres 63ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-02 CS tidak boleh menulis progres 5ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-03 CS boleh membaca progres 9ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-04 CS boleh menulis pembayaran 11ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-05 tim teknis tidak boleh menulis pembayaran 4ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-06 tim teknis boleh membaca kepemilikan dan pembayaran 18ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-07 tim teknis tidak boleh mengubah klaster, unit, dan jadwal 10ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-08 CS boleh mengubah klaster, unit, dan jadwal 17ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-09 tim teknis tidak boleh mengubah serah terima dan retensi 10ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-10 hanya pengawas yang membuat dan menghapus proyek 17ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-11 pengawas, direksi, dan owner hanya membaca data operasional 12ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-12 log aktivitas hanya dibaca pengawas 18ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-13 akun pembeli: CS boleh, tim teknis tidak 20ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-14 regresi: akun admin lama tetap dapat menulis selama masa peralihan 12ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-15 pembeli tetap membaca progres unitnya dan tidak dapat menulis 8ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 penegakan hak akses di peladen (Tabel 4.7) > KU-16 hak efektif dikirim ke frontend sesuai peran 4ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 keluhan retensi: foto sesudah perbaikan (hasil evaluasi simulasi D16) > KU-32 tim teknis hanya boleh mengubah foto sesudah perbaikan pada keluhan 21ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-04 keluhan retensi: foto sesudah perbaikan (hasil evaluasi simulasi D16) > KU-33 CS boleh mengubah seluruh isian keluhan 5ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-17 pengawas membaca matriks dua peran operasional x enam fitur 5ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-18 peran operasional tidak dapat membuka pengaturan hak akses 7ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-19 hak membaca log dan memulihkan data tidak dapat diberikan ke peran operasional 10ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-20 hak hanya dapat diatur untuk peran operasional 4ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-21 perubahan hak langsung ditegakkan tanpa mengubah kode 29ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-03 pengaturan hak akses oleh pengawas > KU-22 tulis tanpa baca dinormalkan menjadi baca dan tulis 8ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-23 pengawas membuat akun tim teknis dan CS perorangan 230ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-24 akun tim teknis dan CS wajib terikat ke perusahaan 9ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-25 peran admin bersama tidak dapat diberikan lagi 4ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-26 hanya pengawas yang membuat akun staf 4ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-27 akun tim teknis tidak dapat dijadikan pengawas (KF-02) 9ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-28 akun pengawas tidak dapat dijadikan peran operasional (KF-02) 119ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-29 peran tim teknis dan CS dapat ditukar oleh pengawas 11ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-30 akun staf operasional tidak dihapus, hanya dinonaktifkan 6ms
+ ✓ tests/inkremen1-hak-akses.test.js > KF-01 dan KF-02 akun staf perorangan > KU-31 akun yang dinonaktifkan tidak dapat masuk 248ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'progres': diizinkan=true 47ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'progres': diizinkan=true 11ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'pembayaran': diizinkan=true 20ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'pembayaran': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'data_proyek': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'data_proyek': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'serah_terima': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'foto_perbaikan': diizinkan=true 13ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'baca' 'akun_pembeli': diizinkan=false 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'tim_teknis' 'tulis' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'progres': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'pembayaran': diizinkan=true 13ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'pembayaran': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'data_proyek': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'data_proyek': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'serah_terima': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'foto_perbaikan': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'baca' 'akun_pembeli': diizinkan=true 15ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'cs' 'tulis' 'akun_pembeli': diizinkan=true 10ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'pembayaran': diizinkan=true 13ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'pembayaran': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'data_proyek': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'data_proyek': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'serah_terima': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'foto_perbaikan': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'baca' 'akun_pembeli': diizinkan=true 9ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'super_admin' 'tulis' 'akun_pembeli': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'pembayaran': diizinkan=true 13ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'pembayaran': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'data_proyek': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'data_proyek': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'foto_perbaikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'baca' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'owner' 'tulis' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'pembayaran': diizinkan=true 12ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'pembayaran': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'data_proyek': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'data_proyek': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'serah_terima': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'foto_perbaikan': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'baca' 'akun_pembeli': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'direksi' 'tulis' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'progres': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'progres': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'pembayaran': diizinkan=true 9ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'pembayaran': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'data_proyek': diizinkan=true 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'data_proyek': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'serah_terima': diizinkan=true 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'serah_terima': diizinkan=false 3ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'baca' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'customer' 'tulis' 'akun_pembeli': diizinkan=false 2ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'progres': diizinkan=true 6ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'progres': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'pembayaran': diizinkan=true 11ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'pembayaran': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'data_proyek': diizinkan=true 9ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'data_proyek': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'serah_terima': diizinkan=true 5ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'serah_terima': diizinkan=true 4ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'foto_perbaikan': diizinkan=true 9ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'baca' 'akun_pembeli': diizinkan=true 11ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > 'admin' 'tulis' 'akun_pembeli': diizinkan=true 7ms
+ ✓ tests/inkremen1-blackbox.test.js > KU-34 equivalence partitioning peran x fitur x aksi (Tabel 4.7) > jumlah kelas sesuai matriks 0ms
+ ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan (catatan kaki 1 Tabel 4.7) > KU-35 tim teknis dan CS tidak dapat membaca unit perusahaan lain 14ms
+ ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan (catatan kaki 1 Tabel 4.7) > KU-36 tim teknis tidak dapat mengubah progres perusahaan lain 7ms
+ ✓ tests/inkremen1-blackbox.test.js > Pembatasan per perusahaan (catatan kaki 1 Tabel 4.7) > KU-37 daftar progres tim teknis hanya memuat perusahaannya 6ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-38 aplikasi pembeli tetap membaca data unitnya 27ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-39 pembeli tetap dapat mengajukan keluhan dan menanggapi serah terima 15ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-40 dasbor tetap terbuka bagi pengawas, owner, direksi, dan staf 52ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-41 daftar perusahaan tetap dapat dibaca staf 12ms
+ ✓ tests/inkremen1-blackbox.test.js > Regresi fitur lama (KNF-03) > KU-42 permintaan tanpa sesi tetap ditolak 401 3ms
+ ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J1 1-2-8: tanpa identitas peran, ditolak 403 4ms
+ ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J2 1-3-4-8: peran termasuk hak tetap (alsoRoles), diteruskan 1ms
+ ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J3 1-3-5-6-8: peran operasional memiliki hak, diteruskan 1ms
+ ✓ tests/inkremen1-whitebox.test.js > F1 authorizeFeature (V(G) = 4) > WB-F1-J4 1-3-5-7-8: peran operasional tidak memiliki hak, ditolak 403 1ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J1 1-3-12: fitur tidak dikenal, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J2 1-2-3-12: fitur dikenal, aksi tidak dikenal, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J3 1-2-4-5-12: peran lama admin, true 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J4 1-2-4-6-7-12: peran bukan operasional, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J5 1-2-4-6-8-9-10-12: aksi baca, mengikuti kolom baca 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F2 hasPermission (V(G) = 6) > WB-F2-J6 1-2-4-6-8-9-11-12: aksi tulis, mengikuti kolom tulis 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J1 1-3: tanpa pengguna, false 1ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J2 1-2-3: pengguna tanpa peran, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J3 1-2-4-6-7: pengawas, tabel tanpa company_id, tanpa saringan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J4 1-2-4-6-8: pengawas, tabel ber-company_id, kecuali perusahaan tester 1ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J5 1-2-4-5-6-8: owner, tabel ber-company_id, kecuali perusahaan tester 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J6 ...-9-10-13: pembeli tanpa id, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J7 ...-9-10-11-13: pembeli dengan id bukan UUID, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J8 ...-11-14-15: pembeli, tabel ber-user_id, saring pemilik 1ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J9 ...-14-16-17: pembeli, tabel ber-unit_id, saring unit miliknya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J10 ...-16-18-19: pembeli, tabel ber-assignment_id, saring kepemilikannya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J11 ...-18-20-21: pembeli, tabel proyek, saring proyek unitnya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J12 ...-20-22-23: pembeli, tabel klaster, saring klaster unitnya 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J13 ...-22-24-26: pembeli tanpa company_id, tanpa saringan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J14 ...-24-25-26: pembeli ber-company_id, tabel tanpa company_id, tanpa saringan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J15 ...-24-25-27: pembeli dan tabel ber-company_id, saring perusahaan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J16 1-2-4-5-9-28-29: staf, tabel tanpa company_id, tanpa saringan 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J17 ...-28-30-31: staf tanpa perusahaan, false 0ms
+ ✓ tests/inkremen1-whitebox.test.js > F3 getTenantScope (V(G) = 18) > WB-F3-J18 ...-28-30-32: staf berperusahaan, saring perusahaannya 0ms
+ Test Files  3 passed (3)
+      Tests  146 passed (146)
+   Start at  20:35:42
+   Duration  13.49s (transform 594ms, setup 0ms, collect 8.87s, tests 3.04s, environment 1ms, prepare 623ms)
