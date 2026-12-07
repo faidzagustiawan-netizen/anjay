@@ -7,7 +7,7 @@ di folder yang sama. Kode uji: Sistem/backend/tests/. -->
 
 ## 1. Ringkasan
 
-Pengujian inkremen 1 terdiri atas pengujian *white box* dan pengujian *black box* sesuai subbab 3.6.3. Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal ditentukan oleh pelari uji.
+Pengujian inkremen 1 terdiri atas pengujian *white box* dan pengujian *black box* sesuai subbab 3.6.4. Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal ditentukan oleh pelari uji.
 
 | Pengujian | Berkas uji | Kasus uji | Lulus | Gagal |
 |---|---|---|---|---|

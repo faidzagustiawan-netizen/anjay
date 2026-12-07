@@ -1,0 +1,103 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+hide circle
+hide empty members
+
+class Pengguna <<diubah>> {
+  -id : UUID
+  -companyId : UUID
+  -nama : String
+  -email : String
+  -role : PeranPengguna
+  -status : String
+}
+
+enum PeranPengguna <<diubah>> {
+  super_admin
+  owner
+  direksi
+  admin
+  tim_teknis
+  cs
+  customer
+}
+
+class Perusahaan {
+  -id : UUID
+  -nama : String
+}
+
+class HakPeran <<baru>> {
+  -role : String
+  -fitur : String
+  -lihat : Boolean
+  -tambah : Boolean
+  -ubah : Boolean
+  -hapus : Boolean
+  -updatedBy : UUID
+  -updatedAt : Timestamp
+}
+
+class Fitur <<baru>> {
+  -key : String
+  -label : String
+  -kelompok : String
+  -aksi : String[]
+  -dasar : Boolean
+  -induk : String
+}
+
+class LayananHakAkses <<baru>> {
+  +loadPermissions(fresh) : Map
+  +normalizeRolePermissions(hak) : Map
+  +normalizeFeature(fitur, hak) : Hak
+  +applyParentRule(fitur, hak, hakInduk) : Hak
+  +hasPermission(peran, fitur, aksi) : Boolean
+  +getEffectivePermissions(peran) : Map
+  +savePermissionChanges(perubahan, pelaku) : Map
+  +authorizeFeature(fitur, aksi, peranTetap) : preHandler
+  +uploadPermissionPairs(jenis, adaProgres) : Pasangan[]
+}
+
+class PengendaliHakAkses <<baru>> {
+  +getMe() : HakEfektif
+  +getMatriks() : MatriksHak
+  +putMatriks(perubahan) : MatriksHak
+}
+
+class LayananPengguna <<diubah>> {
+  +createUser(data, pelaku) : Pengguna
+  +updateUser(id, data, pelaku) : Pengguna
+  +removeUser(id, pelaku) : void
+  -assertCanManageStaff(pelaku) : void
+  -assertNotLegacyRole(peran) : void
+  -assertNoSupervisorOperationalMix(asal, tujuan) : void
+  -assertCompanyForStaff(peran, perusahaan) : void
+}
+
+class LayananLingkupPerusahaan {
+  +getTenantScope(pengguna, tabel) : Saringan
+}
+
+class RuteOperasional <<diubah>> {
+  progres, foto, jadwal, kepemilikan,
+  pembayaran, proyek, klaster, unit,
+  serah terima, retensi, keluhan, unggah
+}
+
+Pengguna "0..*" --> "0..1" Perusahaan : terikat >
+Pengguna --> PeranPengguna
+HakPeran "0..*" --> "1" Fitur : mengatur >
+HakPeran "0..*" --> "0..1" Pengguna : diubah oleh >
+LayananHakAkses ..> HakPeran : membaca dan menyimpan
+LayananHakAkses ..> Fitur
+PengendaliHakAkses ..> LayananHakAkses
+RuteOperasional ..> LayananHakAkses : authorizeFeature
+RuteOperasional ..> LayananLingkupPerusahaan
+LayananPengguna ..> Pengguna
+@enduml

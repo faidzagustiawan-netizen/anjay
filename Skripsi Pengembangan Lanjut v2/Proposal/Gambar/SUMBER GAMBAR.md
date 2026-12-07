@@ -15,6 +15,10 @@ edit berkas mentah, ekspor PNG dengan nama yang sama di folder yang sama, lalu r
 | 4.5 BPMN *to-be* pencatatan pembayaran | `BPMN/TO-BE-2-Pencatatan-Pembayaran.bpmn` | Camunda Modeler | `BPMN/TO-BE-2-Pencatatan-Pembayaran.png` |
 | 4.6 BPMN *to-be* koreksi dan penghapusan | `BPMN/TO-BE-3-Koreksi-Penghapusan.bpmn` | Camunda Modeler | `BPMN/TO-BE-3-Koreksi-Penghapusan.png` |
 | 4.7 Diagram *use case* | `UML/Gambar 4.7 Diagram use case.drawio` | draw.io Desktop | `UML/Gambar 4.7 Diagram use case.png` |
+| 5.1 Diagram kelas inkremen 1 | `UML/Gambar 5.1 Diagram kelas inkremen 1.puml` | PlantUML (`java -jar Alat/plantuml.jar -tpng`) | `UML/Gambar 5.1 Diagram kelas inkremen 1.png` |
+| 5.2 Diagram sekuens pemeriksaan hak aksi | `UML/Gambar 5.2 ....puml` | PlantUML | `UML/Gambar 5.2 Diagram sekuens pemeriksaan hak aksi.png` |
+| 5.3 Diagram sekuens pengaturan hak peran | `UML/Gambar 5.3 ....puml` | PlantUML | `UML/Gambar 5.3 Diagram sekuens pengaturan hak peran.png` |
+| 6.1 dan C.1-C.5 Graf alir *white box* inkremen 1 | `Alat/gambar_graf_alir_inkremen1.py` (kode) | Python (networkx, matplotlib) | `Graf/*.png` |
 | Simbol notasi tabel Bab 2 | `Alat/gambar_notasi.py` (kode) | Python | `Notasi/*.png` |
 
 ## Cara ekspor

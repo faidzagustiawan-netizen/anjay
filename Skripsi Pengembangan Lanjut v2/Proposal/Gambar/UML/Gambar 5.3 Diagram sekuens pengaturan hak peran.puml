@@ -1,0 +1,40 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+autonumber
+
+actor Pengawas as A
+participant "Menu Hak Akses" as UI
+participant "PengendaliHakAkses" as C
+participant "LayananHakAkses" as P
+database "Basis data" as DB
+
+A -> UI : membuka menu Hak Akses
+UI -> C : GET /role-permissions
+C -> C : authorize(super_admin)
+C -> P : loadPermissions(fresh)
+P -> DB : SELECT role_permissions
+DB --> P : 26 baris hak
+P --> C : matriks 2 peran x 13 fitur
+C --> UI : matriks, daftar fitur, fitur khusus pengawas
+A -> UI : mengubah saklar (mis. matikan Lihat Kepemilikan unit CS)
+UI -> UI : terapkan aturan ketergantungan\n(saklar Pembayaran ikut mati)
+A -> UI : simpan
+UI -> C : PUT /role-permissions {changes}
+C -> P : savePermissionChanges(changes, pelaku)
+P -> P : validatePermissionChanges
+alt peran bukan operasional atau fitur khusus pengawas
+  P --> C : AppError 400
+  C --> UI : pesan penolakan
+else perubahan sah
+  P -> P : normalizeRolePermissions\n(aturan ketergantungan)
+  P -> DB : INSERT ... ON CONFLICT DO UPDATE\n(satu transaksi)
+  P -> P : invalidatePermissionCache
+  P --> C : hak baru dan selisih
+  C -> DB : catat log aktivitas ROLE_PERMISSIONS_UPDATED
+  C --> UI : "Hak akses disimpan."
+end
+@enduml

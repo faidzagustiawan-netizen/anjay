@@ -1,6 +1,9 @@
 # BAB 4 ANALISIS KEBUTUHAN
 
 <!--
+Draf 6 Desember 2026: disesuaikan dengan siklus inkremen utuh. Pengantar merujuk 3.5 (analisis permasalahan) dan 3.6.1
+(analisis kebutuhan inkremen 1); catatan perincian Tabel 4.7 pada inkremen 1 (subbab 5.1.2.1); kebutuhan inkremen 2
+(KF-05..10, Tabel 4.9, UC05, UC06) dinyatakan sebagai kebutuhan awal. Pemindahan ke 5.2 MENUNGGU arahan dosen.
 Draf (9 November 2026, tinjauan): Tabel 4.9 dipecah per entitas (30 pasangan), hapus akun = penonaktifan; KNF-02 satu transaksi; KNF-06 minimasi isi log; masa simpan log dan berkas foto.
 Draf (9 November 2026, lanjutan): KF-03 baru pengaturan hak peran atas fitur oleh pengawas; KF lama 03-09 menjadi 04-10; Tabel 4.9 ditambah hak peran (21 pasangan); UC01 dan 4.5 disesuaikan.
 Draf (9 November 2026): Gambar 4.1-4.6 dirujuk dari teks (Panduan 3.6.3.3); rujukan 2.2.x disesuaikan dengan penomoran baru Bab 2.
@@ -21,7 +24,7 @@ Draf 2 (30 Oktober) ditulis ulang setelah kunjungan 1: dua masalah dan dua inkre
 Tidak ada sitasi baru; yang dipakai sudah ada di Bab 2-3. Sitasi tanpa nomor halaman (revisi penulisan no. 10).
 -->
 
-Bab ini menyajikan hasil analisis kebutuhan sesuai langkah pada subbab 3.5, yaitu model proses bisnis yang berjalan, analisis masalah, rancangan ulang proses, model proses usulan, peran dan matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan kebutuhan, serta pembagian inkremen. Seluruh kebutuhan tersebut menjadi dasar modul pengelolaan aktivitas pengguna. Sumber datanya adalah kode sistem, salinan basis data per 12 Oktober 2026, serta wawancara dengan pengawas PT PodoRukun pada kunjungan pertama dan wawancara lanjutan 26 Oktober 2026 (Lampiran A). Kode jawaban wawancara, misalnya A1.2, merujuk butir pada Lampiran A.
+Bab ini menyajikan hasil analisis permasalahan sesuai langkah pada subbab 3.5 dan hasil analisis kebutuhan inkremen pertama sesuai subbab 3.6.1, yaitu model proses bisnis yang berjalan, analisis masalah, rancangan ulang proses, model proses usulan, peran dan matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan kebutuhan, serta pembagian inkremen. Seluruh kebutuhan tersebut menjadi dasar modul pengelolaan aktivitas pengguna. Sumber datanya adalah kode sistem, salinan basis data per 12 Oktober 2026, serta wawancara dengan pengawas PT PodoRukun pada kunjungan pertama dan wawancara lanjutan 26 Oktober 2026 (Lampiran A). Kode jawaban wawancara, misalnya A1.2, merujuk butir pada Lampiran A.
 
 ## 4.1 Sistem dan Proses Bisnis yang Berjalan
 
@@ -196,13 +199,13 @@ Tabel 4.7 memuat matriks hak akses usulan. Lambang yang dipakai adalah B (baca),
 ² Penghapusan progres, foto, dan pembayaran bersifat sementara dan berlaku pula atas data yang dibuat staf lain maupun data lama (A7.11, A7.12).
 ³ Pengawas tidak boleh merangkap peran operasional.
 
-Tabel 4.7 menjadi pengaturan awal hak akses. Pengawas dapat mengubah hak setiap peran operasional atas fitur dan aksi melalui menu pengaturan hak akses (KF-03) sehingga pembagian tugas dapat disesuaikan tanpa mengubah kode. Matriks ini menerapkan kontrol pada subbab 2.2.3 melalui peran. Peran membatasi fitur dan aksi menurut bidang, sedangkan pembatasan data per perusahaan yang sudah ada tetap berlaku. Pemisahan tugas statis diterapkan dengan melarang pengawas merangkap peran tim teknis atau CS, serta dengan menutup kemungkinan memberikan hak membaca *log* dan memulihkan data kepada peran operasional melalui pengaturan hak akses. Dengan larangan ini, pihak yang membaca *log* dan memulihkan data tidak dapat mengubah data operasional, sedangkan staf yang mengubah data tidak dapat membaca maupun menghapus *log* yang merekam tindakannya.
+Tabel 4.7 menjadi pengaturan awal hak akses. Pada perancangan inkremen pertama, Tabel 4.7 diperinci menjadi 13 fitur dengan aksi lihat, tambah, ubah, dan hapus tanpa mengubah pembagian bidang (subbab 5.1.2.1). Pengawas dapat mengubah hak setiap peran operasional atas fitur dan aksi melalui menu pengaturan hak akses (KF-03) sehingga pembagian tugas dapat disesuaikan tanpa mengubah kode. Matriks ini menerapkan kontrol pada subbab 2.2.3 melalui peran. Peran membatasi fitur dan aksi menurut bidang, sedangkan pembatasan data per perusahaan yang sudah ada tetap berlaku. Pemisahan tugas statis diterapkan dengan melarang pengawas merangkap peran tim teknis atau CS, serta dengan menutup kemungkinan memberikan hak membaca *log* dan memulihkan data kepada peran operasional melalui pengaturan hak akses. Dengan larangan ini, pihak yang membaca *log* dan memulihkan data tidak dapat mengubah data operasional, sedangkan staf yang mengubah data tidak dapat membaca maupun menghapus *log* yang merekam tindakannya.
 
 ## 4.6 Kebutuhan Fungsional dan Nonfungsional
 
 ### 4.6.1 Kebutuhan Fungsional
 
-Kebutuhan fungsional (KF) dikelompokkan per inkremen sesuai Tabel 1.1, seperti yang ditunjukkan pada Tabel 4.8.
+Kebutuhan fungsional (KF) dikelompokkan per inkremen sesuai Tabel 1.1, seperti yang ditunjukkan pada Tabel 4.8. Kebutuhan inkremen kedua, Tabel 4.9, serta UC05 dan UC06 merupakan kebutuhan awal yang dikonfirmasi ulang pada analisis kebutuhan inkremen kedua (subbab 3.6.1).
 
 **Tabel 4.8 Kebutuhan fungsional**
 
@@ -254,7 +257,7 @@ Kebutuhan nonfungsional (KNF) dibatasi pada kebutuhan yang diuji, seperti yang d
 | KNF-02 | Aman saat galat: perubahan data dan catatan *log* aktivitasnya disimpan dalam satu transaksi basis data sehingga bila pemeriksaan hak atau pencatatan *log* aktivitas gagal, aksi dibatalkan, bukan diteruskan | Kasus uji *black box* |
 | KNF-03 | Tanpa regresi: fungsi lama tetap berjalan setelah setiap inkremen | Kasus uji *black box* fungsi lama |
 | KNF-04 | Kompatibilitas aplikasi pembeli: antarmuka pemrograman yang dibaca aplikasi pembeli tetap kompatibel dan tidak mengembalikan data terhapus | Kasus uji antarmuka pemrograman |
-| KNF-05 | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antar tabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.6.2) |
+| KNF-05 | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antar tabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.6.3) |
 | KNF-06 | Minimasi isi *log*: catatan *log* aktivitas tidak memuat kata sandi, token, atau atribut lain yang tidak diperlukan untuk menelusuri perubahan; perubahan kata sandi dicatat tanpa nilainya | Kasus uji *black box* |
 
 KNF-02 mengubah sifat *log* aktivitas yang ada. Saat ini kegagalan pencatatan *log* aktivitas diabaikan agar operasi tetap berjalan, sedangkan pada sistem usulan, operasi dan catatan *log* aktivitasnya berhasil atau gagal bersama. Perlakuan data lama ditetapkan pada Tabel 4.11.

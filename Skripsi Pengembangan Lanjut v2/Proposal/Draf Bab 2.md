@@ -1,6 +1,7 @@
 # BAB 2 LANDASAN KEPUSTAKAAN
 
 <!--
+Draf 6 Desember 2026: keadaan kasus 7 dan Tabel 2.2 baris incremental disesuaikan dengan analisis kebutuhan per inkremen.
 Draf 13, 9 November 2026: subbab baru 2.2.5 Design Science Research dan Strategi Evaluasi (dasar 3.1); subbab SDLC sampai UAT bergeser menjadi 2.2.6-2.2.14.
 Draf 12, 9 November 2026: 2.2.13 dipadatkan agar akhir bab tidak menyisakan halaman setengah kosong (R18).
 Draf 11, 8 November 2026: 2.1 diganti seluruhnya (disusun per keputusan rancangan, sumber internasional; lihat komentar 2.1).
@@ -197,7 +198,7 @@ Pemilihan model untuk penelitian ini dilakukan dengan membandingkan prasyarat se
 4. setiap tambahan harus kompatibel dengan sistem yang sedang berjalan;
 5. fitur memiliki urutan ketergantungan, misalnya *log* aktivitas membutuhkan identitas perorangan dari akun per staf;
 6. Panduan Skripsi Filkom mensyaratkan proses sesuai model SDLC dengan jumlah iterasi yang disesuaikan dengan kasus;
-7. analisis kebutuhan seluruh fitur harus selesai lebih dahulu.
+7. masalah dan arah solusi seluruh fitur perlu dianalisis lebih dahulu, sedangkan kebutuhan rinci setiap fitur dapat ditetapkan bertahap setelah fitur sebelumnya dievaluasi.
 
 Prasyarat keenam model yang dibandingkan beserta kesesuaiannya dengan keadaan kasus ditunjukkan pada Tabel 2.2.
 
@@ -210,9 +211,9 @@ Prasyarat keenam model yang dibandingkan beserta kesesuaiannya dengan keadaan ka
 | RAD | Empat unsur, yaitu dukungan manajemen, tim khusus (tim SWAT, *skilled with advanced tools*), metodologi, dan perangkat; paling sesuai untuk sistem besar (McLeod dan Schell, 2007) | Satu pengembang tanpa tim khusus; pengguna terbatas | Kurang sesuai |
 | *Spiral* | Analisis risiko yang menggerakkan setiap putaran, untuk banyak pemangku kepentingan (Boehm, 2001 disitasi dalam Pressman, 2010) | Skala dan risiko tidak menuntut analisis risiko formal per putaran | Kurang sesuai |
 | *Scrum*/*Extreme Programming* (XP) | *Product backlog*, *sprint* dalam kotak waktu, pertemuan harian, dan pemrograman berpasangan (Pressman, 2010) | Tanpa tim dan pemilik produk | Kurang sesuai |
-| ***Incremental*** | Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya; sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010) | Sesuai dengan satu pengembang bertenggat tetap, integrasi dan pengujian per inkremen, urutan inkremen yang mengikuti ketergantungan fitur, analisis kebutuhan di awal dengan perubahan yang diserap antar inkremen, serta jumlah inkremen yang disesuaikan dengan kasus | **Dipilih** |
+| ***Incremental*** | Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya; sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010) | Sesuai dengan satu pengembang bertenggat tetap, integrasi dan pengujian per inkremen, urutan inkremen yang mengikuti ketergantungan fitur, analisis permasalahan di awal dengan kebutuhan rinci yang dianalisis pada setiap inkremen, serta jumlah inkremen yang disesuaikan dengan kasus | **Dipilih** |
 
-Tabel 2.2 menunjukkan bahwa *waterfall* adalah pembanding terdekat karena kebutuhan sebagian besar sudah jelas dan divalidasi di awal. Alasan utama memilih *incremental* adalah pengembangan yang dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010) membuat model ini sangat berguna. Setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Alasan kedua adalah evaluasi produk inti. Inkremen pertama, yaitu akun per staf dan peran, menjadi dasar inkremen berikutnya sehingga evaluasinya oleh pengguna masih dapat mengubah rencana inkremen sesudahnya (Pressman, 2010). Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan Aprilisa dan Aulia (2024) memakai model *prototyping* karena kebutuhan pengguna perlu dipahami melalui evaluasi prototipe berulang, keadaan yang berbeda dari kasus ini karena kebutuhan sudah relatif jelas (Tabel 2.2).
+Tabel 2.2 menunjukkan bahwa *waterfall* adalah pembanding terdekat karena kebutuhan sebagian besar sudah jelas sejak awal. Alasan utama memilih *incremental* adalah pengembangan yang dikerjakan satu orang dengan tenggat tetap, keadaan yang menurut Pressman (2010) membuat model ini sangat berguna. Setiap inkremen diselesaikan, diintegrasikan, dan diuji sebelum inkremen berikutnya dimulai sehingga bila waktu habis, inkremen yang sudah selesai tetap utuh dan teruji. Alasan kedua adalah evaluasi produk inti. Inkremen pertama, yaitu akun per staf dan peran, menjadi dasar inkremen berikutnya sehingga evaluasinya oleh pengguna masih dapat mengubah rencana inkremen sesudahnya (Pressman, 2010). Model *incremental* juga sudah dipakai pada penelitian pemantauan penjualan dan konstruksi perumahan oleh Suharso dan Rahman (2026), sedangkan Aprilisa dan Aulia (2024) memakai model *prototyping* karena kebutuhan pengguna perlu dipahami melalui evaluasi prototipe berulang, keadaan yang berbeda dari kasus ini karena kebutuhan sudah relatif jelas (Tabel 2.2).
 
 ### 2.2.7 Model *Incremental*
 
@@ -389,7 +390,7 @@ Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melih
 1. *Equivalence partitioning* membagi masukan ke dalam kelas sah dan tidak sah, misalnya kondisi boolean yang menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010). Fedianto, Aditiawan dan Al Haromainy (2024) menemukan masukan kosong yang tidak ditangani dengan teknik ini.
 2. *Boundary value analysis* memilih nilai di tepi kelas karena kesalahan lebih sering terjadi di batas masukan (Pressman, 2010).
 
-Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji, seperti pada Ayu, et al. (2024). Penelitian ini menjalankan seluruh kasus uji melalui pelari uji (subbab 3.6.3).
+Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji, seperti pada Ayu, et al. (2024). Penelitian ini menjalankan seluruh kasus uji melalui pelari uji (subbab 3.6.4).
 
 ### 2.2.14 *User Acceptance Testing* (UAT)
 

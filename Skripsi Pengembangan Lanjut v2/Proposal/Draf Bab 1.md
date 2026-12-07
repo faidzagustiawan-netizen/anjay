@@ -1,6 +1,7 @@
 # BAB 1 PENDAHULUAN
 
 <!--
+Draf 12, 6 Desember 2026: sistematika Bab 4 dan Bab 5 disesuaikan dengan siklus inkremen utuh (cek R18 saat dirakit).
 Draf 11, 9 November 2026: sistematika pembahasan dipadatkan agar akhir bab tidak menyisakan halaman setengah kosong (R18).
 Draf 10, 8 November 2026: penugasan staf per proyek dikeluarkan dari lingkup (keputusan penulis); pembatasan
 hanya pada pemakaian fitur per bidang melalui peran. Paragraf masalah pertama, definisi operasional, Tabel 1.1,
@@ -95,7 +96,7 @@ Naskah skripsi ini disusun dalam tujuh bab sebagai berikut.
 1. Bab 1 Pendahuluan memuat latar belakang penelitian, yaitu akun admin yang dipakai bersama serta perubahan dan penghapusan data yang tidak tertelusur dan tidak dapat dipulihkan pada PodoRukun Track. Bab ini juga memuat rumusan masalah, tujuan, manfaat, batasan masalah sebagai ruang lingkup penelitian, dan sistematika pembahasan.
 2. Bab 2 Landasan Kepustakaan memuat penelitian terdahulu beserta celah yang belum dikerjakan dan landasan teori yang menjadi acuan analisis, perancangan, dan pengujian, yaitu profil perusahaan dan PodoRukun Track, pengembangan lanjut sistem informasi, RBAC, *log* aktivitas, *design science research* dan strategi evaluasi, SDLC dan model *incremental*, *interview-based discovery* dan analisis tematik, BPMN, *Heuristic Process Redesign*, UML, serta pengujian *white box*, *black box*, dan uji terima.
 3. Bab 3 Metodologi Penelitian menjelaskan tipe dan strategi penelitian, tahapan dan pelaksanaan setiap tahap penelitian, serta jadwal penelitian.
-4. Bab 4 Analisis Kebutuhan menyajikan model proses bisnis *as-is*, analisis permasalahan, proses bisnis usulan, matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan *use case*, serta pembagian kebutuhan ke dalam dua inkremen. Hasil analisis permasalahan menjawab rumusan masalah pertama.
-5. Bab 5 Perancangan dan Implementasi menyajikan rancangan dan hasil implementasi setiap inkremen. Inkremen pertama mencakup akun per staf dan matriks hak akses, sedangkan inkremen kedua mencakup *log* aktivitas dan penghapusan yang dapat dipulihkan. Rancangan memuat *class diagram*, *sequence diagram*, dan skema data, sedangkan hasil implementasi memuat fitur yang terpasang di lingkungan uji dan bukti bahwa data lama tetap terbaca. Hasil bab ini menjawab rumusan masalah kedua.
+4. Bab 4 Analisis Kebutuhan menyajikan model proses bisnis *as-is*, analisis permasalahan, proses bisnis usulan, matriks hak akses, kebutuhan, pemodelan *use case*, dan pembagian inkremen. Hasil analisis permasalahan menjawab rumusan masalah pertama.
+5. Bab 5 Perancangan dan Implementasi menyajikan analisis kebutuhan, rancangan, implementasi, dan evaluasi setiap inkremen. Rancangan memuat *class diagram*, *sequence diagram*, dan skema data, sedangkan hasil implementasi memuat fitur yang terpasang di lingkungan uji dan bukti bahwa data lama tetap terbaca. Hasil bab ini menjawab rumusan masalah kedua.
 6. Bab 6 Pengujian dan Analisis Perbandingan menyajikan hasil pengujian *white box* dan *black box* setiap inkremen, termasuk pengujian ulang fungsi lama, hasil uji terima oleh staf setiap peran, dan hasil perbandingan sistem sebelum dan sesudah pengembangan pada empat ukuran, yaitu keterlacakan tindakan ke orang, penolakan aksi di luar hak, cakupan *log* aktivitas, dan pemulihan penghapusan. Ketiga hasil tersebut menjawab rumusan masalah ketiga.
 7. Bab 7 Penutup memuat kesimpulan atas ketiga rumusan masalah serta saran.

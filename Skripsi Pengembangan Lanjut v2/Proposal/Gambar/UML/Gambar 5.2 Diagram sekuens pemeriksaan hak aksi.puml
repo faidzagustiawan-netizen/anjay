@@ -1,0 +1,39 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Staf\n(tim teknis/CS)" as S
+participant "Panel admin" as UI
+participant "Rute operasional" as R
+participant "LayananHakAkses" as P
+participant "LayananLingkup\nPerusahaan" as T
+database "Basis data" as DB
+
+S -> UI : menjalankan aksi (mis. hapus pembayaran)
+UI -> R : permintaan HTTP + token
+R -> R : authenticate (token sah)
+R -> P : authorizeFeature(fitur, aksi)
+P -> P : hasPermission(peran, fitur, aksi)
+alt cache kosong atau kedaluwarsa
+  P -> DB : SELECT role_permissions
+  DB --> P : baris hak peran
+  P -> P : normalizeRolePermissions
+end
+alt peran tidak berhak
+  P --> R : 403 FORBIDDEN_PERMISSION
+  R --> UI : pesan "Peran Anda tidak memiliki hak ..."
+  UI --> S : aksi ditolak
+else peran berhak
+  P --> R : diteruskan
+  R -> T : getTenantScope(pengguna, tabel)
+  T --> R : saringan company_id
+  R -> DB : operasi data dalam lingkup perusahaan
+  DB --> R : hasil
+  R --> UI : 200/201
+  UI --> S : data tersimpan
+end
+@enduml
