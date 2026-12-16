@@ -6,9 +6,15 @@ Draf 1, 5 Desember 2026. Ditulis sesudah konstruksi dan pengujian inkremen 1 sel
 kerjakan inkremen dulu, baru tulis). Sumber: Analisis/Rancangan Matriks Hak Akses Rinci.md, kode cabang
 skripsi-v2 (Sistem/backend 1f337f0, Sistem/frontend 108236f), Pengujian/Hasil Pengujian Inkremen 1.md,
 Bimbingan/Bahan Bimbingan - Urutan Kerja dan Hasil Inkremen 1.md.
-Belum dapat ditulis: 5.1.5 Evaluasi Inkremen (menunggu kunjungan pengawas), 5.2 Inkremen 2 (menunggu
-komunikasi inkremen 2).
-Penanda: [MENUNGGU EVALUASI], [GAMBAR TANGKAPAN LAYAR], [VERIFIKASI KNF-05], [SESUAIKAN BAB 4].
+Draf 3, 16 Desember 2026: 5.1.5 ditulis dari lembar evaluasi 15 Desember (Kunjungan Perusahaan/Bahan Demo
+Inkremen 1.docx): D1-D16 sesuai, diterima tanpa perubahan, masukan E1/E6 menjadi saran Bab 7.
+Belum dapat ditulis: 5.2 Inkremen 2 (bahan analisis kebutuhan: Kunjungan Perusahaan/Hasil Wawancara Inkremen 2.md).
+Penanda inkremen 1 sudah tertutup (16 Des): Gambar 5.4-5.6 dari Gambar/Layar, KNF-05 terverifikasi 16 Des (Pengujian/Pembandingan Migrasi Inkremen 1.txt, Tabel 5.4).
+Kode sumber: format Template Skripsi Filkom v3.0 subbab Kode Sumber (tabel dua kolom, judul "Algoritme n: ...",
+Courier New 9). Ditulis sebagai **Algoritme n: judul** lalu blok ``` dengan {baris=n} = nomor baris asli. Diambil dari
+cabang skripsi-v2 (backend 1f337f0, frontend 108236f); periksa ulang nomor baris bila kode berubah. Empat aspek konstruksi
+Panduan FILKOM hlm. 157: data (Algoritme 2), antarmuka (3), arsitektur (4, 5), perilaku (1, 6). Template menganjurkan
+kode sesedikit mungkin; tambah hanya bila diminta dosen.
 Gambar UML: Gambar/UML/*.puml (PlantUML, java -jar Alat/plantuml.jar -tpng).
 -->
 
@@ -25,12 +31,9 @@ Lingkup inkremen pertama ditetapkan sebagai berikut.
 1. Peran `admin` dipecah menjadi peran tim teknis dan CS, dan setiap staf memakai akun sendiri (KF-01).
 2. Pengawas tidak dapat merangkap peran operasional (KF-02).
 3. Pengawas dapat mengatur hak setiap peran operasional melalui menu Hak Akses tanpa mengubah kode (KF-03).
-4. Setiap aksi diperiksa di sisi peladen berdasarkan hak yang berlaku (KF-04).
+4. Setiap aksi staf diperiksa berdasarkan hak yang berlaku, dan aksi di luar hak perannya ditolak (KF-04).
 
 *Log* aktivitas dengan nilai lama dan nilai baru serta pemulihan data terhapus tidak termasuk lingkup ini dan dikerjakan pada inkremen kedua. Pada inkremen pertama, pencatatan *log* aktivitas yang sudah ada tetap berjalan seperti sistem lama.
-
-<!-- [SESUAIKAN BAB 4] Bila arahan dosen atas pertanyaan 2 bahan bimbingan inkremen 1 diterima, KF-05..10
-dipindah dari Bab 4 ke 5.2.1 dan paragraf ini merujuk subbab baru tersebut. -->
 
 ### 5.1.2 Perancangan
 
@@ -44,7 +47,7 @@ Oleh karena itu, matriks diperinci tanpa mengubah pembagian bidang pada Tabel 4.
 2. Setiap fitur memiliki sampai empat aksi, yaitu lihat, tambah, ubah, dan hapus. Aksi yang tidak berlaku pada suatu fitur tidak ditampilkan.
 3. Proyek, klaster, unit, dan status unit terjual merupakan data dasar navigasi yang selalu dapat dilihat staf.
 4. Mematikan hak lihat suatu fitur hanya menyembunyikan bagian layar fitur tersebut.
-5. Setiap saklar ditegakkan di sisi peladen.
+5. Setiap sakelar ditegakkan di sisi peladen.
 6. Hak membaca *log* aktivitas, memulihkan data, mengelola akun staf, membuat dan menghapus proyek, serta mengatur hak akses hanya dimiliki pengawas dan tidak dapat diberikan kepada peran operasional.
 
 Daftar fitur dan pengaturan awal hasil perincian ditunjukkan pada Tabel 5.1. Pengaturan awal diturunkan dari Tabel 4.7 dan keterangan pengawas.
@@ -61,15 +64,15 @@ Daftar fitur dan pengaturan awal hasil perincian ditunjukkan pada Tabel 5.1. Pen
 | Data proyek | Data proyek | U | – | U | A7.6 |
 | Data proyek | Klaster | T, U, H | – | T, U, H | A7.6 |
 | Data proyek | Unit | T, U, H | – | T, U, H | A7.6 |
-| Purna jual | Serah terima | L, T, U, H | L | L, T, U, H | A7.7 |
-| Purna jual | Retensi | L, T, U, H | L | L, T, U, H | A7.7 |
-| Purna jual | Keluhan retensi | L, T, U, H | L | L, T, U, H | A7.7 |
-| Purna jual | Foto sesudah perbaikan | T, H | T, H | – | A7.7 |
+| Purnajual | Serah terima | L, T, U, H | L | L, T, U, H | A7.7 |
+| Purnajual | Retensi | L, T, U, H | L | L, T, U, H | A7.7 |
+| Purnajual | Keluhan retensi | L, T, U, H | L | L, T, U, H | A7.7 |
+| Purnajual | Foto sesudah perbaikan | T, H | T, H | – | A7.7 |
 | Akun | Akun pembeli | L, T, U, H | – | L, T, U, H | A5.7 |
 
 Keterangan: L lihat, T tambah, U ubah, H hapus, – tidak ada hak.
 
-Tabel 5.1 memuat 13 fitur dengan 45 saklar untuk setiap peran operasional. Satu-satunya perbedaan dengan Tabel 4.7 adalah foto sesudah perbaikan, yang kini hanya ditambahkan tim teknis sesuai keterangan A7.7. Pengawas, direksi, owner, dan pembeli memiliki hak tetap yang tidak diatur melalui menu Hak Akses. Pengawas, direksi, dan owner melihat seluruh data operasional tanpa mengubahnya, sedangkan pengawas juga mengelola akun pembeli. Pembeli melihat data unit miliknya, mengajukan keluhan, dan menanggapi serah terima.
+Tabel 5.1 memuat 13 fitur dengan 45 sakelar untuk setiap peran operasional. Satu-satunya perbedaan dengan Tabel 4.7 adalah foto sesudah perbaikan, yang kini hanya ditambahkan tim teknis sesuai keterangan A7.7. Pengawas, direksi, *owner*, dan pembeli memiliki hak tetap yang tidak diatur melalui menu Hak Akses. Pengawas, direksi, dan *owner* melihat seluruh data operasional tanpa mengubahnya, sedangkan pengawas juga mengelola akun pembeli. Pembeli melihat data unit miliknya, mengajukan keluhan, dan menanggapi serah terima.
 
 Sebagian fitur bergantung pada data fitur lain, misalnya pembayaran melekat pada kepemilikan unit. Karena itu, sistem menerapkan aturan ketergantungan berikut secara otomatis.
 
@@ -147,30 +150,161 @@ Pengelolaan akun staf memakai menu Pengguna yang sudah ada, dengan aturan baru p
 
 KF-02 diwujudkan dengan menolak perpindahan akun dari peran pengawas ke peran operasional dan sebaliknya. Satu akun hanya memegang satu peran sehingga rangkap peran hanya dapat terjadi melalui perpindahan tersebut. Dengan penolakan ini, akun yang pernah mengubah data operasional tidak dapat menjadi akun pembaca *log* aktivitas. Perpindahan antara tim teknis dan CS tetap diizinkan karena keduanya merupakan peran operasional.
 
-<!-- [GAMBAR TANGKAPAN LAYAR] Gambar 5.4 Menu Pengguna saat pengawas membuat akun tim teknis (D1) dan
-pesan penolakan rangkap peran (D4/D5). Ambil dari rekaman demo. -->
+Penolakan tersebut diterapkan pada fungsi `assertNoSupervisorOperationalMix` yang ditunjukkan pada Algoritme 1. Fungsi ini dipanggil setiap kali pengawas mengubah peran suatu akun. Perubahan ditolak bila peran asal dan peran tujuan melintasi batas antara peran pengawas dan peran operasional, termasuk peran `admin` lama.
+
+**Algoritme 1: Penolakan rangkap peran pengawas dan peran operasional**
+
+```js {baris=64}
+  const assertNoSupervisorOperationalMix = (fromRole, toRole) => {
+    if (!fromRole || !toRole || fromRole === toRole) return;
+    const crosses =
+      (fromRole === SUPERVISOR_ROLE && OPERATIONAL_OR_LEGACY.includes(toRole)) ||
+      (OPERATIONAL_OR_LEGACY.includes(fromRole) && toRole === SUPERVISOR_ROLE);
+    if (crosses) {
+      throw new AppError(
+        'Peran pengawas tidak dapat dirangkap dengan peran operasional (tim teknis atau CS) pada akun yang sama.',
+        400
+      );
+    }
+  };
+```
+
+Tampilan pembuatan akun staf ditunjukkan pada Gambar 5.4. Pilihan peran tidak lagi memuat peran `admin` lama, dan isian perusahaan muncul ketika peran tim teknis, CS, atau direksi dipilih.
+
+**Gambar 5.4 Menu Pengguna saat pengawas membuat akun tim teknis**
+
+![Menu Pengguna saat pengawas membuat akun tim teknis](Gambar/Layar/Gambar 5.4 Menu Pengguna saat membuat akun tim teknis.png){lebar=12cm}
 
 #### 5.1.3.3 Menu Hak Akses dan Penegakan Hak
 
-Menu Hak Akses hanya muncul bagi pengawas. Menu ini menampilkan 13 fitur dalam lima kelompok dengan saklar lihat, tambah, ubah, dan hapus untuk tim teknis dan CS. Saklar fitur anak dinonaktifkan bila hak lihat fitur induknya mati, dan aturan ketergantungan ditampilkan sebagai keterangan di bawah tabel. Fitur khusus pengawas ditampilkan terpisah tanpa saklar.
+Hak setiap peran disimpan pada tabel `role_permissions` yang dibuat oleh migrasi `0005_role_permissions_rinci.sql`, seperti ditunjukkan pada Algoritme 2. Setiap baris tabel memuat satu pasangan peran dan fitur beserta nilai keempat aksinya. Batasan `CHECK` membatasi peran pada tim teknis dan CS serta membatasi fitur pada 13 fitur Tabel 5.1. Pengaturan awal Tabel 5.1 diisi sesudah tabel dibuat dengan `ON CONFLICT DO NOTHING` sehingga pengaturan yang sudah diubah pengawas tidak tertimpa saat migrasi dijalankan ulang.
 
-<!-- [GAMBAR TANGKAPAN LAYAR] Gambar 5.5 Menu Hak Akses dengan pengaturan awal (Tabel 5.1). -->
+**Algoritme 2: Tabel hak peran**
 
-Penegakan hak di peladen dipasang pada setiap rute operasional. Sebagai contoh, rute progres memasang `authorizeFeature('progres', 'hapus')` pada penghapusan progres, sedangkan pembacaan progres memasang `authorizeFeature('progres', 'lihat', 'super_admin', 'owner', 'direksi', 'customer')` sehingga peran berhak tetap tidak bergantung pada tabel hak. Bila hak tidak ada, peladen membalas kode 403 dengan pesan yang menyebut aksi dan fitur yang ditolak, misalnya "Peran Anda tidak memiliki hak menghapus progres pembangunan."
+```sql {baris=35}
+CREATE TABLE IF NOT EXISTS public.role_permissions (
+    role        varchar(50) NOT NULL,
+    fitur       varchar(50) NOT NULL,
+    lihat       boolean     NOT NULL DEFAULT false,
+    tambah      boolean     NOT NULL DEFAULT false,
+    ubah        boolean     NOT NULL DEFAULT false,
+    hapus       boolean     NOT NULL DEFAULT false,
+    updated_by  uuid REFERENCES public.users(id) ON DELETE SET NULL,
+    updated_at  timestamp   NOT NULL DEFAULT now(),
+    CONSTRAINT role_permissions_pkey PRIMARY KEY (role, fitur),
+    CONSTRAINT role_permissions_role_check
+        CHECK (role IN ('tim_teknis', 'cs')),
+    CONSTRAINT role_permissions_fitur_check
+        CHECK (fitur IN ('progres', 'foto_progres', 'jadwal', 'kepemilikan', 'pembayaran',
+                         'data_proyek', 'klaster', 'unit',
+                         'serah_terima', 'retensi', 'keluhan', 'foto_perbaikan',
+                         'akun_pembeli'))
+);
+```
+
+Menu Hak Akses hanya muncul bagi pengawas. Menu ini menampilkan 13 fitur dalam lima kelompok dengan sakelar lihat, tambah, ubah, dan hapus untuk tim teknis dan CS. Sakelar fitur anak dinonaktifkan bila hak lihat fitur induknya mati, dan aturan ketergantungan ditampilkan sebagai keterangan di bawah tabel. Fitur khusus pengawas ditampilkan terpisah tanpa sakelar.
+
+Penguncian sakelar fitur anak ditunjukkan pada Algoritme 3. Untuk setiap sel, tampilan memeriksa apakah fitur memiliki fitur induk dan apakah hak lihat fitur induk tersebut sedang mati. Bila keduanya terpenuhi, sakelar dinonaktifkan dan diberi keterangan agar pengawas menyalakan hak lihat fitur induk lebih dahulu. Aturan yang sama diterapkan kembali di peladen saat perubahan disimpan sehingga penguncian di tampilan bukan satu-satunya pengaman.
+
+**Algoritme 3: Sakelar hak yang terkunci oleh fitur induk**
+
+```jsx {baris=133}
+    const induk = f.induk ? featureByKey[f.induk] : null;
+    const lockedByParent = induk && !draft[r.key][induk.key].lihat;
+    return (
+      <td key={key} className={cls}>
+        <input
+          type="checkbox"
+          aria-label={`${r.label} ${ACTION_LABELS[aksi]} ${f.label}`}
+          title={lockedByParent ? `Nyalakan Lihat ${induk.label} lebih dahulu` : undefined}
+          className="w-4 h-4 accent-indigo-600 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+          checked={value}
+          disabled={lockedByParent}
+          onChange={() => toggle(r.key, f.key, aksi)}
+        />
+      </td>
+    );
+```
+
+Menu Hak Akses menampilkan 13 fitur Tabel 5.1 dalam bentuk tabel centang untuk tim teknis dan CS, seperti ditunjukkan pada Gambar 5.5. Fitur yang bergantung pada fitur lain diberi keterangan di bawah namanya, dan aksi yang tidak berlaku bagi suatu fitur ditandai garis.
+
+**Gambar 5.5 Menu Hak Akses dengan pengaturan awal**
+
+![Menu Hak Akses dengan pengaturan awal](Gambar/Layar/Gambar 5.5 Menu Hak Akses dengan pengaturan awal.png){lebar=14cm}
+
+Penegakan hak di peladen memakai fungsi `authorizeFeature` pada Algoritme 4. Fungsi ini menerima nama fitur, aksi, dan daftar peran berhak tetap, lalu menghasilkan fungsi *preHandler* yang dijalankan sebelum pengendali rute. Permintaan diteruskan bila peran pengguna termasuk peran berhak tetap atau bila fungsi `hasPermission` menyatakan bahwa peran operasional tersebut memiliki hak atas fitur dan aksi yang diminta. Bila hak tidak ada, peladen membalas kode 403 dengan pesan yang menyebut aksi dan fitur yang ditolak, misalnya "Peran Anda tidak memiliki hak menghapus progres pembangunan."
+
+**Algoritme 4: Fungsi authorizeFeature**
+
+```js {baris=199}
+export function authorizeFeature(fitur, aksi, ...alsoRoles) {
+  assertKnown(fitur, aksi);
+
+  return async (request, reply) => {
+    const role = request.user?.role;
+    if (!role) return forbidden(reply, 'Forbidden: Insufficient privileges');
+    if (alsoRoles.includes(role)) return;
+    if (await hasPermission(role, fitur, aksi)) return;
+    return forbidden(reply, forbiddenMessage(fitur, aksi));
+  };
+}
+```
+
+Fungsi tersebut dipasang pada setiap rute operasional. Algoritme 5 menunjukkan pemasangannya pada rute progres. Penghapusan progres memakai `authorizeFeature('progres', 'hapus')` sehingga hanya peran yang diberi hak hapus progres yang dapat menghapus. Pembacaan progres menyertakan `super_admin`, `owner`, `direksi`, dan `customer` sebagai peran berhak tetap sehingga hak baca peran tersebut tidak bergantung pada tabel hak.
+
+**Algoritme 5: Pemasangan authorizeFeature pada rute progres**
+
+```js {baris=10}
+  const readRoles = authorizeFeature('progres', 'lihat', 'super_admin', 'owner', 'direksi', 'customer');
+  const addRoles = authorizeFeature('progres', 'tambah');
+  const editRoles = authorizeFeature('progres', 'ubah');
+  const deleteRoles = authorizeFeature('progres', 'hapus');
+```
 
 Unggah berkas memerlukan perlakuan khusus karena satu titik akhir unggah dipakai untuk bukti pembayaran, foto progres, foto dan dokumen serah terima, foto unit, logo proyek, dan foto keluhan. Pada sistem lama, seluruh unggahan hanya memeriksa peran. Pada implementasi ini, hak unggah diperiksa menurut jenis unggahan, misalnya bukti pembayaran memerlukan hak tambah atau ubah pembayaran, sedangkan foto yang melekat pada progres memerlukan hak tambah foto dokumentasi progres. Pemeriksaan dilakukan sebelum isi berkas dibaca.
 
+Pasangan hak untuk setiap jenis unggahan ditentukan oleh fungsi `uploadPermissionPairs` pada Algoritme 6. Unggahan diizinkan bila peran memiliki salah satu pasangan fitur dan aksi yang dikembalikan fungsi tersebut. Unggahan yang menyertakan nomor progres selalu memerlukan hak tambah foto dokumentasi progres, apa pun jenis unggahannya.
+
+**Algoritme 6: Pasangan hak menurut jenis unggahan**
+
+```js {baris=237}
+export const uploadPermissionPairs = (jenis, hasProgressId) => {
+  if (hasProgressId) return [['foto_progres', 'tambah']];
+  switch (jenis) {
+    case 'foto': return [['pembayaran', 'tambah'], ['pembayaran', 'ubah']];
+    case 'handover':
+    case 'dokumen': return [['serah_terima', 'tambah'], ['serah_terima', 'ubah']];
+    case 'unit': return [['unit', 'tambah'], ['unit', 'ubah']];
+    case 'logo': return [['data_proyek', 'ubah']];
+    case 'retention': return [['keluhan', 'tambah'], ['keluhan', 'ubah'], ['foto_perbaikan', 'tambah']];
+    default: return [['foto_progres', 'tambah']];
+  }
+};
+```
+
 Tampilan menyesuaikan hak efektif yang dikirim peladen. Tombol tambah, ubah, dan hapus tidak tampil pada fitur yang tidak menjadi hak peran, tetapi datanya tetap dapat dibaca bila hak lihat ada. Penyesuaian tampilan hanya memudahkan pengguna, sedangkan penentu boleh tidaknya aksi tetap pemeriksaan di peladen. Setiap bagian layar dimuat dengan permintaan terpisah, dan status terjual serta status serah terima diambil dari data unit. Dengan demikian, mematikan hak lihat kepemilikan unit hanya menyembunyikan nama pembeli dan pembayaran, sedangkan daftar unit tetap lengkap.
 
-<!-- [GAMBAR TANGKAPAN LAYAR] Gambar 5.6 Detail unit dilihat CS: tombol progres tidak tampil, tombol pembayaran tampil. -->
+Gambar 5.6 menunjukkan detail unit yang dibuka oleh CS dengan pengaturan awal. Bagian progres pembangunan hanya dapat dilihat, sedangkan bagian pembayaran memiliki tombol ubah, hapus, dan catat transaksi.
+
+**Gambar 5.6 Detail unit dilihat CS**
+
+![Detail unit dilihat CS](Gambar/Layar/Gambar 5.6 Detail unit dilihat CS.png){lebar=14cm}
 
 #### 5.1.3.4 Kompatibilitas dengan Data dan Fungsi Lama
 
 Kompatibilitas dijaga dengan tiga cara. Pertama, migrasi hanya menambah nilai peran dan tabel baru tanpa mengubah, memindahkan, atau menghapus baris data operasional. Kedua, peran `admin` lama tetap memegang seluruh hak selama masa peralihan sehingga akun lama tetap dapat dipakai sampai akun perorangan dibuat dan akun lama dinonaktifkan sesuai Tabel 4.11. Ketiga, hak peran yang dibaca aplikasi pembeli tidak diubah, sehingga aplikasi pembeli tetap membaca data unitnya, mengajukan keluhan, dan menanggapi serah terima. Ketiga hal ini diuji sebagai regresi pada subbab 6.1.3.
 
-<!-- [VERIFIKASI KNF-05] Jalankan pembandingan jumlah baris, relasi, dan total pembayaran per kepemilikan
-antara podorukuntrack_20261012 dan podorukuntrack_dev sesudah migrasi 0004-0005 (abaikan 3 akun uji),
-lalu isi kalimat: "Pembandingan sebelum dan sesudah migrasi menunjukkan jumlah baris ... sama." -->
+Kompatibilitas data diperiksa dengan membandingkan basis data salinan per 12 Oktober 2026 dengan salinan yang sama sesudah migrasi `0004_role_permissions.sql` dan `0005_role_permissions_rinci.sql` dijalankan. Pembandingan mencakup jumlah dan isi seluruh baris pada 18 tabel, baris yang kehilangan induk pada 28 relasi antartabel, serta total pembayaran setiap kepemilikan unit. Hasilnya ditunjukkan pada Tabel 5.4.
+
+**Tabel 5.4 Pembandingan basis data sebelum dan sesudah migrasi inkremen 1**
+
+| Aspek | Sebelum migrasi | Sesudah migrasi | Hasil |
+|---|---|---|---|
+| Jumlah baris pada 18 tabel | 13.478 | 13.478 | Sama, isi setiap baris tidak berubah |
+| Baris tanpa induk pada 28 relasi antartabel | 0 | 0 | Sama, seluruh relasi tetap ada |
+| Kepemilikan unit dengan total pembayaran sama | 309 | 309 | Sama pada seluruh kepemilikan |
+
+Satu-satunya perbedaan adalah tabel baru `role_permissions` yang berisi hak peran operasional. Dengan demikian, migrasi inkremen pertama memenuhi KNF-05.
 
 Pembuatan 12 akun perorangan dan penonaktifan lima akun `admin` bersama pada Tabel 4.11 baris 1 tidak dilakukan di lingkungan uji karena nama dan surel staf perusahaan belum diperoleh. Di lingkungan uji, peran tim teknis dan CS diwakili akun uji, dan langkah penonaktifan akun lama didemokan kepada pengawas pada tahap evaluasi inkremen.
 
@@ -180,18 +314,36 @@ Selama inkremen pertama terjadi satu perubahan rancangan, yaitu perincian matrik
 
 ### 5.1.5 Evaluasi Inkremen
 
-<!-- [MENUNGGU EVALUASI] Diisi sesudah kunjungan pengawas. Isi yang direncanakan:
-1. Tanggal, tempat atau media (luring/daring), peserta.
-2. Hasil 16 skenario demo D1-D16 (S/TS) dalam satu tabel ringkas; rincian di lampiran.
-3. Jawaban E1-E9 (ringkas) dan kesimpulan pengawas: diterima / diterima dengan perubahan / belum diterima.
-4. Perubahan yang benar-benar terjadi sesudah evaluasi, atau pernyataan tidak ada perubahan beserta
-   alasannya (Daftar Perubahan Berikutnya butir 13), dikelompokkan menurut tabel perlakuan hasil evaluasi.
-5. Masukan di luar lingkup yang dicatat sebagai bahan komunikasi inkremen 2.
-6. Pernyataan inkremen 1 selesai menurut tiga kriteria (S semua, uji lulus, diterima). -->
-
 Evaluasi inkremen pertama dilakukan dengan memperagakan 16 skenario demo di lingkungan uji kepada pengawas. Pengawas menilai setiap skenario sebagai sesuai atau tidak sesuai, menjawab sembilan pertanyaan evaluasi tentang pembagian hak, kemudahan menu Hak Akses, dan jumlah akun yang dibutuhkan, lalu memberikan kesimpulan penerimaan. Inkremen pertama dinyatakan selesai bila seluruh skenario dinilai sesuai, seluruh kasus uji lulus, dan pengawas menerima hasilnya.
 
-[MENUNGGU EVALUASI]
+Evaluasi dilaksanakan secara luring di kantor perusahaan pada 15 Desember 2026. Lingkungan uji memakai salinan data 12 Oktober 2026 yang nama, surel, dan nomor teleponnya sudah disamarkan sehingga sistem yang sedang dipakai perusahaan tidak berubah. Skenario demo disusun dari KF-01 sampai KF-04 dan mencakup pengelolaan akun staf, menu setiap peran, pengaturan hak melalui menu Hak Akses, larangan rangkap peran, serta penonaktifan akun. Hasil penilaian pengawas ditunjukkan pada Tabel 5.5.
+
+**Tabel 5.5 Hasil skenario demo inkremen 1**
+
+| Kode | Kebutuhan | Skenario | Hasil |
+|---|---|---|---|
+| D1 | KF-01 | Pengawas membuat akun tim teknis untuk Perusahaan A | Sesuai |
+| D2 | KF-01 | Pengawas membuat akun CS untuk Perusahaan A | Sesuai |
+| D3 | KF-01 | Pengawas membuat akun tim teknis tanpa memilih perusahaan, lalu sistem menolaknya | Sesuai |
+| D4 | KF-04 | Tim teknis hanya melihat menu Dashboard dan Proyek | Sesuai |
+| D5 | KF-04 | Tim teknis dapat mengubah dan menghapus progres, tetapi hanya dapat melihat pembayaran | Sesuai |
+| D6 | KF-04 | Tim teknis melihat penugasan, jadwal, dan serah terima tanpa tombol tambah, ubah, atau hapus | Sesuai |
+| D7 | KF-04 | CS melihat menu Dashboard, Proyek, dan Pengguna untuk akun pembeli | Sesuai |
+| D8 | KF-04 | CS mencatat transaksi beserta bukti pembayaran, tetapi hanya dapat melihat progres | Sesuai |
+| D9 | KF-03 | Pengawas memberikan hak hapus progres kepada CS melalui menu Hak Akses | Sesuai |
+| D10 | KF-03, KF-04 | CS mendapat tombol hapus progres tanpa tombol tambah dan ubah | Sesuai |
+| D11 | KF-03, KF-04 | Pengawas mematikan hak lihat pembayaran bagi tim teknis, lalu daftar unit tetap lengkap dan bagian pembayaran tidak tampil | Sesuai |
+| D12 | KF-03 | Hak membaca *log*, memulihkan data, mengelola akun staf, dan membuat proyek tidak dapat diberikan kepada tim teknis atau CS | Sesuai |
+| D13 | KF-02 | Pengawas mengubah akun tim teknis menjadi pengawas, lalu sistem menolaknya | Sesuai |
+| D14 | KF-01 | Pengawas menonaktifkan akun tim teknis tanpa tersedia tombol hapus | Sesuai |
+| D15 | KF-01 | Akun yang dinonaktifkan ditolak saat masuk | Sesuai |
+| D16 | KF-04 | Tim teknis hanya dapat mengubah foto sesudah perbaikan pada keluhan retensi | Sesuai |
+
+Seluruh 16 skenario dinilai sesuai oleh pengawas. Pada pertanyaan evaluasi, pengawas menilai pembagian hak sudah sesuai dengan tugas tim teknis dan CS. Data bidang lain cukup dapat dilihat tanpa dapat diubah, dan pembagian isian keluhan retensi antara tim teknis dan CS dinilai tepat. Pembatasan penghapusan proyek pada pengawas serta penutupan *log* aktivitas dan daftar pengguna bagi direksi dan *owner* juga dinilai sesuai. Setiap perusahaan membutuhkan empat akun perorangan, yaitu satu akun CS dan tiga akun tim teknis, sehingga ketiga perusahaan membutuhkan 12 akun. Perusahaan menyetujui penonaktifan akun admin bersama setelah akun perorangan dibuat dan tidak menyampaikan kebutuhan lain terkait akun dan hak akses.
+
+Pengawas menyampaikan satu masukan tentang menu Hak Akses. Empat pilihan hak pada setiap fitur mudah dipahami, tetapi jumlah barisnya terlalu banyak sehingga menu terasa rumit. Pengawas juga menyarankan agar menu tersebut memberi contoh dampak bila suatu hak diubah. Masukan ini tidak mengubah pembagian hak dan tidak menunjukkan ketidaksesuaian sistem dengan kebutuhan sehingga dicatat sebagai saran pengembangan pada Bab 7.
+
+Pengawas menyimpulkan bahwa hasil inkremen pertama diterima tanpa perubahan. Oleh karena itu, tidak ada perubahan sistem sesudah evaluasi. Dengan seluruh skenario dinilai sesuai, seluruh 509 kasus uji lulus (subbab 6.1), dan hasilnya diterima pengawas, inkremen pertama dinyatakan selesai. Pada hari yang sama, penelitian berlanjut ke analisis kebutuhan inkremen kedua melalui wawancara dengan pengawas (subbab 5.2.1).
 
 ## 5.2 Inkremen 2: *Log* Aktivitas dan Pemulihan Data
 
@@ -201,3 +353,9 @@ dan hapus sementara, class diagram, sequence diagram ubah data + catat log dalam
 sequence diagram pemulihan, perubahan skema), implementasi, perubahan rancangan, evaluasi inkremen. -->
 
 [MENUNGGU KOMUNIKASI INKREMEN 2]
+
+<!-- [KODE PROGRAM] Rencana kode sumber 5.2.3 (nomor menyambung, Algoritme 7 dan seterusnya):
+- migrasi tabel log aktivitas dan kolom hapus sementara (data);
+- ubah data dan catat log dalam satu transaksi (arsitektur, KNF-02);
+- pemulihan data terhapus (perilaku);
+- halaman log aktivitas dengan penyaring (antarmuka). -->

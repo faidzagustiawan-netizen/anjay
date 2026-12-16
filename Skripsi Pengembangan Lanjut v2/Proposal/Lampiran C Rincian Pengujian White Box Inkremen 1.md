@@ -2,10 +2,25 @@
 
 <!-- Draf 1, 5 Desember 2026. Disalin dari Pengujian/Hasil Pengujian Inkremen 1.md bagian 2.2-2.6.
 Graf alir dari Alat/gambar_graf_alir_inkremen1.py. Nomor baris merujuk kode cabang skripsi-v2 (1f337f0). -->
+<!-- Kode sumber: format Template Skripsi Filkom v3.0 (tabel "Algoritme C.n: ..."), nomor baris asli.
+F3 getTenantScope (111 baris, kode sistem lama milik perusahaan) sengaja tidak dimuat; F6 = Algoritme 6 di Bab 5. -->
 
-Lampiran ini memuat simpul, graf alir, dan kasus uji jalur dasar fungsi F2 sampai F6 pada Tabel 6.2. Simpul predikat pada graf alir diarsir abu-abu. Uraian F1 disajikan pada subbab 6.1.2.
+Lampiran ini memuat simpul, graf alir, dan kasus uji jalur dasar fungsi F2 sampai F6 pada Tabel 6.2. Simpul predikat pada graf alir diarsir abu-abu. Uraian F1 disajikan pada subbab 6.1.2. Kode fungsi F2, F4, dan F5 ditunjukkan pada Algoritme C.1 sampai Algoritme C.3, sedangkan kode F6 ditunjukkan pada Algoritme 6 di subbab 5.1.3.3. Kode F3 tidak dimuat karena fungsi tersebut merupakan bagian sistem lama milik perusahaan, sedangkan pernyataan pada setiap simpulnya dimuat pada Tabel C.3. Kolom Baris pada tabel simpul merujuk nomor baris pada algoritme yang bersangkutan.
 
 ## C.1 F2 `hasPermission`
+
+Kode fungsi `hasPermission` ditunjukkan pada Algoritme C.1.
+
+**Algoritme C.1: Fungsi hasPermission**
+
+```js {baris=172}
+export const hasPermission = async (role, fitur, aksi) => {
+  if (!FEATURE_BY_KEY[fitur] || !ACTIONS.includes(aksi)) return false;
+  if (role === LEGACY_ROLE) return true;
+  if (!OPERATIONAL_ROLES.includes(role)) return false;
+  return (await loadPermissions())[role][fitur][aksi];
+};
+```
 
 **Tabel C.1 Simpul graf alir `hasPermission`**
 
@@ -23,7 +38,7 @@ Lampiran ini memuat simpul, graf alir, dan kasus uji jalur dasar fungsi F2 sampa
 
 **Gambar C.1 Graf alir `hasPermission`**
 
-![Graf alir hasPermission](Gambar/Graf/Gambar C.1 Graf alir hasPermission.png){lebar=6cm}
+![Graf alir hasPermission](Gambar/Graf/Gambar C.1 Graf alir hasPermission.png){lebar=4.4cm}
 
 **Tabel C.2 Kasus uji jalur dasar `hasPermission`**
 
@@ -76,7 +91,7 @@ Lampiran ini memuat simpul, graf alir, dan kasus uji jalur dasar fungsi F2 sampa
 
 **Gambar C.2 Graf alir `getTenantScope`**
 
-![Graf alir getTenantScope](Gambar/Graf/Gambar C.2 Graf alir getTenantScope.png){lebar=6cm}
+![Graf alir getTenantScope](Gambar/Graf/Gambar C.2 Graf alir getTenantScope.png){lebar=10.3cm}
 
 Setiap jalur berakhir di simpul 32. Awalan "…" pada kolom jalur mengikuti jalur sebelumnya sampai simpul yang disebut pertama.
 
@@ -107,6 +122,19 @@ Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memi
 
 ## C.3 F4 `normalizeFeature`
 
+Kode fungsi `normalizeFeature` ditunjukkan pada Algoritme C.2.
+
+**Algoritme C.2: Fungsi normalizeFeature**
+
+```js {baris=101}
+export const normalizeFeature = (f, src = {}) => {
+  const p = Object.fromEntries(ACTIONS.map((a) => [a, f.aksi.includes(a) && src[a] === true]));
+  if (WRITE_ACTIONS.some((a) => p[a])) p.lihat = true;
+  if (f.dasar) p.lihat = true;
+  return p;
+};
+```
+
 **Tabel C.5 Simpul graf alir `normalizeFeature`**
 
 | Simpul | Baris | Pernyataan |
@@ -120,7 +148,7 @@ Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memi
 
 **Gambar C.3 Graf alir `normalizeFeature`**
 
-![Graf alir normalizeFeature](Gambar/Graf/Gambar C.3 Graf alir normalizeFeature.png){lebar=6cm}
+![Graf alir normalizeFeature](Gambar/Graf/Gambar C.3 Graf alir normalizeFeature.png){lebar=3.2cm}
 
 **Tabel C.6 Kasus uji jalur dasar `normalizeFeature`**
 
@@ -131,6 +159,21 @@ Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memi
 | WB-F4-J3 | 1-2-4-5-6 | klaster tanpa isian | lihat menyala (data dasar) | Lulus |
 
 ## C.4 F5 `applyParentRule`
+
+Kode fungsi `applyParentRule` ditunjukkan pada Algoritme C.3.
+
+**Algoritme C.3: Fungsi applyParentRule**
+
+```js {baris=109}
+export const applyParentRule = (f, p, parent) => {
+  if (!parent) return p;
+  const q = { ...p };
+  if (f.key === 'foto_perbaikan') q.lihat = parent.lihat;
+  if (!parent.lihat) q.lihat = false;
+  if (!q.lihat) Object.assign(q, { tambah: false, ubah: false, hapus: false });
+  return q;
+};
+```
 
 **Tabel C.7 Simpul graf alir `applyParentRule`**
 
@@ -149,7 +192,7 @@ Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memi
 
 **Gambar C.4 Graf alir `applyParentRule`**
 
-![Graf alir applyParentRule](Gambar/Graf/Gambar C.4 Graf alir applyParentRule.png){lebar=6cm}
+![Graf alir applyParentRule](Gambar/Graf/Gambar C.4 Graf alir applyParentRule.png){lebar=4.6cm}
 
 **Tabel C.8 Kasus uji jalur dasar `applyParentRule`**
 
@@ -162,6 +205,8 @@ Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memi
 | WB-F5-J5 | 1-3-5-7-8-9-10 | keluhan, lihat mati, retensi dilihat | seluruh hak mati | Lulus |
 
 ## C.5 F6 `uploadPermissionPairs`
+
+Kode fungsi `uploadPermissionPairs` ditunjukkan pada Algoritme 6 di subbab 5.1.3.3.
 
 **Tabel C.9 Simpul graf alir `uploadPermissionPairs`**
 
@@ -185,7 +230,7 @@ Jalur J13, J14, dan J16 menghasilkan "tanpa saringan" karena tabelnya tidak memi
 
 **Gambar C.5 Graf alir `uploadPermissionPairs`**
 
-![Graf alir uploadPermissionPairs](Gambar/Graf/Gambar C.5 Graf alir uploadPermissionPairs.png){lebar=6cm}
+![Graf alir uploadPermissionPairs](Gambar/Graf/Gambar C.5 Graf alir uploadPermissionPairs.png){lebar=5.1cm}
 
 **Tabel C.10 Kasus uji jalur dasar `uploadPermissionPairs`**
 

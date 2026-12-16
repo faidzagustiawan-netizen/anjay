@@ -1,0 +1,61 @@
+Pembandingan snapshot podorukuntrack_20261012 dan salinannya sesudah migrasi inkremen 1 (KNF-05).
+Dijalankan 2026-12-16 19:55 dengan: python Alat/bandingkan_migrasi.py 0004 0005
+
+Migrasi 0004_role_permissions.sql diterapkan pada salinan.
+Migrasi 0005_role_permissions_rinci.sql diterapkan pada salinan.
+
+== Jumlah baris dan isi per tabel (tabel snapshot) ==
+audit_logs                          1001 ->    1001  isi sama
+banners                                3 ->       3  isi sama
+clusters                              65 ->      65  isi sama
+companies                              4 ->       4  isi sama
+documentation                       2324 ->    2324  isi sama
+handovers                             26 ->      26  isi sama
+payment_history                     1488 ->    1488  isi sama
+progress                             410 ->     410  isi sama
+projects                              18 ->      18  isi sama
+property_assignments                 309 ->     309  isi sama
+refresh_tokens                      5727 ->    5727  isi sama
+retention_complaints                  60 ->      60  isi sama
+retentions                            17 ->      17  isi sama
+timelines                            494 ->     494  isi sama
+units                                520 ->     520  isi sama
+user_devices                         218 ->     218  isi sama
+users                                619 ->     619  isi sama
+whatsapp_logs                        175 ->     175  isi sama
+Tabel snapshot: 18, total baris 13478, tabel berbeda: 0
+Tabel baru dari migrasi: role_permissions
+
+== Relasi (baris yatim per foreign key) ==
+audit_logs_actor_id_fkey                                   0 -> 0
+clusters_project_id_fkey                                   0 -> 0
+documentation_created_by_fkey                              0 -> 0
+documentation_progress_id_fkey                             0 -> 0
+documentation_unit_id_fkey                                 0 -> 0
+handovers_company_id_fkey                                  0 -> 0
+handovers_unit_id_fkey                                     0 -> 0
+payment_history_assignment_id_fkey                         0 -> 0
+payment_history_created_by_fkey                            0 -> 0
+progress_created_by_fkey                                   0 -> 0
+progress_unit_id_fkey                                      0 -> 0
+projects_company_id_fkey                                   0 -> 0
+projects_created_by_fkey                                   0 -> 0
+property_assignments_created_by_fkey                       0 -> 0
+property_assignments_unit_id_fkey                          0 -> 0
+property_assignments_user_id_fkey                          0 -> 0
+refresh_tokens_user_id_fkey                                0 -> 0
+retention_complaints_retention_id_fkey                     0 -> 0
+retentions_company_id_fkey                                 0 -> 0
+retentions_unit_id_fkey                                    0 -> 0
+timelines_company_id_fkey                                  0 -> 0
+timelines_project_id_fkey                                  0 -> 0
+timelines_unit_id_fkey                                     0 -> 0
+units_cluster_id_fkey                                      0 -> 0
+user_devices_user_id_fkey                                  0 -> 0
+users_company_id_fkey                                      0 -> 0
+whatsapp_logs_company_id_fkey                              0 -> 0
+whatsapp_logs_user_id_fkey                                 0 -> 0
+FK snapshot: 28, FK tetap ada: 28, baris yatim sebelum 0, sesudah 0
+
+== Total pembayaran per kepemilikan ==
+Kepemilikan: 309 -> 309, total_dibayar dan jumlah pembayaran sama: 309 dari 309

@@ -38,7 +38,7 @@ Bab ini menguraikan cara penelitian dilaksanakan, mulai dari identifikasi masala
 
 Penelitian dilaksanakan dalam dua belas tahap yang urutannya ditunjukkan pada Gambar 3.1. Empat tahap pertama, yaitu identifikasi masalah, studi literatur, pengumpulan data, dan analisis permasalahan, dikerjakan satu kali karena menghasilkan kondisi dan faktor penyebab yang menjadi dasar kedua inkremen. Lima tahap di dalam bingkai putus-putus, yaitu analisis kebutuhan, perancangan, implementasi, pengujian, dan evaluasi inkremen, diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.7 dan pembagian inkremen pada Tabel 1.1. Dengan demikian, kebutuhan setiap inkremen dianalisis di dalam siklus inkremen tersebut, dan inkremen berikutnya baru dimulai setelah inkremen sebelumnya dievaluasi. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji terima, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.2 sampai 3.9.
 
-Urutan tersebut mengikuti aktivitas *design science research* pada subbab 2.2.5 dengan titik awal berupa masalah (Peffers, et al., 2007). Identifikasi masalah, pengumpulan data, dan analisis permasalahan sejalan dengan identifikasi masalah, sedangkan analisis kebutuhan setiap inkremen sejalan dengan penetapan tujuan solusi. Pengembangan inkremen sejalan dengan perancangan, pengembangan, dan demonstrasi, sedangkan uji terima dan analisis perbandingan sejalan dengan evaluasi. Aktivitas komunikasi diwujudkan dalam naskah skripsi ini. Pengujian setiap inkremen merupakan evaluasi formatif, sedangkan uji terima dan analisis perbandingan merupakan evaluasi sumatif (Venable, Pries-Heje dan Baskerville, 2016). Seluruh evaluasi dilakukan di lingkungan uji sehingga bersifat artifisial, tetapi uji terima melibatkan staf yang memakai sistem sehari-hari.
+Urutan tersebut mengikuti aktivitas *design science research* pada subbab 2.2.5 dengan titik awal berupa masalah (Peffers, et al., 2007). Identifikasi masalah, pengumpulan data, dan analisis permasalahan sejalan dengan identifikasi masalah, sedangkan analisis kebutuhan setiap inkremen sejalan dengan penetapan tujuan solusi. Pengembangan inkremen sejalan dengan perancangan, pengembangan, dan demonstrasi, sedangkan uji terima dan analisis perbandingan sejalan dengan evaluasi. Aktivitas komunikasi diwujudkan dalam naskah skripsi ini. Sesuai pembagian evaluasi pada subbab 2.2.5, pengujian setiap inkremen berperan sebagai evaluasi formatif, sedangkan uji terima dan analisis perbandingan berperan sebagai evaluasi sumatif (Venable, Pries-Heje dan Baskerville, 2016). Seluruh evaluasi dilakukan di lingkungan uji sehingga bersifat artifisial, tetapi uji terima melibatkan staf yang memakai sistem sehari-hari.
 
 **Gambar 3.1 Alur penelitian**
 
@@ -48,8 +48,8 @@ Urutan tersebut mengikuti aktivitas *design science research* pada subbab 2.2.5 
 
 Masalah diidentifikasi dengan menelaah sistem yang sedang dipakai perusahaan melalui dua kegiatan berikut.
 
-1. Penelaahan basis data. Salinan basis data per 12 Oktober 2026 ditelusuri dengan skrip untuk mengukur pemakaian akun, cakupan catatan *log* aktivitas, perubahan progres, dan penghapusan data. Hasilnya disajikan sebagai angka agregat tanpa data pribadi pada Lampiran B.
-2. Penelaahan dokumen dan kode sistem. Dokumen skema basis data (DatabaseSchema.md), spesifikasi API (APISpecification.md), dan arsitektur sistem (SystemArchitecture.md) ditelaah untuk memahami struktur data, antarmuka layanan, serta pengendalian akses dan pencatatan *log* aktivitas. Isinya dicocokkan dengan kode sumber dan salinan basis data untuk memastikan kondisi implementasi serta menentukan bagian sistem yang perlu diubah untuk fitur baru.
+1. Penelaahan basis data dilakukan dengan menelusuri salinan basis data per 12 Oktober 2026 menggunakan skrip untuk mengukur pemakaian akun, cakupan catatan *log* aktivitas, perubahan progres, dan penghapusan data. Hasilnya disajikan sebagai angka agregat tanpa data pribadi pada Lampiran B.
+2. Penelaahan dokumen dan kode sistem dilakukan atas dokumen skema basis data (DatabaseSchema.md), spesifikasi antarmuka pemrograman aplikasi (*application programming interface*, API; APISpecification.md), dan arsitektur sistem (SystemArchitecture.md) untuk memahami struktur data, antarmuka layanan, serta pengendalian akses dan pencatatan *log* aktivitas. Isinya dicocokkan dengan kode sumber dan salinan basis data untuk memastikan kondisi implementasi serta menentukan bagian sistem yang perlu diubah untuk fitur baru.
 
 Setiap temuan dibedakan menjadi fakta, yaitu yang langsung terbaca dari data atau kode, dan indikasi, yaitu pola yang mengarah pada kesalahan tetapi belum membuktikannya. Keluaran tahap ini berupa temuan awal masalah dan daftar bagian sistem berjalan yang perlu diubah.
 
@@ -97,7 +97,7 @@ Model *to-be* dibahas bersama pengawas dalam wawancara luring lanjutan. Pembahas
 
 ## 3.6 Pengembangan Inkremen
 
-Pengembangan modul pengelolaan aktivitas pengguna dibagi menjadi dua inkremen sesuai Tabel 1.1. Inkremen pertama mengerjakan akun per staf dan matriks hak akses. Inkremen kedua mengerjakan *log* aktivitas dengan nilai lama dan nilai baru, riwayat progres, penghapusan yang dapat dipulihkan, dan tampilan catatan *log* aktivitas bagi pengawas. Setiap inkremen menjalankan lima tahap yang diuraikan pada subbab 3.6.1 sampai 3.6.5. Kelima tahap tersebut mewujudkan aktivitas model *incremental*, yaitu komunikasi dan perencanaan pada analisis kebutuhan, pemodelan pada analisis kebutuhan dan perancangan, konstruksi pada implementasi dan pengujian, serta penyerahan pada evaluasi inkremen. Hasil perancangan dan implementasi kedua inkremen menjawab rumusan masalah kedua.
+Pengembangan modul pengelolaan aktivitas pengguna dibagi menjadi dua inkremen sesuai Tabel 1.1. Inkremen pertama mengerjakan akun per staf dan matriks hak akses. Inkremen kedua mengerjakan *log* aktivitas dengan nilai lama dan nilai baru, penghapusan yang dapat dipulihkan, dan tampilan catatan *log* aktivitas bagi pengawas. Setiap inkremen menjalankan lima tahap yang diuraikan pada subbab 3.6.1 sampai 3.6.5. Kelima tahap tersebut mewujudkan aktivitas model *incremental*, yaitu komunikasi dan perencanaan pada analisis kebutuhan, pemodelan pada analisis kebutuhan dan perancangan, konstruksi pada implementasi dan pengujian, serta penyerahan pada evaluasi inkremen. Hasil perancangan dan implementasi kedua inkremen menjawab rumusan masalah kedua.
 
 ### 3.6.1 Analisis Kebutuhan
 
@@ -131,7 +131,7 @@ Implementasi dan pengujian dikerjakan pada satu komputer pengembang dengan peran
 | Basis data | PostgreSQL 18.4 |
 | Panel admin | React 19.2.6, Vite 8.0.16 |
 | Pengujian | Vitest 3.2.6 |
-| Pemodelan | Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5) |
+| Pemodelan | Camunda Modeler (BPMN 2.0), PlantUML (UML 2.5), draw.io |
 | Pengelolaan kode | Git 2.52.0 |
 
 Versi perangkat lunak pada Tabel 3.2 mengikuti versi yang dipakai sistem saat penelitian dimulai dan dicocokkan ulang ketika implementasi inkremen pertama dilaksanakan. Keluaran tahap ini berupa kode yang terpasang di lingkungan uji.
@@ -199,7 +199,7 @@ Analisis perbandingan melengkapi jawaban rumusan masalah ketiga. Skenario dengan
 | Ukuran | Unit pengamatan | Rumus | Bukti | Kriteria lulus |
 |---|---|---|---|---|
 | Keterlacakan tindakan ke orang | Setiap aksi tulis, hapus, dan pulihkan dalam skenario | Persamaan 3.1 | Catatan *log* aktivitas | 100% |
-| Penolakan aksi di luar hak | Kombinasi peran dan aksi yang dilarang matriks hak akses | Persamaan 3.2 | Respons sistem, catatan *log* aktivitas | 100% |
+| Penolakan aksi di luar hak | Kombinasi peran dan aksi yang dilarang matriks hak akses | Persamaan 3.2 | Respons sistem | 100% |
 | Cakupan *log* aktivitas | Pasangan entitas dan operasi yang ditetapkan pada Bab 4 | Persamaan 3.3 | Catatan *log* aktivitas | 100% |
 | Pemulihan penghapusan | Setiap penghapusan dalam skenario yang masih dalam masa simpan | Persamaan 3.4 | Data sebelum dan sesudah pemulihan | 100% |
 

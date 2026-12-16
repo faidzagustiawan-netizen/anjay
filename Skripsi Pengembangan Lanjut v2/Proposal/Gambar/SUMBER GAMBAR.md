@@ -18,7 +18,9 @@ edit berkas mentah, ekspor PNG dengan nama yang sama di folder yang sama, lalu r
 | 5.1 Diagram kelas inkremen 1 | `UML/Gambar 5.1 Diagram kelas inkremen 1.puml` | PlantUML (`java -jar Alat/plantuml.jar -tpng`) | `UML/Gambar 5.1 Diagram kelas inkremen 1.png` |
 | 5.2 Diagram sekuens pemeriksaan hak aksi | `UML/Gambar 5.2 ....puml` | PlantUML | `UML/Gambar 5.2 Diagram sekuens pemeriksaan hak aksi.png` |
 | 5.3 Diagram sekuens pengaturan hak peran | `UML/Gambar 5.3 ....puml` | PlantUML | `UML/Gambar 5.3 Diagram sekuens pengaturan hak peran.png` |
-| 6.1 dan C.1-C.5 Graf alir *white box* inkremen 1 | `Alat/gambar_graf_alir_inkremen1.py` (kode) | Python (networkx, matplotlib) | `Graf/*.png` |
+| 6.1 dan C.1-C.5 Graf alir *white box* inkremen 1 | `Graf/*.drawio` (dibangkitkan awal oleh `Alat/buat_graf_alir_drawio.py`, dapat diedit bebas) | draw.io Desktop | `Graf/*.png` |
+| 5.4-5.6 Tangkapan layar panel admin inkremen 1 | Panel admin lokal (`podorukuntrack_dev` teranonimkan), akun uji pengawas dan CS, Playwright 1366 px skala 2. Gambar 5.5 dipotong ke tabel hak | Tangkapan layar | `Layar/*.png` |
+| 6.2 dan D.1-D.3 Graf alir *white box* inkremen 2 | `Graf/*.drawio` (dibangkitkan awal oleh `Alat/buat_graf_alir_inkremen2.py`) | draw.io Desktop | `Graf/*.png` |
 | Simbol notasi tabel Bab 2 | `Alat/gambar_notasi.py` (kode) | Python | `Notasi/*.png` |
 
 ## Cara ekspor

@@ -51,7 +51,7 @@ Berdasarkan kedua masalah, penelitian ini melakukan pengembangan lanjut modul pe
 | Masalah | Fitur | Inkremen | Kriteria uji | Ukuran perbandingan |
 |---|---|---|---|---|
 | Akun admin dipakai bersama sehingga pembagian tugas tidak tercermin dan tindakan tidak tertelusur ke orang | Akun per staf dan matriks hak akses | 1 | Setiap peran hanya menjalankan aksi sesuai matriks; aksi di luar bidang peran ditolak | Keterlacakan tindakan ke orang; penolakan aksi di luar hak |
-| Perubahan dan penghapusan data tidak tertelusur dan tidak dapat dipulihkan | *Log* aktivitas dengan nilai lama dan nilai baru untuk entitas dan operasi yang ditetapkan pada analisis kebutuhan, termasuk riwayat progres; penghapusan yang dapat dipulihkan; *log* aktivitas hanya dapat dibaca pengawas | 2 | Setiap pasangan entitas dan operasi menghasilkan catatan *log* aktivitas yang lengkap; catatan *log* aktivitas tidak dapat diubah atau dihapus pengguna; data terhapus dapat dipulihkan selama masa simpan | Cakupan *log* aktivitas; pemulihan penghapusan |
+| Perubahan dan penghapusan data tidak tertelusur dan tidak dapat dipulihkan | *Log* aktivitas dengan nilai lama dan nilai baru untuk entitas dan operasi yang ditetapkan pada analisis kebutuhan; penghapusan yang dapat dipulihkan; *log* aktivitas hanya dapat dibaca pengawas | 2 | Setiap pasangan entitas dan operasi menghasilkan catatan *log* aktivitas yang lengkap; catatan *log* aktivitas tidak dapat diubah atau dihapus pengguna; data terhapus dapat dipulihkan selama masa simpan | Cakupan *log* aktivitas; pemulihan penghapusan |
 
 Tabel 1.1 menunjukkan bahwa setiap masalah diselesaikan oleh satu inkremen. Inkremen pertama dikerjakan lebih dahulu karena *log* aktivitas pada inkremen kedua membutuhkan identitas perorangan dari akun per staf. Ukuran perbandingan pada kolom terakhir dipakai untuk menilai efektivitas pengelolaan aktivitas pengguna sebelum dan sesudah pengembangan.
 
@@ -80,11 +80,13 @@ Penelitian ini diharapkan memberikan manfaat sebagai berikut.
 
 ## 1.5 Batasan Masalah
 
+Batasan masalah pada penelitian ini adalah sebagai berikut.
+
 1. Penelitian dilakukan pada Sistem Informasi Progres Konstruksi PT PodoRukun yang dipakai tiga anak perusahaan. Data kebutuhan diperoleh dari pengawas, sedangkan staf tim teknis dan CS dilibatkan pada uji terima.
 2. Pengembangan dan pengujian dilakukan di lingkungan uji dengan salinan basis data yang dianonimkan. Penerapan pada sistem produksi berada di luar lingkup penelitian.
 3. Pengembangan hanya mencakup panel admin berbasis *website* dan layanan *backend*-nya. Aplikasi bergerak pembeli tidak diubah.
 4. Pembatasan hak diterapkan pada fitur yang dapat dipakai peran tim teknis, CS, dan pengawas, bukan pada proyek. Hak peran direksi, *owner*, dan pembeli tidak diubah.
-5. *Log* aktivitas hanya mencakup entitas dan operasi yang ditetapkan pada analisis kebutuhan. Pemulihan hanya berlaku bagi progres, foto dokumentasi, dan pembayaran yang dihapus dalam masa simpan. Data sebelum pengembangan tidak direkonstruksi.
+5. *Log* aktivitas hanya mencakup entitas dan operasi yang ditetapkan pada analisis kebutuhan. Pemulihan hanya berlaku bagi data yang ditetapkan pada analisis kebutuhan dan dihapus dalam masa simpan. Data sebelum pengembangan tidak direkonstruksi.
 6. Pengujian *white box* dibatasi pada fungsi pemeriksaan hak akses, pencatatan *log* aktivitas, dan pemulihan data. Pengujian kinerja dan uji penetrasi tidak dilakukan.
 7. Efektivitas diukur pada skenario yang diuji, bukan pada efisiensi operasional perusahaan.
 8. Undang-Undang Nomor 27 Tahun 2022 hanya dirujuk untuk pencatatan dan penghapusan data pribadi pembeli, bukan untuk menilai kepatuhan perusahaan secara menyeluruh.

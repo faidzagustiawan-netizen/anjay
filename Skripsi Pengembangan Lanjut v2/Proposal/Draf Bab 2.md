@@ -190,15 +190,15 @@ Venable, Pries-Heje dan Baskerville (2016) membedakan evaluasi pada DSR menurut 
 
 Siklus hidup pengembangan sistem (*system development life cycle*, SDLC) adalah metodologi yang dipakai untuk mengembangkan, memelihara, dan mengganti sistem informasi (McLeod dan Schell, 2007). Pressman (2010) menyusun kerangka proses umum perangkat lunak dari lima aktivitas, yaitu komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan (*deployment*). Setiap model proses mengatur urutan dan pengulangan kelima aktivitas tersebut secara berbeda. Model yang dipakai perlu dipilih sesuai keadaan proyek. Hal ini sejalan dengan survei terhadap 69 praktisi di Eropa yang menemukan bahwa hampir semua perusahaan memakai perpaduan beberapa pendekatan pengembangan sesuai proyek masing-masing (Kuhrmann, et al., 2019).
 
-Pemilihan model untuk penelitian ini dilakukan dengan membandingkan prasyarat setiap model menurut sumbernya dengan keadaan kasus. Keadaan kasus yang menentukan adalah sebagai berikut:
+Pemilihan model untuk penelitian ini dilakukan dengan membandingkan prasyarat setiap model menurut sumbernya dengan keadaan kasus. Keadaan kasus yang menentukan adalah sebagai berikut.
 
-1. kebutuhan sebagian besar sudah jelas dari temuan basis data dan wawancara, tetapi masih dapat berubah setelah tinjauan pengawas atau masukan pembimbing;
-2. pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen pertama, dan pada akhir pengembangan, ditambah satu wawancara lanjutan atas rancangan usulan;
-3. pengembangan dikerjakan satu orang dengan tenggat yang tetap;
-4. setiap tambahan harus kompatibel dengan sistem yang sedang berjalan;
-5. fitur memiliki urutan ketergantungan, misalnya *log* aktivitas membutuhkan identitas perorangan dari akun per staf;
-6. Panduan Skripsi Filkom mensyaratkan proses sesuai model SDLC dengan jumlah iterasi yang disesuaikan dengan kasus;
-7. masalah dan arah solusi seluruh fitur perlu dianalisis lebih dahulu, sedangkan kebutuhan rinci setiap fitur dapat ditetapkan bertahap setelah fitur sebelumnya dievaluasi.
+1. Kebutuhan sebagian besar sudah jelas dari temuan basis data dan wawancara, tetapi masih dapat berubah setelah tinjauan pengawas atau masukan pembimbing.
+2. Pengguna hanya dapat ditemui tiga kali, yaitu pada awal, setelah inkremen pertama, dan pada akhir pengembangan, ditambah satu wawancara lanjutan atas rancangan usulan.
+3. Pengembangan dikerjakan satu orang dengan tenggat yang tetap.
+4. Setiap tambahan harus kompatibel dengan sistem yang sedang berjalan.
+5. Fitur memiliki urutan ketergantungan, misalnya *log* aktivitas membutuhkan identitas perorangan dari akun per staf.
+6. Panduan Skripsi Filkom mensyaratkan proses sesuai model SDLC dengan jumlah iterasi yang disesuaikan dengan kasus.
+7. Masalah dan arah solusi seluruh fitur perlu dianalisis lebih dahulu, sedangkan kebutuhan rinci setiap fitur dapat ditetapkan bertahap setelah fitur sebelumnya dievaluasi.
 
 Prasyarat keenam model yang dibandingkan beserta kesesuaiannya dengan keadaan kasus ditunjukkan pada Tabel 2.2.
 
@@ -208,7 +208,7 @@ Prasyarat keenam model yang dibandingkan beserta kesesuaiannya dengan keadaan ka
 |---|---|---|---|
 | *Waterfall* | Kebutuhan terdefinisi baik dan cukup stabil; pekerjaan berjalan linear sampai selesai (Pressman, 2010) | Alur linear kurang sesuai dengan rencana penyerahan, integrasi, dan pengujian per inkremen pada sistem yang berjalan, serta evaluasi produk inti sebelum fitur berikutnya dibangun. Iterasi dapat diakomodasi secara tidak langsung sehingga syarat Panduan tentang jumlah iterasi bukan dasar untuk meniadakan model ini | Kurang sesuai |
 | *Prototyping* | Pelanggan hanya menetapkan tujuan umum tanpa kebutuhan rinci, atau pengembang belum yakin pada bentuk interaksi (Pressman, 2010) | Kebutuhan sudah relatif jelas; pengguna tidak dapat terlibat berulang | Kurang sesuai |
-| RAD | Empat unsur, yaitu dukungan manajemen, tim khusus (tim SWAT, *skilled with advanced tools*), metodologi, dan perangkat; paling sesuai untuk sistem besar (McLeod dan Schell, 2007) | Satu pengembang tanpa tim khusus; pengguna terbatas | Kurang sesuai |
+| *Rapid Application Development* (RAD) | Empat unsur, yaitu dukungan manajemen, tim khusus (tim SWAT, *skilled with advanced tools*), metodologi, dan perangkat; paling sesuai untuk sistem besar (McLeod dan Schell, 2007) | Satu pengembang tanpa tim khusus; pengguna terbatas | Kurang sesuai |
 | *Spiral* | Analisis risiko yang menggerakkan setiap putaran, untuk banyak pemangku kepentingan (Boehm, 2001 disitasi dalam Pressman, 2010) | Skala dan risiko tidak menuntut analisis risiko formal per putaran | Kurang sesuai |
 | *Scrum*/*Extreme Programming* (XP) | *Product backlog*, *sprint* dalam kotak waktu, pertemuan harian, dan pemrograman berpasangan (Pressman, 2010) | Tanpa tim dan pemilik produk | Kurang sesuai |
 | ***Incremental*** | Kebutuhan awal cukup jelas, tetapi lingkup tidak memungkinkan proses linear murni; tiap inkremen dipakai atau dievaluasi rinci, lalu menjadi dasar inkremen berikutnya; sangat berguna ketika tenaga tidak cukup untuk menyelesaikan seluruh implementasi sebelum tenggat (Pressman, 2010) | Sesuai dengan satu pengembang bertenggat tetap, integrasi dan pengujian per inkremen, urutan inkremen yang mengikuti ketergantungan fitur, analisis permasalahan di awal dengan kebutuhan rinci yang dianalisis pada setiap inkremen, serta jumlah inkremen yang disesuaikan dengan kasus | **Dipilih** |
@@ -385,7 +385,7 @@ Nilai $V(G)$ menunjukkan batas atas jumlah jalur independen pada himpunan jalur 
 
 ### 2.2.13 *Black Box Testing*
 
-Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melihat struktur kode program (Pressman, 2010). Pada penelitian ini, kasus uji *black box* atas seluruh kebutuhan fungsional disusun dengan dua teknik yang saling melengkapi:
+Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melihat struktur kode program (Pressman, 2010). Pada penelitian ini, kasus uji *black box* atas seluruh kebutuhan fungsional disusun dengan dua teknik yang saling melengkapi berikut.
 
 1. *Equivalence partitioning* membagi masukan ke dalam kelas sah dan tidak sah, misalnya kondisi boolean yang menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010). Fedianto, Aditiawan dan Al Haromainy (2024) menemukan masukan kosong yang tidak ditangani dengan teknik ini.
 2. *Boundary value analysis* memilih nilai di tepi kelas karena kesalahan lebih sering terjadi di batas masukan (Pressman, 2010).

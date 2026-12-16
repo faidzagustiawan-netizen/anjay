@@ -8,6 +8,9 @@ Belum dapat ditulis: 6.2 (inkremen 2), 6.3 uji terima, 6.4 analisis perbandingan
 Pertanyaan terbuka ke dosen (bahan bimbingan inkremen 1 no. 5): gladi demo dilaporkan sebagai pengujian
 internal atau cukup persiapan. Saat ini dilaporkan singkat di 6.1.4 sebagai temuan sebelum pengujian akhir.
 Penanda: [MENUNGGU ...].
+Kode sumber fungsi yang diuji tidak diulang di bab ini: F1 = Algoritme 4 (subbab 5.1.3.3), F6 = Algoritme 6,
+F2, F4, F5 = Algoritme C.1-C.3 di Lampiran C. Kolom Baris pada tabel simpul merujuk nomor baris algoritme tersebut.
+Kode Vitest tidak ditampilkan.
 -->
 
 Bab ini menyajikan hasil evaluasi modul pengelolaan aktivitas pengguna untuk menjawab rumusan masalah ketiga. Evaluasi terdiri atas pengujian setiap inkremen, uji terima, dan analisis perbandingan sesuai subbab 3.6.4, 3.7, dan 3.8. Pengujian setiap inkremen merupakan evaluasi formatif, sedangkan uji terima dan analisis perbandingan merupakan evaluasi sumatif.
@@ -24,7 +27,7 @@ Pengujian inkremen pertama dijalankan pada lingkungan uji yang dijelaskan pada T
 |---|---|---|---|---|
 | *White box* | Jalur dasar enam fungsi pemeriksaan hak akses | 43 | 43 | 0 |
 | *Black box* | Kasus uji per kebutuhan fungsional | 33 | 33 | 0 |
-| *Black box* | Saklar hak peran operasional, peran berhak tetap, pembatasan per perusahaan, regresi, unggah berkas, dan aturan ketergantungan | 433 | 433 | 0 |
+| *Black box* | Sakelar hak peran operasional, peran berhak tetap, pembatasan per perusahaan, regresi, unggah berkas, dan aturan ketergantungan | 433 | 433 | 0 |
 | **Jumlah** | | **509** | **509** | **0** |
 
 Seluruh 509 kasus uji lulus pada pengujian akhir tanggal 1 Desember 2026. Dengan demikian, inkremen pertama memenuhi syarat lulus pengujian pada subbab 3.6.4.
@@ -49,24 +52,24 @@ Keterangan: N jumlah simpul, E jumlah sisi, P jumlah simpul predikat.
 
 Kedua persamaan menghasilkan nilai yang sama pada setiap fungsi, sehingga jumlah jalur independen sudah benar. Fungsi F3 berasal dari sistem lama, tetapi ikut diuji karena keputusan pembatasan per perusahaan di dalamnya menentukan data yang dapat diakses staf sesudah hak aksinya diperiksa. Sebagai contoh, uraian F1 disajikan berikut ini, sedangkan graf alir dan kasus uji F2 sampai F6 disajikan pada Lampiran C.
 
-Fungsi `authorizeFeature` dipasang pada setiap rute operasional dan menentukan apakah permintaan diteruskan atau ditolak. Simpul graf alirnya ditunjukkan pada Tabel 6.3, sedangkan graf alirnya ditunjukkan pada Gambar 6.1.
+Fungsi `authorizeFeature` dipasang pada setiap rute operasional dan menentukan apakah permintaan diteruskan atau ditolak. Kode fungsi ini ditunjukkan pada Algoritme 4 di subbab 5.1.3.3, dan graf alirnya memodelkan fungsi *preHandler* pada baris 202–208 yang dijalankan pada setiap permintaan. Simpul graf alirnya beserta nomor baris pada Algoritme 4 ditunjukkan pada Tabel 6.3, sedangkan graf alirnya ditunjukkan pada Gambar 6.1.
 
 **Tabel 6.3 Simpul graf alir `authorizeFeature`**
 
-| Simpul | Pernyataan |
-|---|---|
-| 1 | Mengambil peran dari token; peran kosong? (predikat) |
-| 2 | Menolak dengan kode 403 "Insufficient privileges" |
-| 3 | Peran termasuk peran berhak tetap? (predikat) |
-| 4 | Meneruskan permintaan |
-| 5 | Peran memiliki hak atas fitur dan aksi? (predikat) |
-| 6 | Meneruskan permintaan |
-| 7 | Menolak dengan kode 403 dan pesan fitur serta aksi yang ditolak |
-| 8 | Akhir |
+| Simpul | Baris | Pernyataan |
+|---|---|---|
+| 1 | 203–204 | Mengambil peran dari token; peran kosong? (predikat) |
+| 2 | 204 | Menolak dengan kode 403 "Insufficient privileges" |
+| 3 | 205 | Peran termasuk peran berhak tetap? (predikat) |
+| 4 | 205 | Meneruskan permintaan |
+| 5 | 206 | Peran memiliki hak atas fitur dan aksi? (predikat) |
+| 6 | 206 | Meneruskan permintaan |
+| 7 | 207 | Menolak dengan kode 403 dan pesan fitur serta aksi yang ditolak |
+| 8 | 208 | Akhir |
 
 **Gambar 6.1 Graf alir `authorizeFeature`**
 
-![Graf alir authorizeFeature](Gambar/Graf/Gambar 6.1 Graf alir authorizeFeature.png){lebar=5cm}
+![Graf alir authorizeFeature](Gambar/Graf/Gambar 6.1 Graf alir authorizeFeature.png){lebar=4.4cm}
 
 Graf alir pada Gambar 6.1 memiliki empat jalur independen. Kasus uji untuk setiap jalur ditunjukkan pada Tabel 6.4.
 
@@ -83,7 +86,7 @@ Jalur J1 dan J4 merupakan cabang penolakan yang jarang terpicu pada pemakaian bi
 
 ### 6.1.3 Pengujian *Black Box*
 
-Pengujian *black box* pada subbab 2.2.13 terdiri atas lima kelompok kasus uji, yaitu kasus uji per kebutuhan fungsional, *equivalence partitioning* atas saklar hak peran operasional, kelas peran berhak tetap, pembatasan per perusahaan dan regresi fitur lama, serta unggah berkas dan aturan ketergantungan.
+Pengujian *black box* pada subbab 2.2.13 terdiri atas lima kelompok kasus uji, yaitu kasus uji per kebutuhan fungsional, *equivalence partitioning* atas sakelar hak peran operasional, kelas peran berhak tetap, pembatasan per perusahaan dan regresi fitur lama, serta unggah berkas dan aturan ketergantungan.
 
 #### 6.1.3.1 Kasus Uji per Kebutuhan Fungsional
 
@@ -119,7 +122,7 @@ Setiap kebutuhan fungsional inkremen pertama diuji dengan sedikitnya dua kasus u
 | KF-04 | KU-08 | CS boleh menghapus unit dan jadwal | Lulus |
 | KF-04 | KU-09 | Tim teknis tidak boleh menghapus serah terima dan retensi | Lulus |
 | KF-04 | KU-10 | Hanya pengawas yang membuat dan menghapus proyek | Lulus |
-| KF-04 | KU-11 | Pengawas, direksi, dan owner hanya melihat data operasional | Lulus |
+| KF-04 | KU-11 | Pengawas, direksi, dan *owner* hanya melihat data operasional | Lulus |
 | KF-04 | KU-12 | *Log* aktivitas hanya dibaca pengawas | Lulus |
 | KF-04 | KU-13 | Akun pembeli dikelola CS, tetapi tidak oleh tim teknis | Lulus |
 | KF-04 | KU-32 | Tim teknis hanya boleh mengubah foto sesudah perbaikan pada keluhan | Lulus |
@@ -127,13 +130,13 @@ Setiap kebutuhan fungsional inkremen pertama diuji dengan sedikitnya dua kasus u
 | KNF-03 | KU-14 | Akun admin lama tetap memegang hak penuh selama masa peralihan | Lulus |
 | KNF-03 | KU-15 | Pembeli tetap melihat progres unitnya dan tidak dapat menghapusnya | Lulus |
 
-#### 6.1.3.2 *Equivalence Partitioning* Saklar Hak
+#### 6.1.3.2 *Equivalence Partitioning* Sakelar Hak
 
-Setiap saklar hak tim teknis dan CS membentuk dua kelas ekuivalen. Kelas pertama adalah saklar menyala, sehingga permintaan tidak boleh ditolak dengan kode 403. Kelas kedua adalah saklar mati, sehingga permintaan harus ditolak dengan kode 403. Setiap kasus dimulai dari pengaturan awal, lalu pengawas menyalakan atau mematikan satu saklar melalui antarmuka pengaturan hak akses, dan peran yang bersangkutan memanggil titik akhir yang mewakili fitur dan aksi tersebut. Aksi tambah, ubah, dan hapus memakai pengenal data acak sehingga permintaan yang diizinkan berakhir dengan kode 400 atau 404 tanpa mengubah data.
+Setiap sakelar hak tim teknis dan CS membentuk dua kelas ekuivalen. Kelas pertama adalah sakelar menyala, sehingga permintaan tidak boleh ditolak dengan kode 403. Kelas kedua adalah sakelar mati, sehingga permintaan harus ditolak dengan kode 403. Setiap kasus dimulai dari pengaturan awal, lalu pengawas menyalakan atau mematikan satu sakelar melalui antarmuka pengaturan hak akses, dan peran yang bersangkutan memanggil titik akhir yang mewakili fitur dan aksi tersebut. Aksi tambah, ubah, dan hapus memakai pengenal data acak sehingga permintaan yang diizinkan berakhir dengan kode 400 atau 404 tanpa mengubah data.
 
-Setiap peran operasional memiliki 45 saklar. Dengan dua peran dan dua kelas untuk setiap saklar, terdapat 180 kasus uji. Hasilnya ditunjukkan pada Tabel 6.6.
+Setiap peran operasional memiliki 45 sakelar. Dengan dua peran dan dua kelas untuk setiap sakelar, terdapat 180 kasus uji. Hasilnya ditunjukkan pada Tabel 6.6.
 
-**Tabel 6.6 Hasil *equivalence partitioning* saklar hak (KU-34)**
+**Tabel 6.6 Hasil *equivalence partitioning* sakelar hak (KU-34)**
 
 | Kelompok | Fitur | Tim teknis L / T / U / H | CS L / T / U / H |
 |---|---|---|---|
@@ -145,23 +148,23 @@ Setiap peran operasional memiliki 45 saklar. Dengan dua peran dan dua kelas untu
 | Data proyek | Data proyek | – / – / ✓ / – | – / – / ✓ / – |
 | Data proyek | Klaster | – / ✓ / ✓ / ✓ | – / ✓ / ✓ / ✓ |
 | Data proyek | Unit | – / ✓ / ✓ / ✓ | – / ✓ / ✓ / ✓ |
-| Purna jual | Serah terima | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
-| Purna jual | Retensi | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
-| Purna jual | Keluhan retensi | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
-| Purna jual | Foto sesudah perbaikan | – / ✓ / – / ✓ | – / ✓ / – / ✓ |
+| Purnajual | Serah terima | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Purnajual | Retensi | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Purnajual | Keluhan retensi | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
+| Purnajual | Foto sesudah perbaikan | – / ✓ / – / ✓ | – / ✓ / – / ✓ |
 | Akun | Akun pembeli | ✓ / ✓ / ✓ / ✓ | ✓ / ✓ / ✓ / ✓ |
 
 Keterangan: ✓ kelas menyala diizinkan dan kelas mati ditolak 403 (keduanya lulus); – aksi tidak dapat diatur.
 
-Seluruh 180 kasus lulus. Hasil ini menunjukkan bahwa setiap saklar pada menu Hak Akses benar-benar ditegakkan di peladen, baik ketika hak diberikan maupun ketika hak dicabut.
+Seluruh 180 kasus lulus. Hasil ini menunjukkan bahwa setiap sakelar pada menu Hak Akses benar-benar ditegakkan di peladen, baik ketika hak diberikan maupun ketika hak dicabut.
 
 #### 6.1.3.3 Kelas Peran Berhak Tetap
 
-Pengawas, owner, direksi, pembeli, dan peran lama `admin` tidak diatur melalui menu Hak Akses. Hak setiap peran ini diuji terhadap 45 pasangan fitur dan aksi yang sama dengan KU-34 sehingga terdapat 225 kelas. Nilai yang diharapkan diturunkan dari rancangan pada subbab 5.1.2.1, bukan dari kode. Hasilnya ditunjukkan pada Tabel 6.7.
+Pengawas, *owner*, direksi, pembeli, dan peran lama `admin` tidak diatur melalui menu Hak Akses. Hak setiap peran ini diuji terhadap 45 pasangan fitur dan aksi yang sama dengan KU-34 sehingga terdapat 225 kelas. Nilai yang diharapkan diturunkan dari rancangan pada subbab 5.1.2.1, bukan dari kode. Hasilnya ditunjukkan pada Tabel 6.7.
 
 **Tabel 6.7 Hasil pengujian kelas peran berhak tetap (KU-35)**
 
-| Fitur | Pengawas | Owner dan direksi | Pembeli | Admin (lama) |
+| Fitur | Pengawas | *Owner* dan direksi | Pembeli | Admin (lama) |
 |---|---|---|---|---|
 | Progres, foto progres, jadwal, kepemilikan, pembayaran, serah terima, dan retensi | L ✓; T, U, H ✗ | L ✓; T, U, H ✗ | L ✓; T, U, H ✗ | L, T, U, H ✓ |
 | Data proyek, klaster, dan unit | T, U, H ✗ | T, U, H ✗ | T, U, H ✗ | T, U, H ✓ |
@@ -171,7 +174,7 @@ Pengawas, owner, direksi, pembeli, dan peran lama `admin` tidak diatur melalui m
 
 Keterangan: ✓ diizinkan sesuai harapan; ✗ ditolak 403 sesuai harapan. Seluruh 225 kelas lulus.
 
-Pembeli dapat menambah dan mengubah keluhan karena pembeli mengajukan keluhan atas unitnya sendiri melalui aplikasi pembeli. Perilaku ini berasal dari sistem lama dan dipertahankan sesuai KNF-03. Teknik *boundary value analysis* direncanakan untuk batas masa simpan data terhapus. Masukan tersebut baru ada pada inkremen kedua sehingga teknik ini belum dipakai pada inkremen pertama.
+Pembeli dapat menambah dan mengubah keluhan karena pembeli mengajukan keluhan atas unitnya sendiri melalui aplikasi pembeli. Pada sistem lama, atribut foto sesudah perbaikan berada pada titik akhir pengubahan keluhan yang sama, dan hak peran pembeli atas titik akhir tersebut dipertahankan tanpa perubahan sesuai batasan pada subbab 1.5 serta KNF-03. Teknik *boundary value analysis* direncanakan untuk batas masa simpan data terhapus. Masukan tersebut baru ada pada inkremen kedua sehingga teknik ini belum dipakai pada inkremen pertama.
 
 #### 6.1.3.4 Pembatasan per Perusahaan dan Regresi
 
@@ -186,7 +189,7 @@ Pembatasan per perusahaan berasal dari sistem lama dan harus tetap berlaku sesud
 | KU-38 | Daftar progres tim teknis hanya memuat data perusahaannya | Lulus |
 | KU-39 | Aplikasi pembeli tetap membaca data unitnya | Lulus |
 | KU-40 | Pembeli tetap dapat mengajukan keluhan dan menanggapi serah terima | Lulus |
-| KU-41 | Dasbor tetap terbuka bagi pengawas, owner, direksi, dan staf | Lulus |
+| KU-41 | Dasbor tetap terbuka bagi pengawas, *owner*, direksi, dan staf | Lulus |
 | KU-42 | Daftar perusahaan tetap dapat dibaca staf | Lulus |
 | KU-43 | Permintaan tanpa sesi tetap ditolak 401 | Lulus |
 
@@ -206,7 +209,7 @@ Kelompok terakhir menguji hak unggah menurut jenis unggahan dan aturan ketergant
 
 Pada KU-44, berkas yang dikirim berekstensi gambar, tetapi isinya bukan gambar. Bila peran berhak, unggahan ditolak oleh pemeriksaan isi berkas dengan kode 400 sebelum dikirim ke penyimpanan. Bila peran tidak berhak, unggahan ditolak dengan kode 403. Dengan cara ini, pengujian tidak mengunggah berkas apa pun.
 
-Selain pengujian otomatis, akibat aturan ketergantungan pada tampilan diperiksa melalui peramban. Pengawas mematikan hak lihat kepemilikan unit untuk CS, lalu saklar pembayaran CS ikut mati dan tidak dapat dinyalakan sebelum hak lihat kepemilikan unit dinyalakan kembali. Sesudah disimpan, daftar unit pada Proyek A02 Blok A yang dibuka CS tetap memuat 21 unit dengan 16 unit berstatus terjual, sedangkan tab penugasan pada detail unit tidak tampil. Pemeriksaan ini tidak menemukan permintaan yang ditolak di luar bagian yang memang disembunyikan.
+Selain pengujian otomatis, akibat aturan ketergantungan pada tampilan diperiksa melalui peramban. Pengawas mematikan hak lihat kepemilikan unit untuk CS, lalu sakelar pembayaran CS ikut mati dan tidak dapat dinyalakan sebelum hak lihat kepemilikan unit dinyalakan kembali. Sesudah disimpan, daftar unit pada Proyek A02 Blok A yang dibuka CS tetap memuat 21 unit dengan 16 unit berstatus terjual, sedangkan tab penugasan pada detail unit tidak tampil. Pemeriksaan ini tidak menemukan permintaan yang ditolak di luar bagian yang memang disembunyikan.
 
 ### 6.1.4 Temuan dan Perbaikan
 
@@ -217,11 +220,11 @@ Pengujian inkremen pertama menemukan dua cacat pada sistem. Keduanya diperbaiki 
 
 Sebelum pengujian akhir, penulis juga melakukan gladi demo dengan memerankan pengguna perusahaan. Gladi ini menemukan tiga kekurangan, yaitu tim teknis masih dapat mengubah deskripsi dan status keluhan retensi, halaman masuk menampilkan pesan umum bagi akun nonaktif, dan dialog perubahan peran tetap terbuka setelah perubahan ditolak. Ketiganya diperbaiki dan dicakup oleh KU-31 sampai KU-33 serta skenario demo. Gladi demo hanya menjadi persiapan evaluasi inkremen dan tidak dipakai sebagai data evaluasi.
 
-Beberapa kasus uji sempat gagal karena kesalahan penulisan kasus uji, bukan karena cacat sistem. Contohnya, contoh isian tanggal tidak memakai format tanggal dan jam yang diminta skema, sehingga kelas saklar mati menghasilkan kode 400, bukan 403. Kasus uji tersebut diperbaiki dan dijalankan ulang.
+Beberapa kasus uji sempat gagal karena kesalahan penulisan kasus uji, bukan karena cacat sistem. Contohnya, contoh isian tanggal tidak memakai format tanggal dan jam yang diminta skema, sehingga kelas sakelar mati menghasilkan kode 400, bukan 403. Kasus uji tersebut diperbaiki dan dijalankan ulang.
 
 ### 6.1.5 Kesimpulan Pengujian Inkremen 1
 
-Pengujian inkremen pertama menghasilkan tiga temuan. Pertama, seluruh jalur independen pada enam fungsi pemeriksaan hak akses berjalan sesuai harapan, termasuk cabang penolakan yang jarang terpicu. Kedua, setiap kebutuhan fungsional KF-01 sampai KF-04 terpenuhi, dan setiap saklar hak ditegakkan di peladen ketika menyala maupun mati. Ketiga, pembatasan per perusahaan dan fungsi lama, termasuk antarmuka yang dibaca aplikasi pembeli, tetap berjalan sehingga KNF-03 terpenuhi pada inkremen ini.
+Pengujian inkremen pertama menghasilkan tiga temuan. Pertama, seluruh jalur independen pada enam fungsi pemeriksaan hak akses berjalan sesuai harapan, termasuk cabang penolakan yang jarang terpicu. Kedua, setiap kebutuhan fungsional KF-01 sampai KF-04 terpenuhi, dan setiap sakelar hak ditegakkan di peladen ketika menyala maupun mati. Ketiga, pembatasan per perusahaan dan fungsi lama, termasuk antarmuka yang dibaca aplikasi pembeli, tetap berjalan sehingga KNF-03 terpenuhi pada inkremen ini.
 
 Pengujian ini membuktikan bahwa fungsi inkremen pertama berjalan benar terhadap rancangannya. Kesesuaian rancangan tersebut dengan kebutuhan perusahaan dinilai pada tahap evaluasi inkremen (subbab 5.1.5), sedangkan pengaruhnya terhadap keterlacakan tindakan dan penolakan aksi di luar hak dinilai pada analisis perbandingan (subbab 6.4).
 
@@ -232,6 +235,9 @@ black box per pasangan Tabel 4.9 (kelengkapan catatan log), BVA batas masa simpa
 hari), KNF-02 (operasi dan log gagal bersama), KNF-04, KNF-06; regresi seluruh kasus inkremen 1. -->
 
 [MENUNGGU INKREMEN 2]
+
+<!-- Kode sumber inkremen 2: kode fungsi pembentukan catatan log dan pemulihan dimuat di 5.2.3 (Algoritme 7 dan
+seterusnya); bab ini cukup merujuknya, dan tabel simpul memakai kolom Baris. -->
 
 ## 6.3 Uji Terima
 

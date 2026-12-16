@@ -28,6 +28,8 @@ OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Proposal Sk
 BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3, 4)]
 LEMBAR = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Kunjungan 1.md')
 LEMBAR_LANJUTAN = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Lanjutan 26 Oktober.md')
+# Lembar wawancara inkremen berikutnya: (judul bagian, kalimat pengantar, jalur md). Hanya bagian "## A." yang dirakit.
+LEMBAR_TAMBAHAN = []
 BIB = os.path.join(ROOT, 'Referensi', 'referensi-v2.bib')
 GAMBAR = os.path.join(ROOT, 'Proposal', 'Gambar')
 
@@ -258,6 +260,79 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
     return t
 
 
+KODE_JUDUL = re.compile(r'^\*\*(Algoritme [A-Z]?\.?\d+(?:\.\d+)?:.*)\*\*\s*$')
+KODE_BUKA = re.compile(r'^```\w*\s*(?:\{baris=(\d+)\})?\s*$')
+
+
+def tabel_kode(doc, judul, baris_kode, awal=1):
+    """Kode sumber menurut Template Skripsi Filkom v3.0 (subbab Kode Sumber): tabel dua kolom, baris
+    pertama berisi judul "Algoritme n: ..." selebar tabel, kolom ke-1 nomor baris, kolom ke-2 kode,
+    gaya Source Code (Courier New 9, spasi tunggal). Template menaruh seluruh kode dalam satu sel;
+    di sini satu baris kode satu baris tabel tanpa garis antarbaris, supaya nomor tetap sejajar
+    bila baris kode yang panjang terlipat. Nomor baris mengikuti berkas asli ({baris=n})."""
+    gaya = 'Source Code' if 'Source Code' in [s.name for s in doc.styles] else 'Body Text'
+    lebar_no = 600 if awal + len(baris_kode) > 100 else 450
+    t = doc.add_table(rows=1 + len(baris_kode), cols=2)
+    t.autofit = False
+    borders = OxmlElement('w:tblBorders')
+    for side, val in (('top', 'single'), ('left', 'single'), ('bottom', 'single'), ('right', 'single'),
+                      ('insideH', 'nil'), ('insideV', 'single')):
+        e = OxmlElement(f'w:{side}')
+        e.set(qn('w:val'), val)
+        if val != 'nil':
+            e.set(qn('w:sz'), '4'); e.set(qn('w:space'), '0'); e.set(qn('w:color'), '000000')
+        borders.append(e)
+    t._tbl.tblPr.append(borders)
+
+    def isi(cell, teks, lebar):
+        cell.width = Cm(lebar / 567)
+        p = cell.paragraphs[0]
+        p.style = doc.styles[gaya]
+        f = p.paragraph_format
+        f.first_line_indent = Cm(0)
+        f.space_before = f.space_after = Pt(0)
+        f.line_spacing = 1.0
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT  # rata kanan-kiri meregangkan spasi kode
+        f.keep_with_next = len(baris_kode) <= 40  # kode pendek dijaga utuh satu halaman
+        r = p.add_run(teks)
+        r.font.name = 'Courier New'
+        r.font.size = Pt(9)
+        r._r.get_or_add_rPr().get_or_add_rFonts().set(qn('w:cs'), 'Courier New')
+        return p
+
+    kepala = t.rows[0].cells[0].merge(t.rows[0].cells[1])
+    isi(kepala, judul, TEXT_WIDTH)
+    tcPr = kepala._tc.get_or_add_tcPr()
+    tcb = OxmlElement('w:tcBorders')
+    bawah = OxmlElement('w:bottom')
+    bawah.set(qn('w:val'), 'single'); bawah.set(qn('w:sz'), '4'); bawah.set(qn('w:space'), '0'); bawah.set(qn('w:color'), '000000')
+    tcb.append(bawah)
+    tcPr.append(tcb)
+    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+    # Indentasi bersama dibuang (potongan dari dalam fungsi); nomor baris tetap nomor asli.
+    tepi = min((len(b) - len(b.lstrip()) for b in baris_kode if b.strip()), default=0)
+    baris_kode = [b[tepi:] for b in baris_kode]
+    for k, kode in enumerate(baris_kode, 1):
+        row = t.rows[k]
+        row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+        isi(row.cells[0], str(awal + k - 1), lebar_no).alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        isi(row.cells[1], kode.replace('\t', '  '), TEXT_WIDTH - lebar_no)
+    for p in t.rows[-1].cells[0].paragraphs + t.rows[-1].cells[1].paragraphs:
+        p.paragraph_format.keep_with_next = False
+    doc.add_paragraph(style='Body Text')  # jarak setelah tabel
+    return t
+
+
+def baca_blok_kode(baris, i):
+    """Mulai di baris ``` pembuka; kembalikan (nomor awal, isi baris, indeks baris ``` penutup)."""
+    m = KODE_BUKA.match(baris[i].strip())
+    awal = int(m.group(1)) if m and m.group(1) else 1
+    j = i + 1
+    while not baris[j].strip().startswith('```'):
+        j += 1
+    return awal, [b.rstrip() for b in baris[i + 1:j]], j
+
+
 # ---------------------------------------------------------------- Markdown -> docx
 
 def baca_md(path):
@@ -278,7 +353,7 @@ def sel(baris):
 def tulis_bab(doc, nomor, path, penomoran, laporan):
     baris = baca_md(path).split('\n')
     i = 0
-    tunda_tabel = tunda_gambar = None
+    tunda_tabel = tunda_gambar = tunda_kode = None
     daftar_num = None
     daftar_jenis = None
     no_persamaan = 0
@@ -351,6 +426,8 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             add_inline(p, uraian)
             if i + 1 < len(baris) and re.match(r'^\$[^$]+\$ = ', baris[i + 1].strip()):
                 f.keep_with_next = True
+        elif KODE_JUDUL.match(s):
+            tunda_kode = KODE_JUDUL.match(s).group(1)
         elif re.match(r'^\*\*Tabel \d+\.\d+ ', s):
             tunda_tabel = re.sub(r'^\*\*Tabel \d+\.\d+ (.*)\*\*\s*$', r'\1', s)
         elif re.match(r'^\*\*Gambar \d+\.\d+ ', s):
@@ -378,6 +455,11 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             caption(doc, 'Gambar', judul, posisi_atas=False)
             laporan['gambar'] += 1
             tunda_gambar = None
+        elif s.startswith('```') and tunda_kode:
+            awal, isi_kode, i = baca_blok_kode(baris, i)
+            tabel_kode(doc, tunda_kode, isi_kode, awal)
+            laporan['kode'] = laporan.get('kode', 0) + 1
+            tunda_kode = None
         elif s.startswith('```'):
             j = i + 1
             while not baris[j].strip().startswith('```'):
@@ -529,6 +611,30 @@ def format_ref(k, f):
 
 # ---------------------------------------------------------------- lampiran
 
+def tulis_lembar_tambahan(doc, judul, jalur):
+    """Bagian "## A. Jawaban narasumber" dari lembar hasil wawancara inkremen: ### menjadi subjudul, tabel apa adanya."""
+    baris = baca_md(jalur).split('\n')
+    mulai = next(k for k, b in enumerate(baris) if b.startswith('## A.'))
+    selesai = next((k for k, b in enumerate(baris) if k > mulai and b.startswith('## ')), len(baris))
+    baris = baris[mulai + 1:selesai]
+    doc.add_paragraph(judul, style='Appendix Heading 2')
+    i = 0
+    while i < len(baris):
+        s = baris[i].strip()
+        if s.startswith('### '):
+            doc.add_paragraph(re.sub(r'^###\s+[A-Z]\.\d+\s+', '', s), style='Appendix Heading 3')
+        elif s.startswith('|') and i + 1 < len(baris) and set(baris[i + 1].strip()) <= set('|-: '):
+            rows = []
+            while i < len(baris) and baris[i].strip().startswith('|'):
+                rows.append(sel(baris[i]))
+                i += 1
+            tabel(doc, rows[0], rows[2:])
+            continue
+        elif s and not s.startswith('<!--'):
+            add_inline(doc.add_paragraph(style='Body Text First Indent'), s)
+        i += 1
+
+
 def tulis_lampiran(doc, penomoran):
     teks = baca_md(LEMBAR)
     doc.add_paragraph('HASIL WAWANCARA DENGAN PENGAWAS', style='Appendix Heading 1')
@@ -537,7 +643,7 @@ def tulis_lampiran(doc, penomoran):
                   'proses bisnis dan kebutuhan sebagai instrumen (bagian A.1 sampai A.6). Wawancara lanjutan atas '
                   'rancangan usulan dilaksanakan secara luring pada 26 Oktober 2026 (bagian A.7). Narasumber kedua '
                   'wawancara adalah pengawas yang mewakili Perusahaan A, B, dan C. Jawaban ditulis sesuai keterangan '
-                  'narasumber.')
+                  'narasumber.' + ''.join(' ' + pengantar for _, pengantar, _ in LEMBAR_TAMBAHAN))
     for b in teks.split('\n'):
         if b.startswith('**Narasumber'):
             add_inline(doc.add_paragraph(style='Body Text'), b.strip())
@@ -560,6 +666,8 @@ def tulis_lampiran(doc, penomoran):
             elif s.startswith('Peneliti membawa') or s.startswith('Wawancara lanjutan dilaksanakan'):
                 add_inline(doc.add_paragraph(style='Body Text First Indent'), s)
             i += 1
+    for judul, _, jalur in LEMBAR_TAMBAHAN:
+        tulis_lembar_tambahan(doc, judul, jalur)
     hp = doc.add_paragraph('Persetujuan', style='Appendix Heading 2')
     hp.paragraph_format.keep_with_next = True
     t = doc.add_table(rows=1, cols=2)
@@ -604,6 +712,7 @@ def main():
     # Template mematikan widow/orphan control sehingga satu baris paragraf dapat tertinggal
     # sendiri di dasar atau puncak halaman. Diaktifkan pada gaya dasar agar sedikitnya dua baris.
     doc.styles['Normal'].paragraph_format.widow_control = True
+    doc.styles['References'].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
     body = doc.element.body
     anak = list(body)
 
@@ -700,6 +809,12 @@ def perbarui_field(path):
         # Gaya Title (judul sampul) bertingkat kerangka 1 sehingga ikut terambil \o; jadikan teks biasa
         # pada gayanya, karena pengaturan per paragraf tidak dihiraukan TOC.
         d.Styles(-63).ParagraphFormat.OutlineLevel = 10  # wdStyleTitle, wdOutlineLevelBodyText
+        # Subjudul lampiran cukup tampil pada Daftar Lampiran (\t), tidak ikut masuk Daftar Isi (\o).
+        for gaya_lamp in ('Appendix Heading 2', 'Appendix Heading 3'):
+            try:
+                d.Styles(gaya_lamp).ParagraphFormat.OutlineLevel = 10
+            except Exception:
+                pass
         d.Fields.Update()
         for i in range(1, d.TablesOfContents.Count + 1):
             d.TablesOfContents(i).Update()
@@ -749,10 +864,12 @@ def rapatkan_akhir_daftar(d):
 
 
 def tabel_lanjutan(d):
-    """Panduan hlm. 49: tabel yang terpenggal diberi identitas "Tabel x.y (lanjutan)" di halaman berikutnya.
+    """Panduan hlm. 49: tabel yang terpenggal diberi identitas "Tabel x.y Judul tabel (lanjutan)" di halaman berikutnya.
 
-    Tabel dipecah pada baris pertama yang pindah halaman, lalu label dan salinan baris judul kolom
-    disisipkan di atas potongan kedua. Diulang sampai tidak ada lagi tabel bernomor yang terpenggal.
+    Tabel dipecah pada baris pertama yang pindah halaman, lalu label (menyalin judul lengkap beserta
+    format miring/kode dengan field nomor di-unlink agar tidak menggeser SEQ maupun masuk Daftar Tabel)
+    dan salinan baris judul kolom disisipkan di atas potongan kedua. Diulang sampai tidak ada lagi tabel
+    bernomor yang terpenggal.
     """
     WD_PAGE, WD_PARA, WD_CHAR = 3, 4, 1
     jumlah = 0
@@ -761,20 +878,45 @@ def tabel_lanjutan(d):
         for ti in range(1, d.Tables.Count + 1):
             t = d.Tables(ti)
             sebelum = t.Range.Previous(WD_PARA, 1)
-            m = re.match(r'(Tabel \d+\.\d+)', sebelum.Text.strip()) if sebelum is not None else None
-            if not m or t.Rows.Count < 3:
+            teks_sebelum = sebelum.Text.strip() if sebelum is not None else ''
+            if not re.match(r'^Tabel (?:\d+|[A-Z])\.\d+\s+\S', teks_sebelum) or t.Rows.Count < 3:
                 continue
             hal1 = t.Rows(1).Range.Information(WD_PAGE)
             r = next((i for i in range(2, t.Rows.Count + 1) if t.Rows(i).Range.Information(WD_PAGE) != hal1), None)
             if r is None:
                 continue
+            jml_kol = t.Rows(1).Cells.Count
+            lebar_kol = [t.Rows(1).Cells(c).Width for c in range(1, jml_kol + 1)]
+            t.AllowAutoFit = False
+            for rw in range(1, t.Rows.Count + 1):
+                if t.Rows(rw).Cells.Count == jml_kol:
+                    for c, w_kol in enumerate(lebar_kol, 1):
+                        t.Rows(rw).Cells(c).Width = w_kol
             baru = t.Split(r)
+            baru.AllowAutoFit = False
+            t.Rows(t.Rows.Count).Range.ParagraphFormat.KeepWithNext = False
             label = d.Range(t.Range.End, t.Range.End).Paragraphs(1)
-            label.Range.InsertBefore(f'{m.group(1)} (lanjutan)')
             label.Style = d.Styles(-35)  # wdStyleCaption; nama 'Caption' gagal bila Word berbahasa lain
-            label.KeepWithNext = True
+            asal_judul = sebelum.Paragraphs(1).Range.Duplicate
+            asal_judul.MoveEnd(WD_CHAR, -1)
+            tuju_judul = label.Range.Duplicate
+            tuju_judul.MoveEnd(WD_CHAR, -1)
+            tuju_judul.FormattedText = asal_judul.FormattedText
+            if label.Range.Fields.Count > 0:
+                label.Range.Fields.Unlink()
+            if not label.Range.Text.strip().endswith('(lanjutan)'):
+                pos_akhir = label.Range.End - 1
+                fon_awal = label.Range.Characters(1).Font.Name
+                d.Range(pos_akhir, pos_akhir).InsertAfter(' (lanjutan)')
+                ekor = d.Range(pos_akhir, label.Range.End - 1)
+                ekor.Font.Name = fon_awal
+                ekor.Font.Italic = False
+                ekor.Font.Bold = True
+            label.PageBreakBefore = True
+            label.Range.ParagraphFormat.KeepWithNext = -1
             baru.Rows.Add(baru.Rows(1))
-            for c in range(1, t.Columns.Count + 1):
+            for c in range(1, jml_kol + 1):
+                baru.Rows(1).Cells(c).Width = lebar_kol[c - 1]
                 asal = t.Cell(1, c).Range; asal.MoveEnd(WD_CHAR, -1)
                 tuju = baru.Cell(1, c).Range; tuju.MoveEnd(WD_CHAR, -1)
                 tuju.FormattedText = asal.FormattedText
