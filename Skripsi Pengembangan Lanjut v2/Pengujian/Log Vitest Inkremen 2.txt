@@ -1,52 +1,53 @@
-Log Vitest inkremen 2 (log aktivitas dan hapus sementara), dijalankan 2026-12-16 19:51 dengan: npx vitest run tests/inkremen2-whitebox.test.js tests/inkremen2-aktivitas.test.js --reporter=verbose
+Log Vitest inkremen 2 (log aktivitas dan hapus sementara), dijalankan 2026-12-16 20:12 dengan: npx vitest run tests/inkremen2-whitebox.test.js tests/inkremen2-aktivitas.test.js --reporter=verbose
 
- ✓ tests/inkremen2-aktivitas.test.js > KF-05 pencatatan otomatis > KU-49 perubahan progres oleh tim teknis tercatat dengan pelaku, nilai lama, dan nilai baru 109ms
- ✓ tests/inkremen2-aktivitas.test.js > KF-05 pencatatan otomatis > KU-50 pembuatan pembayaran oleh CS tercatat sebagai operasi buat 42ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-05 pencatatan otomatis > KU-49 perubahan progres oleh tim teknis tercatat dengan pelaku, nilai lama, dan nilai baru 165ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-05 pencatatan otomatis > KU-50 pembuatan pembayaran oleh CS tercatat sebagai operasi buat 85ms
  ✓ tests/inkremen2-aktivitas.test.js > KF-05 pencatatan otomatis > KU-51 kata sandi tidak disimpan di log, hanya ditandai berubah 3ms
- ✓ tests/inkremen2-aktivitas.test.js > KF-06 catatan log tidak dapat diubah > KU-52 tidak ada rute untuk mengubah atau menghapus catatan log 3ms
- ✓ tests/inkremen2-aktivitas.test.js > KF-06 catatan log tidak dapat diubah > KU-53 basis data menolak UPDATE dan DELETE langsung pada catatan log 11ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-06 catatan log tidak dapat diubah > KU-52 tidak ada rute untuk mengubah atau menghapus catatan log 2ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-06 catatan log tidak dapat diubah > KU-53 basis data menolak UPDATE dan DELETE langsung pada catatan log 10ms
  ✓ tests/inkremen2-aktivitas.test.js > KF-07 pengawas membaca log > KU-54 pengawas dapat mencari log per unit 8ms
- ✓ tests/inkremen2-aktivitas.test.js > KF-07 pengawas membaca log > KU-55 staf operasional tidak dapat membuka log dan data terhapus 16ms
- ✓ tests/inkremen2-aktivitas.test.js > KF-08 dan KF-09 hapus sementara dan pemulihan > KU-56 progres yang dihapus tidak tampil dan tersimpan bersama fotonya 46ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-07 pengawas membaca log > KU-54 pengawas dapat mencari log per pelaku 17ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-07 pengawas membaca log > KU-55 staf operasional tidak dapat membuka log dan data terhapus 12ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-08 dan KF-09 hapus sementara dan pemulihan > KU-56 progres yang dihapus tidak tampil dan tersimpan bersama fotonya 76ms
  ✓ tests/inkremen2-aktivitas.test.js > KF-08 dan KF-09 hapus sementara dan pemulihan > KU-57 pengawas melihat data terhapus beserta pelaku dan sisa masa simpan 8ms
- ✓ tests/inkremen2-aktivitas.test.js > KF-08 dan KF-09 hapus sementara dan pemulihan > KU-58 pemulihan mengembalikan progres, fotonya, dan persentase unit 48ms
- ✓ tests/inkremen2-aktivitas.test.js > KF-08 dan KF-09 hapus sementara dan pemulihan > KU-59 data yang masa simpannya berakhir tidak dapat dipulihkan 28ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-08 dan KF-09 hapus sementara dan pemulihan > KU-58 pemulihan mengembalikan progres, fotonya, dan persentase unit 61ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-08 dan KF-09 hapus sementara dan pemulihan > KU-59 data yang masa simpannya berakhir tidak dapat dipulihkan 57ms
  ✓ tests/inkremen2-aktivitas.test.js > KF-10 pemusnahan > KU-60 tugas terjadwal memusnahkan data yang melewati masa simpan 9ms
  ✓ tests/inkremen2-aktivitas.test.js > KF-10 pemusnahan > KU-61 pemusnahan mengosongkan isi log data pembayaran, pelaku dan waktu tetap 3ms
- ✓ tests/inkremen2-aktivitas.test.js > KF-10 pemusnahan > KU-62 pengawas dapat memusnahkan lebih awal 56ms
- ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 0 hari menghasilkan status 400 7ms
+ ✓ tests/inkremen2-aktivitas.test.js > KF-10 pemusnahan > KU-62 pengawas dapat memusnahkan lebih awal 105ms
+ ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 0 hari menghasilkan status 400 5ms
  ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 1 hari menghasilkan status 200 7ms
- ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 2 hari menghasilkan status 200 7ms
- ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 364 hari menghasilkan status 200 7ms
- ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 365 hari menghasilkan status 200 8ms
+ ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 2 hari menghasilkan status 200 6ms
+ ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 364 hari menghasilkan status 200 6ms
+ ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 365 hari menghasilkan status 200 7ms
  ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 366 hari menghasilkan status 400 5ms
- ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan tiga puluh hari menghasilkan status 400 5ms
- ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 30.5 hari menghasilkan status 400 5ms
+ ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan tiga puluh hari menghasilkan status 400 4ms
+ ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 masa simpan 30.5 hari menghasilkan status 400 4ms
  ✓ tests/inkremen2-aktivitas.test.js > Masa simpan (boundary value analysis) > KU-63 staf operasional tidak dapat mengubah masa simpan 3ms
- ✓ tests/inkremen2-aktivitas.test.js > KNF-02 satu transaksi > KU-64 perubahan dan catatan log satu permintaan memiliki transaksi yang sama 45ms
- ✓ tests/inkremen2-aktivitas.test.js > KNF-02 satu transaksi > KU-64 bila proses gagal sesudah data berubah, perubahan dan catatan log batal bersama 7ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J1 jalur 1-3-5-6-10-11-13-15-18-19: ubah progres, hanya kolom yang berubah dicatat 198ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J2 jalur 1-2-6-10-11-13-15-18-19: ubah hak peran, identitas baris peran:fitur 13ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J3 jalur 1-3-4-6-10-11-13-15-18-19: ubah pengaturan, identitas baris kunci 11ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J4 jalur 1-3-5-6-7-8-18-19: penyisipan saat pemulihan dicatat sebagai pulihkan 21ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J5 jalur 1-3-5-6-7-9-18-19: penyisipan biasa dicatat sebagai buat 11ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J6 jalur 1-3-5-6-10-11-12-19: perubahan kolom turunan saja tidak dicatat 9ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J7 jalur 1-3-5-6-10-11-13-14-15-18-19: kata sandi berubah hanya ditandai 9ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J8 jalur 1-3-5-6-10-16-18-19: hapus akun dicatat tanpa diarsipkan 76ms
- ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J9 jalur 1-3-5-6-10-16-17-18-19: hapus progres disalin ke arsip dan dicatat 15ms
- ✓ tests/inkremen2-whitebox.test.js > F8 authorize > WB-F8-J1 jalur 1-3-4: permintaan tanpa pengguna ditolak 6ms
- ✓ tests/inkremen2-whitebox.test.js > F8 authorize > WB-F8-J2 jalur 1-2-3-4: peran di luar daftar ditolak 1ms
- ✓ tests/inkremen2-whitebox.test.js > F8 authorize > WB-F8-J3 jalur 1-2-4: pengawas diteruskan 1ms
- ✓ tests/inkremen2-whitebox.test.js > F9 ambilKelompok > WB-F9-J1 jalur 1-2-7: kode kelompok bukan angka ditolak 400 5ms
- ✓ tests/inkremen2-whitebox.test.js > F9 ambilKelompok > WB-F9-J2 jalur 1-3-4-5-7: kelompok tidak ada ditolak 404 2ms
- ✓ tests/inkremen2-whitebox.test.js > F9 ambilKelompok > WB-F9-J3 jalur 1-3-4-6-7: kelompok ditemukan 22ms
- ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J1 jalur 1-2-3-16: masa simpan berakhir ditolak 410 19ms
- ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J2 jalur 1-2-4-5-6-5-12-13-15-16: satu pembayaran dipulihkan, tanpa hitung ulang unit 45ms
- ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J3 jalur 1-2-4-5-6-5-12-13-14-13-15-16: progres dipulihkan dan unit dihitung ulang 41ms
- ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J4 jalur 1-2-4-5-6-7-8-16: induk masih terhapus ditolak 409 23ms
- ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J5 jalur 1-2-4-5-6-7-9-10-16: data dengan identitas sama sudah ada ditolak 409 15ms
- ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J6 jalur 1-2-4-5-6-7-9-11-16: galat basis data lain diteruskan 13ms
- ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J7 jalur 1-2-4-5-6-(5-6)n-5-12-13-15-16: kepemilikan beserta pembayarannya dipulihkan bersama 49ms
+ ✓ tests/inkremen2-aktivitas.test.js > KNF-02 satu transaksi > KU-64 perubahan dan catatan log satu permintaan memiliki transaksi yang sama 92ms
+ ✓ tests/inkremen2-aktivitas.test.js > KNF-02 satu transaksi > KU-64 bila proses gagal sesudah data berubah, perubahan dan catatan log batal bersama 6ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J1 jalur 1-3-5-6-10-11-13-15-18-19: ubah progres, hanya kolom yang berubah dicatat 100ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J2 jalur 1-2-6-10-11-13-15-18-19: ubah hak peran, identitas baris peran:fitur 7ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J3 jalur 1-3-4-6-10-11-13-15-18-19: ubah pengaturan, identitas baris kunci 6ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J4 jalur 1-3-5-6-7-8-18-19: penyisipan saat pemulihan dicatat sebagai pulihkan 9ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J5 jalur 1-3-5-6-7-9-18-19: penyisipan biasa dicatat sebagai buat 5ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J6 jalur 1-3-5-6-10-11-12-19: perubahan kolom turunan saja tidak dicatat 5ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J7 jalur 1-3-5-6-10-11-13-14-15-18-19: kata sandi berubah hanya ditandai 4ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J8 jalur 1-3-5-6-10-16-18-19: hapus akun dicatat tanpa diarsipkan 37ms
+ ✓ tests/inkremen2-whitebox.test.js > F7 pr_catat_aktivitas > WB-F7-J9 jalur 1-3-5-6-10-16-17-18-19: hapus progres disalin ke arsip dan dicatat 7ms
+ ✓ tests/inkremen2-whitebox.test.js > F8 authorize > WB-F8-J1 jalur 1-3-4: permintaan tanpa pengguna ditolak 2ms
+ ✓ tests/inkremen2-whitebox.test.js > F8 authorize > WB-F8-J2 jalur 1-2-3-4: peran di luar daftar ditolak 0ms
+ ✓ tests/inkremen2-whitebox.test.js > F8 authorize > WB-F8-J3 jalur 1-2-4: pengawas diteruskan 0ms
+ ✓ tests/inkremen2-whitebox.test.js > F9 ambilKelompok > WB-F9-J1 jalur 1-2-7: kode kelompok bukan angka ditolak 400 1ms
+ ✓ tests/inkremen2-whitebox.test.js > F9 ambilKelompok > WB-F9-J2 jalur 1-3-4-5-7: kelompok tidak ada ditolak 404 1ms
+ ✓ tests/inkremen2-whitebox.test.js > F9 ambilKelompok > WB-F9-J3 jalur 1-3-4-6-7: kelompok ditemukan 6ms
+ ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J1 jalur 1-2-3-16: masa simpan berakhir ditolak 410 9ms
+ ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J2 jalur 1-2-4-5-6-5-12-13-15-16: satu pembayaran dipulihkan, tanpa hitung ulang unit 16ms
+ ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J3 jalur 1-2-4-5-6-5-12-13-14-13-15-16: progres dipulihkan dan unit dihitung ulang 27ms
+ ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J4 jalur 1-2-4-5-6-7-8-16: induk masih terhapus ditolak 409 16ms
+ ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J5 jalur 1-2-4-5-6-7-9-10-16: data dengan identitas sama sudah ada ditolak 409 9ms
+ ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J6 jalur 1-2-4-5-6-7-9-11-16: galat basis data lain diteruskan 7ms
+ ✓ tests/inkremen2-whitebox.test.js > F10 pulihkan > WB-F10-J7 jalur 1-2-4-5-6-(5-6)n-5-12-13-15-16: kepemilikan beserta pembayarannya dipulihkan bersama 27ms
  Test Files  2 passed (2)
-      Tests  47 passed (47)
-   Duration  7.00s (transform 443ms, setup 0ms, collect 4.49s, tests 1.58s, environment 0ms, prepare 398ms)
+      Tests  48 passed (48)
+   Duration  6.70s (transform 593ms, setup 0ms, collect 4.29s, tests 1.62s, environment 0ms, prepare 266ms)

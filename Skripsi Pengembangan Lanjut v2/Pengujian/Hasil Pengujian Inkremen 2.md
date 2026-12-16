@@ -1,6 +1,6 @@
 # Hasil Pengujian Inkremen 2
 
-<!-- Bahan Bab 6 subbab pengujian inkremen 2. Dihasilkan dari keluaran Vitest pada 2026-12-16.
+<!-- Bahan Bab 6 subbab pengujian inkremen 2. Dihasilkan dari keluaran Vitest pada 2026-12-16; KU-54 per pelaku ditambahkan pada hari yang sama.
 Log lengkap: "Log Vitest Inkremen 2.txt" di folder yang sama. Kode uji:
 Sistem/backend/tests/inkremen2-whitebox.test.js dan inkremen2-aktivitas.test.js.
 Graf alir: Alat/buat_graf_alir_inkremen2.py. Rincian F8-F10: Proposal/Lampiran D.
@@ -13,9 +13,9 @@ Pengujian inkremen 2 terdiri atas pengujian *white box* dan pengujian *black box
 | Pengujian | Berkas uji | Kasus uji | Lulus | Gagal |
 |---|---|---|---|---|
 | *White box* (jalur dasar) | `inkremen2-whitebox.test.js` | 22 | 22 | 0 |
-| *Black box* log aktivitas dan hapus sementara | `inkremen2-aktivitas.test.js` | 25 | 25 | 0 |
+| *Black box* log aktivitas dan hapus sementara | `inkremen2-aktivitas.test.js` | 26 | 26 | 0 |
 | Regresi inkremen 1 | tiga berkas `inkremen1-*.test.js` | 509 | 509 | 0 |
-| **Jumlah** | | **556** | **556** | **0** |
+| **Jumlah** | | **557** | **557** | **0** |
 
 Lingkungan pengujian adalah sebagai berikut.
 
@@ -105,7 +105,7 @@ Simpul, graf alir, dan kasus uji F8 `authorize`, F9 `ambilKelompok`, dan F10 `pu
 | KU-51 | KF-05, KNF-06 | Kata sandi tidak disimpan di *log*, hanya ditandai berubah | Lulus |
 | KU-52 | KF-06 | Tidak ada rute untuk mengubah atau menghapus catatan *log* | Lulus |
 | KU-53 | KF-06 | Basis data menolak perubahan dan penghapusan langsung catatan *log* | Lulus |
-| KU-54 | KF-07 | Pengawas mencari *log* per unit | Lulus |
+| KU-54 | KF-07 | Pengawas mencari *log* per unit dan per pelaku (2 kasus) | Lulus (2) |
 | KU-55 | KF-07, KF-08 | Tim teknis dan CS tidak dapat membuka *log*, data terhapus, dan pemulihan | Lulus |
 | KU-56 | KF-08 | Progres yang dihapus tidak tampil dan tersimpan bersama fotonya | Lulus |
 | KU-57 | KF-08 | Pengawas melihat data terhapus beserta pelaku dan sisa masa simpan | Lulus |
