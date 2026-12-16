@@ -8,6 +8,9 @@ Aturan otomatis (rincian di references/daftar-revisi.md):
     R03 "admin" pada judul           R04/R05 bentuk RM (subbab Rumusan Masalah)
     R10 klaim standar / ISO          R11 titik dua di tengah kalimat
     R12 sitasi bernomor halaman      R14 kalimat definisi bersitasi di Bab 3
+    R24 judul subbab Bab 2 memuat "dan"
+    R25 "uji terima"                 R28 subbab Jadwal Penelitian
+    R29 sitasi apa pun di Bab 3      R31 nama use case memuat "dan"
 
 R11 melewati isi tabel kecuali dengan --tabel.
 
@@ -159,6 +162,47 @@ def cari_judul(mulai: Path) -> str | None:
     return None
 
 
+def r23_pelindungan(nama, no, baris, temuan):
+    for m in re.finditer(r"(?i)\bpelindungan\b", baris):
+        resmi = baris[m.start():m.start() + 32].lower().startswith("pelindungan data pribadi")
+        temuan.append(("R23", "!" if resmi else "x", nama, no, konteks(baris, m.start(), m.end()),
+                       "'pelindungan'" + (" (nama resmi UU 27/2022: pertahankan)" if resmi else ""),
+                       "biarkan (nama resmi)" if resmi else "ganti 'perlindungan'"))
+
+
+def r25_uji_terima(nama, no, baris, temuan):
+    for m in re.finditer(r"(?i)\buji\s+terima\b", baris):
+        temuan.append(("R25", "x", nama, no, konteks(baris, m.start(), m.end()), "istilah 'uji terima'",
+                       "ganti 'uji penerimaan' (serentak di seluruh naskah)"))
+
+
+def r29_sitasi_bab3(nama, no, baris, temuan):
+    for m in POLA_SITASI.finditer(baris):
+        temuan.append(("R29", "x", nama, no, konteks(baris, m.start(), m.end()), "sitasi di Bab 3",
+                       "rujuk subbab Bab 2 yang memuat sumber ini"))
+
+
+def r_judul(nama, no, baris, bab2, temuan):
+    """R24, R28, R25 pada baris judul (judul dilewati aturan lain)."""
+    if bab2 and re.match(r"^#{3,4}\s+\d", baris) and re.search(r"\sdan\s", baris):
+        temuan.append(("R24", "x", nama, no, baris.strip("# ").strip(), "judul subbab teori memuat 'dan'",
+                       "satu subbab satu teori; pecah atau ringkas judul"))
+    if re.search(r"(?i)jadwal\s+penelitian", baris):
+        temuan.append(("R28", "x", nama, no, baris.strip("# ").strip(), "subbab Jadwal Penelitian",
+                       "hapus dari naskah skripsi"))
+    r25_uji_terima(nama, no, baris, temuan)
+
+
+POLA_UC = re.compile(r"\bUC\d{2}\s+([^|*\n]+)")
+
+
+def r31_use_case(nama, no, baris, temuan):
+    for m in POLA_UC.finditer(baris):
+        if re.search(r"\sdan\s", m.group(1)) and re.match(r"(?i)^\*\*Tabel|^\|", baris.strip()):
+            temuan.append(("R31", "x", nama, no, m.group(0).strip(), "nama use case memuat 'dan'",
+                           "satu use case satu tujuan; ganti nama atau konfirmasi pemecahan"))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("berkas", nargs="+", type=Path)
@@ -178,17 +222,24 @@ def main() -> int:
         baris_list = teks.split("\n")
         nama = jalur.name
         bab3 = bool(re.search(r"(?i)bab\s*3", nama)) or bool(re.search(r"^#\s*BAB 3", teks, re.M))
+        bab2 = bool(re.search(r"(?i)bab\s*2", nama)) or bool(re.search(r"^#\s*BAB 2", teks, re.M))
         r04_rm(nama, baris_list, temuan)
         for no, b in enumerate(baris_list, 1):
-            if not b.strip() or re.match(r"^#{1,6}\s", b):
+            if not b.strip():
+                continue
+            if re.match(r"^#{1,6}\s", b):
+                r_judul(nama, no, b, bab2, temuan)
                 continue
             r01_audit(nama, no, b, temuan)
             r02_integrasi(nama, no, b, temuan)
             r10_standar(nama, no, b, temuan)
             r11_titik_dua(nama, no, b, temuan, a.tabel)
             r12_halaman(nama, no, b, temuan)
+            r25_uji_terima(nama, no, b, temuan)
+            r31_use_case(nama, no, b, temuan)
             if bab3:
                 r14_teori_bab3(nama, no, b, temuan)
+                r29_sitasi_bab3(nama, no, b, temuan)
 
     temuan.sort(key=lambda t: (t[0], t[2], t[3]))
     if a.format == "json":

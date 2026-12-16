@@ -44,6 +44,18 @@ dipatuhi di naskah terbaru. Skill ini melaporkan; tidak menyunting naskah tanpa 
 | R16 | Judul subbab Bab 2 menyebut nama teori (disimpulkan) | baca |
 | R17 | Gambar 3.1 satu kolom, subbab Bab 3 satu per tahap (disimpulkan) | baca |
 | R18 | Tidak ada halaman setengah kosong, termasuk akhir bab dan gambar/tabel yang terdorong | skrip PDF |
+| R19 | Kerjakan inkremen dahulu; naskah tidak mendahului pengerjaan | baca |
+| R20 | Setiap KF punya kolom Sumber berisi kode jawaban wawancara | baca |
+| R21 | Tabel lanjutan: "Tabel x.y Judul (lanjutan)" | PDF |
+| R22 | Sitasi paragraf 1 latar belakang (Joint Task Force) direvisi; maksud dikonfirmasi | baca |
+| R23 | "pelindungan" menjadi "perlindungan": TIDAK diterapkan atas keputusan penulis (KBBI, UU PDP) | – |
+| R24 | Subbab Bab 2 satu teori, judul tanpa "dan" | skrip |
+| R25 | "uji terima" menjadi "uji penerimaan" serentak; 2.2.14 jelaskan bentuk UAT (R27 digabung) | skrip + baca |
+| R26 | Contoh baru R18 (halaman 30 proposal 20 Nov) | skrip PDF |
+| R28 | Tidak ada subbab Jadwal Penelitian di skripsi | skrip |
+| R29 | Bab 3 tanpa sitasi apa pun; rujuk subbab Bab 2 | skrip |
+| R30 | Setiap KNF menyebut kategori mutu dari satu klasifikasi di Bab 2 | baca |
+| R31 | Nama use case satu tujuan tanpa "dan"; uraian UC berurutan | skrip + baca |
 
 Asal, tanggal, pengecualian, dan contoh tiap butir: `references/daftar-revisi.md`.
 Baca berkas itu sebelum menilai butir yang meragukan.
@@ -52,7 +64,7 @@ Baca berkas itu sebelum menilai butir yang meragukan.
 
 | Urusan | Skill |
 | --- | --- |
-| Revisi dosen R01-R18 | **revisi-dosen** (skill ini) |
+| Revisi dosen R01-R31 | **revisi-dosen** (skill ini) |
 | Ejaan, kata baku, gaya akademik, konsistensi istilah umum | `bahasa-indonesia-skripsi` |
 | Struktur kalimat S-P-O-Pel-K | `periksa-spok` |
 | Metadata berkas sebelum dikirim | `bersihkan-metadata` |
@@ -80,6 +92,10 @@ Baca berkas itu sebelum menilai butir yang meragukan.
      ketupat "Inkremen terakhir?") atau PNG-nya, dan urutan subbab Bab 3.
    - R09: subbab pengujian dan uji terima Bab 3.
    - R15/R16: daftar judul subbab Bab 2 (`grep "^###" "Draf Bab 2.md"`).
+   - R19/R20: penanda [MENUNGGU ...] dan kolom Sumber tabel KF Bab 4 dan 5.
+   - R22: paragraf pertama 1.1; R30: tabel KNF Bab 4; R31: paragraf Gambar 4.7.
+   - R21-R31 memuat **catatan kritis** di `references/daftar-revisi.md`; sampaikan
+     catatan itu bersama temuan, terutama R22 dan R31.
 
 4. **R18** pada PDF hasil rakitan (`Alat/rakit_proposal.py`):
 

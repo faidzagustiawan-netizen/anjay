@@ -160,3 +160,159 @@ Prototyping McLeod) sengaja tidak dimasukkan.
   ragu.
 - **Cara cek:** `scripts/cek_halaman.py` pada PDF hasil rakitan; ukur sampai
   mana isi halaman berakhir.
+
+## F. Urutan kerja dan sumber kebutuhan (akhir November 2026)
+
+### R19 Kerjakan inkremen dahulu, baru tulis naskah
+- **Asal:** teguran dosen pembimbing, dicatat 30 November 2026.
+- **Aturan:** naskah tidak mendahului pengerjaan. Setiap inkremen menjalankan
+  siklusnya sendiri, yaitu komunikasi dengan perusahaan, perencanaan, pemodelan
+  (analisis kebutuhan dan rancangan), konstruksi, serta penyerahan dan evaluasi.
+  Kebutuhan inkremen berikutnya baru ditetapkan sesudah komunikasinya. Susunan
+  bab tetap (Bab 4 analisis, Bab 5 perancangan dan implementasi per inkremen,
+  Bab 6 pengujian, Bab 7 penutup).
+- **Cek:** naskah tidak menyatakan hasil, kebutuhan, atau rancangan inkremen yang
+  belum dikerjakan sebagai hal yang sudah ditetapkan; bagian yang menunggu
+  diberi penanda [MENUNGGU ...].
+
+### R20 Setiap kebutuhan fungsional tertelusur ke hasil wawancara
+- **Asal:** pertanyaan dosen atas KF inkremen 1 yang tidak berhubungan dengan
+  hasil wawancara, dicatat 16 Desember 2026.
+- **Aturan:** setiap KF memiliki kolom Sumber berisi kode jawaban wawancara
+  (A..., B...). Keputusan peneliti yang tidak berasal dari narasumber tidak
+  dimasukkan ke KF, melainkan dicatat terpisah sebagai keputusan perancangan
+  beserta dasarnya.
+- **Cek:** tabel KF Bab 4 dan Bab 5 tidak memuat baris dengan Sumber kosong atau
+  hanya "analisis peneliti".
+
+## G. Revisi tertulis bimbingan 20 November 2026
+
+Butir R21-R31 berasal dari coretan dosen pada naskah proposal yang dibimbingkan
+20 November 2026. Kolom **Catatan kritis** memuat penilaian penulis atas setiap
+revisi. Revisi tetap dijalankan, tetapi butir yang bertentangan dengan rujukan
+resmi atau maksudnya belum pasti dikonfirmasi ulang kepada dosen.
+
+### R21 Tabel lanjutan memuat nama tabel lengkap
+- **Aturan:** potongan tabel di halaman berikutnya diberi identitas
+  "Tabel x.y Judul tabel (lanjutan)", bukan hanya "(lanjutan)".
+- **Status:** sudah diterapkan otomatis oleh `tabel_lanjutan()` pada
+  `Alat/rakit_proposal.py` (sesuai Panduan hlm. 49).
+- **Catatan kritis:** cukup cek PDF hasil rakitan. Lebih baik lagi bila tabel
+  pendek tidak sampai terpenggal (pindahkan paragraf atau atur letak tabel).
+
+### R22 Sitasi paragraf pertama latar belakang
+- **Aturan:** paragraf 1 subbab 1.1 yang bersitasi (Joint Task Force, 2020)
+  direvisi.
+- **Rincian dari penulis (16 Desember 2026):** yang dipersoalkan adalah letak
+  sitasi di akhir paragraf dan nama penulis "Joint Task Force".
+- **Catatan kritis:** coretan tidak menyebut apa yang salah, jadi ada tiga
+  kemungkinan. (a) Empat klaim berbeda (identitas unik, akun bersama, pembagian
+  tugas, isi catatan kejadian) ditopang satu sitasi di akhir paragraf. Perbaikan:
+  sitasi per klaim atau sebut kontrolnya di kalimat. (b) Nama penulis lembaga
+  "Joint Task Force" asing bagi pembaca. Perbaikan: sebut "NIST SP 800-53" di
+  kalimat dan seragamkan entri pustaka. (c) Latar belakang dibuka dengan standar,
+  bukan dengan masalah perusahaan. Perbaikan: buka dengan kondisi perusahaan,
+  lalu standar sebagai pembanding. Pastikan maksud dosen sebelum menulis ulang;
+  pilihan (a) paling aman dan dapat digabung dengan (b).
+
+### R23 "pelindungan" diganti "perlindungan"
+- **Aturan:** dosen meminta "pelindungan" diganti "perlindungan".
+- **Catatan kritis:** revisi ini tidak bisa diterapkan buta. Nama resmi
+  undang-undangnya adalah "Undang-Undang Nomor 27 Tahun 2022 tentang
+  **Pelindungan** Data Pribadi", dan KBBI membedakan *pelindungan* (proses, cara,
+  perbuatan melindungi) dari *perlindungan* (tempat berlindung; hal
+  melindungi). Usul: nama undang-undang tetap ditulis sesuai aslinya, sedangkan
+  pemakaian umum di luar judul undang-undang memakai "perlindungan" sesuai
+  permintaan dosen. Sampaikan alasan ini bila dosen menanyakan.
+- **Keputusan penulis (16 Desember 2026):** tidak diganti. Seluruh "pelindungan"
+  dipertahankan sesuai KBBI dan nama resmi UU 27/2022. Siapkan alasan ini bila
+  dosen menanyakan kembali.
+- **Cek:** tidak ada; skrip tidak lagi menandai "pelindungan".
+
+### R24 Satu subbab Bab 2 satu teori, tanpa "dan"
+- **Aturan:** judul subbab landasan teori tidak menggabungkan dua teori dengan
+  "dan". Melengkapi R16.
+- **Temuan saat dicatat:** 2.2.1 Profil Perusahaan dan PodoRukun Track,
+  2.2.5 *Design Science Research* dan Strategi Evaluasi, 2.2.8
+  *Interview-Based Discovery* dan Analisis Tematik.
+- **Catatan kritis:** pemecahan tidak harus menambah subbab. Strategi evaluasi
+  (FEDS) adalah bagian dari kegiatan evaluasi DSR, sehingga cukup judul
+  "*Design Science Research*" dengan strategi evaluasi sebagai isinya. Analisis
+  tematik adalah teori tersendiri yang dipakai di 3.4 dan 3.5, jadi layak menjadi
+  subbab sendiri. Profil perusahaan bukan teori; pertimbangkan judul "Profil
+  PT PodoRukun" dengan PodoRukun Track sebagai isi. Hati-hati: memecah subbab
+  menggeser nomor 2.2.x yang dirujuk Bab 3-6.
+
+### R25 "Uji terima" menjadi "uji penerimaan" dan UAT dilengkapi
+- **Asal:** coretan pada 2.2.14 (kata "terima" dilingkari, ditulis
+  "penerimaan") dan 3.7 (judul serta kata pertama dilingkari), dengan catatan
+  "lengkapi yang seperti apa".
+- **Aturan:** istilah "uji terima" diganti "uji penerimaan" di seluruh naskah,
+  termasuk Gambar 3.1, Tabel 3.4, Bab 6.3, dan kode UT. Subbab 2.2.14 dilengkapi
+  dengan jenis UAT yang dipakai dan bentuk pelaksanaannya.
+- **Catatan kritis:** penggantian istilah harus serentak; satu sisa "uji terima"
+  akan tampak tidak konsisten. "Lengkapi yang seperti apa" paling masuk akal
+  dibaca sebagai: jelaskan bentuk UAT yang dipakai, yaitu pengujian oleh
+  pengguna akhir di lingkungan uji berdasarkan skenario per peran dengan
+  kriteria lulus, dibedakan dari jenis lain (uji penerimaan operasional,
+  kontrak, alfa/beta) menurut ISTQB. Jangan menambah jenis yang tidak
+  dijalankan. Catatan Bab 3.1: hasil tidak dipasang di produksi, sehingga UAT
+  ini berupa uji penerimaan di *staging*; sebutkan hal ini terus terang.
+- **Cek:** skrip menandai "uji terima".
+
+### R26 Tidak ada halaman kosong seperti halaman 30
+- **Aturan:** sama dengan R18; contoh baru halaman 30 proposal 20 November.
+- **Catatan kritis:** sumber masalah berulang adalah gambar atau tabel besar
+  yang terdorong dan sisa akhir bab. Jalankan `scripts/cek_halaman.py` setiap
+  sesudah merakit, bukan hanya sebelum bimbingan. Halaman akhir bab di bawah
+  50% tetap perlu dinilai satu per satu, karena Bab baru selalu mulai di
+  halaman baru.
+
+### R27 Uji terima 3.7
+- Digabung ke R25.
+
+### R28 Subbab Jadwal Penelitian (3.10) dihapus
+- **Aturan:** naskah skripsi tidak memuat subbab jadwal penelitian.
+- **Catatan kritis:** setuju untuk naskah skripsi, karena jadwal adalah rencana
+  dan pelaksanaannya sudah terbaca di Bab 5. Bila proposal masih harus
+  dikumpulkan ulang, periksa dahulu apakah Panduan mewajibkan jadwal pada
+  proposal. Tabel 3.7 ikut terhapus, sehingga nomor tabel sesudahnya bergeser.
+
+### R29 Bab 3 tanpa sitasi
+- **Aturan:** Bab 3 tidak menyebut sitasi apa pun. Teori dan sumbernya hanya di
+  Bab 2; Bab 3 merujuk subbab 2.2.x. Menegaskan R14.
+- **Temuan saat dicatat:** (Peffers, et al., 2007) dan (Venable, Pries-Heje dan
+  Baskerville, 2016) di Bab 3.
+- **Catatan kritis:** setuju, asalkan setiap klaim metode di Bab 3 yang
+  sebelumnya bersitasi kini merujuk subbab Bab 2 yang memuat sumber tersebut.
+  Bila klaim itu belum ada di Bab 2, pindahkan dahulu ke Bab 2, jangan dihapus
+  begitu saja.
+- **Cek:** skrip menandai setiap sitasi pada berkas Bab 3.
+
+### R30 Kebutuhan nonfungsional diberi kategori mutu
+- **Aturan:** setiap KNF menyebut kategori mutunya, misalnya keamanan,
+  ketersediaan, kinerja, atau kompatibilitas.
+- **Catatan kritis:** setuju; label kategori memudahkan penguji melihat cakupan.
+  Dua batasan. Pertama, kategori harus diambil dari satu klasifikasi yang
+  disebut di Bab 2 (misalnya klasifikasi kebutuhan nonfungsional Sommerville
+  atau karakteristik ISO/IEC 25010 sebagai label saja) tanpa mengklaim
+  pemenuhan standar utuh (R10). Kedua, jangan menambah KNF kinerja atau
+  ketersediaan hanya agar daftar terlihat lengkap bila tidak diukur; KNF tanpa
+  cara pembuktian akan dipertanyakan saat sidang. Pemetaan KNF yang ada:
+  KNF-01 keterlacakan (keamanan, akuntabilitas), KNF-02 keandalan (toleransi
+  galat), KNF-03 dan KNF-04 kompatibilitas, KNF-05 kompatibilitas data,
+  KNF-06 keamanan (kerahasiaan).
+
+### R31 Use case UC01, UC02, UC03
+- **Asal:** kode UC02, UC03, UC01 dilingkari, tanpa keterangan.
+- **Catatan kritis:** maksudnya belum pasti. Dua dugaan, keduanya cocok dengan
+  naskah. (a) Ketiga nama *use case* itu satu-satunya yang memuat "dan"
+  ("Kelola akun staf dan peran", "Catat dan perbarui progres", "Catat dan ubah
+  pembayaran"), sejalan dengan R24: satu *use case* satu tujuan. Dugaan ini
+  paling kuat karena tepat tiga kode itu yang dilingkari. (b) Paragraf
+  Gambar 4.7 menyebut UC02 dan UC03 sebelum UC01, sehingga urutannya tidak
+  runtut. Perbaikan yang aman mencakup keduanya: nama *use case* satu tujuan
+  tanpa "dan" dan uraian berurutan UC01, UC02, UC03. Memecah *use case*
+  mengubah nomor UC yang dirujuk Bab 5 dan kasus uji; konfirmasi dulu kepada
+  dosen bila ingin memecah, atau cukup ganti nama tanpa memecah.
+- **Cek:** skrip menandai judul skenario UC yang memuat "dan".

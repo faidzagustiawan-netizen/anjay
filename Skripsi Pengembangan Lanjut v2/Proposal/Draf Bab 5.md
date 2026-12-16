@@ -24,7 +24,7 @@ Bab ini menguraikan pengembangan modul pengelolaan aktivitas pengguna untuk menj
 
 ### 5.1.1 Analisis Kebutuhan
 
-Komunikasi inkremen pertama dilakukan melalui kunjungan pertama pada 21–23 Oktober 2026 dan wawancara lanjutan pada 26 Oktober 2026. Hasil analisis kebutuhannya disajikan pada Bab 4, yaitu kebutuhan KF-01 sampai KF-04 pada Tabel 4.8, matriks hak akses usulan pada Tabel 4.7, dan skenario UC01 pada Tabel 4.12. Inkremen ini menangani faktor penyebab masalah pertama, yaitu satu akun admin yang dipakai bersama dan satu peran yang memegang seluruh hak pengisian data.
+Komunikasi inkremen pertama dilakukan melalui kunjungan pertama pada 21–23 Oktober 2026 dan wawancara lanjutan pada 26 Oktober 2026. Hasil analisis kebutuhannya disajikan pada Bab 4, yaitu kebutuhan KF-01 sampai KF-04 pada Tabel 4.8, matriks hak akses usulan pada Tabel 4.7, dan skenario UC01 dan UC02 pada Tabel 4.12 dan Tabel 4.13. Inkremen ini menangani faktor penyebab masalah pertama, yaitu satu akun admin yang dipakai bersama dan satu peran yang memegang seluruh hak pengisian data.
 
 Lingkup inkremen pertama ditetapkan sebagai berikut.
 

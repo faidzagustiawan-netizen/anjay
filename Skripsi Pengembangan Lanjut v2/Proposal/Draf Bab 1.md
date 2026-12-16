@@ -26,13 +26,13 @@ Draf 4, 29 Oktober 2026. Revisi Bu Faiz (penulisan dan teori) dan hasil kunjunga
 Lingkup diubah menjadi dua masalah: perusahaan menolak pemeriksaan progres oleh orang kedua (A2.2, A2.3, A4.2, A5.5),
 sehingga masalah verifikasi progres, inkremen verifikasi, dan ukuran "progres terbit tanpa persetujuan" dikeluarkan.
 Sitasi tanpa nomor halaman (revisi penulisan no. 10). Halaman sumber tetap tercatat di komentar draf sebelumnya:
-Kim, et al. (2020) hlm. 165-166; Joint Task Force (2020) hlm. 22, 36, 66, 67, 132; Moh, et al. (2024) hlm. 219-220;
+Kim, et al. (2020) hlm. 165-166; NIST (2020) hlm. 22, 36, 66, 67, 132; Moh, et al. (2024) hlm. 219-220;
 UU 27/2022 Pasal 31; Majid, Santoso dan Siswanto (2026) hlm. 1142, 1144, 1148-1149.
 -->
 
 ## 1.1 Latar Belakang
 
-Setiap pengguna sistem informasi sebaiknya memiliki identitas sendiri agar setiap tindakan dapat dikaitkan dengan orang yang melakukannya. Akun yang dipakai bersama hanya boleh digunakan dengan syarat tertentu karena tindakan melalui akun tersebut sulit dikaitkan dengan pelakunya. Tugas juga sebaiknya dibagi kepada orang atau peran yang berbeda untuk mengurangi risiko penyalahgunaan hak. Selain itu, sistem perlu mencatat kejadian yang dianggap penting oleh organisasi, termasuk jenis kejadian, waktu, hasil, dan orang yang melakukannya (Joint Task Force, 2020).
+Katalog kontrol keamanan dan privasi *Special Publication* (SP) 800-53 dari National Institute of Standards and Technology (NIST) mensyaratkan setiap pengguna sistem informasi memiliki identitas sendiri agar setiap tindakan dapat dikaitkan dengan orang yang melakukannya (NIST, 2020). Katalog tersebut hanya membolehkan akun bersama dengan syarat tertentu karena tindakan melalui akun tersebut sulit dikaitkan dengan pelakunya. Katalog yang sama menganjurkan pembagian tugas kepada orang atau peran yang berbeda untuk mengurangi risiko penyalahgunaan hak, serta pencatatan kejadian yang dianggap penting oleh organisasi, termasuk jenis kejadian, waktu, hasil, dan orang yang melakukannya.
 
 PodoRukun Track, yang pada judul penelitian ini disebut Sistem Informasi Progres Konstruksi PT PodoRukun, adalah sistem informasi berbasis *website* dan aplikasi bergerak yang dipakai oleh tiga anak perusahaan PT PodoRukun. Ketiga anak perusahaan tersebut bertindak langsung sebagai pengembang perumahan. Melalui panel admin, tim teknis mencatat progres pembangunan dan foto dokumentasi, sedangkan bagian layanan pelanggan (*customer service*, CS) mencatat pembayaran dan penjualan unit. Pembayaran baru dicatat setelah bagian keuangan mencocokkannya dengan mutasi rekening di luar sistem. Progres yang sudah disimpan langsung tampil pada aplikasi pembeli dan memicu notifikasi aplikasi kepada pembeli unit yang bersangkutan.
 
@@ -82,7 +82,7 @@ Penelitian ini diharapkan memberikan manfaat sebagai berikut.
 
 Batasan masalah pada penelitian ini adalah sebagai berikut.
 
-1. Penelitian dilakukan pada Sistem Informasi Progres Konstruksi PT PodoRukun yang dipakai tiga anak perusahaan. Data kebutuhan diperoleh dari pengawas, sedangkan staf tim teknis dan CS dilibatkan pada uji terima.
+1. Penelitian dilakukan pada Sistem Informasi Progres Konstruksi PT PodoRukun yang dipakai tiga anak perusahaan. Data kebutuhan diperoleh dari pengawas, sedangkan staf tim teknis dan CS dilibatkan pada uji penerimaan.
 2. Pengembangan dan pengujian dilakukan di lingkungan uji dengan salinan basis data yang dianonimkan. Penerapan pada sistem produksi berada di luar lingkup penelitian.
 3. Pengembangan hanya mencakup panel admin berbasis *website* dan layanan *backend*-nya. Aplikasi bergerak pembeli tidak diubah.
 4. Pembatasan hak diterapkan pada fitur yang dapat dipakai peran tim teknis, CS, dan pengawas, bukan pada proyek. Hak peran direksi, *owner*, dan pembeli tidak diubah.
@@ -96,9 +96,9 @@ Batasan masalah pada penelitian ini adalah sebagai berikut.
 Naskah skripsi ini disusun dalam tujuh bab sebagai berikut.
 
 1. Bab 1 Pendahuluan memuat latar belakang penelitian, yaitu akun admin yang dipakai bersama serta perubahan dan penghapusan data yang tidak tertelusur dan tidak dapat dipulihkan pada PodoRukun Track. Bab ini juga memuat rumusan masalah, tujuan, manfaat, batasan masalah sebagai ruang lingkup penelitian, dan sistematika pembahasan.
-2. Bab 2 Landasan Kepustakaan memuat penelitian terdahulu beserta celah yang belum dikerjakan dan landasan teori yang menjadi acuan analisis, perancangan, dan pengujian, yaitu profil perusahaan dan PodoRukun Track, pengembangan lanjut sistem informasi, RBAC, *log* aktivitas, *design science research* dan strategi evaluasi, SDLC dan model *incremental*, *interview-based discovery* dan analisis tematik, BPMN, *Heuristic Process Redesign*, UML, serta pengujian *white box*, *black box*, dan uji terima.
+2. Bab 2 Landasan Kepustakaan memuat penelitian terdahulu beserta celah yang belum dikerjakan dan landasan teori yang menjadi acuan analisis, perancangan, dan pengujian, yaitu profil perusahaan dan PodoRukun Track, pengembangan lanjut sistem informasi, RBAC, *log* aktivitas, *design science research* dan strategi evaluasi, SDLC dan model *incremental*, *interview-based discovery* dan analisis tematik, BPMN, *Heuristic Process Redesign*, UML, serta pengujian *white box*, *black box*, dan uji penerimaan.
 3. Bab 3 Metodologi Penelitian menjelaskan tipe dan strategi penelitian, tahapan dan pelaksanaan setiap tahap penelitian, serta jadwal penelitian.
 4. Bab 4 Analisis Kebutuhan menyajikan model proses bisnis *as-is*, analisis permasalahan, proses bisnis usulan, matriks hak akses, kebutuhan, pemodelan *use case*, dan pembagian inkremen. Hasil analisis permasalahan menjawab rumusan masalah pertama.
 5. Bab 5 Perancangan dan Implementasi menyajikan analisis kebutuhan, rancangan, implementasi, dan evaluasi setiap inkremen. Rancangan memuat *class diagram*, *sequence diagram*, dan skema data, sedangkan hasil implementasi memuat fitur yang terpasang di lingkungan uji dan bukti bahwa data lama tetap terbaca. Hasil bab ini menjawab rumusan masalah kedua.
-6. Bab 6 Pengujian dan Analisis Perbandingan menyajikan hasil pengujian *white box* dan *black box* setiap inkremen, termasuk pengujian ulang fungsi lama, hasil uji terima oleh staf setiap peran, dan hasil perbandingan sistem sebelum dan sesudah pengembangan pada empat ukuran, yaitu keterlacakan tindakan ke orang, penolakan aksi di luar hak, cakupan *log* aktivitas, dan pemulihan penghapusan. Ketiga hasil tersebut menjawab rumusan masalah ketiga.
+6. Bab 6 Pengujian dan Analisis Perbandingan menyajikan hasil pengujian *white box* dan *black box* setiap inkremen, termasuk pengujian ulang fungsi lama, hasil uji penerimaan oleh staf setiap peran, dan hasil perbandingan sistem sebelum dan sesudah pengembangan pada empat ukuran, yaitu keterlacakan tindakan ke orang, penolakan aksi di luar hak, cakupan *log* aktivitas, dan pemulihan penghapusan. Ketiga hasil tersebut menjawab rumusan masalah ketiga.
 7. Bab 7 Penutup memuat kesimpulan atas ketiga rumusan masalah serta saran.

@@ -4,7 +4,7 @@
 Draf 1, 5 Desember 2026. Sumber: Pengujian/Hasil Pengujian Inkremen 1.md dan Log Vitest Inkremen 1.txt
 (Vitest 1 Desember 2026, 509 kasus lulus). Rincian F2-F6 di Lampiran C (Proposal/Lampiran C Rincian
 Pengujian White Box Inkremen 1.md).
-Belum dapat ditulis: 6.2 (inkremen 2), 6.3 uji terima, 6.4 analisis perbandingan, 6.5 pembahasan efektivitas.
+Belum dapat ditulis: 6.2 (inkremen 2), 6.3 uji penerimaan, 6.4 analisis perbandingan, 6.5 pembahasan efektivitas.
 Pertanyaan terbuka ke dosen (bahan bimbingan inkremen 1 no. 5): gladi demo dilaporkan sebagai pengujian
 internal atau cukup persiapan. Saat ini dilaporkan singkat di 6.1.4 sebagai temuan sebelum pengujian akhir.
 Penanda: [MENUNGGU ...].
@@ -13,7 +13,7 @@ F2, F4, F5 = Algoritme C.1-C.3 di Lampiran C. Kolom Baris pada tabel simpul meru
 Kode Vitest tidak ditampilkan.
 -->
 
-Bab ini menyajikan hasil evaluasi modul pengelolaan aktivitas pengguna untuk menjawab rumusan masalah ketiga. Evaluasi terdiri atas pengujian setiap inkremen, uji terima, dan analisis perbandingan sesuai subbab 3.6.4, 3.7, dan 3.8. Pengujian setiap inkremen merupakan evaluasi formatif, sedangkan uji terima dan analisis perbandingan merupakan evaluasi sumatif.
+Bab ini menyajikan hasil evaluasi modul pengelolaan aktivitas pengguna untuk menjawab rumusan masalah ketiga. Evaluasi terdiri atas pengujian setiap inkremen, uji penerimaan, dan analisis perbandingan sesuai subbab 3.6.4, 3.7, dan 3.8. Pengujian setiap inkremen merupakan evaluasi formatif, sedangkan uji penerimaan dan analisis perbandingan merupakan evaluasi sumatif.
 
 ## 6.1 Pengujian Inkremen 1
 
@@ -34,7 +34,7 @@ Seluruh 509 kasus uji lulus pada pengujian akhir tanggal 1 Desember 2026. Dengan
 
 ### 6.1.2 Pengujian *White Box*
 
-Fungsi pemeriksaan hak akses pada Tabel 3.3 diwujudkan oleh enam fungsi pada implementasi. Keenam fungsi tersebut diuji dengan teknik jalur dasar pada subbab 2.2.12. Graf alir digambar dari kode, kompleksitas siklomatis dihitung dengan Persamaan 2.1 dan diperiksa dengan Persamaan 2.2, lalu satu kasus uji disusun untuk setiap jalur independen. Kondisi majemuk di dalam satu percabangan dipecah menjadi simpul predikat tersendiri, sedangkan operator yang hanya memilih nilai bawaan tidak dihitung sebagai predikat karena tidak mengubah alur. Hasil perhitungan ditunjukkan pada Tabel 6.2.
+Fungsi pemeriksaan hak akses pada Tabel 3.3 diwujudkan oleh enam fungsi pada implementasi. Keenam fungsi tersebut diuji dengan teknik jalur dasar pada subbab 2.2.14. Graf alir digambar dari kode, kompleksitas siklomatis dihitung dengan Persamaan 2.1 dan diperiksa dengan Persamaan 2.2, lalu satu kasus uji disusun untuk setiap jalur independen. Kondisi majemuk di dalam satu percabangan dipecah menjadi simpul predikat tersendiri, sedangkan operator yang hanya memilih nilai bawaan tidak dihitung sebagai predikat karena tidak mengubah alur. Hasil perhitungan ditunjukkan pada Tabel 6.2.
 
 **Tabel 6.2 Kompleksitas siklomatis fungsi yang diuji**
 
@@ -86,7 +86,7 @@ Jalur J1 dan J4 merupakan cabang penolakan yang jarang terpicu pada pemakaian bi
 
 ### 6.1.3 Pengujian *Black Box*
 
-Pengujian *black box* pada subbab 2.2.13 terdiri atas lima kelompok kasus uji, yaitu kasus uji per kebutuhan fungsional, *equivalence partitioning* atas sakelar hak peran operasional, kelas peran berhak tetap, pembatasan per perusahaan dan regresi fitur lama, serta unggah berkas dan aturan ketergantungan.
+Pengujian *black box* pada subbab 2.2.15 terdiri atas lima kelompok kasus uji, yaitu kasus uji per kebutuhan fungsional, *equivalence partitioning* atas sakelar hak peran operasional, kelas peran berhak tetap, pembatasan per perusahaan dan regresi fitur lama, serta unggah berkas dan aturan ketergantungan.
 
 #### 6.1.3.1 Kasus Uji per Kebutuhan Fungsional
 
@@ -239,13 +239,13 @@ hari), KNF-02 (operasi dan log gagal bersama), KNF-04, KNF-06; regresi seluruh k
 <!-- Kode sumber inkremen 2: kode fungsi pembentukan catatan log dan pemulihan dimuat di 5.2.3 (Algoritme 7 dan
 seterusnya); bab ini cukup merujuknya, dan tabel simpul memakai kolom Baris. -->
 
-## 6.3 Uji Terima
+## 6.3 Uji Penerimaan
 
 <!-- Instrumen dari Tabel 3.4; hasil per peran (tim teknis, CS, pengawas) per perusahaan; tingkat
 penerimaan = skenario lulus / skenario per peran; catatan staf; penanda skenario yang dijalankan pengawas
 mewakili peran yang tidak hadir; wawancara singkat pengawas per faktor penyebab issue register. -->
 
-[MENUNGGU UJI TERIMA]
+[MENUNGGU UJI PENERIMAAN]
 
 ## 6.4 Analisis Perbandingan
 
@@ -254,11 +254,11 @@ Tabel per ukuran: K_T, P_A, C_A, P_H untuk sistem lama dan baru; pengamatan pend
 kesalahan ke pembeli; perbandingan BPMN as-is dan to-be. P_A dan K_T sudah dapat dijalankan sesudah
 inkremen 1, tetapi dilaporkan sekali sesudah inkremen 2 agar skenario utuh. -->
 
-[MENUNGGU INKREMEN 2 DAN UJI TERIMA]
+[MENUNGGU INKREMEN 2 DAN UJI PENERIMAAN]
 
 ## 6.5 Pembahasan Efektivitas
 
-<!-- Perluasan matriks penelusuran 4.8: faktor penyebab -> kebutuhan -> kasus uji -> skenario uji terima ->
+<!-- Perluasan matriks penelusuran 4.8: faktor penyebab -> kebutuhan -> kasus uji -> skenario uji penerimaan ->
 ukuran perbandingan -> penilaian pengawas. Batasi klaim menurut jenis faktor (Daftar Perubahan Berikutnya
 butir 7): F2, F3, F4 dengan bukti pengujian; F1 dan F5 dengan rekomendasi kebijakan. -->
 

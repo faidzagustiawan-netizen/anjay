@@ -27,6 +27,10 @@ masa simpan 30 hari (A7.10); staf boleh mengubah dan menghapus data staf lain da
 sehingga pembatasan "hapus hanya data milik sendiri" dari draf 2 dibatalkan. Tidak ada lagi penanda [konfirmasi].
 Draf 2 (30 Oktober) ditulis ulang setelah kunjungan 1: dua masalah dan dua inkremen tanpa verifikasi atasan.
 Tidak ada sitasi baru; yang dipakai sudah ada di Bab 2-3. Sitasi tanpa nomor halaman (revisi penulisan no. 10).
+Draf (16 Desember 2026): UC01-UC03 dipecah atas revisi dosen 20 Nov (R31: satu use case satu tujuan):
+UC01 Kelola akun staf, UC02 Atur hak peran, UC03 Catat progres, UC04 Perbarui progres, UC05 Catat pembayaran,
+UC06 Ubah pembayaran, UC07 Hapus data, UC08 Pulihkan data terhapus, UC09 Lihat log aktivitas. Tabel 4.12-4.20;
+pembagian inkremen dan matriks penelusuran menjadi Tabel 4.21 dan 4.22. "Mencatat penolakan" dihapus (B2.6).
 -->
 
 Bab ini menyajikan hasil analisis permasalahan sesuai langkah pada subbab 3.5 dan hasil analisis kebutuhan inkremen pertama sesuai subbab 3.6.1, yaitu model proses bisnis yang berjalan, analisis masalah, rancangan ulang proses, model proses usulan, peran dan matriks hak akses, kebutuhan fungsional dan nonfungsional, pemodelan kebutuhan, serta pembagian inkremen. Seluruh kebutuhan tersebut menjadi dasar modul pengelolaan aktivitas pengguna. Sumber datanya adalah kode sistem, salinan basis data per 12 Oktober 2026, serta wawancara dengan pengawas PT PodoRukun pada kunjungan pertama dan wawancara lanjutan 26 Oktober 2026 (Lampiran A). Kode jawaban wawancara, misalnya A1.2, merujuk butir pada Lampiran A.
@@ -123,7 +127,7 @@ Perusahaan belum pernah menerima keluhan pembeli atas progres yang keliru karena
 
 ## 4.3 Rancangan Ulang Proses
 
-Proses usulan dirumuskan dengan *Heuristic Process Redesign* (subbab 2.2.10). Pada tahap *initiate*, tujuan kinerja ditetapkan pada dimensi kualitas, yaitu setiap tindakan atas data dibatasi sesuai tanggung jawab dan dapat ditelusuri ke pelakunya. Tujuan ini dibatasi oleh keterangan pengawas bahwa perusahaan tidak menghendaki pemeriksaan oleh orang kedua karena menambah waktu dan sumber daya (A2.2). Karena itu, kendali yang ditambahkan dijalankan oleh sistem dan tidak menambah langkah kerja manusia. Pada tahap *design*, setiap isu dipasangkan dengan heuristik dan kontrol yang belum terpenuhi, seperti yang ditunjukkan pada Tabel 4.4.
+Proses usulan dirumuskan dengan *Heuristic Process Redesign* (subbab 2.2.11). Pada tahap *initiate*, tujuan kinerja ditetapkan pada dimensi kualitas, yaitu setiap tindakan atas data dibatasi sesuai tanggung jawab dan dapat ditelusuri ke pelakunya. Tujuan ini dibatasi oleh keterangan pengawas bahwa perusahaan tidak menghendaki pemeriksaan oleh orang kedua karena menambah waktu dan sumber daya (A2.2). Karena itu, kendali yang ditambahkan dijalankan oleh sistem dan tidak menambah langkah kerja manusia. Pada tahap *design*, setiap isu dipasangkan dengan heuristik dan kontrol yang belum terpenuhi, seperti yang ditunjukkan pada Tabel 4.4.
 
 **Tabel 4.4 Pemasangan isu, heuristik, dan kontrol**
 
@@ -210,7 +214,7 @@ Tabel 4.7 menjadi pengaturan awal hak akses. Pada perancangan inkremen pertama, 
 
 ### 4.6.1 Kebutuhan Fungsional
 
-Kebutuhan fungsional (KF) dikelompokkan per inkremen sesuai Tabel 1.1, seperti yang ditunjukkan pada Tabel 4.8. Kebutuhan inkremen kedua, Tabel 4.9, serta UC05 dan UC06 disusun dari wawancara kebutuhan inkremen kedua pada 15 Desember 2026. Perubahannya atas rancangan awal diuraikan pada subbab 5.2.1.
+Kebutuhan fungsional (KF) dikelompokkan per inkremen sesuai Tabel 1.1, seperti yang ditunjukkan pada Tabel 4.8. Kebutuhan inkremen kedua, Tabel 4.9, serta UC08 dan UC09 disusun dari wawancara kebutuhan inkremen kedua pada 15 Desember 2026. Perubahannya atas rancangan awal diuraikan pada subbab 5.2.1.
 
 **Tabel 4.8 Kebutuhan fungsional**
 
@@ -258,18 +262,18 @@ Setiap baris pada Tabel 4.9 adalah satu entitas data yang dikelola melalui panel
 
 ### 4.6.2 Kebutuhan Nonfungsional
 
-Kebutuhan nonfungsional (KNF) dibatasi pada kebutuhan yang diuji, seperti yang ditunjukkan pada Tabel 4.10.
+Kebutuhan nonfungsional (KNF) dibatasi pada kebutuhan yang diuji, seperti yang ditunjukkan pada Tabel 4.10. Setiap KNF diberi kategori menurut atribut kualitas FURPS pada subbab 2.2.13. Modul ini menekankan tiga atribut, yaitu *functionality* pada aspek keamanan, *reliability*, serta *supportability* pada aspek kompatibilitas dengan sistem berjalan. *Usability* dan *performance* tidak dijadikan KNF karena tidak muncul sebagai masalah pada analisis permasalahan dan tidak diukur pada penelitian ini.
 
 **Tabel 4.10 Kebutuhan nonfungsional**
 
-| Kode | Kebutuhan | Cara pembuktian |
-|---|---|---|
-| KNF-01 | Keterlacakan: setiap aksi buat, ubah, hapus, dan pulihkan tercatat atas akun perorangan | Persamaan 3.1 |
-| KNF-02 | Aman saat galat: perubahan data dan catatan *log* aktivitasnya disimpan dalam satu transaksi basis data sehingga bila pemeriksaan hak atau pencatatan *log* aktivitas gagal, aksi dibatalkan, bukan diteruskan | Kasus uji *black box* |
-| KNF-03 | Tanpa regresi: fungsi lama tetap berjalan setelah setiap inkremen | Kasus uji *black box* fungsi lama |
-| KNF-04 | Kompatibilitas aplikasi pembeli: antarmuka pemrograman yang dibaca aplikasi pembeli tetap kompatibel dan tidak mengembalikan data terhapus | Kasus uji antarmuka pemrograman |
-| KNF-05 | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antar tabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.6.3) |
-| KNF-06 | Minimasi isi *log*: catatan *log* aktivitas tidak memuat kata sandi, token, atau atribut lain yang tidak diperlukan untuk menelusuri perubahan; perubahan kata sandi dicatat tanpa nilainya | Kasus uji *black box* |
+| Kode | Kategori FURPS | Kebutuhan | Cara pembuktian |
+|---|---|---|---|
+| KNF-01 | *Functionality* (keamanan) | Keterlacakan: setiap aksi buat, ubah, hapus, dan pulihkan tercatat atas akun perorangan | Persamaan 3.1 |
+| KNF-02 | *Reliability* | Aman saat galat: perubahan data dan catatan *log* aktivitasnya disimpan dalam satu transaksi basis data sehingga bila pemeriksaan hak atau pencatatan *log* aktivitas gagal, aksi dibatalkan, bukan diteruskan | Kasus uji *black box* |
+| KNF-03 | *Supportability* (kompatibilitas) | Tanpa regresi: fungsi lama tetap berjalan setelah setiap inkremen | Kasus uji *black box* fungsi lama |
+| KNF-04 | *Supportability* (kompatibilitas) | Kompatibilitas aplikasi pembeli: antarmuka pemrograman yang dibaca aplikasi pembeli tetap kompatibel dan tidak mengembalikan data terhapus | Kasus uji antarmuka pemrograman |
+| KNF-05 | *Supportability* (kompatibilitas) | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antar tabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.6.3) |
+| KNF-06 | *Functionality* (keamanan) | Minimasi isi *log*: catatan *log* aktivitas tidak memuat kata sandi, token, atau atribut lain yang tidak diperlukan untuk menelusuri perubahan; perubahan kata sandi dicatat tanpa nilainya | Kasus uji *black box* |
 
 KNF-02 mengubah sifat *log* aktivitas yang ada. Saat ini kegagalan pencatatan *log* aktivitas diabaikan agar operasi tetap berjalan, sedangkan pada sistem usulan, operasi dan catatan *log* aktivitasnya berhasil atau gagal bersama. Perlakuan data lama ditetapkan pada Tabel 4.11.
 
@@ -298,63 +302,93 @@ Aktor pada diagram *use case* adalah peran pada Tabel 4.6 yang menjalankan fungs
 
 <!-- Sumber: Gambar/UML/Gambar 4.7 Diagram use case.drawio (draw.io). Ekspor PNG dengan nama yang sama; lihat Gambar/SUMBER GAMBAR.md. -->
 
-Gambar 4.7 memuat tiga aktor dan enam *use case*. Tim teknis mencatat dan memperbarui progres (UC02), sedangkan CS mencatat dan mengubah pembayaran (UC03); keduanya dapat menghapus data dalam bidangnya (UC04). Pengawas mengelola akun staf, peran, dan hak peran atas fitur (UC01), memulihkan atau memusnahkan data terhapus (UC05), dan melihat *log* aktivitas (UC06). Fungsi lama yang tidak tergambar, seperti pengelolaan klaster, unit, kepemilikan, serah terima, dan retensi, tetap berjalan seperti sebelumnya, tetapi dibatasi peran dan pencatatan *log* aktivitas (KF-04, KF-05).
+Gambar 4.7 memuat tiga aktor dan sembilan *use case*, masing-masing dengan satu tujuan. Pengawas mengelola akun staf (UC01) dan mengatur hak peran operasional atas fitur (UC02). Tim teknis mencatat progres (UC03) dan memperbarui progres (UC04), sedangkan CS mencatat pembayaran (UC05) dan mengubah pembayaran (UC06). Tim teknis dan CS dapat menghapus data dalam bidangnya (UC07). Pengawas juga memulihkan data terhapus (UC08) dan melihat *log* aktivitas (UC09). Fungsi lama yang tidak tergambar, seperti pengelolaan klaster, unit, kepemilikan, serah terima, dan retensi, tetap berjalan seperti sebelumnya, tetapi dibatasi hak peran dan dicatat pada *log* aktivitas (KF-04, KF-05).
 
 ### 4.7.2 Skenario *Use Case*
 
-Skenario disajikan untuk keenam *use case* pada Gambar 4.7, seperti yang ditunjukkan pada Tabel 4.12 sampai Tabel 4.17. Skenario ini menjadi dasar kasus uji dan skenario uji terima pada setiap inkremen.
+Skenario disajikan untuk kesembilan *use case* pada Gambar 4.7, seperti yang ditunjukkan pada Tabel 4.12 sampai Tabel 4.20. Skenario ini menjadi dasar kasus uji dan skenario uji penerimaan pada setiap inkremen.
 
-**Tabel 4.12 Skenario UC01 Kelola akun staf dan peran**
+**Tabel 4.12 Skenario UC01 Kelola akun staf**
 
 | Bagian | Isi |
 |---|---|
 | Aktor | Pengawas |
 | Prasyarat | Aktor masuk dengan akun perorangan berperan pengawas |
-| Alur utama | 1. Aktor membuka daftar akun staf. 2. Aktor membuat akun baru atau memilih akun yang ada, lalu mengisi data dan peran tim teknis atau CS. 3. Sistem memeriksa peran aktor dan kombinasi peran yang ditetapkan. 4. Sistem menyimpan akun dan mencatat *log* aktivitas beserta nilai lama dan nilai baru |
-| Alur alternatif | 2a. Bila aktor menonaktifkan akun, sistem menolak akun tersebut masuk tanpa menghapus catatan *log* aktivitas atas namanya. 2b. Bila aktor membuka pengaturan hak akses dan mengubah hak suatu peran operasional atas fitur dan aksi, sistem menyimpan perubahan dan mencatat *log* aktivitas beserta nilai lama dan nilai baru. 3a. Bila peran pengawas digabung dengan peran operasional pada akun yang sama, sistem menolak dan mencatat penolakan. 3b. Bila aktor bukan pengawas, sistem menolak dan mencatat penolakan. 3c. Bila perubahan hak memberikan hak membaca *log* aktivitas atau memulihkan data kepada peran operasional, sistem menolak dan mencatat penolakan |
-| Pascakondisi | Setiap staf memiliki akun perorangan dengan satu peran operasional, dan hak setiap peran sesuai pengaturan hak akses yang berlaku |
+| Alur utama | 1. Aktor membuka daftar akun staf. 2. Aktor membuat akun baru atau memilih akun yang ada, lalu mengisi data, peran tim teknis atau CS, dan perusahaan. 3. Sistem memeriksa peran aktor dan kombinasi peran yang ditetapkan. 4. Sistem menyimpan akun dan mencatat *log* aktivitas beserta nilai lama dan nilai baru |
+| Alur alternatif | 2a. Bila aktor menonaktifkan akun, sistem menolak akun tersebut masuk tanpa menghapus catatan *log* aktivitas atas namanya. 3a. Bila peran pengawas digabung dengan peran operasional pada akun yang sama, sistem menolak. 3b. Bila akun tim teknis atau CS tidak terikat ke satu perusahaan, sistem menolak. 3c. Bila aktor bukan pengawas, sistem menolak |
+| Pascakondisi | Setiap staf memiliki akun perorangan dengan satu peran operasional |
 
-**Tabel 4.13 Skenario UC02 Catat dan perbarui progres**
+**Tabel 4.13 Skenario UC02 Atur hak peran**
+
+| Bagian | Isi |
+|---|---|
+| Aktor | Pengawas |
+| Prasyarat | Aktor masuk dengan akun perorangan berperan pengawas |
+| Alur utama | 1. Aktor membuka menu Hak Akses. 2. Aktor mengubah hak lihat, tambah, ubah, atau hapus suatu peran operasional atas fitur. 3. Sistem memeriksa peran aktor dan aturan ketergantungan antarfitur. 4. Sistem menyimpan perubahan dan mencatat *log* aktivitas beserta nilai lama dan nilai baru |
+| Alur alternatif | 2a. Hak membaca *log* aktivitas, memulihkan data, mengelola akun staf, dan membuat proyek tidak tersedia untuk peran operasional. 3a. Bila aktor bukan pengawas, sistem menolak |
+| Pascakondisi | Hak setiap peran operasional sesuai pengaturan terakhir dan berlaku pada aksi berikutnya |
+
+**Tabel 4.14 Skenario UC03 Catat progres**
 
 | Bagian | Isi |
 |---|---|
 | Aktor | Tim teknis |
-| Prasyarat | Aktor masuk dengan akun perorangan berperan tim teknis |
-| Alur utama | 1. Aktor memilih unit. 2. Aktor mengisi atau mengubah tahap, persentase, tanggal, dan catatan, lalu mengunggah foto. 3. Sistem memeriksa peran aktor. 4. Sistem menyimpan progres, mencatat *log* aktivitas beserta nilai lama dan nilai baru, lalu mengirim notifikasi kepada pembeli unit |
-| Alur alternatif | 3a. Bila aktor bukan tim teknis, sistem menolak aksi. 4a. Bila pencatatan *log* aktivitas gagal, sistem membatalkan penyimpanan |
-| Pascakondisi | Progres tampil kepada pembeli, dan nilai sebelum perubahan tercatat pada *log* aktivitas |
+| Prasyarat | Aktor masuk dengan akun perorangan yang memiliki hak tambah progres |
+| Alur utama | 1. Aktor memilih unit. 2. Aktor mengisi tahap, persentase, tanggal, dan catatan, lalu mengunggah foto. 3. Sistem memeriksa hak aktor. 4. Sistem menyimpan progres, menghitung ulang persentase unit, mencatat *log* aktivitas beserta nilai baru, lalu mengirim notifikasi kepada pembeli unit |
+| Alur alternatif | 3a. Bila aktor tidak memiliki hak tambah progres, sistem menolak. 4a. Bila pencatatan *log* aktivitas gagal, sistem membatalkan penyimpanan |
+| Pascakondisi | Progres baru tampil kepada pembeli dan tercatat pada *log* aktivitas |
 
-**Tabel 4.14 Skenario UC03 Catat dan ubah pembayaran**
+**Tabel 4.15 Skenario UC04 Perbarui progres**
+
+| Bagian | Isi |
+|---|---|
+| Aktor | Tim teknis |
+| Prasyarat | Aktor masuk dengan akun perorangan yang memiliki hak ubah progres; progres unit sudah ada |
+| Alur utama | 1. Aktor memilih progres pada suatu unit. 2. Aktor mengubah tahap, persentase, tanggal, catatan, atau foto. 3. Sistem memeriksa hak aktor. 4. Sistem menyimpan perubahan, menghitung ulang persentase unit, dan mencatat *log* aktivitas beserta nilai lama dan nilai baru |
+| Alur alternatif | 3a. Bila aktor tidak memiliki hak ubah progres, sistem menolak. 4a. Bila pencatatan *log* aktivitas gagal, sistem membatalkan perubahan |
+| Pascakondisi | Progres yang diperbarui tampil kepada pembeli, dan nilai sebelum perubahan tercatat pada *log* aktivitas |
+
+**Tabel 4.16 Skenario UC05 Catat pembayaran**
 
 | Bagian | Isi |
 |---|---|
 | Aktor | CS |
-| Prasyarat | Aktor masuk dengan akun perorangan berperan CS; bukti pembayaran sudah dicocokkan bagian keuangan di luar sistem |
-| Alur utama | 1. Aktor memilih kepemilikan unit. 2. Aktor mengisi atau mengubah nominal, tanggal, catatan, dan bukti pembayaran. 3. Sistem memeriksa peran aktor. 4. Sistem menyimpan pembayaran, menghitung ulang total dibayar, lalu mencatat *log* aktivitas beserta nilai lama dan nilai baru |
-| Alur alternatif | 3a. Bila aktor bukan CS, sistem menolak aksi. 4a. Bila pencatatan *log* aktivitas gagal, sistem membatalkan penyimpanan |
-| Pascakondisi | Pembayaran dan total dibayar tampil kepada pembeli, dan nominal sebelum perubahan dapat ditelusuri |
+| Prasyarat | Aktor masuk dengan akun perorangan yang memiliki hak tambah pembayaran; bukti pembayaran sudah dicocokkan bagian keuangan di luar sistem |
+| Alur utama | 1. Aktor memilih kepemilikan unit. 2. Aktor mengisi nominal, tanggal, catatan, dan bukti pembayaran. 3. Sistem memeriksa hak aktor. 4. Sistem menyimpan pembayaran, menghitung ulang total dibayar, lalu mencatat *log* aktivitas beserta nilai baru |
+| Alur alternatif | 3a. Bila aktor tidak memiliki hak tambah pembayaran, sistem menolak. 4a. Bila pencatatan *log* aktivitas gagal, sistem membatalkan penyimpanan |
+| Pascakondisi | Pembayaran dan total dibayar tampil kepada pembeli |
 
-**Tabel 4.15 Skenario UC04 Hapus data**
+**Tabel 4.17 Skenario UC06 Ubah pembayaran**
+
+| Bagian | Isi |
+|---|---|
+| Aktor | CS |
+| Prasyarat | Aktor masuk dengan akun perorangan yang memiliki hak ubah pembayaran; pembayaran sudah tercatat |
+| Alur utama | 1. Aktor memilih pembayaran pada suatu kepemilikan unit. 2. Aktor mengubah nominal, tanggal, catatan, atau bukti pembayaran. 3. Sistem memeriksa hak aktor. 4. Sistem menyimpan perubahan, menghitung ulang total dibayar, dan mencatat *log* aktivitas beserta nilai lama dan nilai baru |
+| Alur alternatif | 3a. Bila aktor tidak memiliki hak ubah pembayaran, sistem menolak. 4a. Bila pencatatan *log* aktivitas gagal, sistem membatalkan perubahan |
+| Pascakondisi | Total dibayar yang baru tampil kepada pembeli, dan nominal sebelum perubahan dapat ditelusuri |
+
+**Tabel 4.18 Skenario UC07 Hapus data**
 
 | Bagian | Isi |
 |---|---|
 | Aktor | Tim teknis atau CS sesuai bidang data, misalnya tim teknis untuk progres dan foto serta CS untuk pembayaran |
 | Prasyarat | Aktor masuk dengan akun perorangan; data berada pada perusahaan aktor |
-| Alur utama | 1. Aktor memilih data dan memilih hapus. 2. Sistem memeriksa peran aktor tanpa memandang pembuat data. 3. Sistem menandai data sebagai terhapus, mengecualikannya dari tampilan dan perhitungan total pembayaran, lalu mencatat *log* aktivitas beserta nilai lama |
-| Alur alternatif | 2a. Bila data berada di luar bidang aktor, misalnya tim teknis menghapus pembayaran, sistem menolak penghapusan |
+| Alur utama | 1. Aktor memilih data dan memilih hapus. 2. Sistem memeriksa hak hapus aktor tanpa memandang pembuat data. 3. Sistem menyimpan data ke tempat penyimpanan data terhapus, mengecualikannya dari tampilan dan perhitungan, lalu mencatat *log* aktivitas beserta nilai lama |
+| Alur alternatif | 2a. Bila aktor tidak memiliki hak hapus atas data tersebut, misalnya tim teknis menghapus pembayaran, sistem menolak penghapusan |
 | Pascakondisi | Data tidak tampil dan tidak dihitung, tetapi tetap tersimpan selama masa simpan |
 
-**Tabel 4.16 Skenario UC05 Pulihkan data terhapus**
+**Tabel 4.19 Skenario UC08 Pulihkan data terhapus**
 
 | Bagian | Isi |
 |---|---|
 | Aktor | Pengawas |
-| Prasyarat | Aktor masuk dengan akun perorangan; terdapat data yang dihapus sementara |
-| Alur utama | 1. Aktor membuka daftar data terhapus beserta pelaku dan waktu penghapusannya. 2. Aktor memilih data dan memilih pulihkan. 3. Sistem memeriksa masa simpan. 4. Sistem mengembalikan data beserta relasinya, menghitung ulang total pembayaran bila data berupa pembayaran, dan mencatat *log* aktivitas |
+| Prasyarat | Aktor masuk dengan akun perorangan berperan pengawas; terdapat data yang dihapus sementara |
+| Alur utama | 1. Aktor membuka daftar data terhapus beserta pelaku dan waktu penghapusannya. 2. Aktor memilih data dan memilih pulihkan. 3. Sistem memeriksa masa simpan. 4. Sistem mengembalikan data beserta relasinya, menghitung ulang total pembayaran atau persentase progres bila perlu, dan mencatat *log* aktivitas |
 | Alur alternatif | 1a. Aktor dapat mengubah masa simpan data terhapus. 2a. Bila aktor bukan pengawas, sistem menolak. 2b. Bila aktor memilih musnahkan, sistem menghapus data secara permanen, mengosongkan nilai yang memuat data pribadi pembeli pada catatan *log* aktivitasnya, dan mencatat pemusnahan tersebut. 3a. Bila masa simpan berakhir, data tidak dapat dipulihkan |
 | Pascakondisi | Data tampil kembali dengan nilai semula |
 
-**Tabel 4.17 Skenario UC06 Lihat *log* aktivitas**
+**Tabel 4.20 Skenario UC09 Lihat *log* aktivitas**
 
 | Bagian | Isi |
 |---|---|
@@ -366,18 +400,18 @@ Skenario disajikan untuk keenam *use case* pada Gambar 4.7, seperti yang ditunju
 
 ## 4.8 Pembagian Inkremen dan Matriks Penelusuran Awal
 
-Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang ditunjukkan pada Tabel 4.18. Inkremen pertama mengerjakan pembatasan aktivitas pengguna dan dikerjakan lebih dahulu karena *log* aktivitas pada inkremen kedua membutuhkan identitas perorangan.
+Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang ditunjukkan pada Tabel 4.21. Inkremen pertama mengerjakan pembatasan aktivitas pengguna dan dikerjakan lebih dahulu karena *log* aktivitas pada inkremen kedua membutuhkan identitas perorangan.
 
-**Tabel 4.18 Pembagian inkremen**
+**Tabel 4.21 Pembagian inkremen**
 
 | Inkremen | Fitur | Kebutuhan | Bergantung pada |
 |---|---|---|---|
 | 1 | Akun per staf dan matriks hak akses | KF-01 s.d. KF-04; KNF-05 (Tabel 4.11 baris 1-2) | – |
 | 2 | *Log* aktivitas dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-05 s.d. KF-10; KNF-02; KNF-04; KNF-06; KNF-05 (Tabel 4.11 baris 3-5) | Identitas perorangan (inkremen 1) |
 
-KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.19 menghubungkan masalah, kebutuhan, dan ukuran perbandingan.
+KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.22 menghubungkan masalah, kebutuhan, dan ukuran perbandingan.
 
-**Tabel 4.19 Matriks penelusuran awal**
+**Tabel 4.22 Matriks penelusuran awal**
 
 | Masalah | Kebutuhan | Ukuran perbandingan (Tabel 3.5) |
 |---|---|---|
