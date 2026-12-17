@@ -153,7 +153,6 @@ Lehman dan rekan-rekannya merumuskan hukum evolusi perangkat lunak dari pengamat
 
 Pressman (2010) menggambarkan bahwa setelah perangkat lunak diserahkan, pengembang segera menerima laporan kesalahan, permintaan penyesuaian dengan kebutuhan lingkungan pengguna, dan permintaan peningkatan dari kelompok pengguna yang baru melihat manfaat sistem. PodoRukun Track termasuk sistem tipe E karena dipakai dalam proses bisnis perusahaan. Kebutuhan pengendalian akses dan *log* aktivitas pada sistem ini pun baru tampak setelah beberapa bidang menggunakannya. Karena itu, penelitian ini termasuk peningkatan fungsi pada sistem yang sedang berjalan.
 
-<!-- halaman baru -->
 Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi yang sudah berjalan. Pengujian yang pernah dilakukan atas fungsi lama perlu dijalankan ulang untuk memastikan perubahan tidak menimbulkan efek samping (Pressman, 2010). Hukum kompleksitas yang meningkat juga menuntut agar fitur baru dirancang menyatu dengan struktur yang ada, bukan ditambahkan secara terpisah.
 
 ### 2.2.3 *Role-Based Access Control* (RBAC)

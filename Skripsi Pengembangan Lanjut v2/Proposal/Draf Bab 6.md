@@ -53,7 +53,7 @@ Fungsi pemeriksaan hak akses pada Tabel 3.3 diwujudkan oleh enam fungsi pada imp
 
 Keterangan: F1 sampai F6 = kode fungsi yang diuji; N = jumlah simpul; E = jumlah sisi; P = jumlah simpul predikat; V(G) = kompleksitas siklomatis, yaitu jumlah jalur independen.
 
-Nilai V(G) pada Tabel 6.2 dihitung dengan Persamaan 2.1 dan diperiksa dengan Persamaan 2.2. Kedua persamaan menghasilkan nilai yang sama pada setiap fungsi, sehingga jumlah jalur independen sudah benar. Fungsi F3 berasal dari sistem lama, tetapi ikut diuji karena keputusan pembatasan per perusahaan di dalamnya menentukan data yang dapat diakses staf sesudah hak aksinya diperiksa. Pengujian setiap fungsi diuraikan pada subbab 6.1.2.1 sampai 6.1.2.6 dengan empat langkah yang sama, yaitu memetakan kode ke graf alir, menghitung kompleksitas siklomatis, menentukan jalur independen, dan menyusun serta menjalankan kasus uji untuk setiap jalur.
+Nilai V(G) pada Tabel 6.2 dihitung dengan Persamaan 2.1 dan diperiksa dengan Persamaan 2.2. Kedua persamaan menghasilkan nilai yang sama pada setiap fungsi sehingga jumlah jalur independen sudah benar. Fungsi F3 berasal dari sistem lama, tetapi ikut diuji karena keputusan pembatasan per perusahaan di dalamnya menentukan data yang dapat diakses staf sesudah hak aksinya diperiksa. Pengujian setiap fungsi diuraikan pada subbab 6.1.2.1 sampai 6.1.2.6 dengan empat langkah yang sama, yaitu memetakan kode ke graf alir, menghitung kompleksitas siklomatis, menentukan jalur independen, dan menyusun serta menjalankan kasus uji untuk setiap jalur.
 
 #### 6.1.2.1 F1 `authorizeFeature`
 
@@ -175,7 +175,7 @@ Keterangan: nomor jalur merujuk daftar jalur independen di atas; kasus uji jalur
 
 #### 6.1.2.3 F3 `getTenantScope`
 
-Fungsi `getTenantScope` menentukan saringan data menurut perusahaan dan pemilik data sesudah hak aksi staf diperiksa. Kode fungsi ini tidak dimuat karena merupakan bagian sistem lama milik perusahaan, sehingga pernyataan pada setiap simpul diuraikan pada tabel simpul.
+Fungsi `getTenantScope` menentukan saringan data menurut perusahaan dan pemilik data sesudah hak aksi staf diperiksa. Kode fungsi ini tidak dimuat karena merupakan bagian sistem lama milik perusahaan sehingga pernyataan pada setiap simpul diuraikan pada tabel simpul.
 
 Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke simpul graf alir. Pemetaan tersebut ditunjukkan pada Tabel 6.7, sedangkan graf alir yang terbentuk ditunjukkan pada Gambar 6.3. Simpul predikat, yaitu simpul yang memuat keputusan, diarsir abu-abu pada graf alir.
 
@@ -470,7 +470,7 @@ Langkah terakhir adalah menyusun satu kasus uji untuk setiap jalur. Kasus uji be
 
 Keterangan: nomor jalur merujuk daftar jalur independen di atas; kasus uji jalur 1 sampai 8 dijalankan di Vitest dengan kode WB-F6-J1 sampai WB-F6-J8.
 
-Seluruh 43 kasus uji jalur dasar pada keenam fungsi F1 sampai F6 lulus. Kasus uji tersebut dijalankan dengan Vitest melalui terminal, dan hasil eksekusinya ditunjukkan pada Gambar 6.7. Setiap baris memuat kode kasus uji, jalur yang ditempuh, dan uraian singkat kasus, sedangkan tanda centang menunjukkan bahwa kasus tersebut lulus. Pada nama kasus uji, awalan "..." menyingkat bagian awal jalur yang sama dengan jalur sebelumnya; jalur lengkapnya tercantum pada daftar jalur independen setiap fungsi. Tangkapan layar diambil dari eksekusi ulang pada 18 Desember 2026 terhadap kode akhir inkremen kedua sehingga sekaligus menunjukkan bahwa kasus uji inkremen pertama tetap lulus sesudah inkremen kedua ditambahkan.
+Seluruh 43 kasus uji jalur dasar pada keenam fungsi F1 sampai F6 lulus. Kasus uji tersebut dijalankan dengan Vitest melalui terminal dan hasil eksekusinya ditunjukkan pada Gambar 6.7. Setiap baris pada Gambar 6.7 memuat kode kasus uji, jalur yang ditempuh, dan uraian singkat kasus, sedangkan tanda centang menunjukkan bahwa kasus tersebut lulus. Pada nama kasus uji, awalan "..." menyingkat bagian awal jalur yang sama dengan jalur sebelumnya; jalur lengkapnya tercantum pada daftar jalur independen setiap fungsi. Tangkapan layar diambil dari eksekusi ulang pada 18 Desember 2026 terhadap kode akhir inkremen kedua sehingga sekaligus menunjukkan bahwa kasus uji inkremen pertama tetap lulus sesudah inkremen kedua ditambahkan.
 
 **Gambar 6.7 Hasil eksekusi pengujian *white box* inkremen 1**
 
@@ -619,7 +619,7 @@ Pada KU-44, berkas yang dikirim berekstensi gambar, tetapi isinya bukan gambar. 
 
 Selain pengujian otomatis, akibat aturan ketergantungan pada tampilan diperiksa melalui peramban. Pengawas mematikan hak lihat kepemilikan unit untuk CS, lalu sakelar pembayaran CS ikut mati dan tidak dapat dinyalakan sebelum hak lihat kepemilikan unit dinyalakan kembali. Sesudah disimpan, daftar unit pada Proyek A02 Blok A yang dibuka CS tetap memuat 21 unit dengan 16 unit berstatus terjual, sedangkan tab penugasan pada detail unit tidak tampil. Pemeriksaan ini tidak menemukan permintaan yang ditolak di luar bagian yang memang disembunyikan.
 
-Kasus uji *black box* inkremen pertama dijalankan dengan Vitest melalui terminal dari dua berkas uji, yaitu berkas kasus uji per kebutuhan fungsional (33 kasus) dan berkas kasus uji sakelar hak, peran berhak tetap, pembatasan per perusahaan, regresi, serta unggah berkas (433 kasus). Hasil eksekusinya ditunjukkan pada Gambar 6.8. Opsi `--silent` dan saringan baris dipakai agar terminal hanya menampilkan ringkasan setiap berkas dan jumlah kasus uji, karena peladen mencetak log untuk setiap permintaan sehingga rincian kasus tertutup oleh log tersebut. Seluruh 466 kasus uji lulus.
+Kasus uji *black box* inkremen pertama dijalankan dengan Vitest melalui terminal dari dua berkas uji, yaitu berkas kasus uji per kebutuhan fungsional (33 kasus) dan berkas kasus uji sakelar hak, peran berhak tetap, pembatasan per perusahaan, regresi, serta unggah berkas (433 kasus). Hasil eksekusinya ditunjukkan pada Gambar 6.8. Opsi `--silent` dan saringan baris dipakai agar terminal hanya menampilkan ringkasan setiap berkas dan jumlah kasus uji karena peladen mencetak *log* untuk setiap permintaan sehingga rincian kasus tertutup oleh *log* tersebut. Seluruh 466 kasus uji lulus.
 
 **Gambar 6.8 Hasil eksekusi pengujian *black box* inkremen 1**
 
@@ -678,7 +678,7 @@ Dua fungsi inkremen kedua pada Tabel 3.3 diwujudkan oleh empat fungsi pada imple
 
 Keterangan: F7 sampai F10 = kode fungsi yang diuji; N = jumlah simpul; E = jumlah sisi; P = jumlah simpul predikat; V(G) = kompleksitas siklomatis, yaitu jumlah jalur independen.
 
-Seperti pada Tabel 6.2, kedua persamaan menghasilkan nilai V(G) yang sama pada setiap fungsi. Fungsi F8 berasal dari sistem lama, tetapi ikut diuji karena fungsi ini yang memastikan hanya pengawas yang dapat memulihkan data. Pengujian setiap fungsi diuraikan pada subbab 6.2.2.1 sampai 6.2.2.4 dengan empat langkah yang sama seperti subbab 6.1.2.
+Seperti pada Tabel 6.2, kedua persamaan menghasilkan nilai V(G) yang sama pada setiap fungsi. Fungsi F8 berasal dari sistem lama, tetapi ikut diuji karena fungsi inilah yang memastikan bahwa hanya pengawas yang dapat memulihkan data. Pengujian setiap fungsi diuraikan pada subbab 6.2.2.1 sampai 6.2.2.4 dengan empat langkah yang sama seperti subbab 6.1.2.
 
 #### 6.2.2.1 F7 `pr_catat_aktivitas`
 
@@ -946,7 +946,7 @@ Keterangan: nomor jalur merujuk daftar jalur independen di atas; kasus uji jalur
 
 Jalur 1, 4, dan 5 merupakan cabang penolakan yang menjaga keutuhan data. Data yang melewati masa simpan tidak dapat dikembalikan, data anak tidak dipulihkan tanpa induknya, dan data yang sudah ada tidak tertimpa. Pada ketiga jalur tersebut, seluruh pemasukan ulang dibatalkan karena berada di dalam satu transaksi.
 
-Keempat fungsi diuji dengan Vitest melalui terminal, dan hasil eksekusinya ditunjukkan pada Gambar 6.13. Seluruh 22 kasus uji jalur dasar lulus.
+Keempat fungsi diuji dengan Vitest melalui terminal dan hasil eksekusinya ditunjukkan pada Gambar 6.13. Seluruh 22 kasus uji jalur dasar lulus.
 
 **Gambar 6.13 Hasil eksekusi pengujian *white box* inkremen 2**
 
@@ -1015,7 +1015,7 @@ Seluruh 39 pasangan menghasilkan catatan *log* aktivitas yang lengkap. Dengan Pe
 
 Seluruh 509 kasus uji inkremen pertama pada subbab 6.1 dijalankan ulang sesudah migrasi inkremen kedua dan tetap lulus. Hasil ini menunjukkan bahwa pembungkus transaksi dan *trigger* pencatat tidak mengubah pemeriksaan hak akses, pembatasan per perusahaan, maupun fungsi lama yang dibaca aplikasi pembeli (KNF-03, KNF-04).
 
-Gambar 6.14 menunjukkan eksekusi seluruh berkas uji melalui terminal sesudah inkremen kedua selesai. Eksekusi tersebut mencakup kasus uji *black box* inkremen kedua pada berkas kasus uji per kebutuhan (26 kasus) dan berkas cakupan *log* aktivitas (41 kasus), kasus uji *white box* kedua inkremen, serta seluruh kasus uji inkremen pertama sebagai regresi. Seperti Gambar 6.8, opsi `--silent` dan saringan baris dipakai agar hanya ringkasan setiap berkas yang tampil. Keenam berkas uji dengan 598 kasus uji lulus seluruhnya.
+Gambar 6.14 menunjukkan eksekusi seluruh berkas uji melalui terminal sesudah inkremen kedua selesai. Eksekusi tersebut mencakup kasus uji *black box* inkremen kedua pada berkas kasus uji per kebutuhan (26 kasus) dan berkas cakupan *log* aktivitas (41 kasus), kasus uji *white box* kedua inkremen, serta seluruh kasus uji inkremen pertama sebagai regresi. Seperti pada Gambar 6.8, opsi `--silent` dan saringan baris dipakai agar hanya ringkasan setiap berkas yang tampil. Keenam berkas uji dengan 598 kasus uji lulus seluruhnya.
 
 **Gambar 6.14 Hasil eksekusi seluruh kasus uji sesudah inkremen 2**
 
