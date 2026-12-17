@@ -8,7 +8,7 @@ masa simpan, UC02-UC06, dan proses usulan disesuaikan dengan wawancara inkremen 
 Inkremen 2.md bagian E): pencatatan penolakan dan riwayat progres per unit dihapus; pemusnahan oleh pengawas ditambahkan.
 Draf 6 Desember 2026: disesuaikan dengan siklus inkremen utuh. Pengantar merujuk 3.5 (analisis permasalahan) dan 3.6.1
 (analisis kebutuhan inkremen 1); catatan perincian Tabel 4.7 pada inkremen 1 (subbab 5.1.2.1); kebutuhan inkremen 2
-(KF-05..10, Tabel 4.9, UC05, UC06) dinyatakan sebagai kebutuhan awal. Pemindahan ke 5.2 MENUNGGU arahan dosen.
+(KF-05..10, Tabel 4.9, UC05, UC06) dinyatakan sebagai kebutuhan awal. Keputusan 17 Desember 2026: kebutuhan inkremen 2 tetap di Bab 4, perinciannya di 5.2.1.
 Draf (9 November 2026, tinjauan): Tabel 4.9 dipecah per entitas (30 pasangan), hapus akun = penonaktifan; KNF-02 satu transaksi; KNF-06 minimasi isi log; masa simpan log dan berkas foto.
 Draf (9 November 2026, lanjutan): KF-03 baru pengaturan hak peran atas fitur oleh pengawas; KF lama 03-09 menjadi 04-10; Tabel 4.9 ditambah hak peran (21 pasangan); UC01 dan 4.5 disesuaikan.
 Draf (9 November 2026): Gambar 4.1-4.6 dirujuk dari teks (Panduan 3.6.3.3); rujukan 2.2.x disesuaikan dengan penomoran baru Bab 2.
@@ -106,7 +106,11 @@ Hasil pengelompokan kode ditunjukkan pada Tabel 4.2. Tema berkode T menggambarka
 | F4 | Progres diperbarui dengan mengubah catatan yang sama | Faktor penyebab (prosedur) | Pencatatan kejadian | A2.4 | 58% progres pernah diubah setelah dibuat | Fakta |
 | F5 | Perusahaan mengutamakan fleksibilitas kerja dan belum merasakan kerugian | Faktor penyebab (organisasi) | Pengutamaan fleksibilitas kerja (kode baru) | A2.5, A3.1, A7.11, A7.12 | Tidak ada keluhan pembeli maupun penghapusan disengaja yang diketahui | Indikasi |
 
+Keterangan: T1 sampai T4 = tema kondisi; F1 sampai F5 = faktor penyebab; kode A = jawaban wawancara pada Lampiran A, misalnya A7.4 = butir 4 bagian A.7.
+
 Tema T1 dan T2 beserta faktor F1 dan F2 membentuk masalah M1, yaitu akun dipakai bersama sehingga pembagian tugas tidak ditegakkan dan tindakan tidak tertelusur ke orang. Tema T3 dan T4 beserta faktor F3 dan F4 membentuk masalah M2, yaitu perubahan dan penghapusan data tidak tertelusur dan tidak dapat dipulihkan. Faktor F5 tidak dijadikan masalah tersendiri, tetapi menjelaskan mengapa kelemahan tersebut bertahan. Faktor ini juga menjadi pertimbangan rancangan. Perusahaan menghendaki staf tetap leluasa mengubah dan menghapus data dalam bidangnya, termasuk data staf lain, sehingga modul menekankan pencatatan dan pemulihan, bukan pembatasan ketat di dalam bidang yang sama (A7.12). Faktor F1 dan F5 berstatus indikasi karena tidak dapat dibuktikan dari sistem, sehingga keduanya dikonfirmasi kembali kepada pengawas sebelum Bab 4 ditetapkan.
+
+Rumusan kedua masalah tidak bergantung pada tema berstatus indikasi. Masalah M1 tetap didukung oleh T1, T2, dan F2, sedangkan masalah M2 tetap didukung oleh T3, F3, dan F4 yang seluruhnya berstatus fakta. Dengan demikian, rancangan modul tidak bertumpu pada keterangan pengawas yang tidak dapat dibuktikan dari sistem (subbab 3.4).
 
 Masalah, bukti, penyebab, dan dampaknya dicatat dalam *issue register* (Dumas, et al., 2018) pada Tabel 4.3. Setiap masalah memuat bukti, penyebab, dan dampaknya terhadap pengendalian. Penyebab dibedakan menjadi keterbatasan sistem yang terverifikasi dari kode dan prosedur yang diperoleh dari wawancara.
 
@@ -116,6 +120,8 @@ Masalah, bukti, penyebab, dan dampaknya dicatat dalam *issue register* (Dumas, e
 |---|---|---|---|---|
 | M1 | Akun admin dipakai bersama sehingga pembagian tugas antar bidang tidak tercermin dan tindakan tidak tertelusur ke orang | Sebanyak 410 progres, 2.324 foto, dan 1.488 pembayaran diisi melalui akun admin, 398 progres, 2.292 foto, dan 1.469 pembayaran di antaranya melalui tiga akun operasional; 988 dari 1.001 catatan *log* aktivitas (99%) atas nama akun admin. Pengisi data yang keliru tidak dapat diketahui, dan data dapat diisi staf yang bukan bidangnya (A1.3) | Sistem: hanya satu peran operasional dengan hak tulis di semua modul; pembatasan hanya per perusahaan. Prosedur: atasan tidak mewajibkan akun per orang (A1.4) | Tim teknis dapat mengubah atau menghapus pembayaran, sedangkan CS dapat mengubah progres. Akun per orang saja tidak menyelesaikan masalah selama haknya sama |
 | M2 | Perubahan dan penghapusan data tidak tertelusur dan tidak dapat dipulihkan | Progres dan dokumentasi: 0 catatan *log* aktivitas, padahal 236 dari 410 progres (58%) pernah diubah setelah dibuat. Sebanyak 261 perubahan pembayaran tercatat tanpa nilai lama. Sebanyak 74 penghapusan pembayaran bersifat permanen tanpa nominal yang dihapus. Pelaku perubahan dan penghapusan tidak pernah dapat diketahui (A3.1, A4.3) | Sistem: *log* aktivitas belum mencakup progres dan dokumentasi, tidak menyimpan nilai lama, bersifat upaya terbaik, dan tidak ada hapus sementara. Prosedur: pembaruan progres dilakukan dengan mengubah catatan yang sama (A2.4) | Nilai sebelum perubahan hilang; kesalahan ubah atau hapus tidak dapat ditelusuri maupun dikembalikan; kewajiban merekam pemrosesan data pribadi pembeli, khususnya data pembayaran dan kepemilikan (UU Nomor 27 Tahun 2022 Pasal 31), sulit dibuktikan |
+
+Keterangan: M1 dan M2 = masalah pada *issue register* Tabel 4.3; kode A = jawaban wawancara pada Lampiran A, misalnya A7.4 = butir 4 bagian A.7.
 
 Beberapa pola pada basis data mengarah pada koreksi atau uji coba, tetapi tidak diperlakukan sebagai kesalahan karena penyebabnya tidak dapat dipastikan sebagai berikut.
 
@@ -138,9 +144,13 @@ Proses usulan dirumuskan dengan *Heuristic Process Redesign* (subbab 2.2.11). Pa
 | M2: data yang terhapus tidak dapat dikembalikan | *Control addition* | Penghapusan sementara (subbab 2.2.4) | Penghapusan bersifat sementara; data terhapus dapat dipulihkan pengawas selama masa simpan 30 hari (A3.3, A7.9, A7.10) |
 | M2: catatan *log* aktivitas dapat dibaca semua peran operasional | *Control addition* | Perlindungan catatan *log* aktivitas (ASVS 7.3.3) | Catatan *log* aktivitas hanya dibaca pengawas dan tidak dapat diubah atau dihapus melalui aplikasi (A3.4, A7.1) |
 
+Keterangan: M1 dan M2 = masalah pada Tabel 4.3; IA-2, AC-5, AC-6, dan AU-3 = kode kontrol pada katalog NIST SP 800-53 (subbab 2.2.3 dan 2.2.4); ASVS 7.1.4 = nomor butir OWASP ASVS.
+
 Kedua heuristik dipilih karena menargetkan dimensi kualitas. *Control addition* biasanya menambah waktu atau biaya proses (Dumas, et al., 2018). Pada rancangan ini, tambahan tersebut ditanggung sistem dalam bentuk pemeriksaan hak dan pencatatan otomatis sehingga urutan kerja staf tidak bertambah panjang.
 
 Tahap *evaluate* dilakukan secara kualitatif dalam wawancara lanjutan bersama pengawas pada 26 Oktober 2026 (subbab 3.5, Lampiran A bagian A.7). Pada tahap ini, perusahaan memilih fleksibilitas antar staf dalam satu bidang. Staf boleh mengubah dan menghapus data yang dibuat staf lain maupun data lama, selama data tersebut berada dalam bidangnya (A7.11, A7.12). Pilihan ini memperbarui keterangan kunjungan pertama bahwa staf hanya menghapus data yang diinputnya sendiri (A3.2, A5.6). Karena itu, pembatasan menurut pembuat data tidak dipakai. Satu staf juga dapat memegang proyek mana pun sesuai kebutuhan perusahaan saat itu (A7.8), sehingga pembatasan per proyek tidak dipakai. Pencegahan tetap diberikan oleh pembatasan bidang, sedangkan kesalahan antar staf dalam satu bidang ditangani dengan *log* aktivitas dan penghapusan yang dapat dipulihkan.
+
+Pelonggaran ini tidak bertentangan dengan hak minimum. Kontrol hak minimum (AC-6) membatasi hak pada akses yang diperlukan untuk tugas (subbab 2.2.3). Tugas di dalam satu bidang dikerjakan bersama oleh staf bidang tersebut, misalnya progres suatu unit dapat diperbarui oleh tim teknis mana pun yang sedang memegang proyeknya (A7.8, A7.12). Karena itu, batas hak minimum ditarik per bidang, bukan per staf. Di dalam bidang, pembatasan yang mencegah kesalahan diganti dengan dua kendali yang bekerja sesudah kesalahan terjadi. *Log* aktivitas dengan nilai lama dan nilai baru dipakai untuk menemukan kesalahan, sedangkan pemulihan dalam masa simpan 30 hari dipakai untuk memperbaikinya. Kedua kendali tersebut dijalankan oleh pengawas. Keputusan ini merupakan pertukaran antara dimensi fleksibilitas dan kualitas pada *Devil's Quadrangle* (subbab 2.2.11) yang dipilih perusahaan.
 
 ## 4.4 Proses Bisnis Usulan
 
@@ -154,6 +164,8 @@ Model *to-be* diturunkan dari perubahan pada Tabel 4.4 tanpa mengubah urutan ker
 | Pelaporan progres | Progres diperbarui dengan menimpa catatan yang sama tanpa *log* aktivitas | Progres tetap diperbarui dengan mengubah catatan yang sama, tetapi setiap perubahan tercatat dengan nilai lama dan nilai baru pada *log* aktivitas; progres tetap langsung terbit | M1, M2 |
 | Pencatatan pembayaran | Dicatat melalui akun admin bersama; *log* aktivitas atas nama akun tanpa nilai lama | Dicatat CS setelah dicocokkan keuangan; *log* aktivitas mencatat orang, nilai lama, dan nilai baru | M1, M2 |
 | Koreksi dan penghapusan | Staf mana pun mengubah atau menghapus secara permanen | Staf mengubah atau menghapus data dalam bidangnya, termasuk data staf lain; perubahan tercatat dengan nilai lama dan baru; penghapusan bersifat sementara dan dapat dipulihkan pengawas selama 30 hari | M1, M2 |
+
+Keterangan: M1 dan M2 = masalah pada Tabel 4.3.
 
 **Gambar 4.4 BPMN *to-be* pelaporan progres**
 
@@ -187,6 +199,8 @@ Peran operasional `admin` dipecah menurut bidang yang mengisi data, yaitu tim te
 | Direksi dan *owner* | Pemegang peran `direksi` dan `owner` | Tetap, hanya melihat data operasional tanpa *log* (A7.2) |
 | Pembeli | Pemegang peran `customer` | Tetap |
 
+Keterangan: kode A = jawaban wawancara pada Lampiran A, misalnya A7.4 = butir 4 bagian A.7.
+
 Tabel 4.7 memuat matriks hak akses usulan. Lambang yang dipakai adalah B (baca), T (buat, ubah, dan hapus), P (pulihkan), dan – (tidak boleh).
 
 **Tabel 4.7 Matriks hak akses usulan**
@@ -203,6 +217,8 @@ Tabel 4.7 memuat matriks hak akses usulan. Lambang yang dipakai adalah B (baca),
 | Akun staf dan peran | – | – | T³ | – | – |
 | *Log* aktivitas: baca | – | – | B | – | – |
 | *Log* aktivitas: ubah atau hapus | – | – | – | – | – |
+
+Keterangan: B = baca; T = buat, ubah, dan hapus; P = pulihkan; – = tidak boleh; kode A = jawaban wawancara pada Lampiran A.
 
 ¹ Hanya pada data perusahaan tempat staf tersebut bekerja; staf dapat memegang proyek mana pun di perusahaannya (A7.8).
 ² Penghapusan progres, foto, dan pembayaran bersifat sementara dan berlaku pula atas data yang dibuat staf lain maupun data lama (A7.11, A7.12).
@@ -233,6 +249,8 @@ Kebutuhan fungsional (KF) dikelompokkan per inkremen sesuai Tabel 1.1, seperti y
 | KF-09 | Pengawas dapat memulihkan data terhapus beserta relasinya, termasuk foto progres, selama masa simpan | A7.9, B3.3, B3.4² | M2 |
 | KF-10 | Pengawas dapat memusnahkan data terhapus sebelum masa simpan berakhir; bila data tersebut memuat data pribadi pembeli, nilai lama dan nilai baru pada catatan *log* aktivitasnya dikosongkan, sedangkan pelaku, waktu, dan aksi tetap disimpan | B3.6, B4.1² | M2 |
 
+Keterangan: KF-01 sampai KF-10 = kode kebutuhan fungsional; kode A = jawaban wawancara pada Lampiran A, misalnya A7.4 = butir 4 bagian A.7; kode B = jawaban wawancara kebutuhan inkremen kedua, misalnya B2.8 = butir 8 bagian B.2; M1 dan M2 = masalah pada Tabel 4.3.
+
 ¹ Keputusan peneliti, bukan permintaan langsung narasumber; dasarnya diuraikan di bawah tabel.
 ² Kode B merujuk jawaban wawancara kebutuhan inkremen kedua (15 Desember 2026).
 
@@ -256,6 +274,8 @@ Tabel 4.9 menetapkan pasangan entitas dan operasi yang wajib dicatat dalam *log*
 | Akun staf | ✓ | ✓ | ✓¹ | – |
 | Hak peran atas fitur | – | ✓ | – | – |
 
+Keterangan: ✓ = pasangan entitas dan operasi dicatat dalam *log* aktivitas; – = operasi tidak tersedia pada entitas tersebut; KF-01 = kebutuhan fungsional pertama pada Tabel 4.8.
+
 ¹ Berupa penonaktifan akun (KF-01), bukan penghapusan, agar catatan *log* aktivitas lama tetap menunjuk akun tersebut.
 
 Setiap baris pada Tabel 4.9 adalah satu entitas data yang dikelola melalui panel admin sehingga tabel ini memuat 39 pasangan. Daftar ini mengikuti daftar data yang disetujui pengawas pada wawancara kebutuhan inkremen kedua (B6). Penetapan peran pada akun dicatat sebagai perubahan akun staf. Isi catatan mengikuti definisi catatan lengkap pada subbab 3.8. Foto tidak diubah, melainkan dihapus dan diunggah ulang, sehingga operasi ubah tidak berlaku. Operasi pulihkan berlaku pada seluruh entitas yang dihapus sementara, yaitu seluruh data yang perlu dapat dikembalikan menurut pengawas (B3.1). Hak peran atas fitur hanya diubah, tidak dibuat atau dihapus, karena daftar peran dan fitur ditetapkan sistem. Serah terima dan retensi dicatat sebagai satu baris sesuai daftar tersebut. Pemusnahan data dan perubahan masa simpan juga dicatat sebagai keputusan perancangan (subbab 5.2.2), tetapi tidak dihitung sebagai pasangan karena tidak termasuk daftar yang disetujui pengawas. Karena staf boleh mengubah dan menghapus data staf lain, catatan *log* aktivitas menjadi satu-satunya sarana untuk mengetahui siapa yang mengubah atau menghapus suatu data.
@@ -275,6 +295,8 @@ Kebutuhan nonfungsional (KNF) dibatasi pada kebutuhan yang diuji, seperti yang d
 | KNF-05 | *Supportability* (kompatibilitas) | Kompatibilitas data lama sesuai Tabel 4.11; migrasi dinyatakan aman bila jumlah baris, relasi antar tabel, dan total pembayaran per kepemilikan sama sebelum dan sesudah migrasi | Pembandingan sebelum dan sesudah migrasi (subbab 3.6.3) |
 | KNF-06 | *Functionality* (keamanan) | Minimasi isi *log*: catatan *log* aktivitas tidak memuat kata sandi, token, atau atribut lain yang tidak diperlukan untuk menelusuri perubahan; perubahan kata sandi dicatat tanpa nilainya | Kasus uji *black box* |
 
+Keterangan: KNF-01 sampai KNF-06 = kode kebutuhan nonfungsional; FURPS = *functionality, usability, reliability, performance, supportability*.
+
 KNF-02 mengubah sifat *log* aktivitas yang ada. Saat ini kegagalan pencatatan *log* aktivitas diabaikan agar operasi tetap berjalan, sedangkan pada sistem usulan, operasi dan catatan *log* aktivitasnya berhasil atau gagal bersama. Perlakuan data lama ditetapkan pada Tabel 4.11.
 
 **Tabel 4.11 Keputusan perlakuan data lama**
@@ -288,7 +310,11 @@ KNF-02 mengubah sifat *log* aktivitas yang ada. Saat ini kegagalan pencatatan *l
 | 5 | Penghapusan permanen pada progres, dokumentasi, dan pembayaran | Diganti hapus sementara; *trigger* `update_total_dibayar` mengabaikan baris terhapus |
 | 6 | Notifikasi progres | Tetap dikirim saat progres disimpan atau tahap dan persentasenya diubah |
 
+Keterangan: kode A = jawaban wawancara pada Lampiran A, misalnya A7.4 = butir 4 bagian A.7; kode B = jawaban wawancara kebutuhan inkremen kedua, misalnya B2.8 = butir 8 bagian B.2.
+
 Masa simpan data terhapus ditetapkan 30 hari (A7.10) dan dikonfirmasi ulang pada wawancara kebutuhan inkremen kedua (B3.3). Pengawas menghendaki data terhapus dapat dipulihkan karena kesalahan sering baru disadari beberapa hari kemudian (A3.3). Perusahaan juga menimbang masa 90 hari, tetapi memilih 30 hari agar data yang disimpan tidak terlalu banyak. Masa simpan dapat diubah pengawas (B3.5, KF-08) dan berlaku bagi seluruh data yang dihapus sementara. Berkas foto pada penyimpanan berkas tidak dihapus selama masa simpan sehingga foto dapat dipulihkan bersama datanya (B3.4). Setelah masa simpan berakhir, data terhapus beserta berkasnya dimusnahkan. Pengawas juga dapat memusnahkan data terhapus sebelum masa simpan berakhir, misalnya untuk data yang salah total (B3.6, KF-10). *Log* aktivitas disimpan selama 30 hari (B2.8). Masa ini sama dengan masa simpan data terhapus dan lebih panjang daripada jeda penyadaran kesalahan yang disampaikan pengawas (A3.3, B1.4). Isi *log* aktivitas dibatasi pada atribut yang diperlukan untuk penelusuran (KNF-06). Untuk data yang memuat data pribadi pembeli, seperti pembayaran, pemusnahan mengikuti ketentuan penghapusan dan pemusnahan data pribadi pada UU Nomor 27 Tahun 2022 Pasal 43 dan 44 (subbab 2.2.4). Ketika data tersebut dimusnahkan, nilai lama dan nilai baru yang memuat data pribadinya pada *log* aktivitas ikut dikosongkan (B4.1), sedangkan pelaku, waktu, dan jenis aksi tetap disimpan.
+
+Pemeriksaan *log* aktivitas bersifat reaktif. Pemeriksaan dimulai ketika kesalahan disadari staf atau dilaporkan pembeli. Pengawas lalu menelusuri perubahan pada unit terkait melalui pencarian per unit (KF-07) dan memulihkan data yang terhapus (KF-09). Masa simpan 30 hari memberi waktu yang cukup bagi alur ini karena lebih panjang daripada jeda penyadaran kesalahan (A3.3) dan dapat diubah pengawas (KF-08). Pemeriksaan *log* aktivitas secara berkala tidak dirancang sebagai fitur karena frekuensinya merupakan kebijakan perusahaan.
 
 ## 4.7 Pemodelan Kebutuhan
 
@@ -409,6 +435,8 @@ Kebutuhan dibagi menjadi dua inkremen sesuai ketergantungannya, seperti yang dit
 | 1 | Akun per staf dan matriks hak akses | KF-01 s.d. KF-04; KNF-05 (Tabel 4.11 baris 1-2) | – |
 | 2 | *Log* aktivitas dengan nilai lama dan nilai baru; penghapusan yang dapat dipulihkan | KF-05 s.d. KF-10; KNF-02; KNF-04; KNF-06; KNF-05 (Tabel 4.11 baris 3-5) | Identitas perorangan (inkremen 1) |
 
+Keterangan: KF = kebutuhan fungsional pada Tabel 4.8; KNF = kebutuhan nonfungsional pada Tabel 4.10; s.d. = sampai dengan.
+
 KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.22 menghubungkan masalah, kebutuhan, dan ukuran perbandingan.
 
 **Tabel 4.22 Matriks penelusuran awal**
@@ -418,6 +446,10 @@ KNF-01 dan KNF-03 berlaku pada setiap inkremen. Tabel 4.22 menghubungkan masalah
 | M1 | KF-01 s.d. KF-04, KNF-01 | Keterlacakan tindakan ke orang; penolakan aksi di luar hak |
 | M2 | KF-05 s.d. KF-10, KNF-02, KNF-06 | Cakupan *log* aktivitas; pemulihan penghapusan |
 | Kompatibilitas | KNF-03 s.d. KNF-05 | – (kasus uji fungsi lama dan pembandingan migrasi) |
+
+Keterangan: M1 dan M2 = masalah pada Tabel 4.3; KF = kebutuhan fungsional pada Tabel 4.8; KNF = kebutuhan nonfungsional pada Tabel 4.10; s.d. = sampai dengan.
+
+Faktor penyebab pada Tabel 4.2 ditelusuri menurut jenisnya sesuai subbab 3.9. Faktor F2 dan F3 berjenis sistem sehingga dijawab langsung oleh kebutuhan inkremen pertama dan kedua. Faktor F4 berjenis prosedur, tetapi dapat ditopang sistem. Pembaruan progres dengan mengubah catatan yang sama tidak lagi menghilangkan nilai sebelumnya karena *log* aktivitas menyimpan nilai lama (KF-05). Faktor F1 dan F5 tidak dapat diatasi oleh modul karena bergantung pada kebijakan atasan dan sikap organisasi. Keduanya dijawab dengan rekomendasi kebijakan pada Bab 7, misalnya kewajiban satu akun untuk satu staf.
 
 <!--
 Hal yang perlu dicek: jumlah 39 pasangan pada Tabel 4.9 bila entitas berubah; subbab 1.5 memuat aplikasi pembeli di luar lingkup.

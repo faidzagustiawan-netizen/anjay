@@ -3,7 +3,7 @@
 Memakai ulang seluruh fungsi Alat/rakit_proposal.py; perbedaannya:
   - bab yang dirakit: Draf Bab 1-6;
   - sampul bertulisan DRAF SKRIPSI;
-  - lampiran: A (hasil wawancara), B (ringkasan temuan awal), C (rincian pengujian white box inkremen 1);
+  - lampiran: A (hasil wawancara), B (ringkasan temuan awal), C (lembar evaluasi inkremen 1);
   - penanda draf [MENUNGGU ...], [GAMBAR ...], [SESUAIKAN ...] ikut disorot kuning.
 
 Bab 7, abstrak, dan lembar pengesahan belum ada; template skripsi lengkap dipakai saat naskah final.
@@ -26,7 +26,7 @@ ROOT = rp.ROOT
 rp.BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in range(1, 7)]
 rp.OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Draf Skripsi v2 - Bab 1-6.docx')
 rp.PENANDA = re.compile(r'\[(?:[Kk]onfirmasi|KONFIRMASI|VERIFIKASI|TAMBAH|CEK|MENUNGGU|GAMBAR|SESUAIKAN)[^\]]*\]')
-LAMPIRAN_C = os.path.join(ROOT, 'Proposal', 'Lampiran C Rincian Pengujian White Box Inkremen 1.md')
+LAMPIRAN_C = os.path.join(ROOT, 'Proposal', 'Lampiran C Lembar Evaluasi Inkremen 1.md')
 rp.LEMBAR_TAMBAHAN = [(
     'Wawancara kebutuhan inkremen kedua',
     'Wawancara kebutuhan inkremen kedua dilaksanakan pada 15 Desember 2026 sesudah evaluasi inkremen pertama '
@@ -100,8 +100,10 @@ _lampiran_b_asli = rp.tulis_lampiran_b
 
 
 def tulis_lampiran_b_dan_c(doc):
+    # 17 Des 2026: rincian white box dipindah ke subbab 6.1.2; 18 Des 2026: Lampiran C berisi lembar evaluasi inkremen 1.
     _lampiran_b_asli(doc)
-    tulis_lampiran_c(doc)
+    if os.path.exists(LAMPIRAN_C):
+        tulis_lampiran_c(doc)
 
 
 rp.tulis_lampiran_b = tulis_lampiran_b_dan_c

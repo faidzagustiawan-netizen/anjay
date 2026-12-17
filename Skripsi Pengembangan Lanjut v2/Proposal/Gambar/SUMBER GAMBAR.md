@@ -18,19 +18,18 @@ edit berkas mentah, ekspor PNG dengan nama yang sama di folder yang sama, lalu r
 | 5.1 Diagram kelas inkremen 1 | `UML/Gambar 5.1 Diagram kelas inkremen 1.puml` | PlantUML (`java -jar Alat/plantuml.jar -tpng`) | `UML/Gambar 5.1 Diagram kelas inkremen 1.png` |
 | 5.2 Diagram sekuens pemeriksaan hak aksi | `UML/Gambar 5.2 ....puml` | PlantUML | `UML/Gambar 5.2 Diagram sekuens pemeriksaan hak aksi.png` |
 | 5.3 Diagram sekuens pengaturan hak peran | `UML/Gambar 5.3 ....puml` | PlantUML | `UML/Gambar 5.3 Diagram sekuens pengaturan hak peran.png` |
-| 6.1 dan C.1-C.5 Graf alir *white box* inkremen 1 | `Graf/*.drawio` (dibangkitkan awal oleh `Alat/buat_graf_alir_drawio.py`, dapat diedit bebas) | draw.io Desktop | `Graf/*.png` |
+| 6.1 dan C.1-C.5 Graf alir *white box* inkremen 1 | `Graf/*.drawio` | draw.io Desktop | `Graf/*.png` |
 | 5.4-5.6 Tangkapan layar panel admin inkremen 1 | Panel admin lokal (`podorukuntrack_dev` teranonimkan), akun uji pengawas dan CS, Playwright 1366 px skala 2. Gambar 5.5 dipotong ke tabel hak | Tangkapan layar | `Layar/*.png` |
-| 6.2 dan D.1-D.3 Graf alir *white box* inkremen 2 | `Graf/*.drawio` (dibangkitkan awal oleh `Alat/buat_graf_alir_inkremen2.py`) | draw.io Desktop | `Graf/*.png` |
+| 6.2 dan D.1-D.3 Graf alir *white box* inkremen 2 | `Graf/*.drawio` | draw.io Desktop | `Graf/*.png` |
 | Simbol notasi tabel Bab 2 | `Alat/gambar_notasi.py` (kode) | Python | `Notasi/*.png` |
 
 ## Cara ekspor
 
 - **draw.io Desktop**: File > Export as > PNG. Zoom 300%, Border width 10, Transparent background tidak dicentang. Simpan menimpa PNG di atas.
 - **Camunda Modeler**: buka berkas `.bpmn`, edit, simpan (Ctrl+S), lalu File > Export as image > PNG. Simpan menimpa PNG di atas.
-- Cadangan tanpa aplikasi: `python Alat/render_bpmn_png.py NAMA` (BPMN) atau `python Alat/render_drawio_png.py "jalur.drawio"` (draw.io).
 
 ## Peringatan
 
-- **Jangan jalankan lagi** `Alat/buat_bpmn.py` atau `Alat/buat_bpmn_tobe.py` setelah mengedit `.bpmn` secara manual: kedua skrip itu menulis ulang keenam berkas `.bpmn` dan menghapus hasil editan.
+- **Jangan jalankan** `Alat/Lama/buat_bpmn.py` atau `Alat/Lama/buat_bpmn_tobe.py`: keduanya menulis ulang keenam berkas `.bpmn` dan menghapus hasil suntingan di Camunda Modeler.
 - `Lama/` dan `Alat/Lama/` berisi sumber versi sebelumnya (PlantUML, matplotlib); tidak dipakai naskah.
-- `Gambar 3.2 Contoh graf alir ...png` tidak dipakai naskah saat ini.
+- Skrip pembangkit dan perender diagram lama dipindah ke `Alat/Lama/` dan tidak dipakai lagi; sunting diagram hanya lewat aplikasinya.

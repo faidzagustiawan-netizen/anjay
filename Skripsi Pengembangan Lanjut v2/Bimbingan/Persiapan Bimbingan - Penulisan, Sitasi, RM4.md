@@ -27,7 +27,7 @@ Jawaban: "Baik, Bu. Semua titik dua di tengah kalimat saya ganti dengan kata hub
 |---|---|---|
 | Parafrase umum | (Pressman, 2010) | Butir 1 |
 | Parafrase atas halaman tertentu | (Pressman, 2010, p.462) | Butir 25, hlm. 67 |
-| Rentang halaman | (Joint Task Force, 2022, pp.11–12) | Butir 25, hlm. 67 |
+| Rentang halaman | (NIST, 2022, pp.11–12) | Butir 25, hlm. 67 |
 | Kutipan langsung | "…" (Basalamah, 2009, p.40) | Butir 26, hlm. 67 |
 | Dua atau tiga penulis | (Rumbaugh, Jacobson dan Booch, 2005) | Butir 2 |
 | Empat penulis atau lebih | (Kim, et al., 2020) | Butir 2 |

@@ -3,6 +3,9 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName Calibri
 skinparam defaultFontSize 11
+skinparam dpi 300
+skinparam maxMessageSize 110
+hide footbox
 skinparam sequenceMessageAlign center
 autonumber
 

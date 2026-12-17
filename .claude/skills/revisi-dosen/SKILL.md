@@ -100,7 +100,7 @@ Baca berkas itu sebelum menilai butir yang meragukan.
 4. **R18** pada PDF hasil rakitan (`Alat/rakit_proposal.py`):
 
    ```bash
-   python "../../.claude/skills/revisi-dosen/scripts/cek_halaman.py" "Proposal Skripsi Pengembangan Lanjut v4.pdf"
+   python "../../.claude/skills/revisi-dosen/scripts/cek_halaman.py" "Draf Skripsi v2 - Bab 1-6.pdf"
    ```
 
    Opsi: `--ambang 0.5` (bagian halaman yang harus terisi), `--semua` (ikut

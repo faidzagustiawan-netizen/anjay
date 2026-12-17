@@ -18,4 +18,6 @@ Angka pada subbab 1.1 diperoleh dari penelaahan sistem berjalan dan dikonfirmasi
 | Perubahan dan penghapusan tidak tertelusur | Dari 37 penghapusan pembayaran yang waktu inputnya tercatat, 31 terjadi kurang dari sehari setelah dicatat | Perbandingan waktu input dan waktu penghapusan pada catatan *log* aktivitas | Indikasi | Kemungkinan pengujian atau salah input; sulit ditelusuri (A3.5) |
 | Perubahan dan penghapusan tidak tertelusur | Penghapusan progres, foto, dan pembayaran bersifat permanen | Penelaahan kode penghapusan | Fakta | Data terhapus sebaiknya dapat dipulihkan (A3.3) |
 
+Keterangan: kode A = jawaban wawancara pada Lampiran A, misalnya A4.1 = butir 1 bagian A.4.
+
 Tabel di atas menunjukkan bahwa seluruh fakta dari basis data dan kode dinyatakan sesuai oleh pengawas. Satu-satunya indikasi, yaitu penghapusan cepat setelah pencatatan, dijelaskan pengawas sebagai akibat pengujian atau salah input sehingga diperlakukan sebagai risiko pengendalian.

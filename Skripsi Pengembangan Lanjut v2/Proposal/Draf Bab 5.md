@@ -8,7 +8,10 @@ skripsi-v2 (Sistem/backend 1f337f0, Sistem/frontend 108236f), Pengujian/Hasil Pe
 Bimbingan/Bahan Bimbingan - Urutan Kerja dan Hasil Inkremen 1.md.
 Draf 3, 16 Desember 2026: 5.1.5 ditulis dari lembar evaluasi 15 Desember (Kunjungan Perusahaan/Bahan Demo
 Inkremen 1.docx): D1-D16 sesuai, diterima tanpa perubahan, masukan E1/E6 menjadi saran Bab 7.
-Belum dapat ditulis: 5.2 Inkremen 2 (bahan analisis kebutuhan: Kunjungan Perusahaan/Hasil Wawancara Inkremen 2.md).
+Draf 4, 17 Desember 2026: 5.2.1-5.2.4 ditulis dari Hasil Wawancara Inkremen 2.md (15 Des) dan kode inkremen 2
+(backend 1270d78 + 0007 belum di-commit, frontend 6227639). Algoritme 7-10 di 5.2.3; Gambar 5.7-5.9 PlantUML,
+Gambar 5.10-5.11 tangkapan layar lingkungan uji 17 Des; Tabel 5.10 dari Pengujian/Pembandingan Migrasi Inkremen 2.txt.
+Belum dapat ditulis: 5.2.5 Evaluasi Inkremen 2 (demo daring, B5.2).
 Penanda inkremen 1 sudah tertutup (16 Des): Gambar 5.4-5.6 dari Gambar/Layar, KNF-05 terverifikasi 16 Des (Pengujian/Pembandingan Migrasi Inkremen 1.txt, Tabel 5.4).
 Kode sumber: format Template Skripsi Filkom v3.0 subbab Kode Sumber (tabel dua kolom, judul "Algoritme n: ...",
 Courier New 9). Ditulis sebagai **Algoritme n: judul** lalu blok ``` dengan {baris=n} = nomor baris asli. Diambil dari
@@ -70,7 +73,7 @@ Daftar fitur dan pengaturan awal hasil perincian ditunjukkan pada Tabel 5.1. Pen
 | Purnajual | Foto sesudah perbaikan | T, H | T, H | – | A7.7 |
 | Akun | Akun pembeli | L, T, U, H | – | L, T, U, H | A5.7 |
 
-Keterangan: L lihat, T tambah, U ubah, H hapus, – tidak ada hak.
+Keterangan: L lihat, T tambah, U ubah, H hapus, – tidak ada hak; kode A = jawaban wawancara pada Lampiran A, misalnya A7.4 = butir 4 bagian A.7.
 
 Tabel 5.1 memuat 13 fitur dengan 45 sakelar untuk setiap peran operasional. Satu-satunya perbedaan dengan Tabel 4.7 adalah foto sesudah perbaikan, yang kini hanya ditambahkan tim teknis sesuai keterangan A7.7. Pengawas, direksi, *owner*, dan pembeli memiliki hak tetap yang tidak diatur melalui menu Hak Akses. Pengawas, direksi, dan *owner* melihat seluruh data operasional tanpa mengubahnya, sedangkan pengawas juga mengelola akun pembeli. Pembeli melihat data unit miliknya, mengajukan keluhan, dan menanggapi serah terima.
 
@@ -90,7 +93,7 @@ Kelas HakPeran menyimpan hak satu peran operasional atas satu fitur dalam empat 
 
 **Gambar 5.1 Diagram kelas inkremen 1**
 
-![Diagram kelas inkremen 1](Gambar/UML/Gambar 5.1 Diagram kelas inkremen 1.png){lebar=12cm}
+![Diagram kelas inkremen 1](Gambar/UML/Gambar 5.1 Diagram kelas inkremen 1.png)
 
 #### 5.1.2.3 Rancangan Perilaku
 
@@ -98,7 +101,7 @@ Titik pemeriksaan hak pada alur yang sudah ada ditentukan dengan *sequence diagr
 
 **Gambar 5.2 Diagram sekuens pemeriksaan hak aksi**
 
-![Diagram sekuens pemeriksaan hak aksi](Gambar/UML/Gambar 5.2 Diagram sekuens pemeriksaan hak aksi.png)
+![Diagram sekuens pemeriksaan hak aksi](Gambar/UML/Gambar 5.2 Diagram sekuens pemeriksaan hak aksi.png){lebar=13.75cm}
 
 Hak peran disimpan sementara di memori selama 10 detik agar setiap permintaan tidak membaca tabel hak. Masa simpan yang singkat membatasi selisih hak bila peladen berjalan pada lebih dari satu proses. Alur pengaturan hak oleh pengawas ditunjukkan pada Gambar 5.3.
 
@@ -121,6 +124,8 @@ Rancangan data inkremen pertama hanya menambah struktur baru dan tidak mengubah 
 | Batasan `role_permissions_role_check` | Hanya peran `tim_teknis` dan `cs` yang dapat disimpan | KF-03 |
 | Batasan `role_permissions_fitur_check` | Hanya 13 fitur pada Tabel 5.1 yang dapat disimpan, sehingga fitur khusus pengawas tidak dapat diberikan melalui basis data | KF-03 |
 
+Keterangan: KF = kebutuhan fungsional pada Tabel 4.8.
+
 Batasan pada tabel `role_permissions` menjadi lapis kedua dari larangan pemberian hak khusus pengawas. Lapis pertama berada pada validasi masukan di peladen. Hak peran tetap, seperti hak pengawas dan pembeli, tidak disimpan di tabel ini karena tidak dapat diatur.
 
 ### 5.1.3 Implementasi
@@ -141,6 +146,8 @@ Implementasi dikerjakan pada cabang kode `skripsi-v2` yang dibuat dari kode sist
 | Data unit | `src/modules/units/unit.repository.js` | Penanda `terjual` dan `serah_terima_selesai` diambil dari data unit | KF-04 |
 | Tampilan | 19 berkas pada panel admin, termasuk `RolePermissionsPage.jsx` (baru) | Menu Hak Akses, menu dan tombol yang menyesuaikan hak, serta pemuatan setiap bagian layar secara terpisah | KF-03, KF-04 |
 | Pengujian | `tests/inkremen1-*.test.js` (baru) | Kasus uji *white box* dan *black box* | Bab 6 |
+
+Keterangan: KF = kebutuhan fungsional pada Tabel 4.8.
 
 Secara keseluruhan, peladen berubah pada 34 berkas dengan 1.963 baris tambahan dan 110 baris yang dihapus, sedangkan panel admin berubah pada 19 berkas dengan 522 baris tambahan dan 135 baris yang dihapus. Lebih dari separuh tambahan baris pada peladen merupakan kode pengujian.
 
@@ -296,7 +303,7 @@ Kompatibilitas dijaga dengan tiga cara. Pertama, migrasi hanya menambah nilai pe
 
 Kompatibilitas data diperiksa dengan membandingkan basis data salinan per 12 Oktober 2026 dengan salinan yang sama sesudah migrasi `0004_role_permissions.sql` dan `0005_role_permissions_rinci.sql` dijalankan. Pembandingan mencakup jumlah dan isi seluruh baris pada 18 tabel, baris yang kehilangan induk pada 28 relasi antartabel, serta total pembayaran setiap kepemilikan unit. Hasilnya ditunjukkan pada Tabel 5.4.
 
-**Tabel 5.4 Pembandingan basis data sebelum dan sesudah migrasi inkremen 1**
+**Tabel 5.4 Basis data sebelum dan sesudah migrasi inkremen 1**
 
 | Aspek | Sebelum migrasi | Sesudah migrasi | Hasil |
 |---|---|---|---|
@@ -316,7 +323,7 @@ Selama inkremen pertama terjadi satu perubahan rancangan, yaitu perincian matrik
 
 Evaluasi inkremen pertama dilakukan dengan memperagakan 16 skenario demo di lingkungan uji kepada pengawas. Pengawas menilai setiap skenario sebagai sesuai atau tidak sesuai, menjawab sembilan pertanyaan evaluasi tentang pembagian hak, kemudahan menu Hak Akses, dan jumlah akun yang dibutuhkan, lalu memberikan kesimpulan penerimaan. Inkremen pertama dinyatakan selesai bila seluruh skenario dinilai sesuai, seluruh kasus uji lulus, dan pengawas menerima hasilnya.
 
-Evaluasi dilaksanakan secara luring di kantor perusahaan pada 15 Desember 2026. Lingkungan uji memakai salinan data 12 Oktober 2026 yang nama, surel, dan nomor teleponnya sudah disamarkan sehingga sistem yang sedang dipakai perusahaan tidak berubah. Skenario demo disusun dari KF-01 sampai KF-04 dan mencakup pengelolaan akun staf, menu setiap peran, pengaturan hak melalui menu Hak Akses, larangan rangkap peran, serta penonaktifan akun. Hasil penilaian pengawas ditunjukkan pada Tabel 5.5.
+Evaluasi dilaksanakan secara luring di kantor perusahaan pada 15 Desember 2026. Lingkungan uji memakai salinan data 12 Oktober 2026 yang nama, surel, dan nomor teleponnya sudah disamarkan sehingga sistem yang sedang dipakai perusahaan tidak berubah. Skenario demo disusun dari KF-01 sampai KF-04 dan mencakup pengelolaan akun staf, menu setiap peran, pengaturan hak melalui menu Hak Akses, larangan rangkap peran, serta penonaktifan akun. Hasil penilaian pengawas ditunjukkan pada Tabel 5.5, sedangkan lembar evaluasi yang diisi pengawas, termasuk langkah setiap skenario dan jawaban pertanyaan evaluasi, dimuat pada Lampiran C.
 
 **Tabel 5.5 Hasil skenario demo inkremen 1**
 
@@ -339,6 +346,8 @@ Evaluasi dilaksanakan secara luring di kantor perusahaan pada 15 Desember 2026. 
 | D15 | KF-01 | Akun yang dinonaktifkan ditolak saat masuk | Sesuai |
 | D16 | KF-04 | Tim teknis hanya dapat mengubah foto sesudah perbaikan pada keluhan retensi | Sesuai |
 
+Keterangan: D1 sampai D16 = kode skenario demo; KF = kebutuhan fungsional pada Tabel 4.8.
+
 Seluruh 16 skenario dinilai sesuai oleh pengawas. Pada pertanyaan evaluasi, pengawas menilai pembagian hak sudah sesuai dengan tugas tim teknis dan CS. Data bidang lain cukup dapat dilihat tanpa dapat diubah, dan pembagian isian keluhan retensi antara tim teknis dan CS dinilai tepat. Pembatasan penghapusan proyek pada pengawas serta penutupan *log* aktivitas dan daftar pengguna bagi direksi dan *owner* juga dinilai sesuai. Setiap perusahaan membutuhkan empat akun perorangan, yaitu satu akun CS dan tiga akun tim teknis, sehingga ketiga perusahaan membutuhkan 12 akun. Perusahaan menyetujui penonaktifan akun admin bersama setelah akun perorangan dibuat dan tidak menyampaikan kebutuhan lain terkait akun dan hak akses.
 
 Pengawas menyampaikan satu masukan tentang menu Hak Akses. Empat pilihan hak pada setiap fitur mudah dipahami, tetapi jumlah barisnya terlalu banyak sehingga menu terasa rumit. Pengawas juga menyarankan agar menu tersebut memberi contoh dampak bila suatu hak diubah. Masukan ini tidak mengubah pembagian hak dan tidak menunjukkan ketidaksesuaian sistem dengan kebutuhan sehingga dicatat sebagai saran pengembangan pada Bab 7.
@@ -347,15 +356,342 @@ Pengawas menyimpulkan bahwa hasil inkremen pertama diterima tanpa perubahan. Ole
 
 ## 5.2 Inkremen 2: *Log* Aktivitas dan Pemulihan Data
 
-<!-- Ditulis sesudah komunikasi inkremen 2 dengan perusahaan (Kunjungan Perusahaan/Panduan Wawancara
-Inkremen 2.md). Susunan sama dengan 5.1: analisis kebutuhan (hasil wawancara inkremen 2 dan perubahannya atas KF-05..10 Bab 4), perancangan (rancangan isi log
-dan hapus sementara, class diagram, sequence diagram ubah data + catat log dalam satu transaksi,
-sequence diagram pemulihan, perubahan skema), implementasi, perubahan rancangan, evaluasi inkremen. -->
+### 5.2.1 Analisis Kebutuhan
 
-[MENUNGGU KOMUNIKASI INKREMEN 2]
+Komunikasi inkremen kedua dilakukan melalui wawancara dengan pengawas pada 15 Desember 2026 di kantor perusahaan, sesudah evaluasi inkremen pertama selesai. Wawancara ini mengonfirmasi bahan awal kebutuhan inkremen kedua yang disusun sebelum inkremen pertama. Hasil akhirnya disajikan pada Bab 4, yaitu kebutuhan KF-05 sampai KF-10 pada Tabel 4.8, pasangan entitas dan operasi yang dicatat pada Tabel 4.9, dan skenario UC07 sampai UC09. Inkremen ini menangani faktor penyebab masalah kedua, yaitu perubahan dan penghapusan data yang tidak tertelusur dan tidak dapat dipulihkan.
 
-<!-- [KODE PROGRAM] Rencana kode sumber 5.2.3 (nomor menyambung, Algoritme 7 dan seterusnya):
-- migrasi tabel log aktivitas dan kolom hapus sementara (data);
-- ubah data dan catat log dalam satu transaksi (arsitektur, KNF-02);
-- pemulihan data terhapus (perilaku);
-- halaman log aktivitas dengan penyaring (antarmuka). -->
+Wawancara mengubah sebagian bahan awal. Perubahan tersebut ditunjukkan pada Tabel 5.6.
+
+**Tabel 5.6 Perubahan kebutuhan inkremen 2 atas bahan awal**
+
+| Bahan awal | Perubahan | Kebutuhan akhir | Sumber |
+|---|---|---|---|
+| Pencatatan *log* aktivitas pada 10 entitas dan 30 pasangan entitas dan operasi | Diperluas menjadi 11 entitas dan 39 pasangan sesuai daftar yang disetujui pengawas | KF-05, Tabel 4.9 | B2.1, B2.2, B6 |
+| Pencatatan aksi yang ditolak | Dihapus karena pengawas menyatakan tidak perlu; penolakan aksi tetap dijalankan oleh KF-04 | – | B2.6 |
+| *Log* aktivitas tidak dapat diubah atau dihapus selama data perusahaan masih disimpan | Masa simpan *log* aktivitas ditetapkan 30 hari | KF-06 | B2.7, B2.8 |
+| Pembacaan *log* aktivitas dengan saringan entitas, pelaku, dan rentang waktu serta halaman riwayat progres per unit | Kebutuhan utama menjadi pencarian per unit; halaman riwayat progres dihapus | KF-07 | B2.3, B2.4, B2.5 |
+| Hapus sementara pada progres, foto, dan pembayaran | Berlaku pada seluruh entitas yang dapat dihapus pada Tabel 4.9 | KF-08 | B3.1, B3.2, B3.3, B3.5 |
+| Pemulihan data terhapus beserta relasinya | Relasi mencakup foto progres | KF-09 | B3.3, B3.4 |
+| – | Kebutuhan baru berupa pemusnahan data terhapus oleh pengawas sebelum masa simpan berakhir | KF-10 | B3.6, B4.1 |
+
+Keterangan: KF = kebutuhan fungsional pada Tabel 4.8; kode B = jawaban wawancara kebutuhan inkremen kedua, misalnya B2.8 = butir 8 bagian B.2.
+
+Karena pencatatan aksi yang ditolak dihapus, nomor kebutuhan sesudahnya bergeser satu dan pemusnahan data menjadi KF-10. Pengawas juga menyatakan tidak memerlukan pemberitahuan kepada staf saat datanya dipulihkan (B3.7). Lingkup inkremen kedua ditetapkan sebagai berikut.
+
+1. Setiap pembuatan, perubahan, penghapusan, dan pemulihan pada 39 pasangan Tabel 4.9 tercatat beserta pelaku, waktu, nilai lama, dan nilai baru (KF-05).
+2. Catatan *log* aktivitas tidak dapat diubah atau dihapus siapa pun dan disimpan selama 30 hari (KF-06).
+3. Hanya pengawas yang dapat membaca *log* aktivitas dan mencarinya per unit (KF-07).
+4. Penghapusan bersifat sementara dengan masa simpan 30 hari yang dapat diubah pengawas (KF-08).
+5. Pengawas dapat memulihkan data terhapus beserta relasinya (KF-09) dan memusnahkannya sebelum masa simpan berakhir (KF-10).
+
+Urutan pengerjaan mengikuti permintaan pengawas, yaitu *log* aktivitas lebih dahulu, kemudian hapus sementara, pemulihan, dan pemusnahan (B5.1).
+
+### 5.2.2 Perancangan
+
+#### 5.2.2.1 Rancangan Isi Catatan dan Hapus Sementara
+
+Pengawas meminta seluruh perubahan dicatat (B2.1) tanpa merinci isi setiap catatan. Isi catatan ditetapkan penulis menurut definisi catatan lengkap pada subbab 3.8, seperti ditunjukkan pada Tabel 5.7.
+
+**Tabel 5.7 Isi catatan *log* aktivitas**
+
+| Isi | Keterangan | Buat | Ubah | Hapus | Pulihkan |
+|---|---|---|---|---|---|
+| Pelaku dan perannya | Akun perorangan yang menjalankan aksi; kosong bila aksi dijalankan tugas terjadwal | ✓ | ✓ | ✓ | ✓ |
+| Waktu | Waktu basis data saat transaksi berjalan | ✓ | ✓ | ✓ | ✓ |
+| Aksi | Buat, ubah, hapus, pulihkan, atau musnahkan | ✓ | ✓ | ✓ | ✓ |
+| Data yang dituju | Jenis data, identitas baris, unit, dan perusahaan | ✓ | ✓ | ✓ | ✓ |
+| Nilai lama | Kolom yang berubah sebelum diubah, atau isi data yang dihapus | – | ✓ | ✓ | – |
+| Nilai baru | Isi data yang dibuat atau dipulihkan, atau kolom yang berubah sesudah diubah | ✓ | ✓ | – | ✓ |
+
+Untuk perubahan, catatan hanya menyimpan kolom yang nilainya berubah agar pengawas langsung melihat apa yang diubah. Perubahan yang hanya menyentuh kolom turunan, seperti waktu pembaruan atau total pembayaran yang dihitung sistem, tidak dicatat karena bukan tindakan pengguna. Sesuai KNF-06, kata sandi dan token tidak disimpan. Perubahan kata sandi hanya ditandai "(diubah)" tanpa nilainya. Unit dan perusahaan disimpan pada setiap catatan agar pencarian per unit (KF-07) tetap dapat dilakukan meskipun unitnya kemudian terhapus.
+
+Penulis juga menetapkan tiga keputusan perancangan yang tidak berasal langsung dari jawaban pengawas. Pertama, *log* aktivitas dapat disaring menurut jenis data, pelaku, dan rentang waktu sebagai pelengkap pencarian per unit karena saringan tersebut diperlukan pada skenario analisis perbandingan (Tabel 3.5). Kedua, pemusnahan data dan perubahan masa simpan juga dicatat agar aksi pengawas tercatat atas akun perorangan seperti aksi staf (KNF-01). Ketiga, catatan yang berumur lebih dari 30 hari dihapus oleh tugas terjadwal sebagai cara memenuhi masa simpan *log* aktivitas pada KF-06.
+
+Hapus sementara dapat dirancang dengan dua cara. Cara pertama menambahkan kolom penanda waktu hapus pada setiap tabel, lalu menyaring baris bertanda di setiap kueri. Cara ini mengharuskan seluruh kueri sistem lama diubah, termasuk kueri aplikasi pembeli dan perhitungan total pembayaran. Satu kueri yang terlewat akan menampilkan atau menghitung data terhapus. Cara kedua menyalin baris yang dihapus ke tabel arsip, lalu menghapus baris aslinya. Penulis memilih cara kedua karena baris terhapus benar-benar keluar dari tabelnya sehingga seluruh kueri lama, total pembayaran, dan aplikasi pembeli tidak lagi melihatnya tanpa perlu diubah (KF-08, KNF-04).
+
+Baris yang terhapus dalam satu aksi membentuk satu kelompok penghapusan. Misalnya, penghapusan progres juga menghapus foto dokumentasinya, dan penghapusan kepemilikan unit juga menghapus pembayarannya melalui penghapusan berantai pada basis data. Satu kelompok dipulihkan bersama sehingga progres kembali beserta fotonya (KF-09). Pada sistem lama, penghapusan progres hanya melepas hubungan foto dari progresnya sehingga foto tetap tampil tanpa progres. Pada inkremen ini, foto ikut dihapus bersama progresnya agar keduanya masuk ke kelompok yang sama.
+
+#### 5.2.2.2 Rancangan Kelas
+
+Struktur rancangan inkremen kedua ditunjukkan dengan *class diagram* pada Gambar 5.7. Stereotip «baru» dan «diubah» memiliki arti yang sama dengan Gambar 5.1.
+
+**Gambar 5.7 Diagram kelas inkremen 2**
+
+![Diagram kelas inkremen 2](Gambar/UML/Gambar 5.7 Diagram kelas inkremen 2.png){lebar=14cm}
+
+Kelas LogAktivitas, DataTerhapus, dan Pengaturan mewakili tiga tabel baru. LogAktivitas menyimpan isi catatan pada Tabel 5.7. DataTerhapus menyimpan salinan utuh setiap baris terhapus beserta kelompok penghapusannya (`txId`), sedangkan Pengaturan menyimpan masa simpan data terhapus dan masa simpan *log* aktivitas. Kelas PencatatAktivitas mewakili *trigger* basis data yang dipasang pada 14 tabel operasional. Kelas KonteksAktor membungkus setiap permintaan pengubah data dengan satu transaksi yang memuat identitas pelaku. Kelas LayananAktivitas membaca *log* aktivitas serta memulihkan dan memusnahkan data terhapus. Seluruh rute layanan ini hanya dapat diakses pengawas. Kelas TugasMasaSimpan menjalankan pemusnahan otomatis setiap hari.
+
+#### 5.2.2.3 Rancangan Perilaku
+
+Pencatatan ditempatkan pada basis data, bukan pada kode setiap rute. Sistem lama memiliki puluhan rute pengubah data, dan pencatatan di setiap rute berisiko terlewat pada satu rute. Dengan *trigger*, setiap perubahan baris pada tabel yang dicatat selalu menghasilkan catatan, apa pun rute yang mengubahnya. Akan tetapi, basis data tidak mengetahui pengguna aplikasi yang sedang masuk. Karena itu, aplikasi memasang identitas pelaku pada transaksi sebelum pengendali rute dijalankan, lalu *trigger* membaca identitas tersebut. Alur ini ditunjukkan pada Gambar 5.8.
+
+**Gambar 5.8 Diagram sekuens perubahan data dan pencatatan *log***
+
+![Diagram sekuens perubahan data dan pencatatan log](Gambar/UML/Gambar 5.8 Diagram sekuens perubahan data dan pencatatan log.png)
+
+Perubahan data, salinan ke tabel arsip, dan catatan *log* aktivitas berada dalam satu transaksi. Bila salah satu langkah gagal, seluruhnya dibatalkan sehingga tidak ada perubahan tanpa catatan (KNF-02). Hal ini mengubah sifat *log* aktivitas sistem lama, yang kegagalan pencatatannya diabaikan agar operasi tetap berjalan.
+
+Alur pemulihan data terhapus ditunjukkan pada Gambar 5.9. Pemulihan ditolak bila kelompok tidak ditemukan atau masa simpannya sudah berakhir. Bila masih dalam masa simpan, setiap baris dimasukkan kembali dengan identitas dan isi semula, dimulai dari data induk, sehingga relasi antardata kembali seperti sebelum dihapus. Pemasukan kembali tersebut memicu *trigger* yang sama sehingga pemulihan tercatat sebagai operasi pulihkan.
+
+**Gambar 5.9 Diagram sekuens pemulihan data terhapus**
+
+![Diagram sekuens pemulihan data terhapus](Gambar/UML/Gambar 5.9 Diagram sekuens pemulihan data terhapus.png)
+
+#### 5.2.2.4 Rancangan Data
+
+Rancangan data inkremen kedua menambah tiga tabel dan memasang *trigger* pada tabel yang sudah ada. Kolom tabel data operasional tidak diubah. Perubahan tersebut ditunjukkan pada Tabel 5.8.
+
+**Tabel 5.8 Perubahan skema basis data inkremen 2**
+
+| Objek | Perubahan | Kebutuhan |
+|---|---|---|
+| Tabel `activity_logs` (baru) | Kolom pelaku, peran, operasi, tabel, identitas baris, unit, perusahaan, nilai lama, nilai baru, waktu, dan kelompok transaksi | KF-05, KF-07 |
+| Tabel `deleted_records` (baru) | Salinan utuh baris terhapus beserta kelompok penghapusan, unit, perusahaan, pelaku, dan waktu hapus | KF-08, KF-09 |
+| Tabel `app_settings` (baru) | Masa simpan data terhapus dan masa simpan *log* aktivitas, masing-masing 30 hari | KF-06, KF-08 |
+| Fungsi `pr_catat_aktivitas` dan *trigger*-nya pada 14 tabel | Mencatat setiap pembuatan, perubahan, dan penghapusan baris; menyalin baris terhapus ke `deleted_records` | KF-05, KF-08 |
+| Fungsi `pr_kunci_log` dan *trigger*-nya pada `activity_logs` | Menolak perubahan dan penghapusan catatan *log* kecuali oleh pemeliharaan sistem | KF-06 |
+
+Keterangan: KF = kebutuhan fungsional pada Tabel 4.8.
+
+Empat belas tabel tersebut terdiri atas sebelas tabel data pada Tabel 4.9, yaitu keluhan retensi dicatat terpisah dari retensi, ditambah tabel akun, hak peran, dan pengaturan. Tabel akun, hak peran, dan pengaturan dicatat tanpa salinan arsip karena akun dinonaktifkan, bukan dihapus, sedangkan hak peran dan pengaturan hanya diubah. Pengecualian pada `pr_kunci_log` hanya dipakai pemusnahan otomatis sesudah masa simpan dan pengosongan isi catatan saat data pribadi pembeli dimusnahkan (KF-10). Tidak ada rute aplikasi yang menyalakan pengecualian tersebut.
+
+### 5.2.3 Implementasi
+
+#### 5.2.3.1 Bagian Sistem yang Diubah
+
+Implementasi dikerjakan pada cabang kode yang sama dengan inkremen pertama, dimulai dari kode akhir inkremen pertama. Bagian sistem yang diubah ditunjukkan pada Tabel 5.9.
+
+**Tabel 5.9 Bagian sistem yang diubah pada inkremen 2**
+
+| Bagian | Berkas | Perubahan | Kebutuhan |
+|---|---|---|---|
+| Migrasi | `drizzle/0006_log_aktivitas.sql`, `0007_log_status_jadwal.sql` | Tabel *log* aktivitas, arsip data terhapus, dan pengaturan; fungsi dan *trigger* pencatat serta pengunci *log* | KF-05, KF-06, KF-08 |
+| Konteks pelaku | `src/shared/utils/konteksAktor.js` (baru), `src/config/database.js`, `src/app.js` | Satu transaksi berpelaku untuk setiap permintaan pengubah data | KF-05, KNF-02 |
+| Layanan dan rute aktivitas | `src/modules/aktivitas/` (baru) | Pembacaan *log*, daftar data terhapus, pemulihan, pemusnahan, dan pengaturan masa simpan | KF-07 sampai KF-10 |
+| Tugas terjadwal | `src/jobs/masa-simpan.cron.js` (baru), `src/server.js` | Pemusnahan harian data dan catatan *log* yang melewati masa simpan | KF-06, KF-08 |
+| Progres dan dokumentasi | `progress.repository.js`, `documentation.service.js` | Foto ikut terhapus bersama progresnya; berkas foto baru dihapus dari penyimpanan saat dimusnahkan | KF-08, KF-09 |
+| Tampilan | `LogAktivitasPage.jsx`, `DataTerhapusPage.jsx` (baru), menu samping, rute, dan layanan antarmuka pemrograman | Menu Log Aktivitas dan Data Terhapus bagi pengawas | KF-07 sampai KF-10 |
+| Pengujian | `tests/inkremen2-*.test.js` (baru) | Kasus uji *white box* dan *black box* | Bab 6 |
+
+Keterangan: KF = kebutuhan fungsional pada Tabel 4.8; KNF = kebutuhan nonfungsional pada Tabel 4.10.
+
+Secara keseluruhan, peladen berubah pada 14 berkas dengan 1.931 baris tambahan dan 7 baris yang dihapus, sedangkan panel admin berubah pada 5 berkas dengan 406 baris tambahan dan 1 baris yang dihapus. Sebanyak 1.062 baris tambahan pada peladen merupakan kode pengujian. Modul rute operasional dari inkremen pertama tidak diubah karena pencatatan dan hapus sementara dijalankan oleh basis data.
+
+#### 5.2.3.2 Pencatatan *Log* Aktivitas
+
+Catatan *log* aktivitas disimpan pada tabel `activity_logs` yang dibuat oleh migrasi `0006_log_aktivitas.sql`, seperti ditunjukkan pada Algoritme 7. Kolom `nilai_lama` dan `nilai_baru` bertipe JSON. Dengan demikian, satu tabel dapat menampung catatan dari seluruh jenis data. Kolom `tx_id` berisi nomor transaksi basis data sehingga seluruh catatan dari satu aksi dapat dikenali sebagai satu kelompok. Batasan `CHECK` membatasi operasi pada lima jenis aksi.
+
+**Algoritme 7: Tabel *log* aktivitas**
+
+```sql {baris=27}
+CREATE TABLE IF NOT EXISTS public.activity_logs (
+    id          bigserial PRIMARY KEY,
+    tx_id       bigint NOT NULL DEFAULT txid_current(),
+    actor_id    uuid,
+    actor_role  text,
+    operasi     text NOT NULL CHECK (operasi IN ('buat', 'ubah', 'hapus', 'pulihkan', 'musnahkan')),
+    tabel       text NOT NULL,
+    row_id      text,
+    unit_id     uuid,
+    company_id  uuid,
+    nilai_lama  jsonb,
+    nilai_baru  jsonb,
+    created_at  timestamptz NOT NULL DEFAULT now()
+);
+```
+
+Identitas pelaku dipasang oleh fungsi `pasangTransaksiPermintaan` pada Algoritme 8. Fungsi ini membungkus pengendali setiap rute dengan metode POST, PUT, PATCH, dan DELETE. Sebelum pengendali dijalankan, transaksi dibuka dan identitas serta peran pengguna dipasang sebagai pengaturan transaksi. Objek basis data pada sistem lama diarahkan ke transaksi tersebut selama permintaan berjalan sehingga kode rute lama tidak perlu diubah. Transaksi disimpan ketika pengendali selesai atau ketika respons mulai dikirim, tergantung mana yang terjadi lebih dahulu. Bila penyimpanan transaksi gagal, respons sukses diganti dengan galat agar klien tidak menerima respons sukses untuk perubahan yang batal.
+
+**Algoritme 8: Pembungkus transaksi berpelaku**
+
+```js {baris=65}
+    route.handler = function handlerBertransaksi(request, reply) {
+      let sinyalKirim;
+      const mulaiKirim = new Promise((resolve) => { sinyalKirim = resolve; });
+      request.prSinyalKirim = sinyalKirim;
+
+      const store = { tx: null };
+      let hasilHandler;
+      const selesai = baseDb
+        .transaction(async (tx) => {
+          await pasangPelaku(tx, request.user);
+          store.tx = tx;
+          hasilHandler = Promise.resolve(penyimpanan.run(store, () => handlerAsli.call(this, request, reply)));
+          await Promise.race([hasilHandler, mulaiKirim]);
+        })
+        .finally(() => { store.tx = null; });
+
+      request.prTransaksiSelesai = selesai.then(() => null, (err) => err);
+      return selesai.then(() => hasilHandler);
+    };
+```
+
+Pembentukan catatan dilakukan oleh fungsi *trigger* `pr_catat_aktivitas` pada Algoritme 9. Fungsi ini menentukan identitas baris, unit, dan perusahaan, lalu menangani setiap jenis operasi pada cabangnya sendiri. Untuk penyisipan, operasi dicatat sebagai pulihkan bila transaksi sedang menjalankan pemulihan dan sebagai buat bila tidak. Untuk perubahan, catatan dilewati bila hanya kolom turunan yang berubah, kata sandi diganti tanda, dan hanya kolom yang berubah yang disimpan. Untuk penghapusan, baris utuh disalin ke `deleted_records` bila tabel tersebut termasuk data yang dapat dipulihkan. Fungsi ini juga menjadi objek pengujian *white box* F7 pada subbab 6.2.2.
+
+**Algoritme 9: Fungsi *trigger* pr_catat_aktivitas**
+
+```sql {baris=128}
+CREATE OR REPLACE FUNCTION public.pr_catat_aktivitas() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_abaikan text[] := COALESCE(TG_ARGV[1:TG_NARGS - 1], '{}');
+    v_rahasia text[] := ARRAY['password_hash', 'apple_refresh_token'];
+    v_asli    jsonb := COALESCE(to_jsonb(NEW), to_jsonb(OLD));
+    v_lama    jsonb;
+    v_baru    jsonb;
+    v_operasi text;
+    v_row_id  text;
+    v_unit    uuid;
+    v_company uuid;
+    v_aktor   uuid := NULLIF(current_setting('pr.actor_id', true), '')::uuid;
+    v_peran   text := NULLIF(current_setting('pr.actor_role', true), '');
+BEGIN
+    -- Identitas baris: hak peran dan pengaturan tidak memiliki kolom id.
+    IF TG_TABLE_NAME = 'role_permissions' THEN
+        v_row_id := (v_asli->>'role') || ':' || (v_asli->>'fitur');
+    ELSIF TG_TABLE_NAME = 'app_settings' THEN
+        v_row_id := v_asli->>'kunci';
+    ELSE
+        v_row_id := v_asli->>'id';
+    END IF;
+    v_unit := public.pr_unit_id(TG_TABLE_NAME, v_asli);
+    v_company := public.pr_company_id(TG_TABLE_NAME, v_asli, v_unit);
+
+    IF TG_OP = 'INSERT' THEN
+        v_baru := to_jsonb(NEW) - v_rahasia;
+        IF current_setting('pr.operasi', true) = 'pulihkan' THEN
+            v_operasi := 'pulihkan';
+        ELSE
+            v_operasi := 'buat';
+        END IF;
+    ELSIF TG_OP = 'UPDATE' THEN
+        v_lama := to_jsonb(OLD);
+        v_baru := to_jsonb(NEW);
+        -- Perubahan yang hanya menyentuh kolom turunan (misalnya total_dibayar yang dihitung
+        -- trigger lain, atau updated_at) tidak dicatat sebagai tindakan pengguna.
+        IF (v_lama - v_abaikan) = (v_baru - v_abaikan) THEN
+            RETURN NULL;
+        END IF;
+        -- Minimasi isi log (KNF-06): perubahan kata sandi hanya ditandai tanpa nilainya.
+        IF (v_baru->'password_hash') IS DISTINCT FROM (v_lama->'password_hash') THEN
+            v_baru := jsonb_set(v_baru, '{password_hash}', '"(diubah)"');
+            v_lama := jsonb_set(v_lama, '{password_hash}', 'null');
+        END IF;
+        -- Simpan hanya kolom yang berubah beserta nilai lama dan barunya.
+        SELECT jsonb_object_agg(b.key, b.value), jsonb_object_agg(b.key, v_lama->b.key)
+          INTO v_baru, v_lama
+          FROM jsonb_each(v_baru) b
+         WHERE NOT (b.key = ANY (v_abaikan || v_rahasia[2:]))
+           AND (v_lama->b.key) IS DISTINCT FROM b.value;
+        v_operasi := 'ubah';
+    ELSE
+        v_lama := to_jsonb(OLD) - v_rahasia;
+        v_operasi := 'hapus';
+        -- Hapus sementara: salin baris utuh ke arsip sebelum dihapus, sehingga baris anak
+        -- dalam penghapusan berantai menemukan induknya di arsip.
+        IF TG_ARGV[0] = 'arsip' THEN
+            INSERT INTO public.deleted_records (tabel, row_id, data, unit_id, company_id, deleted_by, deleted_by_role)
+            VALUES (TG_TABLE_NAME, v_row_id, to_jsonb(OLD), v_unit, v_company, v_aktor, v_peran);
+        END IF;
+    END IF;
+
+    INSERT INTO public.activity_logs
+        (actor_id, actor_role, operasi, tabel, row_id, unit_id, company_id, nilai_lama, nilai_baru)
+    VALUES (v_aktor, v_peran, v_operasi, TG_TABLE_NAME, v_row_id, v_unit, v_company, v_lama, v_baru);
+
+    -- Trigger BEFORE DELETE harus mengembalikan OLD agar penghapusan berlanjut; nilai
+    -- kembali trigger AFTER INSERT/UPDATE diabaikan.
+    RETURN OLD;
+END $$;
+```
+
+Menu Log Aktivitas hanya muncul bagi pengawas. Menu ini menampilkan catatan terbaru lebih dahulu dengan saringan unit, jenis data, pelaku, dan rentang tanggal. Setiap baris dapat dibuka untuk melihat kolom yang berubah beserta nilai lama dan nilai barunya. Gambar 5.10 menunjukkan pencarian *log* per unit sesudah tim teknis mengubah catatan suatu progres lalu menghapusnya.
+
+**Gambar 5.10 Menu Log Aktivitas dengan pencarian per unit**
+
+![Menu Log Aktivitas dengan pencarian per unit](Gambar/Layar/Gambar 5.10 Menu Log Aktivitas dengan pencarian per unit.png){lebar=14cm}
+
+#### 5.2.3.3 Hapus Sementara, Pemulihan, dan Pemusnahan
+
+Hapus sementara tidak memerlukan perubahan pada rute penghapusan karena penyalinan ke arsip dijalankan oleh *trigger* pada Algoritme 9. Perubahan hanya diperlukan pada dua tempat. Penghapusan progres kini juga menghapus foto dokumentasinya agar keduanya masuk satu kelompok, dan penghapusan foto tidak lagi menghapus berkasnya dari penyimpanan karena berkas tersebut masih diperlukan bila datanya dipulihkan.
+
+Pemulihan dijalankan oleh fungsi `pulihkan` pada Algoritme 10. Fungsi ini mengambil seluruh baris satu kelompok penghapusan dan menolak pemulihan bila salah satu barisnya sudah melewati masa simpan. Baris kemudian diurutkan dari data induk ke data anak dan dimasukkan kembali dengan identitas dan isi semula. Bila basis data menolak suatu baris, pemulihan dibatalkan dengan pesan yang menjelaskan sebabnya, misalnya data induknya juga masih terhapus. Sesudah berhasil, kelompok tersebut dihapus dari arsip dan persentase progres unit dihitung ulang bila yang dipulihkan adalah progres. Total pembayaran kepemilikan unit dihitung ulang dengan sendirinya oleh *trigger* `update_total_dibayar` dari sistem lama. Fungsi ini menjadi objek pengujian *white box* F10 pada subbab 6.2.2.
+
+**Algoritme 10: Fungsi pulihkan**
+
+```js {baris=259}
+export const pulihkan = async (id) => {
+  const baris = await ambilKelompok(id);
+  const { masaSimpanHari } = await ambilMasaSimpan();
+  const batas = Date.now() - masaSimpanHari * 86400000;
+  if (baris.some((b) => new Date(b.deleted_at).getTime() < batas)) {
+    throw new AppError('Masa simpan data ini sudah berakhir sehingga tidak dapat dipulihkan.', 410);
+  }
+
+  baris.sort((a, b) => URUTAN_PULIH.indexOf(a.tabel) - URUTAN_PULIH.indexOf(b.tabel) || Number(a.id) - Number(b.id));
+
+  await db.execute(sql`SELECT set_config('pr.operasi', 'pulihkan', true)`);
+  try {
+    for (const b of baris) {
+      await db.execute(sql`
+        INSERT INTO ${sql.identifier(b.tabel)}
+        SELECT * FROM jsonb_populate_record(NULL::${sql.identifier(b.tabel)}, ${JSON.stringify(b.data)}::jsonb)
+      `);
+    }
+  } catch (err) {
+    const kode = err.code ?? err.cause?.code;
+    if (kode === '23503') {
+      throw new AppError('Data induknya juga terhapus. Pulihkan data induknya lebih dahulu.', 409);
+    }
+    if (kode === '23505') {
+      throw new AppError('Data dengan identitas yang sama sudah ada sehingga tidak dapat dipulihkan.', 409);
+    }
+    throw err;
+  }
+  await db.execute(sql`SELECT set_config('pr.operasi', '', true)`);
+
+  await db.execute(sql`DELETE FROM deleted_records WHERE tx_id = ${String(id)}::bigint`);
+
+  const unitProgres = [...new Set(baris.filter((b) => b.tabel === 'progress').map((b) => b.unit_id).filter(Boolean))];
+  for (const unitId of unitProgres) await hitungUlangProgresUnit(unitId);
+
+  await clearDashboardCache().catch(() => {});
+  return { dipulihkan: baris.length };
+};
+```
+
+Pemusnahan menghapus kelompok dari arsip sehingga data tersebut tidak dapat dipulihkan lagi, lalu mencatatnya sebagai operasi musnahkan. Bila kelompok tersebut memuat pembayaran atau kepemilikan unit, nilai lama dan nilai baru pada catatan *log* aktivitas data tersebut dikosongkan, sedangkan pelaku, waktu, dan aksinya tetap tersimpan (KF-10). Berkas foto baru dihapus dari penyimpanan sesudah transaksi pemusnahan tersimpan. Pemusnahan yang sama dijalankan tugas terjadwal setiap hari pukul 01.00 untuk data terhapus yang melewati masa simpan, sekaligus menghapus catatan *log* aktivitas yang berumur lebih dari 30 hari.
+
+Menu Data Terhapus menampilkan setiap kelompok penghapusan beserta jenis data, unit, pelaku penghapusan, waktu hapus, dan sisa masa simpan, seperti ditunjukkan pada Gambar 5.11. Pengawas dapat memulihkan atau memusnahkan setiap kelompok setelah mengonfirmasi aksinya, serta mengubah masa simpan antara 1 dan 365 hari.
+
+**Gambar 5.11 Menu Data Terhapus**
+
+![Menu Data Terhapus](Gambar/Layar/Gambar 5.11 Menu Data Terhapus.png){lebar=14cm}
+
+#### 5.2.3.4 Kompatibilitas dengan Data dan Fungsi Lama
+
+Kompatibilitas dijaga dengan tiga cara. Pertama, migrasi hanya menambah tabel, fungsi, dan *trigger* tanpa mengubah kolom atau baris data operasional. Kedua, rute dan kueri sistem lama tidak diubah karena pencatatan dan hapus sementara dijalankan oleh basis data, dan data terhapus sudah keluar dari tabel aslinya. Ketiga, aplikasi pembeli tidak menerima data terhapus karena membaca tabel yang sama dengan panel admin (KNF-04). Seluruh kasus uji inkremen pertama dijalankan ulang sebagai regresi pada subbab 6.2.
+
+Kompatibilitas data diperiksa dengan cara yang sama seperti inkremen pertama. Basis data salinan per 12 Oktober 2026 dibandingkan dengan salinan yang sama sesudah migrasi inkremen pertama dan kedua, yaitu `0004` sampai `0007`, dijalankan. Hasilnya ditunjukkan pada Tabel 5.10.
+
+**Tabel 5.10 Basis data sebelum dan sesudah migrasi inkremen 2**
+
+| Aspek | Sebelum migrasi | Sesudah migrasi | Hasil |
+|---|---|---|---|
+| Jumlah baris pada 18 tabel | 13.478 | 13.478 | Sama, isi setiap baris tidak berubah |
+| Baris tanpa induk pada 28 relasi antartabel | 0 | 0 | Sama, seluruh relasi tetap ada |
+| Kepemilikan unit dengan total pembayaran sama | 309 | 309 | Sama pada seluruh kepemilikan |
+
+Perbedaannya hanya berupa empat tabel baru, yaitu `role_permissions` dari inkremen pertama serta `activity_logs`, `deleted_records`, dan `app_settings` dari inkremen kedua. Sebanyak 1.001 catatan *log* aktivitas lama pada tabel `audit_logs` dipertahankan apa adanya sesuai Tabel 4.11. Dengan demikian, migrasi inkremen kedua memenuhi KNF-05.
+
+### 5.2.4 Perubahan Rancangan selama Inkremen
+
+Selama inkremen kedua terjadi tiga perubahan rancangan. Pertama, Tabel 4.11 baris 5 merencanakan agar *trigger* `update_total_dibayar` mengabaikan pembayaran yang dihapus sementara. Karena hapus sementara diwujudkan dengan tabel arsip (subbab 5.2.2.1), pembayaran terhapus sudah keluar dari tabelnya sehingga *trigger* tersebut menghitung ulang total pembayaran tanpa perlu diubah. Kedua, fungsi `pr_catat_aktivitas` disusun ulang sebelum pengujian *white box* agar setiap jenis operasi ditangani pada cabangnya sendiri. Bentuk pertamanya memeriksa jenis operasi di empat tempat sehingga sebagian jalur tidak dapat ditempuh. Perilaku pencatatannya tidak berubah. Ketiga, perubahan status jadwal pembangunan yang semula dianggap kolom turunan ternyata juga dapat diubah staf secara langsung. Migrasi `0007_log_status_jadwal.sql` menambahkan kolom tersebut ke daftar kolom yang dicatat. Selain itu, pembungkus transaksi pada Algoritme 8 diperbaiki karena permintaan sempat tertahan. Rincian temuan tersebut disajikan pada subbab 6.2.4.
+
+### 5.2.5 Evaluasi Inkremen
+
+[MENUNGGU EVALUASI INKREMEN 2]
+
+<!-- Evaluasi inkremen 2 (demo daring, B5.2) belum dilaksanakan. Susunan sama dengan 5.1.5: skenario demo
+dari KF-05..KF-10 (prioritas progres dan foto, B1.3), tabel hasil skenario (Tabel 5.11), pertanyaan evaluasi,
+kesimpulan penerimaan. Bila diterima, penelitian berlanjut ke uji penerimaan (subbab 3.7) pada hari yang sama. -->

@@ -1,0 +1,45 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+skinparam dpi 300
+skinparam maxMessageSize 85
+hide footbox
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Pengawas" as P
+participant "Panel admin" as UI
+participant "RuteAktivitas" as R
+participant "LayananAktivitas" as L
+database "Basis data" as DB
+participant "Trigger\npr_catat_aktivitas" as TR
+
+P -> UI : memilih Pulihkan pada menu Data Terhapus
+UI -> R : POST /terhapus/:id/pulihkan
+R -> R : authorize(super_admin)
+alt bukan pengawas
+  R --> UI : 403
+else pengawas
+  R -> L : pulihkan(id)
+  L -> DB : ambilKelompok(id): SELECT deleted_records
+  alt kelompok tidak ditemukan
+    L --> UI : 404
+  else masa simpan berakhir
+    L --> UI : 410
+  else masih dalam masa simpan
+    L -> DB : set_config(pr.operasi, 'pulihkan')
+    loop setiap baris, induk lebih dahulu
+      L -> DB : INSERT baris dengan id dan isi semula
+      DB -> TR : memicu trigger
+      TR -> DB : INSERT activity_logs (operasi pulihkan)
+    end
+    L -> DB : DELETE deleted_records kelompok
+    L -> DB : menghitung ulang persentase unit (bila progres)
+    L --> R : jumlah baris dipulihkan
+    R --> UI : 200
+  end
+end
+UI --> P : hasil pemulihan
+@enduml

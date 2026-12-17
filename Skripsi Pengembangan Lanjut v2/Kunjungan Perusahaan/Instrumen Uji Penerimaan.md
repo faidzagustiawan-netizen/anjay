@@ -14,7 +14,7 @@ Peserta adalah sedikitnya satu staf tim teknis dan satu staf CS dari setiap peru
 |---|---|---|---|
 | 1 | Konfirmasi kriteria dan cakupan skenario | Pengawas | Bagian 2 |
 | 2 | Pengelolaan akun dan hak (PG-01 sampai PG-05) | Pengawas | Bagian 5 |
-| 3 | CS-01 dan CS-06 (CS menambah tahap jadwal yang dipakai tim teknis pada TT-02) | CS setiap perusahaan | Bagian 4 |
+| 3 | Varian A: CS-01 dan CS-06 (CS menambah tahap jadwal yang dipakai tim teknis pada TT-02). Varian B: pengawas menyesuaikan hak jadwal pada menu Hak Akses (Bagian 2) | CS setiap perusahaan atau pengawas | Bagian 2 dan 4 |
 | 4 | Skenario tim teknis | Tim teknis setiap perusahaan | Bagian 3 |
 | 5 | Skenario CS lainnya | CS setiap perusahaan | Bagian 4 |
 | 6 | Penelusuran *log*, pemulihan, dan pemusnahan (PG-06 sampai PG-16) | Pengawas, dengan bantuan CS pada PG-13 dan PG-14 | Bagian 5 |
@@ -49,6 +49,16 @@ Hasil pengembangan dinyatakan **diterima** bila seluruh skenario setiap peran be
 | Aksi yang harus ditolak pada setiap skenario memang tidak boleh dilakukan peran tersebut | ☐ | |
 | Kriteria penerimaan di atas dapat dipakai | ☐ | |
 
+**Konfirmasi pengisi tahap jadwal.** Di sistem, tahap progres hanya dapat dibuat dari tahap jadwal (tab Timelines) yang belum memiliki progres. Menurut jawaban A7.6, jadwal pembangunan diisi CS, sehingga tim teknis baru dapat menambah tahap progres sesudah CS membuat tahap jadwalnya. Ketergantungan ini belum pernah dikonfirmasi.
+
+| Pertanyaan | Jawaban | Varian yang dipakai |
+|---|---|---|
+| Siapa yang menambah dan mengubah tahap jadwal pembangunan dalam pekerjaan sehari-hari? | ☐ CS saja | Varian A (pengaturan awal Tabel 5.1) |
+| | ☐ Tim teknis saja | Varian B, hak jadwal CS dimatikan |
+| | ☐ Tim teknis dan CS | Varian B, hak jadwal CS tetap |
+
+Bila pengawas memilih varian B, pengawas menyalakan hak Tambah dan Ubah jadwal pembangunan bagi tim teknis pada menu Hak Akses sebelum skenario staf dijalankan. Untuk pilihan "tim teknis saja", pengawas juga mematikan hak Tambah, Ubah, dan Hapus jadwal pembangunan bagi CS. Penyesuaian ini memakai menu Hak Akses (KF-03) dan tidak mengubah kode. Langkah ini tidak dinilai sebagai skenario, tetapi hasilnya diperiksa pada TT-02, TT-06, dan CS-06 varian B.
+
 Paraf pengawas: ................
 
 ## 3. Lembar tim teknis
@@ -73,6 +83,13 @@ Prasyarat umum: peserta masuk dengan akun perorangan berperan tim teknis pada pe
 | TT-08 | KF-04 | – | Cari proyek atau unit milik perusahaan lain melalui menu Proyek | Proyek dan unit perusahaan lain tidak tampil | | | |
 | TT-09 | KF-03, KF-07 | – | Ketik langsung alamat `/log-aktivitas`, `/data-terhapus`, `/hak-akses`, dan `/users` pada peramban | Keempat alamat menampilkan halaman Akses Ditolak | | | |
 
+**Varian B (jadwal diisi tim teknis).** Bila Bagian 2 menetapkan varian B, baris berikut menggantikan TT-02 dan TT-06 di atas. Jumlah skenario tetap 9.
+
+| Kode | Kebutuhan | Prasyarat | Langkah | Hasil yang diharapkan | Hasil aktual | Status | Catatan |
+|---|---|---|---|---|---|---|---|
+| TT-02B | KF-03, KF-04, KF-05 (UC03) | Pengawas sudah menyalakan hak Tambah dan Ubah jadwal pembangunan bagi tim teknis; persentase unit uji belum 100% | Pada tab Timelines, tekan Tambah Timeline, isi nama tugas `Tahap UAT` dan periode pengerjaan, lalu tekan Simpan. Pada tab Progress & Docs, tekan Tambah Tahap Pembangunan, pilih `Tahap UAT`, isi persentase 10% dan catatan, lalu tekan Simpan Progress | Tahap jadwal dan progres tersimpan atas nama peserta; persentase unit menyesuaikan | | | |
+| TT-06B | KF-04 | – | Buka tab Penugasan (Assignment), Timelines, dan Serah Terima | Penugasan dan Serah Terima hanya dapat dilihat; Timelines menampilkan tombol Tambah Timeline dan tombol ubah | | | |
+
 Tingkat penerimaan tim teknis: ...... / 9 (8 bila TT-07 tidak berlaku) = ...... %
 
 ## 4. Lembar CS
@@ -82,7 +99,7 @@ Isi satu lembar untuk setiap peserta CS.
 **Perusahaan:** ........ **Inisial peserta:** ........ **Akun:** ........................
 **Unit uji (diisi peneliti):** Proyek ........ Blok ........ Unit ........ **Klaster uji:** ........................
 
-Prasyarat umum: peserta masuk dengan akun perorangan berperan CS pada perusahaannya. Hak CS masih sesuai pengaturan awal (Tabel 5.1). Bukti pembayaran tidak perlu diunggah. CS-06 dijalankan lebih dulu, sesudah CS-01, karena tahap jadwal yang ditambahkan dipakai tim teknis pada TT-02.
+Prasyarat umum: peserta masuk dengan akun perorangan berperan CS pada perusahaannya. Hak CS masih sesuai pengaturan awal (Tabel 5.1). Bukti pembayaran tidak perlu diunggah. Pada varian A, CS-06 dijalankan lebih dulu, sesudah CS-01, karena tahap jadwal yang ditambahkan dipakai tim teknis pada TT-02. Pada varian B, CS-06 dijalankan dalam urutan biasa.
 
 | Kode | Kebutuhan | Prasyarat | Langkah | Hasil yang diharapkan | Hasil aktual | Status | Catatan |
 |---|---|---|---|---|---|---|---|
@@ -96,6 +113,12 @@ Prasyarat umum: peserta masuk dengan akun perorangan berperan CS pada perusahaan
 | CS-08 | KF-01, KF-04 | – | Pada menu Pengguna, tekan Tambah Pengguna dan perhatikan pilihan peran | Hanya tersedia peran *Customer*; akun tim teknis, CS, dan pengawas tidak dapat dibuat | | | |
 | CS-09 | KF-04 | – | Cari proyek atau unit milik perusahaan lain melalui menu Proyek | Proyek dan unit perusahaan lain tidak tampil | | | |
 | CS-10 | KF-03, KF-07 | – | Ketik langsung alamat `/log-aktivitas`, `/data-terhapus`, dan `/hak-akses` pada peramban | Ketiga alamat menampilkan halaman Akses Ditolak | | | |
+
+**Varian B (jadwal diisi tim teknis).** Bila Bagian 2 menetapkan "tim teknis saja", baris berikut menggantikan CS-06 di atas. Bila Bagian 2 menetapkan "tim teknis dan CS", CS-06 di atas tetap dipakai tanpa harus dijalankan lebih dulu. Jumlah skenario tetap 10.
+
+| Kode | Kebutuhan | Prasyarat | Langkah | Hasil yang diharapkan | Hasil aktual | Status | Catatan |
+|---|---|---|---|---|---|---|---|
+| CS-06B | KF-03, KF-04 | Pengawas sudah mematikan hak jadwal pembangunan bagi CS | Buka tab Timelines unit uji | Jadwal dapat dilihat; tidak ada tombol Tambah Timeline, ubah, atau hapus | | | |
 
 Tingkat penerimaan CS: ...... / 10 = ...... %
 
@@ -204,7 +227,7 @@ Bagian ini diisi sesudah seluruh skenario dijalankan. Daftar kondisi dan faktor 
 
 Peneliti menjalankan skenario TT-01 sampai TT-09, CS-01 sampai CS-10 (CS-07 sebatas memastikan tombol Tambah Unit tersedia), dan PG-04 sampai PG-11 dengan akun uji Perusahaan A untuk memeriksa instrumen. Hasil gladi bukan hasil uji penerimaan dan tidak diisikan ke lembar peserta. Temuan yang sudah dimasukkan ke instrumen adalah sebagai berikut.
 
-1. Tahap progres baru hanya dapat dipilih dari tahap jadwal (Timelines) yang belum memiliki progres, sedangkan jadwal diisi CS. Karena itu, CS-06 diubah menjadi penambahan tahap jadwal dan dijalankan sebelum TT-02.
+1. Tahap progres baru hanya dapat dipilih dari tahap jadwal (Timelines) yang belum memiliki progres, sedangkan jadwal diisi CS menurut A7.6. Karena itu, CS-06 diubah menjadi penambahan tahap jadwal dan dijalankan sebelum TT-02. Ketergantungan ini dikonfirmasi kepada pengawas pada Bagian 2, dan varian B disiapkan bila jadwal ternyata diisi tim teknis.
 2. Penambahan tahap jadwal ikut mengubah persentase pembangunan unit karena persentase dihitung dari seluruh tahap jadwal. Peserta perlu diberi tahu agar perubahan ini tidak dianggap kesalahan.
 3. Daftar pembayaran berada pada kolom Dana (Pembayaran) di tab Progress & Docs, bukan pada tab tersendiri.
 4. Setiap perubahan progres oleh tim teknis juga menghasilkan catatan Ubah Jadwal pembangunan atas nama tim teknis, karena status tahap jadwal diperbarui otomatis. Pengawas perlu diberi tahu sebelum PG-06.
@@ -216,7 +239,7 @@ Peneliti menjalankan skenario TT-01 sampai TT-09, CS-01 sampai CS-10 (CS-07 seba
 |---|---|---|
 | KF-01 | TT-01, CS-01, CS-08, PG-01, PG-02, PG-16 | UC01 |
 | KF-02 | PG-03 | UC01 |
-| KF-03 | TT-09, CS-10, PG-04, PG-14 | UC02 |
+| KF-03 | TT-09, CS-10, PG-04, PG-14; varian B: TT-02B, CS-06B | UC02 |
 | KF-04 | TT-01 sampai TT-09, CS-01 sampai CS-10, PG-05, PG-14 | UC03–UC07 |
 | KF-05 | TT-02, TT-03, CS-02, CS-03, PG-06, PG-07, PG-14 | UC03–UC06, UC09 |
 | KF-06 | PG-08 | UC09 |
@@ -229,6 +252,8 @@ Peneliti menjalankan skenario TT-01 sampai TT-09, CS-01 sampai CS-10 (CS-07 seba
 Kebutuhan yang tidak dijalankan pada uji penerimaan karena membutuhkan waktu berlalu, kegagalan buatan, atau aplikasi lain dibuktikan oleh kasus uji otomatis, yaitu masa simpan *log* 30 hari (KF-06), pemusnahan otomatis data terhapus (KF-08, KU-59, KU-60), satu transaksi saat galat (KNF-02, KU-64), kompatibilitas aplikasi pembeli (KNF-04), kompatibilitas data lama (KNF-05), dan regresi fungsi lama (KNF-03).
 
 ### C. Sesudah pelaksanaan
+
+- Bila pengawas memilih varian B, catat jawabannya sebagai temuan uji penerimaan dengan kode tersendiri, karena jawaban tersebut mengubah pembagian A7.6. Sesuaikan pengaturan awal jadwal pembangunan pada Tabel 4.7 dan Tabel 5.1, catat perubahannya pada subbab perubahan rancangan, dan pastikan pengaturan hak pada sistem yang akan diserahkan mengikuti jawaban tersebut. `.\lokal.ps1 reset` mengembalikan hak ke pengaturan awal migrasi 0005, sehingga penyesuaian hak perlu diulang atau migrasi pengaturan awal ikut diubah.
 
 - Salin hasil setiap lembar ke `Pengujian/Hasil Uji Penerimaan.md` sebagai bahan Bab 6. Hasil yang dijalankan pengawas atas nama peran lain dilaporkan terpisah.
 - Jawaban Bagian 6 menjadi bukti kualitatif pada penelusuran efektivitas (subbab 3.9). Jawaban ini tidak menggantikan status setiap skenario.

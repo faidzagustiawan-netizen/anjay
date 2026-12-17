@@ -2,19 +2,19 @@
 
 Sumber kebenaran status skripsi v2. Ringkas sengaja: hanya yang memengaruhi keputusan. Arsip lengkap v1 ada di `../Skripsi Pengembangan SI v1/CONTEXT.md` (dibaca hanya bila perlu).
 
-## Peta folder (dirapikan 30 Oktober 2026)
+## Peta folder (dirapikan 17 Desember 2026)
 
 | Folder | Isi |
 |---|---|
-| `Proposal/` | Naskah aktif saja: Draf Bab 1-4, Lampiran B, Kerangka, Matriks Hak Akses, `Proposal Skripsi Pengembangan Lanjut v3` (.docx/.pdf hasil `Alat/rakit_proposal.py`) |
+| `Proposal/` | Naskah aktif saja: Draf Bab 1-6, Lampiran B-D, Matriks Hak Akses, Daftar Perubahan Berikutnya, `Draf Skripsi v2 - Bab 1-6` (.docx/.pdf hasil `Alat/rakit_skripsi.py`, beserta versi `_bersih`) |
 | `Proposal/Gambar/` | Gambar yang dipakai naskah; `BPMN/` (AS-IS dan TO-BE), `Notasi/`, `Lama/` (gambar yang sudah tidak dipakai) |
-| `Proposal/Versi Lama/` | Proposal versi sebelumnya (16 Okt, sitasi Mendeley 14 Okt) dan QA Mendeley |
+| `Proposal/Versi Lama/` | Proposal versi sebelumnya (16 Okt, sitasi Mendeley 14 Okt, v3, v4), QA Mendeley, dan `Catatan/` (kerangka, pemeriksaan kalimat, usulan 2.1 yang sudah selesai) |
 | `Bimbingan/` | Bahan dan catatan bimbingan dengan Pak Mahrus dan Bu Faiz |
 | `Kunjungan Perusahaan/` | Panduan wawancara, lembar konfirmasi, bahan cetak, hasil wawancara kunjungan 1 |
 | `Analisis/` | Temuan basis data, audit sitasi, salinan basis data (lokal, tidak di-commit) |
 | `Referensi/` | Daftar referensi, BibTeX, PDF sumber, gaya sitasi Filkom |
 | `Sistem/` | Lingkungan uji PodoRukun Track (backend/frontend lokal, tidak di-commit) |
-| `Alat/` | Skrip perakit naskah dan gambar; `Riwayat Proposal/` berisi skrip sekali pakai yang sudah selesai |
+| `Alat/` | Skrip perakit naskah dan analisis; `Lama/` berisi skrip yang tidak dipakai lagi (sekali pakai Oktober di `Lama/Riwayat Proposal/`, pembangkit dan perender diagram) |
 | `Dokumen/`, `Template/`, `Panduan/` | Formulir dospem, templat Filkom, pedoman kampus |
 | `Arsip/` | Cadangan lokal (tidak di-commit) |
 
@@ -123,7 +123,7 @@ Tidak dipakai lagi: Hassan (2008), Hindle (2010) (khusus rekonstruksi), NIST SP 
 - [x] Bimbingan proposal dengan Bu Faiz (selesai, dicatat 18 Oktober): Bu Faiz memeriksa proposal secara rinci, catatan revisi menyusul. Sudah diizinkan mulai Bab 4, terutama pengambilan data.
 - [ ] Kunjungan 1 perusahaan (21-23 Oktober); bahan: lembar konfirmasi (A1.5 dan A5.7 ditambah 18 Oktober; Lampiran A proposal belum disamakan), `Kunjungan Perusahaan/Bahan Cetak Kunjungan 1 - Kondisi Saat Ini.pdf` (matriks bagian A bahasa awam + BPMN AS-IS 1-3, dari `Alat/cetak_bahan_kunjungan.py`)
 - [x] Tahap 3: pemilihan SDLC (Incremental, 7 Oktober)
-- [x] Tahap 4: kerangka bab (`Proposal/Kerangka Bab 1-4.md`, 4 rumusan masalah) + lembar konfirmasi md/docx (7 Oktober)
+- [x] Tahap 4: kerangka bab (`Proposal/Versi Lama/Catatan/Kerangka Bab 1-4.md`, 4 rumusan masalah) + lembar konfirmasi md/docx (7 Oktober)
 - [ ] Tahap 5: penulisan Bab 1-4
   - [x] Bab 1 draf 2 (`Proposal/Draf Bab 1.md`, 7 Oktober): disetujui setelah 8 temuan penilaian diterapkan. Sisa penanda: [KONFIRMASI A1/B1/C1] (sesi perusahaan), [VERIFIKASI KODE] (pengendalian akses dan audit yang sudah ada).
   - [x] Bab 2 draf 1 (`Proposal/Draf Bab 2.md`, 7 Oktober). 2.2 masih bertanda [TAMBAH BILA DIDAPAT] untuk ISO 14764/SWEBOK.

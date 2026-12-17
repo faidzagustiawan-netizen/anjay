@@ -1,0 +1,103 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Calibri
+skinparam defaultFontSize 11
+skinparam dpi 300
+hide circle
+hide empty members
+
+class LogAktivitas <<baru>> {
+  -id : BigInt
+  -txId : BigInt
+  -actorId : UUID
+  -actorRole : String
+  -operasi : String
+  -tabel : String
+  -rowId : String
+  -unitId : UUID
+  -companyId : UUID
+  -nilaiLama : JSON
+  -nilaiBaru : JSON
+  -createdAt : Timestamp
+}
+
+class DataTerhapus <<baru>> {
+  -id : BigInt
+  -txId : BigInt
+  -tabel : String
+  -rowId : String
+  -data : JSON
+  -unitId : UUID
+  -companyId : UUID
+  -deletedBy : UUID
+  -deletedByRole : String
+  -deletedAt : Timestamp
+}
+
+class Pengaturan <<baru>> {
+  -kunci : String
+  -nilai : JSON
+  -updatedBy : UUID
+  -updatedAt : Timestamp
+}
+
+class PencatatAktivitas <<baru>> {
+  +pr_catat_aktivitas() : trigger
+  +pr_kunci_log() : trigger
+  -pr_unit_id(tabel, data) : UUID
+  -pr_company_id(tabel, data, unit) : UUID
+}
+
+class KonteksAktor <<baru>> {
+  +pasangTransaksiPermintaan(app, db) : void
+  +pasangPelaku(transaksi, pengguna) : void
+  +jalankanSebagai(db, pengguna, fungsi) : Hasil
+  +ambilTransaksi() : Transaksi
+}
+
+class LayananAktivitas <<baru>> {
+  +daftarLog(saringan) : LogAktivitas[]
+  +daftarTerhapus() : Kelompok[]
+  +ambilKelompok(id) : DataTerhapus[]
+  +pulihkan(id) : Jumlah
+  +musnahkan(id) : Jumlah
+  +ambilMasaSimpan() : MasaSimpan
+  +ubahMasaSimpan(hari, pelaku) : MasaSimpan
+  +bersihkanKedaluwarsa() : Jumlah
+}
+
+class RuteAktivitas <<baru>> {
+  GET /log, GET /terhapus,
+  POST /terhapus/:id/pulihkan,
+  POST /terhapus/:id/musnahkan,
+  GET dan PUT /pengaturan
+}
+
+class TugasMasaSimpan <<baru>> {
+  +startMasaSimpanCron() : void
+}
+
+class TabelOperasional <<diubah>> {
+  progres, foto, pembayaran, kepemilikan,
+  proyek, klaster, unit, jadwal, serah terima,
+  retensi, keluhan, akun, hak peran, pengaturan
+}
+
+class RuteOperasional {
+  rute pengubah data inkremen 1
+}
+
+RuteOperasional ..> KonteksAktor : dibungkus transaksi
+RuteOperasional ..> TabelOperasional : ubah dan hapus
+TabelOperasional ..> PencatatAktivitas : trigger
+PencatatAktivitas ..> LogAktivitas : mencatat
+PencatatAktivitas ..> DataTerhapus : mengarsipkan
+RuteAktivitas ..> LayananAktivitas : authorize(super_admin)
+LayananAktivitas ..> LogAktivitas : membaca
+LayananAktivitas ..> DataTerhapus : memulihkan, memusnahkan
+LayananAktivitas ..> Pengaturan : masa simpan
+TugasMasaSimpan ..> LayananAktivitas : bersihkanKedaluwarsa
+@enduml

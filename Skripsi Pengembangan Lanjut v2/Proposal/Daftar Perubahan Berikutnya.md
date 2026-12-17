@@ -10,7 +10,7 @@
    - Lampiran B kalimat pembuka "Angka pada subbab 1.1 ..." disesuaikan, karena 1.1 tidak lagi memuat angka itu (cek dulu apakah angka lain masih ada di 1.1).
 
 ## Bab 2
-2. **2.1 Penelitian Terdahulu diganti** dengan `Proposal/Draf 2.1 Penelitian Terdahulu (usulan).md`: disusun per keputusan rancangan (akun per staf, pembatasan fitur per peran, *log* aktivitas, pemulihan, pengembangan bertahap), dengan sumber internasional.
+2. **2.1 Penelitian Terdahulu diganti** dengan `Proposal/Versi Lama/Catatan/Draf 2.1 Penelitian Terdahulu (usulan).md`: disusun per keputusan rancangan (akun per staf, pembatasan fitur per peran, *log* aktivitas, pemulihan, pengembangan bertahap), dengan sumber internasional.
    - Revisi 3 (8 November): sumber utama terbit 2021 ke atas, 9 dari 12 sumber. Sumber: Moh 2024, Song 2019 (pendamping), Renaud 2024, Groll 2025, Kim 2025, Padayachee 2016 (pendamping), Ullah 2024, Adler-Milstein 2020 (pendamping), Marco-Pérez 2026, Ayala-Rivera 2024, Herdiansah 2025, Majid 2026. Semua dibaca dan diberi halaman.
    - Dikeluarkan: Wang 2019 (PDF tidak bisa diakses), Boxwala 2011, King dan Williams 2012, da Cruz 2003 (diganti sumber 2021+).
    - Sisa: cek kuartil manual di SJR, terutama Heliyon.
@@ -22,7 +22,14 @@
 ## Gambar
 4. Teks "log aktivitas" di gambar BPMN to-be dan *use case* (Gambar 4.7) masih tegak; samakan jadi miring.
 
-## Temuan simulasi sidang (17 November 2026), belum diterapkan
+## Temuan simulasi sidang (17 November 2026), diterapkan 18 Desember 2026
+
+Letak penerapan: butir 6 = Tabel 3.7 di akhir 3.8; butir 7 = paragraf pertama 3.9 dan paragraf sesudah Tabel 4.22;
+butir 8 = batasan 9 pada 1.5; butir 9 = paragraf peran ganda di 3.4 dan paragraf sesudah Tabel 4.2 (dengan F1/F5);
+butir 10 = paragraf sesudah keterangan Persamaan 3.1 dan kolom kriteria Tabel 3.6 (nama ukuran tidak diganti);
+butir 11 = paragraf akhir 4.3; butir 12 = paragraf akhir 4.6.2 (nomor KF menyesuaikan Tabel 4.8 terbaru: telusur KF-07,
+pulihkan KF-09, masa simpan KF-08); butir 13 = 3.6.5 butir 2. Tidak dipakai: tiga syarat efektivitas NIST SP 800-53A
+dan AU-6, karena belum dibahas di Bab 2. Belum dicek: jumlah akun pengawas per perusahaan (butir 12, kalimat terakhir).
 
 6. **3.8 atau 3.9: bedakan tiga pengujian yang menyentuh fitur sama.** Black box pemulihan, UT-03, dan skenario perbandingan 4 sama-sama menguji pemulihan pembayaran, sehingga mudah dinilai tumpang tindih. Tambahkan satu paragraf atau tabel kecil yang membedakan ketiganya menurut pelaksana (Vitest, pengguna, peneliti), versi sistem (baru saja; lama dan baru), cakupan (kelas masukan dan batas; alur normal per peran; alur kesalahan utuh), dan yang dibuktikan (fungsi benar; diterima pengguna; celah tertutup). Kaitkan dengan evaluasi formatif dan sumatif (Venable dkk., 2016) dan tiga syarat efektivitas kontrol NIST SP 800-53A (diterapkan benar, berjalan sesuai maksud, menghasilkan keluaran yang diharapkan). Sebutkan bahwa P_H menuntut "isi dan relasi utuh", sehingga alur utuh juga menguji trigger `update_total_dibayar` dan relasi data yang tidak tercakup black box per fungsi.
 7. **3.9 Penarikan Kesimpulan: batasi klaim efektivitas menurut jenis faktor.** Kalimat "menelusuri setiap faktor penyebab ... sampai ke bukti pengujiannya" tidak dapat dipenuhi untuk F1 (kebijakan atasan) dan F5 (organisasi), karena keduanya tidak dapat diatasi oleh perangkat lunak. Kolom Jenis sudah ada di Tabel 4.2. Ubah 3.9 menjadi: faktor sistem (F2, F3) dan faktor prosedur yang dapat ditopang sistem (F4, lewat nilai lama pada *log* aktivitas) dinyatakan teratasi dengan bukti pengujian; F1 dan F5 dijawab dengan rekomendasi kebijakan kepada perusahaan, dan konfirmasi pengawas pada uji terima dicatat sebagai kesediaan menerapkannya, bukan bukti efektivitas modul. Sesuaikan juga matriks penelusuran 4.8.
@@ -35,3 +42,14 @@
 
 ## Bimbingan
 5. Nomor batasan lama di `Bimbingan/Daftar Pertanyaan Bab 1-4 (P1).md` dan `Bimbingan/Persiapan Bimbingan - Penulisan, Sitasi, RM4.md` (Batasan 8, 9, 10, 11) disesuaikan ke batasan baru (8 butir). Batasan lama 11 (pemeriksaan orang kedua) sudah dihapus.
+
+## Bahan saran Bab 7 (dihimpun 18 Desember 2026)
+1. **Akun pengawas (`super_admin`) belum dilindungi seperti akun staf.** Dari pemeriksaan `Sistem/backend/src/modules/users/user.service.js`: pengawas dapat membuat pengawas lain tanpa batas jumlah (basis data uji: 2 akun aktif) dan dapat memindahkan pengawas ke direksi, *owner*, atau pembeli (tidak melanggar KF-02). Perpindahan ke `admin`, tim teknis, atau CS sudah ditolak. Dua celah dibiarkan dan diusulkan sebagai saran:
+   - (a) `removeUser` hanya menolak penghapusan akun tim teknis, CS, dan `admin`, sehingga akun pengawas dapat dihapus permanen. Nama pelaku pada catatan *log* lamanya lalu tidak tampil karena `activity_logs.actor_id` tidak berelasi ke `users` (peran tetap tampil). Hal ini tidak sejalan dengan alasan penonaktifan pada KF-01 dan Tabel 4.9 catatan 1.
+   - (b) Tidak ada penjaga pengawas terakhir: pengawas dapat menghapus atau menonaktifkan akunnya sendiri sehingga perusahaan dapat kehilangan satu-satunya pemegang hak kelola akun, baca *log*, dan pemulihan.
+   - Usulan: akun pengawas hanya dapat dinonaktifkan; pengawas tidak dapat menghapus atau menonaktifkan akunnya sendiri; akun pengawas aktif terakhir tidak dapat dinonaktifkan atau diturunkan perannya.
+   - Bila ditanya penguji: jumlah akun pengawas tidak dibatasi sistem; jawaban butir 12 kalimat terakhir = boleh lebih dari satu.
+2. **Pengubahan progres sebagian** mengembalikan tahap dan persentase ke nilai bawaan (`normalizeProgressInput`, sistem lama; Bab 6.2.4, Hasil Pengujian Inkremen 2 temuan 7).
+3. **Tanggal pembelian kosong** pada kepemilikan unit menghasilkan galat 500 (sistem lama; Bab 6.2.4, temuan 5).
+4. **Kerumitan menu Hak Akses** (masukan E1/E6 evaluasi inkremen 1, subbab 5.1.5).
+5. **Rekomendasi kebijakan untuk F1 dan F5** (subbab 3.9 dan 4.8): kewajiban satu akun untuk satu staf dan jadwal pemeriksaan *log* aktivitas berkala yang ditetapkan perusahaan.

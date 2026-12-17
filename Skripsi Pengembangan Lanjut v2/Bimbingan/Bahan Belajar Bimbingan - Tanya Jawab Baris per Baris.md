@@ -77,7 +77,7 @@ F6 (pengingat) dikeluarkan dan masuk saran Bab 7.
 
 ### 1.1 Latar Belakang
 
-**Paragraf 1 (teori).** Tiga klaim: SoD mencegah kecurangan dengan mempersempit peluang kolusi; masalah SoD sering menjadi penyebab lemahnya pengendalian internal (Kim, et al., 2020); NIST mensyaratkan identitas unik, membatasi akun bersama, dan isi catatan audit (Joint Task Force, 2020).
+**Paragraf 1 (teori).** Tiga klaim: SoD mencegah kecurangan dengan mempersempit peluang kolusi; masalah SoD sering menjadi penyebab lemahnya pengendalian internal (Kim, et al., 2020); NIST mensyaratkan identitas unik, membatasi akun bersama, dan isi catatan audit (NIST, 2020).
 - Rawan: Kim membahas sistem **akuntansi**; NIST untuk **lembaga federal AS**. Pembelaan: keduanya dipakai sebagai kerangka tujuan kontrol, bukan klaim kepatuhan. Pembayaran pada PodoRukun Track memang transaksi keuangan, dan progres adalah informasi yang diterbitkan ke pihak luar, sehingga prinsip SoD berlaku.
 
 **Paragraf 2 (objek).** Web + aplikasi bergerak; tiga anak perusahaan; tim teknis mengisi progres dan foto, keuangan mengisi pembayaran, pemasaran mengelola penjualan. Progres yang disimpan langsung tampil dan memicu notifikasi, termasuk saat diubah.
@@ -181,7 +181,7 @@ Empat RM, empat tujuan, satu lawan satu, dan mengikuti siklus SDLC: analisis (Ba
 
 ### 2.10 Penilaian Kemampuan Pengendalian
 
-- NIST SP 800-53A Rev. 5 (Joint Task Force, 2022, pp.11-12): examine, interview, test. Yang dipakai untuk perbandingan: **examine dan test**. Interview sudah terjadi di sesi konfirmasi.
+- NIST SP 800-53A Rev. 5 (NIST, 2022, pp.11-12): examine, interview, test. Yang dipakai untuk perbandingan: **examine dan test**. Interview sudah terjadi di sesi konfirmasi.
 - Temuan: satisfied vs other than satisfied (p.31), termasuk "bukti belum cukup".
 - SP 800-53 = tujuan kontrol (2.3-2.5); SP 800-53A = prosedur penilaian; ukuran dan target = operasionalisasi peneliti (3.9).
 
@@ -589,7 +589,7 @@ Jawaban ideal: Saya hanya mengadaptasi dua metodenya, penelaahan dan pengujian, 
 Jawaban ideal: Untuk membandingkan kemampuan sistem, bukti terkuat adalah perilaku sistem yang diuji dan artefak yang ditelaah. Wawancara sudah dipakai di sesi konfirmasi untuk kebutuhan, bukan untuk menilai kemampuan kontrol.
 
 **K8. "Satisfied/other than satisfied" dipakai bagaimana?**
-Jawaban ideal: Setiap ukuran pada setiap sistem dinyatakan terpenuhi bila mencapai target, atau belum terpenuhi beserta alasannya, termasuk bila buktinya belum cukup (Joint Task Force, 2022, p.31).
+Jawaban ideal: Setiap ukuran pada setiap sistem dinyatakan terpenuhi bila mencapai target, atau belum terpenuhi beserta alasannya, termasuk bila buktinya belum cukup (NIST, 2022, p.31).
 
 **K9. Lima skenario kesalahan itu dari mana?**
 Jawaban ideal: Dari pola di basis data: progres yang diubah setelah terbit, penghapusan pembayaran yang cepat lalu diinput ulang, perubahan nominal tanpa nilai lama, dan hak admin lintas bidang. Ditambah satu skenario SoD (menyetujui ajuan sendiri) yang tidak mungkin ditolak sistem lama.

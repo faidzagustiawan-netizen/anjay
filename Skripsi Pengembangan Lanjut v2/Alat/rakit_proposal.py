@@ -24,7 +24,7 @@ from persamaan import omath, omath_para
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, 'Template', 'Template-ProposalSkripsi-v3.0.docx')
-OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Proposal Skripsi Pengembangan Lanjut v4.docx')
+OUT = os.environ.get('RAKIT_OUT') or os.path.join(ROOT, 'Proposal', 'Versi Lama', 'Proposal Skripsi Pengembangan Lanjut v4.docx')
 BAB = [os.path.join(ROOT, 'Proposal', f'Draf Bab {i}.md') for i in (1, 2, 3, 4)]
 LEMBAR = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Kunjungan 1.md')
 LEMBAR_LANJUTAN = os.path.join(ROOT, 'Kunjungan Perusahaan', 'Hasil Wawancara Lanjutan 26 Oktober.md')
@@ -86,8 +86,8 @@ def hyperlink(p, url):
     rid = p.part.relate_to(url, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',
                            is_external=True)
     h = OxmlElement('w:hyperlink'); h.set(qn('r:id'), rid)
-    r = OxmlElement('w:r'); rpr = OxmlElement('w:rPr')
-    st = OxmlElement('w:rStyle'); st.set(qn('w:val'), 'Hyperlink'); rpr.append(st); r.append(rpr)
+    # Revisi dosen 18 Des 2026: tautan DOI tidak berwarna biru; tetap dapat diklik, tampil seperti teks biasa.
+    r = OxmlElement('w:r')
     t = OxmlElement('w:t'); t.text = url; r.append(t)
     h.append(r)
     p._p.append(h)
@@ -135,6 +135,29 @@ SUPERSKRIP = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹', '0123456789')
 SUPERSKRIP_RE = re.compile('([⁰¹²³⁴⁵⁶⁷⁸⁹]+)')
 
 
+def lekatkan_ke_tabel(doc):
+    """Keterangan atau catatan tepat di bawah tabel dijaga sehalaman dengan baris terakhir tabel."""
+    body = doc.element.body
+    akhir = body[-1] if body[-1].tag != qn('w:sectPr') else body[-2]
+    el = akhir
+    # lewati paragraf jarak dan catatan sebelumnya sampai bertemu tabel
+    while el is not None and el.tag == qn('w:p'):
+        teks = ''.join(el.itertext()).strip()
+        if teks and not (teks.startswith('Keterangan') or teks[:1] in '¹²³⁴⁵⁶⁷⁸⁹'):
+            return
+        el = el.getprevious()
+    if el is None or el.tag != qn('w:tbl'):
+        return
+    from docx.text.paragraph import Paragraph
+    anak = list(body)
+    for n in anak[anak.index(el):anak.index(akhir) + 1]:
+        if n.tag == qn('w:tbl'):
+            for p in n.findall(qn('w:tr'))[-1].iter(qn('w:p')):
+                Paragraph(p, None).paragraph_format.keep_with_next = True
+        else:
+            Paragraph(n, None).paragraph_format.keep_with_next = True
+
+
 def catatan_tabel(doc, s):
     """Catatan di bawah tabel (¹ ...): ukuran isi tabel, rata kiri, baris lanjutan menjorok di bawah teks."""
     p = doc.add_paragraph(style='Table Content')
@@ -142,6 +165,7 @@ def catatan_tabel(doc, s):
     pf = p.paragraph_format
     pf.left_indent, pf.first_line_indent = Cm(0.4), Cm(-0.4)
     pf.tab_stops.add_tab_stop(Cm(0.4))
+    lekatkan_ke_tabel(doc)
     m = re.match(r'^([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*(.*)$', s)
     add_inline(p, m.group(1))
     p.add_run('\t')
@@ -192,6 +216,21 @@ def caption(doc, jenis, judul, posisi_atas=True):
     return p
 
 
+def kunci_grid(t, widths):
+    """Lebar kolom dicatat juga pada tblGrid dan tblW. Tata letak tetap tidak dipasang di sini: Word lebih
+    dahulu menyesuaikan lebar dengan isi, lalu tabel_lanjutan membekukan lebar hasil penyesuaian itu."""
+    tbl = t._tbl
+    grid = tbl.tblGrid
+    for gc, w in zip(grid.findall(qn('w:gridCol')), widths):
+        gc.set(qn('w:w'), str(int(w)))
+    tblPr = tbl.tblPr
+    lama = tblPr.find(qn('w:tblW'))
+    if lama is not None:
+        tblPr.remove(lama)
+    tw = OxmlElement('w:tblW'); tw.set(qn('w:w'), str(int(sum(widths)))); tw.set(qn('w:type'), 'dxa')
+    tblPr.append(tw)
+
+
 GAMBAR_SEL = re.compile(r'^!\[[^\]]*\]\(([^)]+)\)$')
 
 
@@ -218,6 +257,7 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
         widths = [tetap if i in kol_gbr else int(lebar_sisa * widths[i] / jumlah_sisa) for i in range(len(header))]
     t = doc.add_table(rows=1 + len(rows), cols=len(header))
     tblPr = t._tbl.tblPr
+    kunci_grid(t, widths)
     borders = OxmlElement('w:tblBorders')
     for side in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
         e = OxmlElement(f'w:{side}')
@@ -499,6 +539,7 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
         elif re.match(r'^[⁰¹²³⁴⁵⁶⁷⁸⁹]', s):
             catatan_tabel(doc, s)
         elif s.startswith('Sumber: ') or s.startswith('Keterangan: '):
+            lekatkan_ke_tabel(doc)
             p = doc.add_paragraph(style='Body Text')
             p.paragraph_format.first_line_indent = Cm(0)
             if s.startswith('Sumber: '):
@@ -717,6 +758,9 @@ def main():
     # sendiri di dasar atau puncak halaman. Diaktifkan pada gaya dasar agar sedikitnya dua baris.
     doc.styles['Normal'].paragraph_format.widow_control = True
     doc.styles['References'].paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    # Perbaikan 17 Des 2026 (semula disunting langsung di docx): Judul 3 14 pt, margin atas bagian awal 3 cm.
+    doc.styles['Heading 3'].font.size = Pt(14)
+    doc.sections[0].top_margin = Cm(3)
     body = doc.element.body
     anak = list(body)
 
@@ -877,6 +921,12 @@ def tabel_lanjutan(d):
     """
     WD_PAGE, WD_PARA, WD_CHAR = 3, 4, 1
     jumlah = 0
+    # Lebar kolom hasil penyesuaian isi dibekukan sebelum pemecahan; tanpa ini Word menyusun ulang grid
+    # potongan kedua sehingga kolomnya menyempit.
+    d.Repaginate()
+    for ti in range(1, d.Tables.Count + 1):
+        d.Tables(ti).AutoFitBehavior(0)  # wdAutoFitFixed
+    d.Repaginate()
     for _ in range(40):
         pecah = False
         for ti in range(1, d.Tables.Count + 1):
@@ -889,13 +939,20 @@ def tabel_lanjutan(d):
             r = next((i for i in range(2, t.Rows.Count + 1) if t.Rows(i).Range.Information(WD_PAGE) != hal1), None)
             if r is None:
                 continue
+            if r == t.Rows.Count and r > 4:  # potongan kedua minimal dua baris data, bukan satu baris tersisa
+                r -= 1
+            # Potongan pertama yang hanya berisi judul kolom dan satu baris data dipindah utuh ke halaman
+            # berikutnya (judul tabel diberi pindah halaman), agar tidak ada baris tunggal tertinggal.
+            if r <= 3:
+                if not sebelum.ParagraphFormat.PageBreakBefore:
+                    sebelum.ParagraphFormat.PageBreakBefore = True
+                    d.Repaginate()
+                    pecah = True
+                    break
+                continue
             jml_kol = t.Rows(1).Cells.Count
             lebar_kol = [t.Rows(1).Cells(c).Width for c in range(1, jml_kol + 1)]
             t.AllowAutoFit = False
-            for rw in range(1, t.Rows.Count + 1):
-                if t.Rows(rw).Cells.Count == jml_kol:
-                    for c, w_kol in enumerate(lebar_kol, 1):
-                        t.Rows(rw).Cells(c).Width = w_kol
             baru = t.Split(r)
             baru.AllowAutoFit = False
             t.Rows(t.Rows.Count).Range.ParagraphFormat.KeepWithNext = False
@@ -919,6 +976,8 @@ def tabel_lanjutan(d):
             label.PageBreakBefore = True
             label.Range.ParagraphFormat.KeepWithNext = -1
             baru.Rows.Add(baru.Rows(1))
+            if baru.Rows(1).Cells.Count != jml_kol:  # potongan kedua diawali baris kelompok bersel gabung
+                baru.Rows(1).Cells(1).Split(1, jml_kol - baru.Rows(1).Cells.Count + 1)
             for c in range(1, jml_kol + 1):
                 baru.Rows(1).Cells(c).Width = lebar_kol[c - 1]
                 asal = t.Cell(1, c).Range; asal.MoveEnd(WD_CHAR, -1)

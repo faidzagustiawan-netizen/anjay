@@ -3,7 +3,7 @@
 <!-- Bahan Bab 6 subbab pengujian inkremen 2. Dihasilkan dari keluaran Vitest pada 2026-12-16; KU-54 per pelaku ditambahkan pada hari yang sama.
 Log lengkap: "Log Vitest Inkremen 2.txt" di folder yang sama. Kode uji:
 Sistem/backend/tests/inkremen2-whitebox.test.js dan inkremen2-aktivitas.test.js.
-Graf alir: Alat/buat_graf_alir_inkremen2.py. Rincian F8-F10: Proposal/Lampiran D.
+Graf alir: Proposal/Gambar/Graf/*.drawio (draw.io). Rincian F8-F10: Proposal/Draf Bab 6.md subbab 6.2.2.
 Uji cakupan per pasangan data dan operasi (KU-65..KU-103, bagian 3.1) ditambahkan 17 Desember 2026:
 tests/inkremen2-cakupan.test.js. -->
 
@@ -78,7 +78,7 @@ Bentuk pertama `pr_catat_aktivitas` memeriksa jenis operasi (`TG_OP`) di empat t
 | 18 | 192–198 | menyisipkan catatan ke `activity_logs`; `RETURN OLD` |
 | 19 | 199 | akhir |
 
-Graf alir: `Proposal/Gambar/Graf/Gambar 6.2 Graf alir pr_catat_aktivitas.png`.
+Graf alir: `Proposal/Gambar/Graf/Gambar 6.7 Graf alir pr_catat_aktivitas.png`.
 
 **Tabel 6.x Kasus uji jalur dasar `pr_catat_aktivitas`**
 
@@ -96,7 +96,7 @@ Graf alir: `Proposal/Gambar/Graf/Gambar 6.2 Graf alir pr_catat_aktivitas.png`.
 
 ### 2.4 F8 sampai F10
 
-Simpul, graf alir, dan kasus uji F8 `authorize`, F9 `ambilKelompok`, dan F10 `pulihkan` ada di Lampiran D (Tabel D.1 sampai D.6). Seluruh 13 kasus uji lulus.
+Simpul, graf alir, dan kasus uji F8 `authorize`, F9 `ambilKelompok`, dan F10 `pulihkan` ada di Bab 6 subbab 6.2.2.2 sampai 6.2.2.4 (Tabel 6.24 sampai 6.29). Seluruh 13 kasus uji lulus.
 
 ## 3. Pengujian *black box*
 
@@ -155,3 +155,7 @@ Seluruh 39 pasangan menghasilkan catatan *log* aktivitas yang lengkap, sehingga 
 4. **Bentuk *trigger* pencatat.** Lihat bagian 2.2.
 5. **Tanggal pembelian kosong pada kepemilikan unit (di luar inkremen 2).** Skema antarmuka pemrograman sistem lama membolehkan `tanggal_pembelian` dikosongkan, sedangkan kolom basis datanya wajib diisi. Pembuatan kepemilikan tanpa tanggal pembelian berakhir dengan galat server 500, bukan pesan validasi. Temuan ini berasal dari sistem lama, tidak berkaitan dengan *log* aktivitas, dan tidak diperbaiki agar perilaku fungsi lama tidak berubah (KNF-03). Kasus uji KU-68 mengisi tanggal pembelian. Temuan dicatat sebagai bahan saran.
 6. **Perubahan status jadwal secara manual tidak tercatat (diperbaiki).** Kolom `status` jadwal pembangunan termasuk kolom yang diabaikan pencatat pada `0006_log_aktivitas.sql`, karena sistem menghitung ulang kolom itu dari progres. Akan tetapi, antarmuka pemrograman jadwal juga membolehkan staf mengubah `status` secara langsung, sehingga perubahan manual tersebut tidak tercatat. Penulis memutuskan perubahan itu dicatat. Migrasi `0007_log_status_jadwal.sql` memasang ulang *trigger* jadwal tanpa `status` pada daftar kolom yang diabaikan, sedangkan fungsi `pr_catat_aktivitas` (F7) tidak berubah sehingga hasil pengujian *white box* tetap berlaku. Sejak migrasi tersebut, perubahan status karena perhitungan ulang progres juga tercatat atas nama staf yang mengubah progres, karena keduanya berjalan dalam satu transaksi. Perbaikan diuji dengan KU-104 dan lulus, dan seluruh kasus uji inkremen 2 serta *white box* inkremen 1 dijalankan ulang dan tetap lulus.
+7. **Pengubahan progres sebagian mengembalikan tahap dan persentase ke nilai bawaan (di luar inkremen 2, 17 Desember 2026).** `normalizeProgressInput` sistem lama mengganti isian yang tidak dikirim dengan `tahap = 'Progress'` dan persentase 0 sebelum `COALESCE`, sehingga PATCH yang hanya mengirim `catatan` ikut mengubah tahap dan persentase. Terlihat dari *log* aktivitas saat tangkapan layar disiapkan. Panel admin selalu mengirim seluruh isian. Tidak diperbaiki (KNF-03), bahan saran Bab 7. Akibat pada pengujian: KU-49 dan KU-64 semula mengirim `catatan` saja sehingga progres uji 9888b9b8 berubah menjadi tahap Progress 0%. Kedua kasus kini mengirim isian lengkap (`isianProgres()`), dan progres uji dikembalikan ke nilai snapshot 12 Oktober (Tahap 1, 90%) lewat API tim teknis.
+8. **Ringkasan baris ubah pada menu Log Aktivitas (diperbaiki).** Ringkasan dibentuk dari `nilai_baru` yang hanya memuat kolom berubah, sehingga tampil "- 0%". Diganti "Kolom diubah: ..." (`aktivitas.service.js` baris 122, jumlah baris tetap sehingga nomor baris F9/F10 tidak bergeser).
+
+Pengujian akhir sesudah temuan 6-8: 17 Desember 2026 22.08, 598 kasus lulus (`Log Vitest Akhir Inkremen 2.txt`).

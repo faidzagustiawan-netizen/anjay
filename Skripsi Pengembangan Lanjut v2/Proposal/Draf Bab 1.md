@@ -90,6 +90,7 @@ Batasan masalah pada penelitian ini adalah sebagai berikut.
 6. Pengujian *white box* dibatasi pada fungsi pemeriksaan hak akses, pencatatan *log* aktivitas, dan pemulihan data. Pengujian kinerja dan uji penetrasi tidak dilakukan.
 7. Efektivitas diukur pada skenario yang diuji, bukan pada efisiensi operasional perusahaan.
 8. Undang-Undang Nomor 27 Tahun 2022 hanya dirujuk untuk pencatatan dan penghapusan data pribadi pembeli, bukan untuk menilai kepatuhan perusahaan secara menyeluruh.
+9. Modul menyediakan akun perorangan bagi setiap staf. Kepatuhan staf untuk tidak memakai akun secara bersama pada sistem produksi bergantung pada kebijakan perusahaan dan berada di luar lingkup penelitian.
 
 ## 1.6 Sistematika Pembahasan
 

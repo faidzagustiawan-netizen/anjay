@@ -1,7 +1,7 @@
 """R18: cari halaman setengah kosong pada PDF hasil rakitan proposal/skripsi.
 
 Pemakaian:
-    python cek_halaman.py "Proposal Skripsi Pengembangan Lanjut v4.pdf" [--ambang 0.5] [--semua] [--format md|json]
+    python cek_halaman.py "Draf Skripsi v2 - Bab 1-6.pdf" [--ambang 0.5] [--semua] [--format md|json]
 
 Untuk setiap halaman diukur sampai mana isi (teks, gambar, tabel) berakhir,
 dibandingkan dengan tinggi bidang tulis (margin atas dan bawah 3 cm, Panduan

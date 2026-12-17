@@ -36,7 +36,7 @@ Bab ini menguraikan cara penelitian dilaksanakan, mulai dari identifikasi masala
 
 ## 3.1 Tahapan Penelitian
 
-Penelitian dilaksanakan dalam dua belas tahap yang urutannya ditunjukkan pada Gambar 3.1. Empat tahap pertama, yaitu identifikasi masalah, studi literatur, pengumpulan data, dan analisis permasalahan, dikerjakan satu kali karena menghasilkan kondisi dan faktor penyebab yang menjadi dasar kedua inkremen. Lima tahap di dalam bingkai putus-putus, yaitu analisis kebutuhan, perancangan, implementasi, pengujian, dan evaluasi inkremen, diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.7 dan pembagian inkremen pada Tabel 1.1. Dengan demikian, kebutuhan setiap inkremen dianalisis di dalam siklus inkremen tersebut, dan inkremen berikutnya baru dimulai setelah inkremen sebelumnya dievaluasi. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji penerimaan, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.2 sampai 3.9.
+Penelitian dilaksanakan dalam dua belas tahap yang urutannya ditunjukkan pada Gambar 3.1. Empat tahap pertama, yaitu identifikasi masalah, studi literatur, pengumpulan data, dan analisis permasalahan, dikerjakan satu kali karena menghasilkan kondisi dan faktor penyebab yang menjadi dasar kedua inkremen. Lima tahap di dalam bingkai putus-putus, yaitu analisis kebutuhan, perancangan, implementasi, pengujian, dan evaluasi inkremen, diulang untuk setiap inkremen sesuai model *incremental* pada subbab 2.2.7 dan pembagian inkremen pada Tabel 1.1. Dengan demikian, kebutuhan setiap inkremen dianalisis di dalam siklus inkremen tersebut. Siklus inkremen memiliki dua titik keputusan. Titik keputusan pertama menentukan apakah hasil inkremen diterima pengawas. Inkremen yang belum diterima diperbaiki di dalam siklus yang sama, dimulai dari tahap yang terdampak, sesuai alur proses iteratif pada subbab 2.2.7. Titik keputusan kedua menentukan apakah inkremen yang sudah diterima merupakan inkremen terakhir. Bila belum, penelitian beralih ke analisis kebutuhan inkremen berikutnya. Setelah inkremen terakhir diterima, penelitian berlanjut ke uji penerimaan, analisis perbandingan, dan penarikan kesimpulan. Setiap tahap diuraikan pada subbab 3.2 sampai 3.9.
 
 Urutan tersebut mengikuti aktivitas *design science research* pada subbab 2.2.5 dengan titik awal berupa masalah. Identifikasi masalah, pengumpulan data, dan analisis permasalahan sejalan dengan identifikasi masalah, sedangkan analisis kebutuhan setiap inkremen sejalan dengan penetapan tujuan solusi. Pengembangan inkremen sejalan dengan perancangan, pengembangan, dan demonstrasi, sedangkan uji penerimaan dan analisis perbandingan sejalan dengan evaluasi. Aktivitas komunikasi diwujudkan dalam naskah skripsi ini. Sesuai pembagian evaluasi pada subbab 2.2.5, pengujian setiap inkremen berperan sebagai evaluasi formatif, sedangkan uji penerimaan dan analisis perbandingan berperan sebagai evaluasi sumatif. Seluruh evaluasi dilakukan di lingkungan uji sehingga bersifat artifisial, tetapi uji penerimaan melibatkan staf yang memakai sistem sehari-hari.
 
@@ -78,9 +78,13 @@ Wawancara dilaksanakan dengan *interview-based discovery* (subbab 2.2.8). Narasu
 | A.5 Konfirmasi kondisi saat ini dan arah perbaikan | Kesesuaian draf BPMN *as-is* dan matriks hak akses saat ini, bidang yang memakai sistem, kewenangan menghapus dan memulihkan, serta pengelola akun | Konfirmasi model dalam daur wawancara dan pertanyaan bebas konteks tentang pemangku kepentingan |
 | A.6 Kesediaan terlibat | Pembahasan rancangan usulan (dilaksanakan sebagai wawancara luring lanjutan, kode A7), kunjungan kedua dan ketiga, serta pemakaian salinan basis data | Kesepakatan pelaksanaan penelitian |
 
+Keterangan: A.1 sampai A.5 = kode bagian pertanyaan pada lembar wawancara di Lampiran A.
+
 Bagian A.5 diajukan setelah bagian A.1 sampai A.4 agar jawaban narasumber tidak dipengaruhi draf yang dibawa peneliti. Keluaran tahap ini berupa jawaban wawancara, konfirmasi draf *as-is*, arah perbaikan, dan kesediaan perusahaan untuk terlibat pada tahap berikutnya.
 
 Jawaban wawancara dianalisis dengan analisis tematik (subbab 2.2.9) untuk menjawab rumusan masalah pertama. Catatan wawancara kunjungan pertama dan wawancara lanjutan dibaca berulang kali, lalu setiap keterangan tentang pemakaian akun, pembagian tugas, serta perubahan dan penghapusan data diberi kode. Kode awal disusun secara teoretis dari kendali pada subbab 2.2.3 dan 2.2.4, yaitu identitas unik, pemisahan tugas, dan pencatatan kejadian. Kode baru tetap ditambahkan bila keterangan narasumber tidak tercakup oleh kode awal. Kode yang serupa dikelompokkan menjadi tema kondisi dan tema faktor penyebab, lalu setiap tema dicocokkan dengan bukti dari penelaahan basis data dan kode sistem. Tema yang didukung bukti sistem dicatat sebagai fakta, sedangkan tema yang hanya bersumber dari keterangan narasumber dicatat sebagai indikasi. Tema dan rumusan faktor penyebab dikonfirmasi kembali kepada pengawas sebelum dituangkan ke dalam *issue register* pada Bab 4. Keluaran analisis ini berupa daftar kondisi dan faktor penyebab lemahnya pengelolaan aktivitas pengguna beserta kode jawaban wawancara dan bukti sistem yang mendukungnya.
+
+Pengawas berperan ganda dalam penelitian ini. Pengawas menjadi satu-satunya narasumber, termasuk sumber keterangan tentang kebijakan akun dari atasan. Pada rancangan usulan, pengawas juga menjadi satu-satunya pemegang hak membaca *log* aktivitas dan memulihkan data. Peran ganda ini berisiko memengaruhi keterangan narasumber tentang faktor penyebab maupun arah rancangan. Risiko tersebut dikendalikan dengan tiga cara. Pertama, keterangan narasumber ditriangulasi dengan penelaahan basis data dan kode sistem. Kedua, setiap tema diberi status fakta atau indikasi sehingga keterangan yang tidak didukung bukti sistem dapat dibedakan. Ketiga, masalah yang menjadi dasar rancangan harus tetap didukung oleh tema berstatus fakta, sedangkan tema berstatus indikasi hanya dipakai sebagai penjelas.
 
 Pengumpulan data dilakukan dengan izin perusahaan. Salinan basis data hanya dipakai di lingkungan uji, dianonimkan sebelum dipakai, tidak dibagikan kepada pihak lain, dan tidak disimpan di repositori publik. Nama ketiga anak perusahaan disamarkan. Perlakuan ini mengikuti kewajiban pemrosesan data pribadi yang akurat, aman, dan dapat dipertanggungjawabkan dalam Undang-Undang Nomor 27 Tahun 2022.
 
@@ -153,7 +157,7 @@ Pengujian setiap inkremen terdiri atas pengujian *white box* dan pengujian *blac
 
 Ketiga fungsi tersebut dipilih karena keputusan di dalamnya, terutama cabang penolakan, jarang terpicu pada pemakaian biasa sehingga dapat lolos dari pengujian yang hanya melihat masukan dan keluaran. Pengujian jalur dasar memastikan setiap cabang tersebut dijalankan sedikitnya satu kali. Keputusan pada Tabel 3.3 diturunkan dari kriteria uji pada Tabel 1.1 dan dapat bertambah sesuai kebutuhan yang ditetapkan pada analisis kebutuhan setiap inkremen. Satu fungsi pada Tabel 3.3 dapat diwujudkan oleh beberapa fungsi pada kode hasil implementasi. Bila demikian, setiap fungsi kode yang menjalankan keputusan tersebut diuji dengan teknik yang sama. Graf alir dan perhitungannya disajikan pada Bab 6.
 
-Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti. Inkremen dinyatakan lulus bila seluruh kasus uji *white box* dan *black box* lulus. Bila ada kasus uji yang gagal, kode diperbaiki, lalu kasus uji tersebut dijalankan ulang sampai lulus. Keluaran tahap ini berupa tabel hasil pengujian.
+Seluruh kasus uji dijalankan otomatis dengan Vitest sehingga status lulus atau gagal dihasilkan oleh pelari uji (*test runner*), bukan oleh penilaian peneliti. Inkremen dinyatakan lulus bila seluruh kasus uji *white box* dan *black box* lulus. Bila ada kasus uji yang gagal, kode diperbaiki, lalu kasus uji tersebut dijalankan ulang sampai lulus. Keluaran tahap ini berupa tabel hasil pengujian dan tangkapan layar hasil eksekusi Vitest di terminal sebagai bukti bahwa pengujian benar-benar dijalankan.
 
 ### 3.6.5 Evaluasi Inkremen
 
@@ -163,14 +167,14 @@ Evaluasi inkremen merupakan tahap penyerahan hasil inkremen kepada perusahaan. I
 2. Pengawas menjawab pertanyaan evaluasi tentang kesesuaian hasil inkremen dengan kebutuhan perusahaan.
 3. Pengawas memberikan kesimpulan berupa diterima, diterima dengan perubahan, atau belum diterima.
 
-Inkremen dinyatakan selesai bila seluruh skenario dinilai sesuai, seluruh kasus uji lulus, dan pengawas menerima hasilnya. Bila pengawas meminta perubahan, perubahan tersebut dikerjakan dan dikonfirmasi lebih dahulu. Hasil evaluasi diperlakukan sebagai berikut.
+Inkremen dinyatakan diterima bila seluruh skenario dinilai sesuai, seluruh kasus uji lulus, dan pengawas menerima hasilnya. Bila pengawas meminta perubahan, perubahan tersebut dikerjakan dan dikonfirmasi lebih dahulu. Hasil evaluasi menentukan tahap yang diulang sebagai berikut.
 
 1. Bila sistem tidak sesuai dengan kebutuhan yang disepakati, sistem diperbaiki pada inkremen yang sama, lalu diuji ulang dan didemokan ulang pada skenario terkait.
-2. Bila pengawas meminta perubahan dalam lingkup kebutuhan inkremen, misalnya isi matriks hak akses, perubahan dikerjakan pada inkremen yang sama, lalu dikonfirmasi kepada pengawas.
+2. Bila pengawas meminta perubahan dalam lingkup kebutuhan inkremen, perubahan dikerjakan pada inkremen yang sama, lalu dikonfirmasi kepada pengawas. Perubahan tersebut dapat menyangkut isi matriks hak akses, daftar pasangan entitas dan operasi yang dicatat, tampilan *log* aktivitas, atau masa simpan.
 3. Bila pengawas menyampaikan kebutuhan baru di luar lingkup inkremen, kebutuhan tersebut dicatat sebagai bahan analisis kebutuhan inkremen berikutnya.
 4. Bila kebutuhan inkremen ternyata keliru dipahami, inkremen diulang dari tahap analisis kebutuhan.
 
-Perubahan yang benar-benar terjadi setelah evaluasi, atau pernyataan bahwa tidak ada perubahan beserta alasannya, dilaporkan pada Bab 5. Setiap inkremen juga ditelaah pembimbing, dan masukannya dicatat pada lembar bimbingan. Bila inkremen yang dievaluasi belum merupakan inkremen terakhir, penelitian kembali ke tahap analisis kebutuhan untuk inkremen berikutnya. Setelah inkremen terakhir dievaluasi, penelitian berlanjut ke uji penerimaan.
+Perubahan yang benar-benar terjadi setelah evaluasi, atau pernyataan bahwa tidak ada perubahan beserta alasannya, dilaporkan pada Bab 5. Setiap inkremen juga ditelaah pembimbing, dan masukannya dicatat pada lembar bimbingan. Inkremen yang belum diterima tidak diteruskan ke inkremen berikutnya sebelum perbaikan pada butir 1, 2, atau 4 selesai dan pengawas menerima hasilnya. Inkremen yang sudah diterima dan belum merupakan inkremen terakhir dilanjutkan ke analisis kebutuhan inkremen berikutnya. Setelah inkremen terakhir diterima, penelitian berlanjut ke uji penerimaan.
 
 ## 3.7 Uji Penerimaan
 
@@ -185,6 +189,8 @@ Instrumen uji penerimaan disusun dengan menghubungkan setiap kebutuhan pada Bab 
 | UT-01 | Pembatasan aksi menurut bidang | CS Perusahaan A | Menghapus progres unit | Sistem menolak penghapusan dan menampilkan pesan tidak berhak | | Lulus/Gagal |
 | UT-02 | *Log* aktivitas nilai lama dan nilai baru | Tim teknis Perusahaan B | Mengubah persentase progres unit | Perubahan tersimpan dan catatan *log* aktivitas memuat pelaku, waktu, nilai lama, dan nilai baru | | Lulus/Gagal |
 | UT-03 | Pemulihan data terhapus | Pengawas | Memulihkan pembayaran yang terhapus dalam masa simpan | Pembayaran tampil kembali dengan nilai semula | | Lulus/Gagal |
+
+Keterangan: UT-01 sampai UT-03 = kode skenario uji penerimaan.
 
 Tingkat penerimaan dihitung sebagai jumlah skenario yang lulus dibandingkan dengan jumlah skenario pada setiap peran, disertai catatan staf atas skenario yang tidak sesuai. Hasil pengembangan dinyatakan diterima bila seluruh skenario setiap peran berjalan sesuai harapan. Skenario yang tidak sesuai dicatat beserta alasannya dan diperbaiki sebelum analisis perbandingan. Bila staf suatu peran tidak dapat hadir, pengawas menjalankan skenario peran tersebut. Hasilnya ditandai terpisah dari skenario yang dijalankan pengguna peran tersebut dan dilaporkan sebagai keterbatasan uji penerimaan. Peneliti merangkap sebagai pengembang dan penguji. Untuk membatasi subjektivitas, pengujian dijalankan otomatis dan pelaksanaan uji penerimaan direkam.
 
@@ -214,6 +220,8 @@ $K_T$ = keterlacakan tindakan ke orang
 $A_P$ = jumlah aksi tulis, hapus, dan pulihkan yang tercatat atas identitas perorangan
 
 $A$ = jumlah seluruh aksi tulis, hapus, dan pulihkan dalam skenario
+
+Ukuran ini mengasumsikan setiap akun perorangan hanya dipakai oleh staf pemiliknya. Dengan demikian, nilai keterlacakan menunjukkan bahwa tindakan tercatat atas akun perorangan, tetapi tidak membuktikan bahwa akun tersebut tidak dipinjamkan kepada staf lain (subbab 1.5).
 
 Penolakan aksi di luar hak dihitung dengan Persamaan 3.2.
 
@@ -257,10 +265,12 @@ Definisi, rumus, dan kriteria lulus pada Tabel 3.5 dan Persamaan 3.1 sampai Pers
 
 | Ukuran | Dasar | Penurunan menjadi kriteria |
 |---|---|---|
-| Keterlacakan tindakan ke orang | Identitas unik (NIST IA-2) dan identitas pelaku kejadian (AU-3) pada subbab 2.2.3 dan 2.2.4 | Aksi dapat dikaitkan dengan akun perorangan dan staf pemiliknya, bukan hanya akun bersama |
+| Keterlacakan tindakan ke orang | Identitas unik (NIST IA-2) dan identitas pelaku kejadian (AU-3) pada subbab 2.2.3 dan 2.2.4 | Aksi dapat dikaitkan dengan akun perorangan dan staf pemiliknya, bukan hanya akun bersama, dengan asumsi satu akun dipakai oleh satu staf |
 | Penolakan aksi di luar hak | Hak minimum (NIST AC-6), OWASP ASVS 4.1.3 dan 4.2.1 pada subbab 2.2.3 | Aksi terlarang menurut kombinasi peran dan aksi ditolak |
 | Cakupan *log* aktivitas | Isi catatan *log* aktivitas (NIST AU-3) dan keterlacakan kejadian (OWASP ASVS 7.1.4) pada subbab 2.2.4 | Cakupan dihitung atas pasangan entitas dan operasi yang ditetapkan, dengan kelengkapan sesuai jenis operasi pada Tabel 3.5 |
 | Pemulihan penghapusan | Penghapusan sementara pada subbab 2.2.4 dan kebutuhan pemulihan yang disampaikan pengawas | Data yang dihapus dalam masa simpan dapat dipulihkan dengan isi dan relasi utuh |
+
+Keterangan: IA-2, AC-6, dan AU-3 = kode kontrol pada katalog NIST SP 800-53 (subbab 2.2.3 dan 2.2.4); ASVS 4.1.3, 4.2.1, dan 7.1.4 = nomor butir OWASP ASVS (subbab 2.2.3 dan 2.2.4).
 
 Tabel 3.6 menunjukkan bahwa setiap ukuran memiliki dasar kontrol yang jelas dan kriteria yang dapat diperiksa dari bukti sistem. Untuk menguji kemampuan sistem dalam menahan kesalahan, perbandingan memakai empat skenario kesalahan yang disusun dari pola pada basis data dan keterangan pengawas. Setiap skenario dijalankan pada kedua sistem dengan tujuan bisnis dan kondisi awal yang setara, sedangkan langkah pengoperasiannya boleh berbeda sesuai kemampuan setiap sistem. Pada sistem lama, aksi setiap peran dijalankan dengan akun admin bersama sesuai praktik yang berjalan, sedangkan pada sistem baru dijalankan dengan akun perorangan peran tersebut. Setiap skenario dijalankan satu kali pada setiap versi dengan langkah tertulis yang sama dan direkam. Pengulangan tidak diperlukan karena kedua sistem memberikan hasil yang sama untuk masukan dan data awal yang sama. Keempat skenario tersebut adalah sebagai berikut.
 
@@ -273,8 +283,24 @@ Untuk setiap skenario dicatat tiga hal, yaitu sampai tidaknya kesalahan kepada p
 
 Nilai rendah sistem lama pada keempat ukuran sudah dapat diperkirakan dari strukturnya, karena akun bersama tidak dapat menunjuk orang dan penghapusan permanen tidak dapat dipulihkan. Oleh karena itu, perbandingan tidak dimaksudkan untuk menunjukkan keunggulan sistem baru, melainkan untuk membuktikan bahwa kemampuan pengendalian yang dirancang benar-benar bekerja pada skenario yang setara, termasuk tidak menolak aksi yang diizinkan.
 
+Pemulihan pembayaran yang terhapus diperiksa oleh tiga kegiatan, yaitu kasus uji *black box* pemulihan, skenario UT-03 pada uji penerimaan, dan skenario kesalahan keempat pada analisis perbandingan. Ketiganya tidak tumpang tindih karena berbeda pelaksana, versi sistem, cakupan, dan hal yang dibuktikan, seperti yang ditunjukkan pada Tabel 3.7.
+
+**Tabel 3.7 Pembeda tiga pemeriksaan pemulihan pembayaran**
+
+| Aspek | Kasus uji *black box* pemulihan | Skenario UT-03 | Skenario perbandingan keempat |
+|---|---|---|---|
+| Pelaksana | Vitest, dijalankan otomatis | Pengawas | Peneliti |
+| Versi sistem | Sistem baru | Sistem baru | Sistem lama dan sistem baru |
+| Cakupan | Kelas masukan dan batas masa simpan pada fungsi pemulihan | Alur normal pemulihan oleh peran yang berhak | Alur kesalahan utuh, dari penghapusan keliru sampai data kembali |
+| Hal yang dibuktikan | Fungsi berjalan sesuai rancangan | Hasil diterima pengguna | Penghapusan permanen tidak terjadi lagi pada skenario yang setara |
+| Jenis evaluasi (subbab 2.2.5) | Formatif | Sumatif | Sumatif |
+
+Keterangan: UT-03 = skenario uji penerimaan ketiga pada Tabel 3.4.
+
+Skenario perbandingan juga memeriksa hal yang tidak tercakup kasus uji per fungsi. Ukuran pemulihan penghapusan pada Persamaan 3.4 menuntut isi dan relasi yang utuh sehingga total pembayaran kepemilikan unit yang dihitung *trigger* `update_total_dibayar` ikut diperiksa setelah data dipulihkan.
+
 ## 3.9 Penarikan Kesimpulan
 
-Efektivitas modul pengelolaan aktivitas pengguna dinilai dengan menelusuri setiap faktor penyebab pada *issue register* Bab 4 sampai ke bukti pengujiannya. Setiap faktor penyebab dihubungkan dengan kebutuhan, kasus uji *white box* dan *black box*, skenario uji penerimaan, ukuran perbandingan pada Tabel 3.5, dan penilaian pengawas. Modul dinyatakan efektif mengatasi suatu faktor penyebab bila kebutuhannya lulus pengujian, skenario uji penerimaannya diterima, dan ukuran perbandingannya memenuhi kriteria lulus. Penelusuran ini disajikan sebagai perluasan matriks penelusuran awal pada subbab 4.8.
+Efektivitas modul pengelolaan aktivitas pengguna dinilai dengan menelusuri faktor penyebab pada *issue register* Bab 4 menurut jenisnya. Faktor penyebab berjenis sistem dan faktor penyebab berjenis prosedur yang dapat ditopang sistem ditelusuri sampai ke bukti pengujiannya. Setiap faktor tersebut dihubungkan dengan kebutuhan, kasus uji *white box* dan *black box*, skenario uji penerimaan, ukuran perbandingan pada Tabel 3.5, dan penilaian pengawas. Modul dinyatakan efektif mengatasi faktor penyebab tersebut bila kebutuhannya lulus pengujian, skenario uji penerimaannya diterima, dan ukuran perbandingannya memenuhi kriteria lulus. Faktor penyebab yang bergantung pada keputusan atasan atau sikap organisasi tidak dapat diatasi oleh perangkat lunak sehingga dijawab dengan rekomendasi kebijakan kepada perusahaan. Kesediaan pengawas menerapkan rekomendasi tersebut dicatat pada uji penerimaan, tetapi tidak dihitung sebagai bukti efektivitas modul. Penelusuran ini disajikan sebagai perluasan matriks penelusuran awal pada subbab 4.8.
 
 Kesimpulan disusun dengan menjawab ketiga rumusan masalah secara berurutan. Rumusan masalah pertama dijawab oleh kondisi dan faktor penyebab yang dicatat pada analisis permasalahan di Bab 4. Rumusan masalah kedua dijawab oleh hasil perancangan dan implementasi pada Bab 5. Rumusan masalah ketiga dijawab oleh hasil pengujian *white box* dan *black box*, uji penerimaan, dan analisis perbandingan pada Bab 6. Pengujian *white box* dan *black box* menjadi syarat sebelum uji penerimaan dan analisis perbandingan dijalankan. Saran disusun dari keterbatasan yang ditemui selama penelitian dan fitur yang berada di luar lingkup penelitian.
