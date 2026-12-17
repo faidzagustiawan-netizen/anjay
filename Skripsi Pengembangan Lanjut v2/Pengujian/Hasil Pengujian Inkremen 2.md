@@ -4,7 +4,8 @@
 Log lengkap: "Log Vitest Inkremen 2.txt" di folder yang sama. Kode uji:
 Sistem/backend/tests/inkremen2-whitebox.test.js dan inkremen2-aktivitas.test.js.
 Graf alir: Alat/buat_graf_alir_inkremen2.py. Rincian F8-F10: Proposal/Lampiran D.
-Bagian black box masih ringkas; tabel per pasangan Tabel 4.9 menyusul saat 6.2 ditulis. -->
+Uji cakupan per pasangan data dan operasi (KU-65..KU-103, bagian 3.1) ditambahkan 17 Desember 2026:
+tests/inkremen2-cakupan.test.js. -->
 
 ## 1. Ringkasan
 
@@ -14,8 +15,9 @@ Pengujian inkremen 2 terdiri atas pengujian *white box* dan pengujian *black box
 |---|---|---|---|---|
 | *White box* (jalur dasar) | `inkremen2-whitebox.test.js` | 22 | 22 | 0 |
 | *Black box* log aktivitas dan hapus sementara | `inkremen2-aktivitas.test.js` | 26 | 26 | 0 |
+| *Black box* cakupan *log* per pasangan data dan operasi | `inkremen2-cakupan.test.js` | 41 | 41 | 0 |
 | Regresi inkremen 1 | tiga berkas `inkremen1-*.test.js` | 509 | 509 | 0 |
-| **Jumlah** | | **557** | **557** | **0** |
+| **Jumlah** | | **598** | **598** | **0** |
 
 Lingkungan pengujian adalah sebagai berikut.
 
@@ -117,9 +119,39 @@ Simpul, graf alir, dan kasus uji F8 `authorize`, F9 `ambilKelompok`, dan F10 `pu
 | KU-63 | Masa simpan | *Boundary value analysis* 0, 1, 2, 364, 365, 366 hari, bukan angka, dan pecahan (8 kasus), serta penolakan perubahan oleh CS | Lulus (9) |
 | KU-64 | KNF-02 | Perubahan dan catatan *log* satu permintaan berada dalam satu transaksi dan batal bersama bila proses gagal (2 kasus) | Lulus (2) |
 
+### 3.1 Cakupan *log* aktivitas per pasangan data dan operasi
+
+KF-05 menetapkan satu kasus uji *black box* untuk setiap pasangan data dan operasi pada `Hasil Wawancara Inkremen 2.md` bagian E.3 (39 pasangan). Setiap kasus menjalankan operasi melalui antarmuka pemrograman aplikasi dengan peran yang berhak menurut matriks hak akses inkremen 1. Pengawas membuat dan menghapus proyek serta mengelola akun dan hak peran. Tim teknis mengelola progres dan foto, sedangkan CS mengelola data lainnya. Pemulihan selalu dijalankan pengawas.
+
+Sesudah setiap operasi, catatan *log* aktivitas diperiksa kelengkapannya menurut definisi subbab 3.8. Catatan harus memuat pelaku dan perannya, waktu, dan identitas data. Selain itu, catatan pembuatan harus memuat nilai baru, catatan perubahan memuat nilai lama dan nilai baru, dan catatan penghapusan memuat nilai lama. Kasus dinyatakan lulus bila operasi berhasil dan catatannya lengkap. Untuk penghapusan, data juga harus tersimpan sebagai data terhapus.
+
+Sistem lama menolak penghapusan selama data turunannya masih ada, misalnya serah terima sebelum retensinya dihapus. Karena itu seluruh data uji dihapus dari anak ke induk (KU-85 sampai KU-93), lalu dipulihkan dari induk ke anak (KU-94 sampai KU-102). Data uji dibuat baru pada perusahaan akun uji, lalu dimusnahkan sesudah pengujian. Unggah foto memakai penyimpanan tiruan karena penyimpanan berkas R2 tidak aktif di lingkungan uji.
+
+**Tabel 6.x Hasil pengujian cakupan *log* aktivitas**
+
+| Data | Buat | Ubah | Hapus | Pulihkan | Pelaku |
+|---|---|---|---|---|---|
+| Proyek | KU-65 ✓ | KU-75 ✓ | KU-93 ✓ | KU-94 ✓ | Pengawas; ubah oleh CS |
+| Klaster | KU-66 ✓ | KU-76 ✓ | KU-92 ✓ | KU-95 ✓ | CS |
+| Unit | KU-67 ✓ | KU-77 ✓ | KU-91 ✓ | KU-96 ✓ | CS |
+| Kepemilikan unit | KU-68 ✓ | KU-78 ✓ | KU-90 ✓ | KU-97 ✓ | CS |
+| Pembayaran | KU-69 ✓ | KU-79 ✓ | KU-88 ✓ | KU-99 ✓ | CS |
+| Jadwal pembangunan | KU-70 ✓ | KU-80 ✓ | KU-89 ✓ | KU-98 ✓ | CS |
+| Progres | KU-71 ✓ | KU-81 ✓ | KU-87 ✓ | KU-100 ✓ | Tim teknis |
+| Foto dokumentasi | KU-72 ✓ | – | KU-85 ✓ | KU-102 ✓ | Tim teknis |
+| Serah terima dan retensi | KU-73 ✓ | KU-82 ✓ | KU-86 ✓ | KU-101 ✓ | CS |
+| Akun staf | KU-74 ✓ | KU-83 ✓ | KU-103 ✓¹ | – | Pengawas |
+| Hak peran | – | KU-84 ✓ | – | – | Pengawas |
+
+Keterangan: ✓ lulus; – tidak berlaku (bagian E.3). ¹ Berupa penonaktifan akun, tercatat sebagai perubahan status dari aktif menjadi nonaktif.
+
+Seluruh 39 pasangan menghasilkan catatan *log* aktivitas yang lengkap, sehingga cakupan *log* aktivitas versi sesudah pengembangan pada lingkungan uji sama dengan 39/39 × 100% = 100% (Persamaan 3.3). Berkas uji juga memuat dua kasus lain. Kasus pertama memeriksa bahwa ke-39 pasangan tersebut seluruhnya telah dijalankan. Kasus kedua, KU-104, memeriksa bahwa perubahan status jadwal oleh CS tercatat (temuan 6).
+
 ## 4. Temuan selama pengujian
 
 1. **Transaksi permintaan tertahan.** Controller sistem lama mengakhiri penangan dengan `return reply.send(…)`, sedangkan objek balasan Fastify bersifat *thenable*. Akibatnya janji penangan baru selesai sesudah respons terkirim, padahal pengiriman respons menunggu transaksi disimpan, sehingga permintaan tertahan. Pembungkus transaksi diubah agar transaksi disimpan pada saat yang lebih dahulu terjadi, yaitu penangan selesai atau respons mulai dikirim.
 2. **Hak jadwal bergeser pada basis data kerja.** Dua kasus uji inkremen 1 gagal karena hak jadwal tim teknis dan CS tertukar. Catatan *log* aktivitas menunjukkan bahwa keadaan tersebut sudah ada sebelum pengujian, sehingga yang bergeser adalah data, bukan kode. Hak dikembalikan ke pengaturan awal migrasi 0005, lalu seluruh kasus lulus.
 3. **Persentase unit pada data lama.** Sebagian unit menyimpan persentase progres yang tidak sesuai rumus sistem karena nama tahap progres tidak cocok dengan nama tugas jadwal. Sesudah pemulihan, persentase unit dihitung ulang dengan rumus yang sama seperti saat progres diubah, sehingga kasus uji membandingkan hasilnya dengan rumus sistem.
 4. **Bentuk *trigger* pencatat.** Lihat bagian 2.2.
+5. **Tanggal pembelian kosong pada kepemilikan unit (di luar inkremen 2).** Skema antarmuka pemrograman sistem lama membolehkan `tanggal_pembelian` dikosongkan, sedangkan kolom basis datanya wajib diisi. Pembuatan kepemilikan tanpa tanggal pembelian berakhir dengan galat server 500, bukan pesan validasi. Temuan ini berasal dari sistem lama, tidak berkaitan dengan *log* aktivitas, dan tidak diperbaiki agar perilaku fungsi lama tidak berubah (KNF-03). Kasus uji KU-68 mengisi tanggal pembelian. Temuan dicatat sebagai bahan saran.
+6. **Perubahan status jadwal secara manual tidak tercatat (diperbaiki).** Kolom `status` jadwal pembangunan termasuk kolom yang diabaikan pencatat pada `0006_log_aktivitas.sql`, karena sistem menghitung ulang kolom itu dari progres. Akan tetapi, antarmuka pemrograman jadwal juga membolehkan staf mengubah `status` secara langsung, sehingga perubahan manual tersebut tidak tercatat. Penulis memutuskan perubahan itu dicatat. Migrasi `0007_log_status_jadwal.sql` memasang ulang *trigger* jadwal tanpa `status` pada daftar kolom yang diabaikan, sedangkan fungsi `pr_catat_aktivitas` (F7) tidak berubah sehingga hasil pengujian *white box* tetap berlaku. Sejak migrasi tersebut, perubahan status karena perhitungan ulang progres juga tercatat atas nama staf yang mengubah progres, karena keduanya berjalan dalam satu transaksi. Perbaikan diuji dengan KU-104 dan lulus, dan seluruh kasus uji inkremen 2 serta *white box* inkremen 1 dijalankan ulang dan tetap lulus.

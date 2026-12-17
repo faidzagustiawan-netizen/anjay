@@ -501,6 +501,10 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
         elif s.startswith('Sumber: ') or s.startswith('Keterangan: '):
             p = doc.add_paragraph(style='Body Text')
             p.paragraph_format.first_line_indent = Cm(0)
+            if s.startswith('Sumber: '):
+                # Panduan Skripsi Filkom v3.0 subbab 3.6.6.3: sumber tabel/gambar rata tengah di bawahnya.
+                p.paragraph_format.left_indent = Cm(0)
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             add_inline(p, s)
         else:
             daftar_num = daftar_jenis = None

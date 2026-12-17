@@ -398,6 +398,8 @@ Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melih
 1. *Equivalence partitioning* membagi masukan ke dalam kelas sah dan tidak sah, misalnya kondisi boolean yang menghasilkan satu kelas sah dan satu kelas tidak sah (Pressman, 2010). Fedianto, Aditiawan dan Al Haromainy (2024) menemukan masukan kosong yang tidak ditangani dengan teknik ini.
 2. *Boundary value analysis* memilih nilai di tepi kelas karena kesalahan lebih sering terjadi di batas masukan (Pressman, 2010).
 
+Setiap penambahan modul atau perbaikan kesalahan mengubah perangkat lunak, dan perubahan tersebut dapat mengganggu fungsi yang sebelumnya berjalan dengan benar. Pengujian regresi menjalankan ulang sebagian kasus uji yang sudah pernah dijalankan untuk memastikan perubahan tidak menimbulkan perilaku yang tidak diinginkan (Pressman, 2010). Kumpulan kasus uji regresi memuat contoh kasus uji yang mewakili seluruh fungsi perangkat lunak, kasus uji atas fungsi yang mungkin terdampak perubahan, dan kasus uji atas komponen yang diubah (Pressman, 2010).
+
 Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji, seperti pada Ayu, et al. (2024). Penelitian ini menjalankan seluruh kasus uji melalui pelari uji (subbab 3.6.4).
 
 ### 2.2.16 *User Acceptance Testing* (UAT)
