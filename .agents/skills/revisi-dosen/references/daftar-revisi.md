@@ -58,12 +58,10 @@ Prototyping McLeod) sengaja tidak dimasukkan.
   dilaporkan di Bab 4; tidak dijadikan RM atau tujuan tersendiri.
 
 ### R06 Tidak "lebih mirip laporan PKL"
-- **Asal:** kritik dosen, dicatat 8 November 2026 (Daftar Perubahan Berikutnya).
-- **Aturan:** naskah harus menunjukkan unsur penelitian: alur penelitian
-  berdasar *design science* (Peffers, et al., 2007), strategi evaluasi (Venable,
-  Pries-Heje dan Baskerville, 2016), dan pemetaan RM ke tahap serta bukti.
-- **Periksa:** Bab 3 masih menyebut dasar alur penelitian dan jenis evaluasi
-  (formatif/sumatif); RM terjawab oleh bukti, bukan oleh "sistem sudah jadi".
+- **Asal:** kritik dosen, dicatat 8 November 2026.
+- **Revisi terbaru (21 Desember 2026, dikonfirmasi penulis):** DSR dan kerangka evaluasi tambahan tidak diperlukan karena penelitian pengembangan telah terwakili model *incremental*. Ketentuan lama yang mengharuskan DSR tidak berlaku lagi.
+- **Aturan aktif:** unsur penelitian tetap ditunjukkan melalui temuan masalah, justifikasi kebutuhan, pelaksanaan siklus SDLC, hasil pengujian dan uji penerimaan, analisis perbandingan, serta jawaban RM berbasis bukti. Jangan menambahkan layanan atau teori hanya untuk memperbanyak metode.
+- **Periksa:** Bab 3 memetakan RM ke tahap dan bukti; Bab 4 memisahkan analisis kebutuhan tiap inkremen.
 
 ## C. Metode
 
@@ -289,19 +287,11 @@ resmi atau maksudnya belum pasti dikonfirmasi ulang kepada dosen.
   begitu saja.
 - **Cek:** skrip menandai setiap sitasi pada berkas Bab 3.
 
-### R30 Kebutuhan nonfungsional diberi kategori mutu
-- **Aturan:** setiap KNF menyebut kategori mutunya, misalnya keamanan,
-  ketersediaan, kinerja, atau kompatibilitas.
-- **Catatan kritis:** setuju; label kategori memudahkan penguji melihat cakupan.
-  Dua batasan. Pertama, kategori harus diambil dari satu klasifikasi yang
-  disebut di Bab 2 (misalnya klasifikasi kebutuhan nonfungsional Sommerville
-  atau karakteristik ISO/IEC 25010 sebagai label saja) tanpa mengklaim
-  pemenuhan standar utuh (R10). Kedua, jangan menambah KNF kinerja atau
-  ketersediaan hanya agar daftar terlihat lengkap bila tidak diukur; KNF tanpa
-  cara pembuktian akan dipertanyakan saat sidang. Pemetaan KNF yang ada:
-  KNF-01 keterlacakan (keamanan, akuntabilitas), KNF-02 keandalan (toleransi
-  galat), KNF-03 dan KNF-04 kompatibilitas, KNF-05 kompatibilitas data,
-  KNF-06 keamanan (kerahasiaan).
+### R30 Kebutuhan nonfungsional dijelaskan berdasarkan sifat yang dibutuhkan
+- **Asal:** revisi tertulis 20 November 2026; diperbarui 21 Desember 2026 (dikomunikasikan penulis).
+- **Aturan aktif:** jangan memakai FURPS sebagai teori atau klasifikasi wajib. Sebutkan langsung kebutuhan nonfungsional utama yang digunakan, misalnya keamanan, keandalan, dan kompatibilitas. Jelaskan alasan kebutuhan, kriteria pemenuhan, dan cara pengujiannya.
+- **Cek:** setiap KNF terkait kondisi sistem dan mempunyai cara pembuktian yang jelas; jangan menambah sifat yang tidak diuji atau mengklaim standar dipenuhi secara utuh (R10).
+- **Pengecualian:** catatan historis revisi boleh menyebut FURPS sebagai pendekatan yang dibatalkan.
 
 ### R31 Use case UC01, UC02, UC03
 - **Asal:** kode UC02, UC03, UC01 dilingkari, tanpa keterangan.
@@ -316,3 +306,8 @@ resmi atau maksudnya belum pasti dikonfirmasi ulang kepada dosen.
   mengubah nomor UC yang dirujuk Bab 5 dan kasus uji; konfirmasi dulu kepada
   dosen bila ingin memecah, atau cukup ganti nama tanpa memecah.
 - **Cek:** skrip menandai judul skenario UC yang memuat "dan".
+
+
+### R32 Penyajian analisis kebutuhan per inkremen
+- **Asal:** arahan terbaru dosen, dikomunikasikan penulis 21 Desember 2026.
+- **Aturan:** Bab 4 dipisahkan berdasarkan inkremen; kebutuhan rinci inkremen kedua ditetapkan setelah komunikasi sesudah evaluasi inkremen pertama. Analisis masalah dipertahankan sebagai substansi, tetapi dapat digabung dengan pengumpulan data dan analisis awal. Bab 5 tidak mengulang analisis kebutuhan. Model dan bukti pengujian harus tetap konsisten dengan SDLC *incremental*.

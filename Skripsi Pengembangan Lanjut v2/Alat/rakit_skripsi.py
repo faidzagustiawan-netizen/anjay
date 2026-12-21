@@ -1,9 +1,9 @@
-"""Rakit skripsi v2 lengkap (bagian awal, Bab 1-7, Lampiran A-E) dari template Filkom v3.0 dan draf Markdown.
+"""Rakit skripsi v2 lengkap (bagian awal, Bab 1-7, Lampiran A-G) dari template Filkom v3.0 dan draf Markdown.
 
 Memakai ulang seluruh fungsi Alat/rakit_proposal.py; perbedaannya:
   - bab yang dirakit: Draf Bab 1-7;
   - sampul SKRIPSI, lalu Persetujuan, Pernyataan Orisinalitas, Prakata, Abstrak, dan Abstract (Proposal/Bagian Awal.md);
-  - lampiran: A (hasil wawancara), B (ringkasan temuan awal), C dan D (lembar evaluasi inkremen), E (uji penerimaan);
+  - lampiran: A (hasil wawancara), B (ringkasan temuan awal), C dan D (lembar evaluasi inkremen), E (uji penerimaan), F (tangkapan layar), G (rincian pengujian);
   - penanda draf [MENUNGGU ...], [GAMBAR ...], [SESUAIKAN ...] ikut disorot kuning.
 
 Pemakaian (dari folder "Skripsi Pengembangan Lanjut v2"):
@@ -28,6 +28,8 @@ LAMPIRAN_LEMBAR = [
     ('C', os.path.join(ROOT, 'Proposal', 'Lampiran C Lembar Evaluasi Inkremen 1.md')),
     ('D', os.path.join(ROOT, 'Proposal', 'Lampiran D Lembar Evaluasi Inkremen 2.md')),
     ('E', os.path.join(ROOT, 'Proposal', 'Lampiran E Hasil Uji Penerimaan.md')),
+    ('F', os.path.join(ROOT, 'Proposal', 'Lampiran F Tangkapan Layar.md')),
+    ('G', os.path.join(ROOT, 'Proposal', 'Lampiran G Rincian Pengujian.md')),
 ]
 BAGIAN_AWAL = os.path.join(ROOT, 'Proposal', 'Bagian Awal.md')
 JUDUL_BIASA = ('Pengembangan Lanjut Modul Pengelolaan Aktivitas Pengguna pada Sistem Informasi Progres Konstruksi '
@@ -110,7 +112,7 @@ _lampiran_b_asli = rp.tulis_lampiran_b
 
 
 def tulis_lampiran_b_dan_seterusnya(doc):
-    # 17 Des 2026: rincian white box dipindah ke subbab 6.1.2; C dan D = lembar evaluasi inkremen, E = uji penerimaan.
+    # 21 Des 2026: C-D evaluasi inkremen; E uji penerimaan; F tangkapan layar; G rincian pengujian.
     _lampiran_b_asli(doc)
     for huruf, jalur in LAMPIRAN_LEMBAR:
         tulis_lampiran_lembar(doc, huruf, jalur)
@@ -228,3 +230,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

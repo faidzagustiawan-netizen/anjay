@@ -31,7 +31,7 @@ dipatuhi di naskah terbaru. Skill ini melaporkan; tidak menyunting naskah tanpa 
 | R03 | Tidak ada "admin" pada judul | skrip |
 | R04 | RM bernada penelitian, bukan pekerjaan proyek | skrip + baca |
 | R05 | Analisis kebutuhan bukan RM | skrip + baca |
-| R06 | Tidak "lebih mirip laporan PKL": dasar *design science*, strategi evaluasi, RM terjawab bukti | baca |
+| R06 | Tidak "lebih mirip laporan PKL": SDLC incremental, RM terjawab bukti | baca |
 | R07 | Pemilihan SDLC berupa perbandingan berbasis kriteria (termasuk RAD) | baca |
 | R08 | Gambar metode punya titik henti iterasi | baca gambar |
 | R09 | Penyangga rangkap peran peneliti-pengembang-penguji | baca |
@@ -50,12 +50,13 @@ dipatuhi di naskah terbaru. Skill ini melaporkan; tidak menyunting naskah tanpa 
 | R22 | Sitasi paragraf 1 latar belakang (Joint Task Force) direvisi; maksud dikonfirmasi | baca |
 | R23 | "pelindungan" menjadi "perlindungan": TIDAK diterapkan atas keputusan penulis (KBBI, UU PDP) | – |
 | R24 | Subbab Bab 2 satu teori, judul tanpa "dan" | skrip |
-| R25 | "uji terima" menjadi "uji penerimaan" serentak; 2.2.14 jelaskan bentuk UAT (R27 digabung) | skrip + baca |
+| R25 | "uji terima" menjadi "uji penerimaan" serentak; subbab UAT jelaskan bentuk UAT (R27 digabung) | skrip + baca |
 | R26 | Contoh baru R18 (halaman 30 proposal 20 Nov) | skrip PDF |
 | R28 | Tidak ada subbab Jadwal Penelitian di skripsi | skrip |
 | R29 | Bab 3 tanpa sitasi apa pun; rujuk subbab Bab 2 | skrip |
-| R30 | Setiap KNF menyebut kategori mutu dari satu klasifikasi di Bab 2 | baca |
+| R30 | KNF menyebut sifat utama, alasan, kriteria, dan cara pembuktian tanpa FURPS | baca |
 | R31 | Nama use case satu tujuan tanpa "dan"; uraian UC berurutan | skrip + baca |
+| R32 | Analisis kebutuhan dipisah per inkremen; tidak diduplikasi di Bab 5 | baca |
 
 Asal, tanggal, pengecualian, dan contoh tiap butir: `references/daftar-revisi.md`.
 Baca berkas itu sebelum menilai butir yang meragukan.
@@ -64,7 +65,7 @@ Baca berkas itu sebelum menilai butir yang meragukan.
 
 | Urusan | Skill |
 | --- | --- |
-| Revisi dosen R01-R31 | **revisi-dosen** (skill ini) |
+| Revisi dosen R01-R32 | **revisi-dosen** (skill ini) |
 | Ejaan, kata baku, gaya akademik, konsistensi istilah umum | `bahasa-indonesia-skripsi` |
 | Struktur kalimat S-P-O-Pel-K | `periksa-spok` |
 | Metadata berkas sebelum dikirim | `bersihkan-metadata` |
@@ -93,7 +94,7 @@ Baca berkas itu sebelum menilai butir yang meragukan.
    - R09: subbab pengujian dan uji terima Bab 3.
    - R15/R16: daftar judul subbab Bab 2 (`grep "^###" "Draf Bab 2.md"`).
    - R19/R20: penanda [MENUNGGU ...] dan kolom Sumber tabel KF Bab 4 dan 5.
-   - R22: paragraf pertama 1.1; R30: tabel KNF Bab 4; R31: paragraf Gambar 4.7.
+   - R22: paragraf pertama 1.1; R30: tabel KNF Bab 4 (tanpa FURPS; alasan dan uji jelas); R31: paragraf Gambar 4.7.
    - R21-R31 memuat **catatan kritis** di `references/daftar-revisi.md`; sampaikan
      catatan itu bersama temuan, terutama R22 dan R31.
 
@@ -136,3 +137,4 @@ Revisi baru dari dosen → tambah butir di `references/daftar-revisi.md` (asal,
 tanggal, aturan, pengecualian, contoh) dan baris di tabel atas. Bila bisa dicek
 mesin, tambah fungsi `rNN_...` di `scripts/cek_revisi.py`. Revisi yang dibatalkan
 dosen dihapus, bukan dibiarkan.
+

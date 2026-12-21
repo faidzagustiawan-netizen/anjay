@@ -1,14 +1,14 @@
 <mxfile host="Electron">
   <diagram id="d1" name="Gambar 3.1 Alur penelitian">
-    <mxGraphModel dx="571" dy="687" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="500" pageHeight="667" background="#FFFFFF" math="0" shadow="0">
+    <mxGraphModel dx="571" dy="687" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="500" pageHeight="641" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="frame" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;dashed=1;dashPattern=4 2;" value="" vertex="1">
-          <mxGeometry height="294" width="390" x="60" y="196.5" as="geometry" />
+          <mxGeometry height="294" width="390" x="60" y="170.5" as="geometry" />
         </mxCell>
         <mxCell id="ket" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Calibri;fontSize=13;fontColor=#000000;" value="Diulang&lt;br&gt;setiap&lt;br&gt;inkremen" vertex="1">
-          <mxGeometry height="60" width="75" x="365" y="295" as="geometry" />
+          <mxGeometry height="60" width="75" x="365" y="269.0" as="geometry" />
         </mxCell>
         <mxCell id="n0" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Mulai" vertex="1">
           <mxGeometry height="27" width="110" x="185" y="6.5" as="geometry" />
@@ -19,44 +19,41 @@
         <mxCell id="n2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Studi Literatur" vertex="1">
           <mxGeometry height="27" width="230" x="125" y="82.5" as="geometry" />
         </mxCell>
-        <mxCell id="n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Pengumpulan Data" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="120.5" as="geometry" />
-        </mxCell>
-        <mxCell id="nP" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Analisis Permasalahan" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="158.5" as="geometry" />
+        <mxCell id="n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Pengumpulan Data dan&lt;br&gt;Analisis Awal" vertex="1">
+          <mxGeometry height="42" width="230" x="125" y="120.5" as="geometry" />
         </mxCell>
         <mxCell id="n4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Analisis Kebutuhan" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="209.5" as="geometry" />
+          <mxGeometry height="27" width="230" x="125" y="183.5" as="geometry" />
         </mxCell>
         <mxCell id="n5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Perancangan" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="247.5" as="geometry" />
+          <mxGeometry height="27" width="230" x="125" y="221.5" as="geometry" />
         </mxCell>
         <mxCell id="n6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Implementasi" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="285.5" as="geometry" />
+          <mxGeometry height="27" width="230" x="125" y="259.5" as="geometry" />
         </mxCell>
         <mxCell id="n7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Pengujian" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="323.5" as="geometry" />
+          <mxGeometry height="27" width="230" x="125" y="297.5" as="geometry" />
         </mxCell>
         <mxCell id="n8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Evaluasi Inkremen" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="361.5" as="geometry" />
+          <mxGeometry height="27" width="230" x="125" y="335.5" as="geometry" />
         </mxCell>
         <mxCell id="nA" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Inkremen diterima?" vertex="1">
-          <mxGeometry height="37" width="230" x="125" y="398.5" as="geometry" />
+          <mxGeometry height="37" width="230" x="125" y="372.5" as="geometry" />
         </mxCell>
         <mxCell id="n9" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Inkremen terakhir?" vertex="1">
-          <mxGeometry height="37" width="230" x="125" y="445.5" as="geometry" />
+          <mxGeometry height="37" width="230" x="125" y="419.5" as="geometry" />
         </mxCell>
         <mxCell id="n10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Uji Penerimaan" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="512.5" as="geometry" />
+          <mxGeometry height="27" width="230" x="125" y="486.5" as="geometry" />
         </mxCell>
         <mxCell id="n11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Analisis Perbandingan" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="550.5" as="geometry" />
+          <mxGeometry height="27" width="230" x="125" y="524.5" as="geometry" />
         </mxCell>
         <mxCell id="n12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F1F1;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Penarikan Kesimpulan" vertex="1">
-          <mxGeometry height="27" width="230" x="125" y="588.5" as="geometry" />
+          <mxGeometry height="27" width="230" x="125" y="562.5" as="geometry" />
         </mxCell>
         <mxCell id="n13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Calibri;fontSize=15;fontColor=#000000;" value="Selesai" vertex="1">
-          <mxGeometry height="27" width="110" x="185" y="626.5" as="geometry" />
+          <mxGeometry height="27" width="110" x="185" y="600.5" as="geometry" />
         </mxCell>
         <mxCell id="e0" edge="1" parent="1" source="n0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#000000;fontFamily=Calibri;fontSize=13;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n1" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -67,10 +64,7 @@
         <mxCell id="e2" edge="1" parent="1" source="n2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#000000;fontFamily=Calibri;fontSize=13;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n3" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="eP" edge="1" parent="1" source="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#000000;fontFamily=Calibri;fontSize=13;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="nP" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e3" edge="1" parent="1" source="nP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#000000;fontFamily=Calibri;fontSize=13;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n4" value="">
+        <mxCell id="e3" edge="1" parent="1" source="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#000000;fontFamily=Calibri;fontSize=13;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n4" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e4" edge="1" parent="1" source="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=5;strokeColor=#000000;fontFamily=Calibri;fontSize=13;fontColor=#000000;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="n5" value="">
@@ -106,8 +100,8 @@
           <mxGeometry relative="1" x="-0.9" as="geometry">
             <mxPoint y="-10" as="offset" />
             <Array as="points">
-              <mxPoint x="72" y="464" />
-              <mxPoint x="72" y="217.6" />
+              <mxPoint x="72" y="438.0" />
+              <mxPoint x="72" y="191.6" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -120,8 +114,8 @@
           <mxGeometry relative="1" x="-0.85" as="geometry">
             <mxPoint y="-10" as="offset" />
             <Array as="points">
-              <mxPoint x="100" y="417" />
-              <mxPoint x="100" y="228.4" />
+              <mxPoint x="100" y="391.0" />
+              <mxPoint x="100" y="202.4" />
             </Array>
           </mxGeometry>
         </mxCell>

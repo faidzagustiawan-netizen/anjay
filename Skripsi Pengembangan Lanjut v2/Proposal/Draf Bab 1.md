@@ -1,6 +1,7 @@
 # BAB 1 PENDAHULUAN
 
 <!--
+Draf revisi mayor 21 Desember 2026: SDLC incremental, DSR dan FURPS dikeluarkan sesuai arahan terbaru; perincian perubahan pada cabang revisi.
 Draf 14, 20 Desember 2026: telaah revisi batch 1 (Bimbingan/Telaah Revisi Batch 1 dan 3.md).
 Draf 13, 19 Desember 2026: batasan 1 menyebut staf peserta uji penerimaan berasal dari Perusahaan A.
 Draf 12, 6 Desember 2026: sistematika Bab 4 dan Bab 5 disesuaikan dengan siklus inkremen utuh (cek R18 saat dirakit).
@@ -102,9 +103,10 @@ Batasan masalah pada penelitian ini adalah sebagai berikut.
 Naskah skripsi ini disusun dalam tujuh bab sebagai berikut.
 
 1. Bab 1 Pendahuluan memuat latar belakang penelitian, rumusan masalah, tujuan, manfaat, batasan masalah sebagai ruang lingkup penelitian, dan sistematika pembahasan.
-2. Bab 2 Landasan Kepustakaan memuat penelitian terdahulu beserta celah yang belum dikerjakan dan landasan teori yang menjadi acuan analisis, perancangan, dan pengujian, yaitu profil perusahaan dan PodoRukun Track, pengembangan lanjut sistem informasi, RBAC, *log* aktivitas, *design science research* dan strategi evaluasi, SDLC dan model *incremental*, *interview-based discovery* dan analisis tematik, BPMN, *Heuristic Process Redesign*, UML, atribut kualitas FURPS, serta pengujian *white box*, *black box*, dan uji penerimaan.
+2. Bab 2 Landasan Kepustakaan memuat penelitian terdahulu beserta celah yang belum dikerjakan dan landasan teori yang menjadi acuan analisis, perancangan, dan pengujian, yaitu profil perusahaan dan PodoRukun Track, pengembangan lanjut sistem informasi, RBAC, *log* aktivitas, SDLC dan model *incremental*, *interview-based discovery* dan analisis tematik, BPMN, UML, kebutuhan nonfungsional berupa keamanan, keandalan, dan kompatibilitas, serta pengujian *white box*, *black box*, dan uji penerimaan.
 3. Bab 3 Metodologi Penelitian menjelaskan tipe dan strategi penelitian, serta tahapan dan pelaksanaan setiap tahap penelitian.
-4. Bab 4 Analisis Kebutuhan menyajikan model proses bisnis *as-is*, analisis permasalahan, proses bisnis usulan, matriks hak akses, kebutuhan, pemodelan *use case*, dan pembagian inkremen. Hasil analisis permasalahan menjawab rumusan masalah pertama.
-5. Bab 5 Perancangan dan Implementasi menyajikan analisis kebutuhan, rancangan, implementasi, dan evaluasi setiap inkremen. Rancangan memuat *class diagram*, *sequence diagram*, dan skema data, sedangkan hasil implementasi memuat fitur yang terpasang di lingkungan uji dan bukti bahwa data lama tetap terbaca. Hasil bab ini menjawab rumusan masalah kedua.
+4. Bab 4 Analisis Kebutuhan menyajikan model proses bisnis *as-is*, analisis awal dan pembagian inkremen, serta hasil analisis kebutuhan masing-masing inkremen, termasuk kebutuhan fungsional, nonfungsional, dan pemodelan kebutuhan. Hasil analisis permasalahan menjawab rumusan masalah pertama.
+5. Bab 5 Perancangan dan Implementasi menyajikan rancangan, implementasi, dan evaluasi setiap inkremen. Rancangan memuat *class diagram*, *sequence diagram*, dan skema data, sedangkan hasil implementasi memuat fitur yang terpasang di lingkungan uji dan bukti bahwa data lama tetap terbaca. Hasil bab ini menjawab rumusan masalah kedua.
 6. Bab 6 Pengujian dan Analisis Perbandingan menyajikan hasil pengujian *white box* dan *black box* setiap inkremen, termasuk pengujian ulang fungsi lama, hasil uji penerimaan oleh staf setiap peran, dan hasil perbandingan sistem sebelum dan sesudah pengembangan pada empat ukuran. Ketiga hasil tersebut menjawab rumusan masalah ketiga.
 7. Bab 7 Penutup memuat kesimpulan atas ketiga rumusan masalah serta saran.
+
