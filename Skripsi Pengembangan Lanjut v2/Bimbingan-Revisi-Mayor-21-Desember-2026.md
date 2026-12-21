@@ -22,3 +22,14 @@ Dasar: arahan terbaru dosen yang dikomunikasikan penulis; Panduan Skripsi FILKOM
 - Pemeriksaan statis penomoran tabel/gambar, lebar kolom tabel Markdown, jumlah skenario UAT (33 lulus), dan keberadaan rujukan subbab dilakukan pada Bab 1–7 dan Lampiran E–G.
 - Perakitan Word dan pengecekan tata letak PDF belum dilakukan. Dokumen Fix asli dan cabang main tidak diubah.
 - Pertahankan perbandingan SDLC termasuk RAD (R07), titik henti inkremen (R08), sumber wawancara per KF (R20), dan kategori kebutuhan yang relevan tanpa FURPS (R30 baru).
+
+## Tindak lanjut review seluruh bab (21 Desember 2026)
+
+- Profil perusahaan dipindah ke Bab 4; subbab teori SDLC dan model incremental tetap terpisah sesuai instruksi penulis. Wawancara dipadatkan, landasan KNF diperjelas tanpa FURPS.
+- Analisis awal dipertahankan sebagai dasar masalah; lingkup, ketergantungan, dan kriteria penerimaan masing-masing inkremen diperjelas.
+- Bab 4 memisahkan matriks hak akses inkremen 1 (Tabel 4.7) dan perubahan inkremen 2 (Tabel 4.12). Diagram use case inkremen 1 dibuat dari model kumulatif yang sudah ada, dengan sumber draw.io dan PNG; model kumulatif dipertahankan untuk inkremen 2. Kode KF, KNF dan UC tetap.
+- Penomoran teori, tabel, gambar, dan algoritme disinkronkan. Kode pendukung pembentukan tabel hak peran dan penguncian sakelar dipindahkan ke Lampiran G, tanpa menghilangkan bukti implementasi.
+- Pengujian kumulatif 598 kasus mencakup 43 regresi white box dan 466 regresi black box. Status seluruh kasus tidak diubah. Klaim KF-04, KF-06, dan KF-10 dibatasi berdasarkan bukti yang tersedia. UAT tetap 33/33 sesuai Fix; prasyarat PG-13 yaitu pembayaran PG-11 dihapus kembali dikonfirmasi langsung penulis.
+- Kesimpulan dipadatkan dan saran dikelompokkan menjadi kebijakan perusahaan, penyempurnaan sistem, serta penelitian selanjutnya. Abstrak dan abstract diselaraskan.
+- Daftar referensi perakitan dibatasi pada 33 penanda sitasi aktif; empat referensi yang tidak lagi dirujuk dikeluarkan dari pemilihan daftar referensi final, tetapi sumber asli dalam berkas BibTeX dipertahankan.
+- Word final belum dirakit. Pada perakitan, lampirkan lembar tanda tangan UAT dari Fix asli (jangan merekayasa tanda tangan), selesaikan isian prakata bersama penulis, perbarui field daftar isi/tabel/gambar/lampiran, dan periksa seluruh halaman terhadap panduan FILKOM. Perubahan isi bukan pengujian perangkat lunak ulang.

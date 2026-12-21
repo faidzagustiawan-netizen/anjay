@@ -55,12 +55,14 @@ Keterangan: L = lulus. Hasil mengikuti dokumen Fix.
 | PG-10 | KF-09 | Pulihkan progres dari TT-04 | Tahap progres kembali tampil bersama fotonya; persentase unit kembali; tercatat sebagai Pulihkan pada Log Aktivitas | L |
 | PG-11 | KF-09 | Pulihkan pembayaran dari CS-04 | Pembayaran kembali tampil dengan nominal Rp150.000; jumlah sudah dibayar bertambah kembali | L |
 | PG-12 | KF-08 | Ubah masa simpan data terhapus menjadi 45 hari, lalu kembalikan ke 30 hari | Sisa masa simpan pada daftar ikut berubah; kedua perubahan tercatat pada Log Aktivitas | L |
-| PG-13 | KF-10 | Musnahkan pembayaran tersebut dari menu Data Terhapus, lalu buka catatannya pada Log Aktivitas | Pembayaran hilang dari Data Terhapus dan tidak dapat dipulihkan; isi data pada catatannya dikosongkan, sedangkan pelaku, waktu, dan aksi tetap tampil | L |
+| PG-13 | KF-10 | Prasyarat: pembayaran yang telah dipulihkan pada PG-11 dihapus kembali. Musnahkan pembayaran tersebut dari menu Data Terhapus, lalu buka catatannya pada Log Aktivitas | Pembayaran hilang dari Data Terhapus dan tidak dapat dipulihkan; isi data pada catatannya dikosongkan, sedangkan pelaku, waktu, dan aksi tetap tampil | L |
 | PG-14 | KF-03, KF-04, KF-05 | Matikan hak hapus pembayaran bagi CS pada menu Hak Akses. Minta peserta CS memuat ulang halaman pembayaran. Kembalikan hak tersebut | Tombol hapus pembayaran hilang dari layar CS dan muncul kembali sesudah hak dikembalikan; kedua perubahan tercatat sebagai Ubah hak peran | L |
 | PG-15 | KNF-06 | Ganti kata sandi akun uji tim teknis dari menu Pengguna, lalu buka catatannya pada Log Aktivitas | Kata sandi hanya ditandai "(diubah)" tanpa isinya | L |
 | PG-16 | KF-01 | Nonaktifkan akun uji tim teknis, lalu coba masuk dengan akun tersebut | Tidak tersedia tombol hapus akun staf; akun ditolak saat masuk; catatan log aktivitas lama atas nama akun tersebut tetap tampil | L |
 
 Keterangan: L = lulus. Hasil mengikuti dokumen Fix.
+
+Catatan pelaksanaan PG-13: prasyarat penghapusan kembali pembayaran dikonfirmasi penulis pada 21 Desember 2026; status lulus pada lembar asli tetap dipertahankan.
 
 ## E.4 Penilaian pengawas
 

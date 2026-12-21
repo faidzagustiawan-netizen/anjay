@@ -4,9 +4,9 @@ Lampiran ini memuat rincian pengujian yang melengkapi ringkasan dan contoh pengu
 
 ## G.1 F2 `hasPermission`
 
-Fungsi `hasPermission` menjawab apakah suatu peran memiliki hak atas pasangan fitur dan aksi tertentu menurut tabel hak peran. Kode fungsi ini ditunjukkan pada Algoritme 11.
+Fungsi `hasPermission` menjawab apakah suatu peran memiliki hak atas pasangan fitur dan aksi tertentu menurut tabel hak peran. Kode fungsi ini ditunjukkan pada Algoritme 9.
 
-**Algoritme 11: Fungsi hasPermission**
+**Algoritme 9: Fungsi hasPermission**
 
 ```js {baris=172}
 export const hasPermission = async (role, fitur, aksi) => {
@@ -33,7 +33,7 @@ Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke si
 | 8 | 176 | Mengembalikan hak peran dari tabel hak peran |
 | 9 | 177 | Akhir |
 
-Keterangan: kolom Baris merujuk nomor baris pada Algoritme 11; (predikat) menandai simpul keputusan.
+Keterangan: kolom Baris merujuk nomor baris pada Algoritme 9; (predikat) menandai simpul keputusan.
 
 **Gambar G.1 Graf alir `hasPermission`**
 
@@ -174,9 +174,9 @@ Jalur 13, 14, dan 16 menghasilkan "tanpa saringan" karena tabelnya tidak memilik
 
 ## G.3 F4 `normalizeFeature`
 
-Fungsi `normalizeFeature` merapikan hak satu fitur sebelum disimpan, yaitu membuang aksi yang tidak berlaku dan menyalakan hak lihat bila ada aksi tulis atau bila fitur termasuk data dasar navigasi. Kode fungsi ini ditunjukkan pada Algoritme 12.
+Fungsi `normalizeFeature` merapikan hak satu fitur sebelum disimpan, yaitu membuang aksi yang tidak berlaku dan menyalakan hak lihat bila ada aksi tulis atau bila fitur termasuk data dasar navigasi. Kode fungsi ini ditunjukkan pada Algoritme 10.
 
-**Algoritme 12: Fungsi normalizeFeature**
+**Algoritme 10: Fungsi normalizeFeature**
 
 ```js {baris=101}
 export const normalizeFeature = (f, src = {}) => {
@@ -200,7 +200,7 @@ Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke si
 | 5 | 104 | Hak lihat dinyalakan |
 | 6 | 105 | Mengembalikan hak |
 
-Keterangan: kolom Baris merujuk nomor baris pada Algoritme 12; (predikat) menandai simpul keputusan.
+Keterangan: kolom Baris merujuk nomor baris pada Algoritme 10; (predikat) menandai simpul keputusan.
 
 **Gambar G.3 Graf alir `normalizeFeature`**
 
@@ -232,9 +232,9 @@ Keterangan: nomor jalur merujuk daftar jalur independen di atas; kasus uji jalur
 
 ## G.4 F5 `applyParentRule`
 
-Fungsi `applyParentRule` menerapkan aturan ketergantungan 4 dan 5, yaitu hak fitur anak mengikuti hak lihat fitur induknya. Kode fungsi ini ditunjukkan pada Algoritme 13.
+Fungsi `applyParentRule` menerapkan aturan ketergantungan 4 dan 5, yaitu hak fitur anak mengikuti hak lihat fitur induknya. Kode fungsi ini ditunjukkan pada Algoritme 11.
 
-**Algoritme 13: Fungsi applyParentRule**
+**Algoritme 11: Fungsi applyParentRule**
 
 ```js {baris=109}
 export const applyParentRule = (f, p, parent) => {
@@ -264,7 +264,7 @@ Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke si
 | 9 | 115 | Mengembalikan hak hasil aturan |
 | 10 | 116 | Akhir |
 
-Keterangan: kolom Baris merujuk nomor baris pada Algoritme 13; (predikat) menandai simpul keputusan.
+Keterangan: kolom Baris merujuk nomor baris pada Algoritme 11; (predikat) menandai simpul keputusan.
 
 **Gambar G.4 Graf alir `applyParentRule`**
 
@@ -300,7 +300,7 @@ Keterangan: nomor jalur merujuk daftar jalur independen di atas; kasus uji jalur
 
 ## G.5 F6 `uploadPermissionPairs`
 
-Fungsi `uploadPermissionPairs` menentukan hak yang wajib dimiliki staf sebelum mengunggah berkas, menurut jenis unggahan. Kode fungsi ini ditunjukkan pada Algoritme 6 di subbab 5.1.2.3.
+Fungsi `uploadPermissionPairs` menentukan hak yang wajib dimiliki staf sebelum mengunggah berkas, menurut jenis unggahan. Kode fungsi ini ditunjukkan pada Algoritme 4 di subbab 5.1.2.3.
 
 Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke simpul graf alir. Pemetaan tersebut ditunjukkan pada Tabel G.9, sedangkan graf alir yang terbentuk ditunjukkan pada Gambar G.5. Simpul predikat, yaitu simpul yang memuat keputusan, diarsir abu-abu pada graf alir.
 
@@ -324,7 +324,7 @@ Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke si
 | 14 | 246 | Jenis lain: wajib hak tambah foto dokumentasi progres |
 | 15 | 248 | Akhir |
 
-Keterangan: kolom Baris merujuk nomor baris pada Algoritme 6; (predikat) menandai simpul keputusan.
+Keterangan: kolom Baris merujuk nomor baris pada Algoritme 4; (predikat) menandai simpul keputusan.
 
 **Gambar G.5 Graf alir `uploadPermissionPairs`**
 
@@ -366,9 +366,9 @@ Keterangan: nomor jalur merujuk daftar jalur independen di atas; kasus uji jalur
 
 ## G.6 F8 `authorize`
 
-Fungsi `authorize` berasal dari sistem lama dan dipasang pada seluruh rute *log* aktivitas dan data terhapus dengan peran pengawas sebagai satu-satunya peran berhak. Kode fungsi ini ditunjukkan pada Algoritme 14.
+Fungsi `authorize` berasal dari sistem lama dan dipasang pada seluruh rute *log* aktivitas dan data terhapus dengan peran pengawas sebagai satu-satunya peran berhak. Kode fungsi ini ditunjukkan pada Algoritme 12.
 
-**Algoritme 14: Fungsi authorize**
+**Algoritme 12: Fungsi authorize**
 
 ```js {baris=2}
 export function authorize(...roles) {
@@ -396,7 +396,7 @@ Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke si
 | 3 | 6–10 | Menolak dengan kode 403 |
 | 4 | 12 | Akhir, permintaan diteruskan bila tidak ditolak |
 
-Keterangan: kolom Baris merujuk nomor baris pada Algoritme 14; (predikat) menandai simpul keputusan.
+Keterangan: kolom Baris merujuk nomor baris pada Algoritme 12; (predikat) menandai simpul keputusan.
 
 **Gambar G.6 Graf alir `authorize`**
 
@@ -428,9 +428,9 @@ Keterangan: nomor jalur merujuk daftar jalur independen di atas; kasus uji jalur
 
 ## G.7 F9 `ambilKelompok`
 
-Fungsi `ambilKelompok` mengambil seluruh baris satu kelompok penghapusan dari tabel arsip. Kode fungsi ini ditunjukkan pada Algoritme 15.
+Fungsi `ambilKelompok` mengambil seluruh baris satu kelompok penghapusan dari tabel arsip. Kode fungsi ini ditunjukkan pada Algoritme 13.
 
-**Algoritme 15: Fungsi ambilKelompok**
+**Algoritme 13: Fungsi ambilKelompok**
 
 ```js {baris=241}
 export const ambilKelompok = async (id) => {
@@ -457,7 +457,7 @@ Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke si
 | 6 | 247 | Mengembalikan baris kelompok |
 | 7 | 248 | Akhir |
 
-Keterangan: kolom Baris merujuk nomor baris pada Algoritme 15; (predikat) menandai simpul keputusan.
+Keterangan: kolom Baris merujuk nomor baris pada Algoritme 13; (predikat) menandai simpul keputusan.
 
 **Gambar G.7 Graf alir `ambilKelompok`**
 
@@ -489,7 +489,7 @@ Keterangan: nomor jalur merujuk daftar jalur independen di atas; kasus uji jalur
 
 ## G.8 F10 `pulihkan`
 
-Fungsi `pulihkan` mengembalikan satu kelompok data terhapus ke tabel asalnya. Kode fungsi ini ditunjukkan pada Algoritme 10 di subbab 5.2.2.3. Fungsi pembanding di dalam `some`, `sort`, `filter`, dan `map` tidak dihitung sebagai simpul predikat karena merupakan fungsi tersendiri yang tidak mengubah alur `pulihkan`. Sebaliknya, pemasukan ulang baris pada simpul 6 dihitung sebagai simpul predikat karena memiliki dua keluaran, yaitu kembali ke perulangan bila berhasil atau berpindah ke penanganan galat bila basis data menolak baris tersebut.
+Fungsi `pulihkan` mengembalikan satu kelompok data terhapus ke tabel asalnya. Kode fungsi ini ditunjukkan pada Algoritme 8 di subbab 5.2.2.3. Fungsi pembanding di dalam `some`, `sort`, `filter`, dan `map` tidak dihitung sebagai simpul predikat karena merupakan fungsi tersendiri yang tidak mengubah alur `pulihkan`. Sebaliknya, pemasukan ulang baris pada simpul 6 dihitung sebagai simpul predikat karena memiliki dua keluaran, yaitu kembali ke perulangan bila berhasil atau berpindah ke penanganan galat bila basis data menolak baris tersebut.
 
 Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke simpul graf alir. Pemetaan tersebut ditunjukkan pada Tabel G.15, sedangkan graf alir yang terbentuk ditunjukkan pada Gambar G.8. Simpul predikat, yaitu simpul yang memuat keputusan, diarsir abu-abu pada graf alir.
 
@@ -514,7 +514,7 @@ Langkah pertama adalah memetakan setiap pernyataan dan keputusan pada kode ke si
 | 15 | 324–325 | Membersihkan *cache* dasbor; mengembalikan jumlah baris |
 | 16 | 326 | Akhir |
 
-Keterangan: kolom Baris merujuk nomor baris pada Algoritme 10; (predikat) menandai simpul keputusan.
+Keterangan: kolom Baris merujuk nomor baris pada Algoritme 8; (predikat) menandai simpul keputusan.
 
 **Gambar G.8 Graf alir `pulihkan`**
 
@@ -596,7 +596,7 @@ Jalur 1, 4, dan 5 merupakan cabang penolakan yang menjaga keutuhan data. Data ya
 | KNF-03 | KU-14 | Akun admin lama tetap memegang hak penuh selama masa peralihan | Lulus |
 | KNF-03 | KU-15 | Pembeli tetap melihat progres unitnya dan tidak dapat menghapusnya | Lulus |
 
-Keterangan: KF = kebutuhan fungsional pada Tabel 4.8 dan Tabel 4.12; KNF = kebutuhan nonfungsional pada Tabel 4.22; KU = kode kasus uji *black box*.
+Keterangan: KF = kebutuhan fungsional pada Tabel 4.8 dan Tabel 4.13; KNF = kebutuhan nonfungsional pada Tabel 4.23; KU = kode kasus uji *black box*.
 
 ## G.10 Rincian kasus uji fungsional inkremen 2
 
@@ -621,4 +621,52 @@ Keterangan: KF = kebutuhan fungsional pada Tabel 4.8 dan Tabel 4.12; KNF = kebut
 | KF-08 | KU-63 | Masa simpan 0, 1, 2, 364, 365, dan 366 hari, bukan angka, dan pecahan (8 kasus), serta penolakan perubahan masa simpan oleh CS | Lulus |
 | KNF-02 | KU-64 | Perubahan data dan catatan *log* aktivitas satu permintaan berada dalam satu transaksi dan batal bersama bila proses gagal (2 kasus) | Lulus |
 
-Keterangan: KF = kebutuhan fungsional pada Tabel 4.8 dan Tabel 4.12; KNF = kebutuhan nonfungsional pada Tabel 4.22; KU = kode kasus uji *black box*.
+Keterangan: KF = kebutuhan fungsional pada Tabel 4.8 dan Tabel 4.13; KNF = kebutuhan nonfungsional pada Tabel 4.23; KU = kode kasus uji *black box*.
+
+## G.11 Kode Pelengkap Implementasi
+
+Kode pembentukan tabel hak peran dan penguncian sakelar antarmuka dipindahkan dari Bab 5. Keduanya menjelaskan implementasi pendukung KF-03 tanpa mengulang rancangan skema dan perilaku utama pada Bab 5.
+
+**Algoritme 14: Tabel hak peran**
+
+```sql {baris=35}
+CREATE TABLE IF NOT EXISTS public.role_permissions (
+    role        varchar(50) NOT NULL,
+    fitur       varchar(50) NOT NULL,
+    lihat       boolean     NOT NULL DEFAULT false,
+    tambah      boolean     NOT NULL DEFAULT false,
+    ubah        boolean     NOT NULL DEFAULT false,
+    hapus       boolean     NOT NULL DEFAULT false,
+    updated_by  uuid REFERENCES public.users(id) ON DELETE SET NULL,
+    updated_at  timestamp   NOT NULL DEFAULT now(),
+    CONSTRAINT role_permissions_pkey PRIMARY KEY (role, fitur),
+    CONSTRAINT role_permissions_role_check
+        CHECK (role IN ('tim_teknis', 'cs')),
+    CONSTRAINT role_permissions_fitur_check
+        CHECK (fitur IN ('progres', 'foto_progres', 'jadwal', 'kepemilikan', 'pembayaran',
+                         'data_proyek', 'klaster', 'unit',
+                         'serah_terima', 'retensi', 'keluhan', 'foto_perbaikan',
+                         'akun_pembeli'))
+);
+```
+
+**Algoritme 15: Sakelar hak yang terkunci oleh fitur induk**
+
+```jsx {baris=133}
+    const induk = f.induk ? featureByKey[f.induk] : null;
+    const lockedByParent = induk && !draft[r.key][induk.key].lihat;
+    return (
+      <td key={key} className={cls}>
+        <input
+          type="checkbox"
+          aria-label={`${r.label} ${ACTION_LABELS[aksi]} ${f.label}`}
+          title={lockedByParent ? `Nyalakan Lihat ${induk.label} lebih dahulu` : undefined}
+          className="w-4 h-4 accent-indigo-600 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+          checked={value}
+          disabled={lockedByParent}
+          onChange={() => toggle(r.key, f.key, aksi)}
+        />
+      </td>
+    );
+```
+

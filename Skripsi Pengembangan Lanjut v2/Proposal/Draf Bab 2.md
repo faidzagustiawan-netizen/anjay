@@ -4,23 +4,23 @@
 Draf revisi mayor 21 Desember 2026: SDLC incremental, DSR dan FURPS dikeluarkan sesuai arahan terbaru; perincian perubahan pada cabang revisi.
 Draf 20 Desember 2026: telaah revisi batch 2 (Bimbingan/Telaah Revisi Batch 2.md); Tabel 2.2 baru, nomor tabel sesudahnya bergeser satu.
 Draf 6 Desember 2026: keadaan kasus 7 dan Tabel 2.2 baris incremental disesuaikan dengan analisis kebutuhan per inkremen.
-Draf 13, 9 November 2026: subbab baru 2.2.5 Design Science Research dan Strategi Evaluasi (dasar 3.1); subbab SDLC sampai UAT bergeser menjadi 2.2.6-2.2.14.
-Draf 12, 9 November 2026: 2.2.13 dipadatkan agar akhir bab tidak menyisakan halaman setengah kosong (R18).
+Draf 13, 9 November 2026: subbab baru 2.2.4 Design Science Research dan Strategi Evaluasi (dasar 3.1); subbab SDLC sampai UAT bergeser menjadi 2.2.5-2.2.13.
+Draf 12, 9 November 2026: 2.2.12 dipadatkan agar akhir bab tidak menyisakan halaman setengah kosong (R18).
 Draf 11, 8 November 2026: 2.1 diganti seluruhnya (disusun per keputusan rancangan, sumber internasional; lihat komentar 2.1).
 Mary, Asrofi, Wantah, Dewi dikeluarkan dari 2.1 dan Daftar Referensi.
-Draf 10, 8 November 2026: penugasan staf per proyek dikeluarkan (Tabel 2.1 baris Majid dan penelitian ini, 2.1, 2.2.3, 2.2.10).
-Draf 9, 8 November 2026: 2.2.7 ditambah analisis tematik (Braun dan Clarke, 2006, hlm. 79, 82, 83-84, 87)
+Draf 10, 8 November 2026: penugasan staf per proyek dikeluarkan (Tabel 2.1 baris Majid dan penelitian ini, 2.1, 2.2.2, 2.2.9).
+Draf 9, 8 November 2026: 2.2.6 ditambah analisis tematik (Braun dan Clarke, 2006, hlm. 79, 82, 83-84, 87)
 sebagai teknik analisis data wawancara untuk RM 1 (kondisi dan faktor penyebab).
 Draf 8, 8 November 2026: judul baru (modul pengelolaan aktivitas pengguna); penutup 2.1 dan pengantar 2.2 menyebut nama modul.
-Draf 7, 4 November 2026: alasan pendekatan berorientasi objek (2.2.10, Pressman 7.1); V(G) sebagai batas atas dan simpul predikat dua sisi keluar atau lebih (2.2.11).
-Draf 6, 4 November 2026: Kim, et al. (2020) dipindah dari pembuka Bab 1 ke 2.2.3; notasi yang tidak dipakai gambar mana pun dibuang
+Draf 7, 4 November 2026: alasan pendekatan berorientasi objek (2.2.9, Pressman 7.1); V(G) sebagai batas atas dan simpul predikat dua sisi keluar atau lebih (2.2.10).
+Draf 6, 4 November 2026: Kim, et al. (2020) dipindah dari pembuka Bab 1 ke 2.2.2; notasi yang tidak dipakai gambar mana pun dibuang
 (intermediate event, parallel gateway, data object, data store; include, extend, generalisasi use case); admin ditegaskan sebagai peran akun.
-Draf 4, 29 Oktober 2026. Struktur 2.1 Penelitian Terdahulu dan 2.2 Landasan Teori (2.2.1-2.2.12); judul subbab
-menyebut nama teori. Subbab Penilaian Kemampuan Pengendalian (NIST SP 800-53A) dilebur ke 2.2.3 dan 2.2.4.
-Kolom pemulihan pada Tabel 2.1 dihapus; penghapusan sementara dibahas di dalam 2.2.4. Tambah 2.2.1 profil objek
-(Panduan Tabel 3.1: Bab 2 memuat konteks masalah) dan 2.2.10.2 Use Case Scenario.
-30 Oktober 2026: tambah 2.2.9 Heuristic Process Redesign sebagai metode perumusan solusi (setara BPI pada proposal
-Nabil); UML dan pengujian bergeser ke 2.2.10-2.2.13; black box ditegaskan satu pengujian dengan dua teknik.
+Draf 4, 29 Oktober 2026. Struktur 2.1 Penelitian Terdahulu dan 2.2 Landasan Teori (2.2.1-2.2.11); judul subbab
+menyebut nama teori. Subbab Penilaian Kemampuan Pengendalian (NIST SP 800-53A) dilebur ke 2.2.2 dan 2.2.3.
+Kolom pemulihan pada Tabel 2.1 dihapus; penghapusan sementara dibahas di dalam 2.2.3. Tambah 2.2.1 profil objek
+(Panduan Tabel 3.1: Bab 2 memuat konteks masalah) dan 2.2.9.2 Use Case Scenario.
+30 Oktober 2026: tambah 2.2.8 Heuristic Process Redesign sebagai metode perumusan solusi (setara BPI pada proposal
+Nabil); UML dan pengujian bergeser ke 2.2.9-2.2.12; black box ditegaskan satu pengujian dengan dua teknik.
 Draf 3: revisi teori Bu Faiz no. 2-6, 10, 11; sitasi tanpa nomor halaman (revisi penulisan no. 10).
 Halaman sumber (untuk pengecekan, tidak ditulis di naskah): Pressman (2010) 39-45 model proses, 41-42 incremental,
 76 dan 83 XP dan Scrum, 450-451 V&V, 468 uji penerimaan, 498 EP dan BVA, 762-763 evolusi;
@@ -99,7 +99,7 @@ KUARTIL: cek manual di scimagojr.com sebelum menyebut "Q1" saat bimbingan. Heliy
 
 CELAH SUMBER YANG MASIH TERBUKA:
 - Nilai lama dan nilai baru pada catatan log belum didukung langsung. Dasar terdekat: Ullah hlm. 2 (perubahan
-  data harus dicatat) dan Ayala-Rivera hlm. 7 (mencatat semua perubahan pada data), ditambah NIST AU-3 di 2.2.4.
+  data harus dicatat) dan Ayala-Rivera hlm. 7 (mencatat semua perubahan pada data), ditambah NIST AU-3 di 2.2.3.
 -->
 
 Penelitian terdahulu ditelaah sebagai dasar setiap keputusan rancangan modul pengelolaan aktivitas pengguna, yaitu akun per staf, pembatasan fitur per peran, *log* aktivitas, pemulihan data terhapus, dan pengembangan pada sistem yang sudah berjalan. Setiap keputusan didukung penelitian yang menunjukkan bahwa masalah serupa terjadi di organisasi lain beserta pengendalian yang dipakai untuk mengatasinya. Ringkasan penelitian dan implikasinya ditunjukkan pada Tabel 2.1.
@@ -147,13 +147,9 @@ Tabel 2.2 menunjukkan bahwa keempat penelitian tersebut membangun sistem baru, s
 
 Landasan teori memuat konteks objek penelitian, konsep pengendalian yang menjadi dasar modul pengelolaan aktivitas pengguna, yaitu RBAC dan *log* aktivitas, metodologi penelitian dan model proses pengembangan, teknik pengumpulan dan analisis data, notasi pemodelan, atribut kualitas perangkat lunak, dan teknik pengujian.
 
-### 2.2.1 Profil PT PodoRukun
 
-PT PodoRukun adalah perusahaan induk dari tiga anak perusahaan yang bertindak langsung sebagai pengembang perumahan. Dalam naskah ini, ketiga anak perusahaan disamarkan menjadi Perusahaan A, B, dan C. Setiap anak perusahaan memiliki tim teknis yang mengawasi pembangunan di lapangan dan bagian layanan pelanggan (*customer service*, CS) yang melayani pembeli, sedangkan pengawas di perusahaan induk memantau ketiganya.
 
-PodoRukun Track adalah sistem informasi yang dipakai ketiga anak perusahaan untuk menyampaikan perkembangan pembangunan dan pembayaran unit kepada pembeli. Sistem terdiri atas tiga bagian, yaitu layanan *backend* yang dibangun dengan Fastify dan PostgreSQL, panel admin berbasis *website* yang dibangun dengan React untuk staf perusahaan, serta aplikasi bergerak bagi pembeli. Modul yang tersedia antara lain proyek dan klaster, unit, progres pembangunan, dokumentasi foto, pembayaran, serah terima, notifikasi, dan catatan *log* aktivitas. Kode sistem mendefinisikan peran *super admin*, *admin*, *direksi*, *owner*, dan *customer* (pembeli), tetapi seluruh staf operasional memakai peran *admin*. Pemetaan peran tersebut ke peran usulan ditunjukkan pada Tabel 4.6. Penelitian ini melakukan pengembangan lanjut pada layanan *backend* dan panel admin, sedangkan aplikasi pembeli berada di luar lingkup penelitian.
-
-### 2.2.2 Pengembangan Lanjut Sistem Informasi
+### 2.2.1 Pengembangan Lanjut Sistem Informasi
 
 Perangkat lunak yang dipakai dalam lingkungan nyata harus terus diadaptasi, dan fungsinya harus terus bertambah agar pengguna tetap puas (Lehman, 1997 disitasi dalam Pressman, 2010). Perubahan perangkat lunak dapat mencakup pemindahan ke platform baru, penyesuaian terhadap perubahan teknologi, dan peningkatan untuk memenuhi kebutuhan baru pengguna (Osborne dan Chikofsky, 1990 disitasi dalam Pressman, 2010). Dalam penelitian ini, peningkatan semacam ini disebut pengembangan lanjut.
 
@@ -161,7 +157,7 @@ Pressman (2010) menggambarkan bahwa setelah perangkat lunak diserahkan, pengemba
 
 Berbeda dengan membangun sistem baru, pengembangan lanjut harus menjaga fungsi yang sudah berjalan. Pengujian yang pernah dilakukan atas fungsi lama perlu dijalankan ulang untuk memastikan perubahan tidak menimbulkan efek samping (Pressman, 2010). Fitur baru juga perlu dirancang agar kompatibel dengan struktur yang sudah ada.
 
-### 2.2.3 *Role-Based Access Control* (RBAC)
+### 2.2.2 *Role-Based Access Control* (RBAC)
 
 National Institute of Standards and Technology (NIST) Special Publication (SP) 800-53 Rev. 5 memuat katalog kontrol keamanan dan privasi bagi sistem informasi (NIST, 2020). Setiap kontrol diberi kode berupa singkatan kelompok kontrol dan nomor urut, misalnya AC (*Access Control*), AU (*Audit and Accountability*), dan IA (*Identification and Authentication*). Tiga kontrol dari katalog tersebut, yaitu identitas unik, pemisahan tugas, dan hak minimum, menjadi dasar pengendalian akses pada penelitian ini. Identitas unik ditegakkan melalui akun perorangan, sedangkan pemisahan tugas dan hak minimum ditegakkan melalui kendali akses berbasis peran yang menjadi pokok subbab ini.
 
@@ -171,15 +167,15 @@ Kendali akses berbasis peran (*role-based access control*, RBAC) menempatkan per
 
 OWASP Foundation (2021) dalam *Application Security Verification Standard* (ASVS) versi 4.0.3 memuat persyaratan bahwa kendali akses ditegakkan di sisi peladen (*server*), mengikuti hak minimum, dan tetap aman ketika terjadi galat. Standar yang sama juga memuat persyaratan bahwa setiap operasi buat, baca, ubah, dan hapus terlindung dari akses ke data milik pihak lain (persyaratan 4.1.1, 4.1.3, 4.1.5, dan 4.2.1). Nomor persyaratan pada naskah ini mengikuti versi tersebut. Persyaratan ini menjadi sumber kasus uji matriks hak akses dan kasus uji pembatasan data per perusahaan yang sudah ada pada sistem lama.
 
-### 2.2.4 *Log* Aktivitas
+### 2.2.3 *Log* Aktivitas
 
 *Log* aktivitas adalah catatan kronologis mengenai pelaku, tindakan, waktu, dan hasil setiap kejadian. Kontrol isi catatan kejadian (AU-3) menetapkan bahwa setiap catatan memuat jenis kejadian, waktu, tempat, sumber, hasil, dan identitas pihak yang terlibat (NIST, 2020). Unsur yang dipakai dan tidak dipakai pada penelitian ini dijelaskan pada subbab 3.7. OWASP Foundation (2021) menambahkan bahwa kegagalan kendali akses juga harus dicatat, setiap catatan harus cukup untuk menelusuri urutan kejadian, dan catatan harus terlindung dari akses serta perubahan yang tidak sah (persyaratan 7.1.3, 7.1.4, dan 7.3.3). Catatan *log* aktivitas yang disimpan dengan cara biasa rentan dimanipulasi sehingga integritasnya hilang (Regueiro, et al., 2021). Karena itu, catatan *log* aktivitas perlu dilindungi agar tidak dapat diubah atau dihapus melalui aplikasi. Kontrol AU-3 tidak menyebut nilai lama dan nilai baru. Penelitian ini menambahkan keduanya sebagai keputusan rancangan karena data yang tertimpa pada sistem lama tidak dapat diketahui lagi (Lampiran A, butir A4.3). Dengan nilai lama dan nilai baru, data yang keliru dapat ditelusuri dan dikembalikan.
 
 Nilai lama pada *log* aktivitas dipakai untuk menelusuri dan mengisikan kembali data yang berubah, sedangkan data yang terhapus dipulihkan melalui penghapusan sementara. Penghapusan sementara (*soft delete*) membuat data tidak lagi tampil dan tidak dihitung, tetapi tetap menyimpannya di basis data, baik dengan penanda maupun dengan tabel arsip. Dengan cara ini, data yang terhapus karena kesalahan dapat dipulihkan selama masa simpan. Undang-Undang Nomor 27 Tahun 2022 mewajibkan pengendali data pribadi merekam seluruh kegiatan pemrosesan data pribadi (Pasal 31). Pasal 43 dan 44 mengatur penghapusan dan pemusnahan data pribadi dalam kondisi yang ditentukan, salah satunya adalah berakhirnya masa retensi disertai keterangan dimusnahkan berdasarkan jadwal retensi arsip (Pasal 44 ayat (1) huruf a). Karena itu, masa simpan data terhapus perlu ditetapkan dengan memperhatikan Pasal 43 dan 44 tersebut.
 
-Pemenuhan kontrol pada subbab 2.2.3 dan 2.2.4 dapat dinilai dengan prosedur pada NIST SP 800-53A Rev. 5 (NIST, 2022). Prosedur ini memakai tiga metode, yaitu penelaahan (*examine*), wawancara (*interview*), dan pengujian (*test*). Penelaahan memperoleh bukti dari spesifikasi, mekanisme, atau aktivitas, sedangkan pengujian menjalankan objek pada kondisi tertentu dan membandingkan keadaan aktual dengan perilaku yang diharapkan. Temuan penilaian dibedakan menjadi terpenuhi (*satisfied*) dan belum terpenuhi (*other than satisfied*), dan kategori kedua juga dipakai bila bukti belum cukup untuk mengambil keputusan.
+Pemenuhan kontrol pada subbab 2.2.2 dan 2.2.3 dapat dinilai dengan prosedur pada NIST SP 800-53A Rev. 5 (NIST, 2022). Prosedur ini memakai tiga metode, yaitu penelaahan (*examine*), wawancara (*interview*), dan pengujian (*test*). Penelaahan memperoleh bukti dari spesifikasi, mekanisme, atau aktivitas, sedangkan pengujian menjalankan objek pada kondisi tertentu dan membandingkan keadaan aktual dengan perilaku yang diharapkan. Temuan penilaian dibedakan menjadi terpenuhi (*satisfied*) dan belum terpenuhi (*other than satisfied*), dan kategori kedua juga dipakai bila bukti belum cukup untuk mengambil keputusan.
 
-### 2.2.5 *Software Development Life Cycle* (SDLC)
+### 2.2.4 *Software Development Life Cycle* (SDLC)
 
 Siklus hidup pengembangan sistem (*system development life cycle*, SDLC) adalah rangkaian fase yang umumnya mencakup inisiasi, pengembangan atau pengadaan, penerapan, operasi dan pemeliharaan, serta penghentian sistem (NIST, 2022). Untuk perangkat lunak, siklus tersebut dikenal sebagai *software development life cycle* dengan singkatan yang sama. Pressman (2010) menyusun kerangka proses umum perangkat lunak dari lima aktivitas, yaitu komunikasi, perencanaan, pemodelan, konstruksi, dan penyerahan (*deployment*). Setiap model proses mengatur urutan dan pengulangan kelima aktivitas tersebut secara berbeda. Model yang dipakai perlu dipilih sesuai keadaan proyek. Survei terhadap 69 praktisi di Eropa juga menemukan bahwa hampir semua perusahaan memakai perpaduan beberapa pendekatan pengembangan (Kuhrmann, et al., 2019).
 
@@ -208,7 +204,7 @@ Prasyarat keenam model yang dibandingkan beserta kesesuaiannya dengan keadaan ka
 
 Model *waterfall* merupakan pembanding terdekat karena kebutuhan awal relatif jelas. Namun, kebutuhan rinci inkremen kedua masih dapat berubah setelah inkremen pertama dievaluasi. Model *incremental* dipilih karena pengembangan dilakukan oleh satu pengembang dengan tenggat tetap dan terdapat ketergantungan fitur. Setiap inkremen dapat diselesaikan dan diuji secara utuh sebelum inkremen berikutnya. Model ini juga memberi kesempatan kepada pengawas untuk mengevaluasi akun per staf dan hak akses sebelum kebutuhan *log* aktivitas dan pemulihan data ditetapkan (Pressman, 2010).
 
-### 2.2.6 Model *Incremental*
+### 2.2.5 Model *Incremental*
 
 Model *incremental* dipakai ketika kebutuhan awal cukup jelas, tetapi lingkup pekerjaan tidak memungkinkan proses yang sepenuhnya linear. Model ini memadukan alur proses linear dan paralel, yaitu rangkaian linear dijalankan secara bertingkat seiring berjalannya waktu, dan setiap rangkaian menghasilkan inkremen perangkat lunak yang dapat diserahkan (Pressman, 2010). Susunan inkremen beserta aktivitasnya ditunjukkan pada Gambar 2.1.
 
@@ -224,23 +220,23 @@ Inkremen pertama biasanya berupa produk inti, yaitu inkremen yang memenuhi kebut
 
 Model *incremental* mengatur urutan antarinkremen, sedangkan aktivitas di dalam setiap inkremen tidak harus dijalankan satu kali secara berurutan. Pressman (2010) membedakan alur proses linear, yang menjalankan setiap aktivitas secara berurutan, dari alur proses iteratif, yang mengulang satu atau beberapa aktivitas sebelum beralih ke aktivitas berikutnya. Alur proses di dalam setiap inkremen juga dapat memakai paradigma *prototyping* (Pressman, 2010). Dengan demikian, hasil inkremen yang belum sesuai dapat diperbaiki dengan mengulang aktivitas yang terdampak di dalam inkremen yang sama sebelum inkremen berikutnya dimulai.
 
-### 2.2.7 *Interview-Based Discovery*
+### 2.2.6 *Interview-Based Discovery*
 
 Penemuan proses (*process discovery*) menghimpun keterangan tentang pelaksanaan proses bisnis untuk menyusun model proses. Penelitian ini memadukan wawancara dengan penelaahan dokumen dan catatan sistem agar keterangan narasumber dapat diperiksa terhadap bukti sistem (Dumas, et al., 2018).
 
-Wawancara penemuan proses berlangsung sebagai daur (Dumas, et al., 2018). Analis mewawancarai pakar domain, menyusun model proses dari hasil wawancara, lalu mengonfirmasi model tersebut kepada narasumber sampai model dinyatakan sesuai. Penelusuran dapat ditempuh dengan arah maju, yaitu dari pemicu proses sampai keluarannya, atau arah mundur, yaitu dari keluaran kembali ke pemicunya. Wawancara dianjurkan memadukan bagian terstruktur berupa daftar pertanyaan dan bagian bebas yang memberi narasumber kesempatan menyampaikan hal lain. Bagian bebas diperlukan karena narasumber cenderung menceritakan proses pada keadaan normal sehingga keadaan pengecualian perlu ditanyakan secara khusus.
+Wawancara penemuan proses berlangsung melalui penggalian informasi, pemodelan proses, dan konfirmasi model kepada narasumber (Dumas, et al., 2018). Penelusuran dapat dilakukan dari pemicu ke keluaran atau sebaliknya. Pertanyaan terstruktur dipadukan dengan keterangan bebas agar keadaan pengecualian yang tidak tercakup pada daftar pertanyaan dapat digali.
 
 Untuk menggali kebutuhan, Gause dan Weinberg menyusun pertanyaan bebas konteks (*context-free questions*) dalam tiga kelompok (Gause dan Weinberg, 1989 disitasi dalam Pressman, 2010). Kelompok pertama menanyakan pemangku kepentingan dan manfaat yang diharapkan. Kelompok kedua menanyakan pemahaman atas persoalan dan bentuk keluaran yang dianggap baik. Kelompok ketiga menanyakan efektivitas komunikasi itu sendiri, misalnya kesesuaian narasumber dan kelengkapan pertanyaan.
 
-### 2.2.8 Analisis Tematik
+### 2.2.7 Analisis Tematik
 
 Keterangan yang diperoleh dari wawancara berupa data kualitatif sehingga perlu dianalisis secara sistematis sebelum dijadikan temuan. Analisis tematik (*thematic analysis*) adalah metode untuk mengenali, menganalisis, dan melaporkan pola makna di dalam data yang disebut tema (Braun dan Clarke, 2006). Tema menangkap hal penting dari data yang berkaitan dengan pertanyaan penelitian. Pengodean dapat dilakukan secara induktif, yaitu kode muncul dari data itu sendiri, atau secara teoretis, yaitu kode diarahkan oleh pertanyaan penelitian dan konsep yang sudah ada. Penelitian ini memakai pengodean teoretis sehingga tema dapat dibedakan menjadi kondisi dan faktor penyebab. Faktor penyebab tersebut merupakan penjelasan menurut keterangan narasumber dan bukti sistem, bukan hubungan sebab akibat yang diuji secara statistik.
 
 Braun dan Clarke (2006) menguraikan enam fase analisis tematik. Peneliti terlebih dahulu mengenali data dengan membacanya berulang kali. Peneliti lalu menyusun kode awal pada potongan data yang relevan dan mengelompokkan kode yang serupa menjadi calon tema. Calon tema ditinjau kembali terhadap data untuk memastikan kecocokannya, kemudian setiap tema didefinisikan dan diberi nama. Fase terakhir adalah menyusun laporan yang disertai kutipan data sebagai bukti setiap tema.
 
-### 2.2.9 *Business Process Model and Notation* (BPMN)
+### 2.2.8 *Business Process Model and Notation* (BPMN)
 
-Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Penemuan proses menghasilkan model proses saat ini atau *as-is* (Dumas, et al., 2018). Masalah yang ditemukan pada model tersebut dicatat dalam *issue register*, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah. Rancangan ulang proses kemudian menghasilkan model proses usulan atau *to-be* secara sistematis (Dumas, et al., 2018) dengan metode pada subbab 2.2.11. Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model *as-is* dan *to-be* untuk menunjukkan perbaikan alur kerja.
+Pengembangan lanjut yang menyentuh proses bisnis dimulai dari pemahaman proses yang sedang berjalan. Penemuan proses menghasilkan model proses saat ini atau *as-is* (Dumas, et al., 2018). Masalah yang ditemukan pada model tersebut dicatat dalam *issue register*, yaitu tabel yang memuat nama, uraian, dan dampak setiap masalah. Rancangan ulang proses kemudian menghasilkan model proses usulan atau *to-be* secara sistematis (Dumas, et al., 2018) dengan notasi BPMN yang dijelaskan berikut ini. Sulaiman, et al. (2025) menerapkan pola ini dengan membandingkan model *as-is* dan *to-be* untuk menunjukkan perbaikan alur kerja.
 
 Model proses digambar dengan *Business Process Model and Notation* (BPMN). BPMN mengelompokkan unsur pemodelannya ke dalam lima kategori, yaitu objek alir, data, objek penghubung, *swimlane*, dan artefak (Object Management Group, 2013). Objek alir terdiri atas *event*, *activity*, dan *gateway* yang menyatakan perilaku proses. Objek penghubung menghubungkan objek alir satu sama lain atau dengan informasi, sedangkan *swimlane*, yang berupa *pool* dan *lane*, mengelompokkan aktivitas menurut pelakunya. Notasi dasar yang dipakai pada penelitian ini ditunjukkan pada Tabel 2.4.
 
@@ -262,13 +258,13 @@ Sumber: Object Management Group (2013)
 
 Tabel 2.4 menunjukkan bahwa setiap unsur BPMN memiliki bentuk yang berbeda sehingga peran unsur dapat dikenali dari simbolnya. Pada penelitian ini, pembagian *lane* per bidang memperlihatkan pembagian tugas setiap pelaku sehingga masalah pemisahan tugas, yaitu akun admin yang dipakai bersama oleh tim teknis dan CS, dapat ditunjukkan pada model *as-is*. *Exclusive gateway* dipakai untuk keputusan seperti diterima atau ditolaknya suatu aksi, sedangkan anotasi teks yang dihubungkan dengan *association* menandai letak kedua masalah pada subbab 1.1 di dalam model.
 
-### 2.2.10 *Unified Modeling Language* (UML)
+### 2.2.9 *Unified Modeling Language* (UML)
 
 *Unified Modeling Language* (UML) adalah bahasa pemodelan standar dari Object Management Group yang bertujuan menyediakan alat bagi arsitek sistem, perekayasa perangkat lunak, dan pengembang untuk analisis, perancangan, dan implementasi sistem berbasis perangkat lunak, serta untuk pemodelan proses bisnis (Object Management Group, 2017). Diagram UML dibedakan menjadi diagram struktur, yang menggambarkan bagian statis sistem, dan diagram perilaku, yang menggambarkan perilaku dinamis sistem.
 
 Panduan bidang Pengembangan Lanjut meminta pemilihan pendekatan berorientasi objek atau terstruktur. Pendekatan terstruktur memodelkan data dan proses yang mengubah data sebagai dua hal terpisah serta menitikberatkan aliran data antarproses, sedangkan pendekatan berorientasi objek memodelkan kelas beserta kerja sama antarkelas (Pressman, 2010). Penelitian ini memakai pendekatan berorientasi objek karena kedua fitur berpusat pada objek dan hubungannya, yaitu pengguna, peran, izin, dan catatan *log* aktivitas, yang harus dihubungkan dengan objek yang sudah ada, seperti progres dan pembayaran. Pertanyaan yang dijawab rancangan juga bukan cara data mengalir, melainkan siapa yang boleh menjalankan aksi atas suatu objek dan bagaimana aksi tersebut tercatat. Pendekatan ini dituangkan dengan UML melalui empat model berikut. *Use case diagram* dan *use case scenario* dipakai pada analisis kebutuhan, sedangkan *class diagram* dan *sequence diagram* dipakai pada perancangan.
 
-#### 2.2.10.1 *Use Case Diagram*
+#### 2.2.9.1 *Use Case Diagram*
 
 *Use case diagram* menyatakan perilaku sistem dari sudut pandang penggunanya. Setiap *use case* merupakan spesifikasi perilaku, yaitu satu unit fungsi bermanfaat yang disediakan subjek kepada penggunanya. Subjek adalah sistem yang sedang dibahas, sedangkan pengguna dan sistem lain yang berinteraksi dengan subjek digambarkan sebagai aktor. Aktor memodelkan peran yang dimainkan oleh suatu entitas, baik pengguna manusia, perangkat keras, maupun sistem lain (Object Management Group, 2017). Simbol pada *use case diagram* ditunjukkan pada Tabel 2.5.
 
@@ -285,7 +281,7 @@ Sumber: Object Management Group (2017)
 
 Dari Tabel 2.5 terlihat bahwa *use case diagram* hanya memakai sedikit simbol sehingga mudah dibaca oleh pengguna nonteknis. Pada penelitian ini, aktor adalah peran pada matriks hak akses, seperti tim teknis, CS, dan pengawas, sehingga *use case diagram* sekaligus memperlihatkan fungsi yang boleh dijalankan setiap peran.
 
-#### 2.2.10.2 *Use Case Scenario*
+#### 2.2.9.2 *Use Case Scenario*
 
 *Use case diagram* belum menjelaskan langkah interaksi di dalam setiap *use case*. Karena itu, setiap *use case* diuraikan dalam bentuk naratif berupa urutan langkah interaksi antara aktor dan sistem, yang disebut *use case scenario* (Pressman, 2010). Cockburn menyarankan templat uraian rinci yang memuat tujuan, aktor, prasyarat, pemicu, skenario, dan pengecualian (Cockburn, 2001 disitasi dalam Pressman, 2010). Unsur templat yang dipakai pada penelitian ini ditunjukkan pada Tabel 2.6.
 
@@ -305,7 +301,7 @@ Sumber: Pressman (2010)
 
 Tabel 2.6 menunjukkan bahwa pengecualian menjadi bagian tetap dari setiap *use case scenario*. Bagian tersebut penting bagi penelitian ini karena aksi yang harus ditolak sistem, seperti penghapusan pembayaran oleh tim teknis, dicatat sebagai pengecualian dan kemudian menjadi sumber kasus uji.
 
-#### 2.2.10.3 *Class Diagram*
+#### 2.2.9.3 *Class Diagram*
 
 *Class diagram* termasuk diagram struktur yang menggambarkan kelas beserta atribut, operasi, dan hubungan antarkelas (Pressman, 2010). Kelas digambarkan sebagai persegi panjang dengan bagian nama, atribut, dan operasi (Object Management Group, 2017). Hubungan antarkelas dapat berupa asosiasi yang dilengkapi multiplisitas, agregasi dan komposisi untuk hubungan keseluruhan dan bagian, generalisasi untuk pewarisan, serta dependensi. Simbol pada *class diagram* ditunjukkan pada Tabel 2.7.
 
@@ -324,7 +320,7 @@ Sumber: Object Management Group (2017)
 
 Perbedaan jenis hubungan antarkelas pada Tabel 2.7 dinyatakan melalui bentuk ujung garis. Pada penelitian ini, *class diagram* dipakai untuk menggambarkan kelas baru, seperti peran, izin, dan catatan *log* aktivitas, beserta hubungannya dengan kelas yang sudah ada, misalnya hubungan satu pengguna dengan banyak catatan *log* aktivitas.
 
-#### 2.2.10.4 *Sequence Diagram*
+#### 2.2.9.4 *Sequence Diagram*
 
 *Sequence diagram* termasuk diagram perilaku yang menggambarkan interaksi dengan menitikberatkan pada urutan pesan yang dipertukarkan antarpeserta (Object Management Group, 2017). Setiap peserta digambarkan sebagai *lifeline*, yaitu persegi panjang sebagai kepala yang diikuti garis vertikal putus-putus yang menyatakan masa hidup peserta. Pesan sinkron digambarkan dengan panah berkepala penuh, sedangkan pesan balasan digambarkan dengan garis putus-putus. Pilihan perilaku digambarkan dengan *combined fragment* bertanda alt, yang hanya menjalankan satu operan yang kondisinya bernilai benar (Object Management Group, 2017). Simbol pada *sequence diagram* ditunjukkan pada Tabel 2.8.
 
@@ -344,19 +340,19 @@ Sumber: Object Management Group (2017)
 
 Tabel 2.8 menunjukkan bahwa *sequence diagram* menggambarkan urutan pesan dari atas ke bawah sesuai waktu. Pada penelitian ini, diagram ini dipakai untuk menunjukkan titik pemeriksaan hak akses dan titik pembentukan catatan *log* aktivitas pada alur utama. *Combined fragment* alt dipakai untuk menggambarkan cabang aksi yang diizinkan dan aksi yang ditolak, sedangkan opt dipakai untuk langkah yang hanya dijalankan pada kondisi tertentu.
 
-### 2.2.11 Kebutuhan Nonfungsional
+### 2.2.10 Kebutuhan Nonfungsional
 
-Kebutuhan nonfungsional menyatakan sifat atau batasan yang harus dipenuhi oleh sistem, bukan hanya layanan yang disediakan. Pada pengembangan lanjut, kebutuhan tersebut ditetapkan berdasarkan risiko perubahan dan kondisi sistem yang harus dipertahankan. Penelitian ini menetapkan kebutuhan keamanan, keandalan, dan kompatibilitas sebagai berikut.
+Kebutuhan nonfungsional menyatakan sifat atau batasan kualitas yang harus dipenuhi perangkat lunak selain fungsi yang disediakan. Pada pengembangan lanjut, sifat yang diperlukan ditentukan oleh risiko perubahan dan kondisi sistem yang harus dipertahankan.
 
-1. Keamanan diperlukan agar perubahan dapat dikaitkan dengan akun perorangan dan catatan *log* aktivitas tidak memuat informasi sensitif yang tidak diperlukan. Dasarnya adalah kontrol identitas dan pencatatan kejadian pada subbab 2.2.3 dan 2.2.4. Pembuktiannya dilakukan melalui pemeriksaan isi catatan, ukuran keterlacakan tindakan, dan pengujian *black box* atas atribut yang tidak boleh dicatat.
-2. Keandalan diperlukan agar kegagalan pemeriksaan hak atau pencatatan tidak menghasilkan perubahan data tanpa catatan yang bersesuaian. Sistem menggunakan transaksi basis data agar perubahan data dan catatan *log* berhasil atau dibatalkan bersama. Pembuktiannya dilakukan dengan kasus uji yang menggagalkan proses pencatatan dan memeriksa bahwa perubahan data dibatalkan.
-3. Kompatibilitas diperlukan karena modul dikembangkan pada sistem yang sudah dipakai perusahaan. Data, fungsi lama, dan antarmuka pemrograman aplikasi pembeli harus tetap dapat digunakan, kecuali perubahan yang disepakati. Pressman (2010) menjelaskan perlunya pengujian regresi untuk menemukan dampak perubahan terhadap fungsi yang sudah ada. Pada penelitian ini, kompatibilitas dibuktikan melalui pengujian regresi, pengujian antarmuka pemrograman, serta pembandingan jumlah baris, relasi antartabel, dan total pembayaran sebelum serta sesudah migrasi.
+1. Keamanan berkaitan dengan perlindungan akses, identitas, dan informasi dari penggunaan atau perubahan yang tidak sah. NIST (2020) menetapkan kontrol identitas unik dan isi catatan kejadian, sedangkan OWASP Foundation (2021) memuat ketentuan perlindungan catatan aktivitas. Keamanan diperlukan agar tindakan dapat ditelusuri ke akun perorangan dan informasi sensitif tidak terpapar melalui catatan aktivitas. Pembuktiannya dilakukan melalui pemeriksaan isi catatan, pengujian pembatasan akses, dan pengujian atribut yang tidak boleh dicatat.
+2. Keandalan berkaitan dengan kemampuan perangkat lunak mempertahankan perilaku yang benar ketika terjadi kegagalan. OWASP Foundation (2021) mensyaratkan agar kendali akses tetap aman jika terjadi galat. Dalam konteks pencatatan aktivitas, kegagalan tidak boleh menghasilkan perubahan data tanpa catatan yang bersesuaian. Sifat ini diuji dengan mensimulasikan kegagalan dan memeriksa keadaan data sesudahnya.
+3. Kompatibilitas berkaitan dengan kemampuan perangkat lunak yang diubah untuk tetap bekerja dengan data, antarmuka, dan fungsi yang sudah ada. Pressman (2010) menjelaskan pengujian regresi untuk menemukan dampak perubahan terhadap fungsi sebelumnya. Kompatibilitas diperlukan agar penambahan modul tidak mengganggu layanan yang sedang digunakan. Pembuktiannya dilakukan melalui pengujian regresi, pengujian antarmuka pemrograman, dan pembandingan data sebelum serta sesudah migrasi.
 
-Kriteria dan cara pembuktian setiap kebutuhan dijabarkan pada Bab 4, sedangkan hasil pembuktiannya dilaporkan pada Bab 5 dan Bab 6.
+Kriteria terukur masing-masing kebutuhan ditetapkan pada Bab 4 dan pembuktiannya dilaporkan pada Bab 5 dan Bab 6.
 
-### 2.2.12 *White Box Testing*
+### 2.2.11 *White Box Testing*
 
-Pressman (2010) membagi kegiatan pengujian menjadi verifikasi dan validasi. Verifikasi memastikan perangkat lunak menjalankan fungsinya dengan benar, sedangkan validasi memastikan perangkat lunak dapat ditelusuri ke kebutuhan pelanggan. Penelitian ini memakai pengujian *white box* dan pengujian *black box* untuk verifikasi, serta uji penerimaan untuk validasi. Ketiganya diuraikan pada subbab ini sampai subbab 2.2.14.
+Pressman (2010) membagi kegiatan pengujian menjadi verifikasi dan validasi. Verifikasi memastikan perangkat lunak menjalankan fungsinya dengan benar, sedangkan validasi memastikan perangkat lunak dapat ditelusuri ke kebutuhan pelanggan. Penelitian ini memakai pengujian *white box* dan pengujian *black box* untuk verifikasi, serta uji penerimaan untuk validasi. Ketiganya diuraikan pada subbab ini sampai subbab 2.2.13.
 
 Pengujian *white box* menurunkan kasus uji dari struktur kendali kode program (Pressman, 2010). Kasus uji disusun agar setiap jalur independen dalam suatu modul dijalankan sedikitnya satu kali, setiap keputusan logis diuji pada sisi benar dan salah, dan setiap perulangan diuji pada batasnya. Teknik yang umum dipakai adalah pengujian jalur dasar (*basis path testing*). Pada teknik ini, kode digambarkan sebagai graf alir yang terdiri atas simpul dan sisi, lalu kompleksitas siklomatisnya dihitung dengan Persamaan 2.1 atau Persamaan 2.2 (Pressman, 2010). Fedianto, Aditiawan dan Al Haromainy (2024) memakai pengujian *white box* bersama pengujian *black box* untuk menguji sistem jaringan dokumentasi dan informasi.
 
@@ -376,7 +372,7 @@ $P$ = jumlah simpul predikat, yaitu simpul yang memuat kondisi dan memiliki dua 
 
 Menurut Pressman (2010), nilai $V(G)$ menunjukkan batas atas jumlah jalur independen pada himpunan jalur dasar. Jalur independen adalah jalur yang melewati sedikitnya satu sisi yang belum dilewati jalur lain. Setiap jalur independen membutuhkan satu kasus uji, dan kedua persamaan menghasilkan nilai yang sama sehingga salah satunya dapat dipakai untuk memeriksa hasil yang lain.
 
-### 2.2.13 *Black Box Testing*
+### 2.2.12 *Black Box Testing*
 
 Pengujian *black box* menurunkan kasus uji dari kebutuhan fungsional tanpa melihat struktur kode program (Pressman, 2010). Pada penelitian ini, kasus uji *black box* atas seluruh kebutuhan fungsional disusun dengan dua teknik yang saling melengkapi berikut.
 
@@ -387,7 +383,7 @@ Penambahan modul atau perbaikan kesalahan dapat mengganggu fungsi yang sebelumny
 
 Kasus uji *black box* dapat dijalankan secara otomatis sehingga status lulus atau gagal tidak bergantung pada penilaian penguji, seperti pada Ayu, et al. (2024). Penelitian ini menjalankan seluruh kasus uji melalui penjalan uji (*test runner*) yang dijelaskan pada subbab 3.5.4.
 
-### 2.2.14 *User Acceptance Testing* (UAT)
+### 2.2.13 *User Acceptance Testing* (UAT)
 
 Uji penerimaan pengguna (*user acceptance testing*, UAT) dilakukan oleh pengguna akhir, bukan oleh pengembang, untuk memvalidasi seluruh kebutuhan (Pressman, 2010). Uji penerimaan dapat memakai kuesioner penilaian pengguna, seperti pada Putri, Afriansyah dan Prayesy (2026), atau skenario yang dinilai lulus atau gagal terhadap hasil yang diharapkan. Penelitian ini memakai skenario per peran karena penolakan aksi di luar hak tidak terbukti dari tingkat persetujuan pengguna, tetapi langsung terlihat pada skenario.
 
