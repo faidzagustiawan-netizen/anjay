@@ -1,0 +1,796 @@
+{
+ "kombinasi": [
+  {
+   "peran": "tim_teknis",
+   "fitur": "progres",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "progres",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "progres",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "progres",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "foto_progres",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "foto_progres",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 406,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "foto_progres",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "foto_progres",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "jadwal",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "jadwal",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "jadwal",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "jadwal",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "kepemilikan",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "kepemilikan",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "kepemilikan",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "kepemilikan",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "pembayaran",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "pembayaran",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "pembayaran",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "pembayaran",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "data_proyek",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "klaster",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "klaster",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "klaster",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "unit",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "unit",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "unit",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "serah_terima",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "serah_terima",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "serah_terima",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "serah_terima",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "retensi",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "retensi",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "retensi",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "retensi",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "keluhan",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "keluhan",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "keluhan",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "keluhan",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "foto_perbaikan",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "foto_perbaikan",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "akun_pembeli",
+   "aksi": "lihat",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "akun_pembeli",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "akun_pembeli",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "akun_pembeli",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "proyek_baru",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "proyek_baru",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "log_aktivitas",
+   "aksi": "lihat",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "tim_teknis",
+   "fitur": "akun_staf",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "progres",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "progres",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "progres",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "progres",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "foto_progres",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "foto_progres",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "foto_progres",
+   "aksi": "ubah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "foto_progres",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "jadwal",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "jadwal",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 400,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "jadwal",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 400,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "jadwal",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 400,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "kepemilikan",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "kepemilikan",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "kepemilikan",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "kepemilikan",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "pembayaran",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "pembayaran",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 400,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "pembayaran",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "pembayaran",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "data_proyek",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "klaster",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "klaster",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "klaster",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "unit",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 400,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "unit",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "unit",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "serah_terima",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "serah_terima",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 400,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "serah_terima",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 400,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "serah_terima",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "retensi",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "retensi",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "retensi",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "retensi",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "keluhan",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "keluhan",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "keluhan",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "keluhan",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "foto_perbaikan",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "foto_perbaikan",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "akun_pembeli",
+   "aksi": "lihat",
+   "boleh": true,
+   "kode": 200,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "akun_pembeli",
+   "aksi": "tambah",
+   "boleh": true,
+   "kode": 201,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "akun_pembeli",
+   "aksi": "ubah",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "akun_pembeli",
+   "aksi": "hapus",
+   "boleh": true,
+   "kode": 404,
+   "ditolak": false
+  },
+  {
+   "peran": "cs",
+   "fitur": "proyek_baru",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "proyek_baru",
+   "aksi": "hapus",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "log_aktivitas",
+   "aksi": "lihat",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  },
+  {
+   "peran": "cs",
+   "fitur": "akun_staf",
+   "aksi": "tambah",
+   "boleh": false,
+   "kode": 403,
+   "ditolak": true
+  }
+ ],
+ "versi": "baru",
+ "bagian": "PA",
+ "aksi": [],
+ "hapusan": [],
+ "catatan": [
+  "Aksi terlarang: 43; ditolak 43; diterima 0",
+  "Aksi yang diizinkan: 55; ditolak 0; diterima 55"
+ ]
+}

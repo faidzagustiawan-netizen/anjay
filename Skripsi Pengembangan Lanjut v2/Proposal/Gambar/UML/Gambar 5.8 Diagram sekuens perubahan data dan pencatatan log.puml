@@ -25,7 +25,7 @@ K -> DB : set_config(pr.actor_id, pr.actor_role)
 K -> R : menjalankan pengendali rute lama
 R -> DB : UPDATE atau DELETE baris data
 DB -> TR : memicu trigger
-alt operasi hapus pada data yang dapat dipulihkan
+opt operasi hapus pada data yang dapat dipulihkan
   TR -> DB : INSERT deleted_records (baris utuh)
 end
 TR -> DB : INSERT activity_logs (pelaku, nilai lama, nilai baru)

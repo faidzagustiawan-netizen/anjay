@@ -28,6 +28,10 @@ edit berkas mentah, ekspor PNG dengan nama yang sama di folder yang sama, lalu r
 - **draw.io Desktop**: File > Export as > PNG. Zoom 300%, Border width 10, Transparent background tidak dicentang. Simpan menimpa PNG di atas.
 - **Camunda Modeler**: buka berkas `.bpmn`, edit, simpan (Ctrl+S), lalu File > Export as image > PNG. Simpan menimpa PNG di atas.
 
+## Catatan 20 Desember 2026
+
+PNG Gambar 3.1, 4.2, 4.6, dan 4.7 diperbarui lewat skrip, bukan diekspor dari aplikasinya. Berkas mentahnya sudah disamakan sehingga dapat diekspor ulang kapan saja.
+
 ## Peringatan
 
 - **Jangan jalankan** `Alat/Lama/buat_bpmn.py` atau `Alat/Lama/buat_bpmn_tobe.py`: keduanya menulis ulang keenam berkas `.bpmn` dan menghapus hasil suntingan di Camunda Modeler.

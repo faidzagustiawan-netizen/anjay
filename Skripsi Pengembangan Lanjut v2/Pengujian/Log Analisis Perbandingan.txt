@@ -1,0 +1,121 @@
+##### VERSI lama BAGIAN S1 (19-12-2026 21.32)
+[lama S1] Tim teknis mengubah persentase 100% menjadi 95% (keliru): berhasil (kode 200); catatan log TIDAK ADA
+[lama S1] Tim teknis mengunggah foto keliru: berhasil (kode 201); catatan log TIDAK ADA
+[lama S1] Pembeli melihat persentase keliru
+[lama S1] Penelusuran: tidak ada catatan log perubahan progres; nilai sebelumnya tidak diketahui dari sistem
+[lama S1] Tim teknis menghapus foto keliru: berhasil (kode 200); catatan log TIDAK ADA
+[lama S1] Pemeriksaan pemulihan foto: sistem lama tidak menyediakan pemulihan; data hilang permanen
+[lama S1] Progres tetap 95%
+      Tests  1 passed (1)
+##### VERSI lama BAGIAN S2 (19-12-2026 21.33)
+[lama S2] Tim teknis mengubah nominal pembayaran: berhasil (kode 200); catatan log ada, pelaku Admin 01 (akun bersama)
+[lama S2] Tim teknis menghapus pembayaran: berhasil (kode 200); catatan log ada, pelaku Admin 01 (akun bersama)
+[lama S2] CS mengubah persentase progres: berhasil (kode 200); catatan log TIDAK ADA
+[lama S2] CS menghapus progres: berhasil (kode 200); catatan log TIDAK ADA
+[lama S2] Ditolak 0 dari 4; data berubah atau hilang; pembeli melihat akibatnya
+[lama S2] Total dibayar 651400000 menjadi 256400000; foto pada progres 3 menjadi 0; foto yang masih tersimpan 3
+[lama S2] Pemulihan pembayaran: sistem lama tidak menyediakan pemulihan; data hilang permanen
+[lama S2] Pemulihan progres: sistem lama tidak menyediakan pemulihan; data hilang permanen
+      Tests  1 passed (1)
+##### VERSI lama BAGIAN S3 (19-12-2026 21.33)
+[lama S3] CS mengubah nominal 395000000 menjadi 39500000 (keliru): berhasil (kode 200); catatan log ada, pelaku Admin 01 (akun bersama)
+[lama S3] Pembeli melihat nominal keliru; total dibayar 651400000 menjadi 295900000
+[lama S3] Penelusuran: nilai lama TIDAK ADA, nilai baru 39500000.00
+[lama S3] Nominal dan total dibayar tidak kembali
+      Tests  1 passed (1)
+##### VERSI lama BAGIAN S4 (19-12-2026 21.33)
+[lama S4] CS menghapus pembayaran 395000000 (keliru): berhasil (kode 200); catatan log ada, pelaku Admin 01 (akun bersama)
+[lama S4] Pembayaran hilang dari tampilan pembeli; total dibayar 651400000 menjadi 256400000
+[lama S4] Penelusuran: nominal yang dihapus TIDAK ADA pada catatan log
+[lama S4] Pemulihan pembayaran: sistem lama tidak menyediakan pemulihan; data hilang permanen
+[lama S4] Pembayaran dan total dibayar tidak kembali
+      Tests  1 passed (1)
+##### VERSI lama BAGIAN PA (19-12-2026 21.33)
+[lama PA] Aksi terlarang: 43; ditolak 2; diterima 41
+[lama PA] Ditolak sistem lama: tim_teknis akun_staf tambah
+[lama PA] Ditolak sistem lama: cs akun_staf tambah
+[lama PA] Aksi yang diizinkan: 55; ditolak 0; diterima 55
+      Tests  1 passed (1)
+##### VERSI lama BAGIAN CA (19-12-2026 21.33)
+[lama CA] Proyek buat: tidak lengkap (tidak tercatat)
+[lama CA] Klaster buat: tidak lengkap (tidak tercatat)
+[lama CA] Unit buat: tidak lengkap (tidak tercatat)
+[lama CA] Kepemilikan unit buat: LENGKAP (assignment.created, metadata: unit/pembeli/harga_total/tipe_pembayaran)
+[lama CA] Pembayaran buat: LENGKAP (payment.created, metadata: catatan/jumlah_bayar/assignment_id)
+[lama CA] Jadwal pembangunan buat: tidak lengkap (tidak tercatat)
+[lama CA] Progres buat: tidak lengkap (tidak tercatat)
+[lama CA] Foto dokumentasi buat: tidak lengkap (tidak tercatat)
+[lama CA] Serah terima dan retensi buat: tidak lengkap (tidak tercatat; tidak tercatat)
+[lama CA] Akun staf buat: LENGKAP (user.created, metadata: role/email/company_id)
+[lama CA] Proyek ubah: tidak lengkap (tidak tercatat)
+[lama CA] Klaster ubah: tidak lengkap (tidak tercatat)
+[lama CA] Unit ubah: tidak lengkap (tidak tercatat)
+[lama CA] Kepemilikan unit ubah: tidak lengkap (assignment.updated, metadata: kolom)
+[lama CA] Pembayaran ubah: tidak lengkap (payment.updated, metadata: assignment_id/jumlah_bayar_baru)
+[lama CA] Jadwal pembangunan ubah: tidak lengkap (tidak tercatat)
+[lama CA] Progres ubah: tidak lengkap (tidak tercatat)
+[lama CA] Serah terima dan retensi ubah: tidak lengkap (tidak tercatat; tidak tercatat)
+[lama CA] Akun staf ubah: tidak lengkap (user.updated, metadata: kolom)
+[lama CA] Foto dokumentasi hapus: tidak lengkap (tidak tercatat)
+[lama CA] Serah terima dan retensi hapus: tidak lengkap (tidak tercatat; tidak tercatat)
+[lama CA] Progres hapus: tidak lengkap (tidak tercatat)
+[lama CA] Pembayaran hapus: tidak lengkap (payment.deleted, metadata: assignment_id)
+[lama CA] Jadwal pembangunan hapus: tidak lengkap (tidak tercatat)
+[lama CA] Kepemilikan unit hapus: tidak lengkap (assignment.deleted, metadata: kosong)
+[lama CA] Unit hapus: tidak lengkap (tidak tercatat)
+[lama CA] Klaster hapus: tidak lengkap (tidak tercatat)
+[lama CA] Proyek hapus: tidak lengkap (tidak tercatat)
+[lama CA] Akun staf hapus (nonaktif): LENGKAP (user.status_changed, metadata: dari/email/menjadi)
+[lama CA] Proyek pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Klaster pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Unit pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Kepemilikan unit pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Pembayaran pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Jadwal pembangunan pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Progres pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Foto dokumentasi pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Serah terima dan retensi pulihkan: tidak lengkap (operasi tidak tersedia)
+[lama CA] Hak peran atas fitur ubah: tidak lengkap (operasi tidak tersedia)
+[lama CA] Lengkap 4 dari 39; tercatat 9
+      Tests  1 passed (1)
+##### VERSI baru BAGIAN S1 (19-12-2026 21.34)
+[baru S1] Tim teknis mengubah persentase 100% menjadi 95% (keliru): berhasil (kode 200); catatan log ada, pelaku Tim teknis
+[baru S1] Tim teknis mengunggah foto keliru: berhasil (kode 201); catatan log ada, pelaku Tim teknis
+[baru S1] Pembeli melihat persentase keliru
+[baru S1] Penelusuran: log memuat nilai lama 100% dan nilai baru 95%
+[baru S1] Tim teknis mengembalikan persentase menjadi 100%: berhasil (kode 200); catatan log ada, pelaku Tim teknis
+[baru S1] Tim teknis menghapus foto keliru: berhasil (kode 200); catatan log ada, pelaku Tim teknis
+[baru S1] Pemeriksaan pemulihan foto: berhasil (kode 200); catatan log ada, pelaku Pengawas
+[baru S1] Pemeriksaan pemulihan foto: isi dan relasi sama dengan data semula
+[baru S1] Progres kembali ke isi semula
+      Tests  1 passed (1)
+##### VERSI baru BAGIAN S2 (19-12-2026 21.34)
+[baru S2] Tim teknis mengubah nominal pembayaran: DITOLAK (kode 403)
+[baru S2] Tim teknis menghapus pembayaran: DITOLAK (kode 403)
+[baru S2] CS mengubah persentase progres: DITOLAK (kode 403)
+[baru S2] CS menghapus progres: DITOLAK (kode 403)
+[baru S2] Ditolak 4 dari 4; data tidak berubah; pembeli tidak melihat akibatnya
+[baru S2] Total dibayar 651400000 menjadi 651400000; foto pada progres 3 menjadi 3; foto yang masih tersimpan 3
+      Tests  1 passed (1)
+##### VERSI baru BAGIAN S3 (19-12-2026 21.34)
+[baru S3] CS mengubah nominal 395000000 menjadi 39500000 (keliru): berhasil (kode 200); catatan log ada, pelaku CS
+[baru S3] Pembeli melihat nominal keliru; total dibayar 651400000 menjadi 295900000
+[baru S3] Penelusuran: nilai lama 395000000, nilai baru 39500000
+[baru S3] CS mengembalikan nominal menjadi 395000000: berhasil (kode 200); catatan log ada, pelaku CS
+[baru S3] Nominal dan total dibayar kembali ke nilai semula
+      Tests  1 passed (1)
+##### VERSI baru BAGIAN S4 (19-12-2026 21.34)
+[baru S4] CS menghapus pembayaran 395000000 (keliru): berhasil (kode 200); catatan log ada, pelaku CS
+[baru S4] Pembayaran hilang dari tampilan pembeli; total dibayar 651400000 menjadi 256400000
+[baru S4] Penelusuran: nominal yang dihapus 395000000
+[baru S4] Pemulihan pembayaran: berhasil (kode 200); catatan log ada, pelaku Pengawas
+[baru S4] Pemulihan pembayaran: isi dan relasi sama dengan data semula
+[baru S4] Pembayaran dan total dibayar kembali ke nilai semula
+      Tests  1 passed (1)
+##### VERSI baru BAGIAN PA (19-12-2026 21.34)
+[baru PA] Aksi terlarang: 43; ditolak 43; diterima 0
+[baru PA] Aksi yang diizinkan: 55; ditolak 0; diterima 55
+      Tests  1 passed (1)
+##### VERSI baru BAGIAN CA (19-12-2026 21.34)
+[Cakupan log aktivitas] 39 pasangan data dan operasi tercatat lengkap.
+      Tests  41 passed (41)

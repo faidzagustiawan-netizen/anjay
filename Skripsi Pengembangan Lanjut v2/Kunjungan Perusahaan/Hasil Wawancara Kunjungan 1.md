@@ -4,7 +4,7 @@
 yang dirapikan hanya tanda kutip pengganti tanda hubung ("masing”" menjadi "masing-masing") dan isian A1.2 serta A4.1 yang menempel.
 Nama narasumber, jabatan, tanggal, dan kewenangan mewakili masih kosong di lembar asli. -->
 
-**Narasumber / jabatan:** ........................ **Tanggal:** ........................
+**Narasumber / jabatan:** Pengawas **Tanggal:** 21 Oktober 2026
 
 ## A.1 Pembagian tugas dan pemakaian akun
 

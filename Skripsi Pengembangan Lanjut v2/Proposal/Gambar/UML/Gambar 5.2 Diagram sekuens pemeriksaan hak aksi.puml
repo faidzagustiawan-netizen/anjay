@@ -21,7 +21,7 @@ UI -> R : permintaan HTTP + token
 R -> R : authenticate (token sah)
 R -> P : authorizeFeature(fitur, aksi)
 P -> P : hasPermission(peran, fitur, aksi)
-alt cache kosong atau kedaluwarsa
+opt cache kosong atau kedaluwarsa
   P -> DB : SELECT role_permissions
   DB --> P : baris hak peran
   P -> P : normalizeRolePermissions

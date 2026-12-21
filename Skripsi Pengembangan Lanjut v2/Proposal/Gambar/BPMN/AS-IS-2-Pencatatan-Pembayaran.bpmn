@@ -68,7 +68,7 @@
       <bpmn:incoming>Fl_4</bpmn:incoming>
       <bpmn:outgoing>Fl_5</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="T6" name="Mencatat log aktivitas payment.created">
+    <bpmn:task id="T6" name="Mencatat pembayaran pada log aktivitas">
       <bpmn:incoming>Fl_6</bpmn:incoming>
       <bpmn:outgoing>Fl_7</bpmn:outgoing>
     </bpmn:task>

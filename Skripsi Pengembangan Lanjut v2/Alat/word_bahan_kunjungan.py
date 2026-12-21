@@ -34,6 +34,8 @@ LEBAR = {
     ("Sesudah inkremen 1", 2): [40, 60],
     ("Dikembalikan", 5): [32, 17, 17, 17, 17],
     ("Centang", 2): [80, 20],
+    ("Catatan", 7): [8, 14, 23, 22, 13, 7, 13],
+    ("Alasan diuji ulang", 3): [10, 25, 65],
 }
 TINGGI_ISIAN = {"Catatan": 14, "Jawaban": 22}  # mm, tinggi minimum baris yang diisi tangan
 
@@ -128,6 +130,8 @@ def tabel(doc, baris_md):
             c.width = lebar[j]
             p = c.paragraphs[0]
             format_par(p, 1, 1)
+            # Kepala tabel tidak terpisah dari isinya; tabel pendek tidak terbelah halaman.
+            p.paragraph_format.keep_with_next = not ttd and (i == 0 or (len(sel) <= 5 and i < len(sel) - 1))
             teks = r[j] if j < len(r) else ""
             if ttd:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER

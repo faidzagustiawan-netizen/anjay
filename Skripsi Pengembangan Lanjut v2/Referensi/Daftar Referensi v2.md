@@ -1,5 +1,7 @@
 # Daftar Referensi Skripsi v2
 
+> Catatan 20 Desember 2026: dokumen ini daftar lama. Folder `PDF/` sudah dipecah; daftar yang berlaku ada di `Laporan Cek Referensi.md`.
+
 Hasil Tahap 2, 7 Oktober 2026. Metadata setiap entri diperiksa ke halaman penerbit atau ke PDF-nya. **Belum ada satu pun yang boleh disitasi sebelum dibaca sendiri** (pelajaran v1). Kolom "Dibaca" diisi setelah dibaca.
 
 Pasangan file BibTeX: `referensi-v2.bib` (kunci sama dengan kolom Kunci).

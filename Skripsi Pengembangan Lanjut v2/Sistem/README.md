@@ -73,7 +73,7 @@ Basis data lokal sudah dianonimkan, tetapi konfigurasi lokal tetap mematikan sem
 - **WhatsApp**: `OPENWA_API_KEY` kosong, pengiriman gagal sebelum ada koneksi keluar; tercatat `failed` di `whatsapp_logs` lokal (termasuk dari cron pengingat KPR dan serah terima).
 - **Push (FCM)**: tidak ada `service-account.json`, notifikasi hanya dicetak ke log (`[MOCK NOTIFICATION]`).
 - **Email (SMTP)**: kredensial kosong, pengiriman di-mock.
-- **Unggah berkas (R2)**: kredensial kosong, unggah foto/dokumen akan gagal. Foto lama tetap tampil karena URL-nya publik.
+- **Unggah berkas**: pada lingkungan pengembangan, `LOCAL_UPLOADS=true` menyimpan berkas di `backend/.local-uploads/` dan menyajikannya melalui API lokal. Tanpa opsi ini, unggahan menggunakan R2. Foto lama tetap menggunakan URL yang tersimpan.
 
 Jangan menyalin `.env` produksi, `service-account.json`, atau kredensial R2 ke folder ini. Untuk lampiran naskah pakai penyamaran Perusahaan A, B, C yang sama dengan basis data.
 

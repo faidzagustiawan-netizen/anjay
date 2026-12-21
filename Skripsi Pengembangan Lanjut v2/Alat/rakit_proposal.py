@@ -211,8 +211,9 @@ def caption(doc, jenis, judul, posisi_atas=True):
     field_runs(p, f' SEQ {jenis} \\* ARABIC \\s 1 ', '1')
     p.add_run(' ')
     add_inline(p, judul)
-    if posisi_atas:
-        p.paragraph_format.keep_with_next = True
+    # Keterangan gambar tidak dikunci ke paragraf sesudahnya (gaya Caption menguncinya) agar gambar
+    # yang masih muat tidak terdorong ke halaman berikutnya.
+    p.paragraph_format.keep_with_next = bool(posisi_atas)
     return p
 
 
@@ -266,6 +267,8 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
     tblPr.append(borders)
     trPr = t.rows[0]._tr.get_or_add_trPr()
     trPr.append(OxmlElement('w:tblHeader'))
+    # Tabel lima kolom berisi uraian panjang diperlakukan seperti tabel lebar agar barisnya tidak setinggi halaman.
+    padat = len(header) == 5 and any(sum(len(c) for c in r) > 550 for r in rows)
     for ri, data in enumerate([header] + rows):
         row = t.rows[ri]
         if ri:
@@ -286,11 +289,11 @@ def tabel(doc, header, rows, lebar_teks=TEXT_WIDTH):
             else:
                 add_inline(p, (data[ci] if ci < len(data) else '').replace('<br>', '\n'))
             # Judul kolom tidak boleh tertinggal sendirian di dasar halaman; tabel pendek dijaga utuh satu halaman.
-            pendek = len(rows) <= 10 and sum(len(c) for r in rows for c in r) < 1300 and not any(
+            pendek = len(rows) <= 5 and sum(len(c) for r in rows for c in r) < 450 and not any(
                 GAMBAR_SEL.match(c) for r in asli for c in r)
             if ri == 0 or (pendek and ri < len(rows)):
                 p.paragraph_format.keep_with_next = True
-            if len(header) >= 6:  # tabel lebar tetap tegak (Panduan 3.6.3.2): huruf diperkecil agar muat
+            if len(header) >= 6 or padat:  # tabel lebar tetap tegak (Panduan 3.6.3.2): huruf diperkecil agar muat
                 for r in p.runs:
                     r.font.size = Pt(9)
     for ri, data in enumerate(rows, 1):  # baris kelompok (hanya sel pertama terisi) dibentangkan selebar tabel
@@ -333,7 +336,7 @@ def tabel_kode(doc, judul, baris_kode, awal=1):
         f.space_before = f.space_after = Pt(0)
         f.line_spacing = 1.0
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT  # rata kanan-kiri meregangkan spasi kode
-        f.keep_with_next = len(baris_kode) <= 40  # kode pendek dijaga utuh satu halaman
+        f.keep_with_next = len(baris_kode) <= 12  # kode pendek dijaga utuh satu halaman
         r = p.add_run(teks)
         r.font.name = 'Courier New'
         r.font.size = Pt(9)
@@ -341,7 +344,7 @@ def tabel_kode(doc, judul, baris_kode, awal=1):
         return p
 
     kepala = t.rows[0].cells[0].merge(t.rows[0].cells[1])
-    isi(kepala, judul, TEXT_WIDTH)
+    isi(kepala, judul.replace('*', ''), TEXT_WIDTH).paragraph_format.keep_with_next = True
     tcPr = kepala._tc.get_or_add_tcPr()
     tcb = OxmlElement('w:tcBorders')
     bawah = OxmlElement('w:bottom')
@@ -357,6 +360,9 @@ def tabel_kode(doc, judul, baris_kode, awal=1):
         row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
         isi(row.cells[0], str(awal + k - 1), lebar_no).alignment = WD_ALIGN_PARAGRAPH.RIGHT
         isi(row.cells[1], kode.replace('\t', '  '), TEXT_WIDTH - lebar_no)
+        if k <= 4:  # judul algoritme tidak tertinggal dengan satu-dua baris kode di dasar halaman
+            for c in row.cells:
+                c.paragraphs[0].paragraph_format.keep_with_next = True
     for p in t.rows[-1].cells[0].paragraphs + t.rows[-1].cells[1].paragraphs:
         p.paragraph_format.keep_with_next = False
     doc.add_paragraph(style='Body Text')  # jarak setelah tabel
@@ -552,7 +558,8 @@ def tulis_bab(doc, nomor, path, penomoran, laporan):
             p = doc.add_paragraph(style='Body Text First Indent')
             add_inline(p, s)
             # Kalimat pengantar daftar tidak boleh terpisah dari daftarnya.
-            if s.endswith('berikut.') or s.endswith(':'):
+            # Paragraf panjang tidak dikunci karena seluruhnya ikut terdorong ke halaman berikutnya.
+            if (s.endswith('berikut.') or s.endswith(':')) and len(s) <= 400:
                 p.paragraph_format.keep_with_next = True
         i += 1
 
@@ -647,6 +654,9 @@ def format_ref(k, f):
     if j in ('techreport', 'manual'):
         org = re.sub(r'[{}]', '', f.get('author', f.get('organization', '')))
         nomor = (' ' + ' '.join(x for x in (f.get('type', ''), f.get('number', '')) if x) + '.') if j == 'techreport' and f.get('number') else ''
+        if k == 'istqb2019':  # versi silabus ditulis sesudah judul
+            return [(f"{org}, {th}. ", False), (kalimat(f['title']), True),
+                    (f". {f['number']}. {f['institution']}.", False)]
         tempat = f.get('address', '')
         penerbit = f.get('institution') or f.get('organization', '')
         lok = f" {tempat}: {penerbit}." if tempat else f" {penerbit}."
@@ -815,6 +825,9 @@ def main():
 
     tulis_lampiran(doc, penomoran)
     tulis_lampiran_b(doc)
+    for gaya in doc.styles:  # daftar tabel/gambar dirapatkan agar tidak menyisakan beberapa baris di halaman baru
+        if gaya.name.lower() == 'table of figures':
+            gaya.paragraph_format.space_after = Pt(3)
     doc.save(OUT)
     print(f"tersimpan: {OUT}\nreferensi: {len(DISITASI)} | tabel: {laporan['tabel']} | gambar: {laporan['gambar']}")
     perbarui_field(OUT)
@@ -834,6 +847,7 @@ def perbarui_field(path):
     w = w32.DispatchEx('Word.Application')
     w.Visible = False
     w.DisplayAlerts = 0
+    w.ScreenUpdating = False
     try:
         sep = w.International(17)  # wdListSeparator
         d = w.Documents.Open(os.path.abspath(path))
@@ -849,7 +863,9 @@ def perbarui_field(path):
             butir = [s.strip() for s in re.split(r'[,;]', m.group(1))]
             pasangan = list(zip(butir[0::2], butir[1::2]))
             bawaan = [int(lv) for nama, lv in pasangan if re.fullmatch(r'Heading \d', nama)]
-            kustom = [(nama, lv) for nama, lv in pasangan if not re.fullmatch(r'Heading \d', nama)]
+            # Subjudul lampiran tingkat 3 tidak ditampilkan agar Daftar Lampiran cukup satu halaman.
+            kustom = [(nama, lv) for nama, lv in pasangan
+                      if not re.fullmatch(r'Heading \d', nama) and nama != 'Appendix Heading 3']
             baru = kode.replace(m.group(0), f'\\t "{sep.join(sep.join(p) for p in kustom)}"' if kustom else '')
             if bawaan and '\\o' not in baru:
                 baru = baru.replace('TOC', f'TOC \\o "{min(bawaan)}-{max(bawaan)}"', 1)
@@ -927,15 +943,21 @@ def tabel_lanjutan(d):
     for ti in range(1, d.Tables.Count + 1):
         d.Tables(ti).AutoFitBehavior(0)  # wdAutoFitFixed
     d.Repaginate()
-    for _ in range(40):
+    # Pemecahan hanya menggeser halaman sesudahnya, sehingga pemeriksaan dilanjutkan dari tabel terakhir
+    # (bukan diulang dari tabel pertama; untuk naskah 80+ tabel pengulangan memakan lebih dari 10 menit).
+    mulai = 1
+    for _ in range(400):
         pecah = False
-        for ti in range(1, d.Tables.Count + 1):
+        for ti in range(mulai, d.Tables.Count + 1):
+            mulai = ti
             t = d.Tables(ti)
             sebelum = t.Range.Previous(WD_PARA, 1)
             teks_sebelum = sebelum.Text.strip() if sebelum is not None else ''
             if not re.match(r'^Tabel (?:\d+|[A-Z])\.\d+\s+\S', teks_sebelum) or t.Rows.Count < 3:
                 continue
             hal1 = t.Rows(1).Range.Information(WD_PAGE)
+            if t.Rows(t.Rows.Count).Range.Information(WD_PAGE) == hal1:
+                continue
             r = next((i for i in range(2, t.Rows.Count + 1) if t.Rows(i).Range.Information(WD_PAGE) != hal1), None)
             if r is None:
                 continue
@@ -943,7 +965,8 @@ def tabel_lanjutan(d):
                 r -= 1
             # Potongan pertama yang hanya berisi judul kolom dan satu baris data dipindah utuh ke halaman
             # berikutnya (judul tabel diberi pindah halaman), agar tidak ada baris tunggal tertinggal.
-            if r <= 3:
+            # Tabel dua baris data yang tinggi tetap dipecah agar tidak menyisakan halaman kosong.
+            if r <= 3 and not (r == 3 and t.Rows.Count == 3):
                 if not sebelum.ParagraphFormat.PageBreakBefore:
                     sebelum.ParagraphFormat.PageBreakBefore = True
                     d.Repaginate()
@@ -984,6 +1007,11 @@ def tabel_lanjutan(d):
                 tuju = baru.Cell(1, c).Range; tuju.MoveEnd(WD_CHAR, -1)
                 tuju.FormattedText = asal.FormattedText
                 baru.Cell(1, c).Range.Paragraphs(1).Style = t.Cell(1, c).Range.Paragraphs(1).Style
+            for c in range(1, jml_kol + 1):
+                try:
+                    baru.Columns(c).Width = lebar_kol[c - 1]
+                except Exception:  # tabel bersel gabung tidak dapat diakses per kolom
+                    break
             baru.Rows(1).HeadingFormat = True
             baru.Rows(1).Range.ParagraphFormat.KeepWithNext = True
             d.Repaginate()

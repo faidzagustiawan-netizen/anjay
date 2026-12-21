@@ -46,13 +46,11 @@ Ketentuan yang ditetapkan penulis untuk skripsi ini, berlaku di atas kebiasaan u
    lampiran. Rincian yang bukan kalimat lengkap diawali huruf kecil dan diakhiri
    titik koma, kecuali butir terakhir yang diakhiri titik. Pemindai menandai
    baris berbutir sebagai "daftar berbutir".
-2. **Unsur *antar* ditulis terpisah: *antar bidang*, *antar staf*, *antar sistem*.**
-   Ditetapkan 9 November 2026 mengikuti dosen pembimbing, sementara sampai
-   dipastikan pada bimbingan berikutnya. Ketentuan ini menyimpang dari EYD V, yang
-   menggabungkan *antar-* sebagai unsur terikat. Pengecualian: *antarmuka* tetap
-   digabung karena *antar muka* bermakna lain; *antara* dan *antaranya* tidak
-   terkena. Pemindai menandai bentuk gabungan sebagai "antar digabung". Jangan
-   menyarankan penggabungan kembali selama ketentuan ini berlaku.
+2. **Unsur terikat *antar-* ditulis serangkai: *antarbidang*, *antarstaf*, *antartabel*.**
+   Ditetapkan penulis 20 Desember 2026 mengikuti EYD V, menggantikan ketentuan
+   9 November 2026 (ditulis terpisah). Di depan huruf kapital dipakai tanda
+   hubung (*antar-Perusahaan*). *Antara* dan *antara lain* tidak terkena.
+   Pemindai menandai bentuk terpisah sebagai "antar terpisah".
 
 ## Batas dengan skill lain
 

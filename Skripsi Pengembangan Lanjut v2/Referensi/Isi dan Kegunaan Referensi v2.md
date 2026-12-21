@@ -1,5 +1,7 @@
 # Isi dan Kegunaan Referensi Skripsi v2
 
+> Catatan 20 Desember 2026: dokumen ini daftar lama. Folder `PDF/` sudah dipecah; daftar yang berlaku ada di `Laporan Cek Referensi.md`.
+
 7 Oktober 2026 · Versi daring: https://claude.ai/code/artifact/af243eba-e148-4eb7-b3d9-60acab2902e6
 
 ## Cara membaca

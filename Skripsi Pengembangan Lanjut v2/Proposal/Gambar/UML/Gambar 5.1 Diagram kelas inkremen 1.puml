@@ -73,7 +73,7 @@ class PengendaliHakAkses <<baru>> {
 
 class LayananPengguna <<diubah>> {
   +createUser(data, pelaku) : Pengguna
-  +updateUser(id, data, pelaku) : Pengguna
+  +modifyUser(id, data, pelaku) : Pengguna
   +removeUser(id, pelaku) : void
   -assertCanManageStaff(pelaku) : void
   -assertNotLegacyRole(peran) : void

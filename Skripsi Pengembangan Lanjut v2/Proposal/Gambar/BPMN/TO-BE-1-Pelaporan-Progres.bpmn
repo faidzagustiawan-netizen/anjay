@@ -62,7 +62,7 @@
     <bpmn:endEvent id="E1" name="Progres dan foto tampil di aplikasi pembeli">
       <bpmn:incoming>Fl_8</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:endEvent id="E2" name="Aksi ditolak dan dicatat">
+    <bpmn:endEvent id="E2" name="Aksi ditolak">
       <bpmn:incoming>Fl_6</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Fl_0" sourceRef="S1" targetRef="T1" />

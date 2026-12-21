@@ -76,7 +76,7 @@
       <bpmn:incoming>Fl_8</bpmn:incoming>
       <bpmn:outgoing>Fl_9</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:endEvent id="E2" name="Aksi ditolak dan dicatat">
+    <bpmn:endEvent id="E2" name="Aksi ditolak">
       <bpmn:incoming>Fl_7</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Fl_0" sourceRef="S1" targetRef="T1" />
